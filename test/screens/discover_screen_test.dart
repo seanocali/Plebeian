@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/connection/connection.dart';
@@ -562,6 +563,7 @@ void main() {
   });
 
   testWidgets('desktop Home shows Continue Watching posters and title logo artwork', (tester) async {
+    const windowKey = Key('home-window');
     TvDetectionService.debugSetAppleTVOverride(false);
     await SettingsService.getInstance();
     tester.view.devicePixelRatio = 1.0;
@@ -579,9 +581,15 @@ void main() {
         grandparentTitle: 'Series',
         grandparentThumbPath: '/series-poster',
         clearLogoPath: '/series-logo',
+        parentIndex: 2,
+        index: 3,
+        originallyAvailableAt: '2026-12-15',
+        durationMs: 45 * 60 * 1000,
+        contentRating: 'TV-MA',
+        summary: 'The episode synopsis.',
         serverId: 'server_1',
       ),
-      for (var i = 0; i < 3; i++)
+      for (var i = 0; i < 12; i++)
         testMediaItem(
           id: 'movie_$i',
           backend: MediaBackend.plex,
@@ -654,12 +662,22 @@ void main() {
               theme: monoTheme(MonoPalette.dark),
               home: MainScreenFocusScope(
                 focusSidebar: () {},
-                sideNavigationWidth: SideNavigationRailState.expandedWidth,
-                reservedSideNavigationWidth: SideNavigationRailState.tvCollapsedWidth,
-                foregroundLeft: 0,
-                foregroundWidth: 1280,
+                sideNavigationWidth: 80,
+                reservedSideNavigationWidth: 80,
+                foregroundLeft: 80,
+                foregroundWidth: 1200,
                 viewportWidth: 1280,
-                child: const DiscoverScreen(),
+                homeLeadingInset: 56,
+                child: const RepaintBoundary(
+                  key: windowKey,
+                  child: ColoredBox(
+                    color: Colors.white,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: SizedBox(width: 1256, child: DiscoverScreen()),
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -678,13 +696,45 @@ void main() {
     expect(poster, findsOneWidget);
     final size = tester.getSize(poster);
     expect(size.height, greaterThan(size.width));
-    expect(
-      find.descendant(
-        of: find.byType(HomeFeature),
-        matching: find.byWidgetPredicate((w) => w is ClearLogoImage && w.logoPath == '/series-logo'),
-      ),
-      findsOneWidget,
+    final banner = find.byType(HomeFeature);
+    final logo = find.descendant(
+      of: banner,
+      matching: find.byWidgetPredicate((w) => w is ClearLogoImage && w.logoPath == '/series-logo'),
     );
+    expect(logo, findsOneWidget);
+    expect(tester.getTopLeft(logo).dx, 100);
+    expect(tester.getSize(banner).height / 720, closeTo(0.54, 0.01));
+    expect(tester.getSize(logo).width, greaterThan(600));
+    expect(find.descendant(of: banner, matching: find.textContaining('S2 E3')), findsOneWidget);
+    final synopsis = find.descendant(of: banner, matching: find.text('The episode synopsis.'));
+    expect(synopsis, findsOneWidget);
+    final gapAboveLogo = tester.getTopLeft(logo).dy - tester.getBottomLeft(find.byType(FocusableActionBar)).dy;
+    final gapBelowSynopsis =
+        tester.getTopLeft(find.text(t.discover.continueWatching)).dy - tester.getBottomLeft(synopsis).dy;
+    expect(gapAboveLogo, closeTo(gapBelowSynopsis, 16));
+    expect(tester.getTopLeft(poster).dy, greaterThan(tester.getBottomLeft(banner).dy));
+
+    final restingPosterLeft = tester.getTopLeft(poster).dx;
+    expect(restingPosterLeft, greaterThan(80));
+    final carousel = find.byType(ListView);
+    expect(tester.getTopLeft(carousel).dx, SideNavigationRailState.collapsedWidth);
+    tester.widget<ListView>(carousel).controller!.jumpTo(50);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(poster).dx, closeTo(restingPosterLeft - 50, 1));
+    expect(episodeCard.hitTestable(at: const Alignment(-0.90, 0)), findsOneWidget);
+
+    final window = tester.renderObject<RenderRepaintBoundary>(find.byKey(windowKey));
+    await tester.runAsync(() async {
+      final image = await window.toImage();
+      try {
+        final pixels = (await image.toByteData())!;
+        int redAtX(int x) => pixels.getUint8((160 * image.width + x) * 4);
+        expect(redAtX(12), 255);
+        expect(redAtX(40), lessThan(100));
+      } finally {
+        image.dispose();
+      }
+    });
 
     await tester.pumpWidget(const SizedBox());
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));

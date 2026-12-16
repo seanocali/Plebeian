@@ -24,13 +24,15 @@ void main() {
 
     final collapsed = mainScreenSideNavigationContentLayout(
       viewportWidth: viewportWidth,
-      currentSideNavigationWidth: SideNavigationRailState.tvCollapsedWidth,
-      reservedSideNavigationWidth: reservedWidth,
+      isTv: true,
+      alwaysExpanded: false,
+      sidebarFocused: false,
     );
     final expanded = mainScreenSideNavigationContentLayout(
       viewportWidth: viewportWidth,
-      currentSideNavigationWidth: SideNavigationRailState.expandedWidth,
-      reservedSideNavigationWidth: reservedWidth,
+      isTv: true,
+      alwaysExpanded: false,
+      sidebarFocused: true,
     );
 
     expect(collapsed.width, viewportWidth - SideNavigationRailState.tvCollapsedWidth);
@@ -46,13 +48,27 @@ void main() {
 
     final expanded = mainScreenSideNavigationContentLayout(
       viewportWidth: viewportWidth,
-      currentSideNavigationWidth: SideNavigationRailState.expandedWidth,
-      reservedSideNavigationWidth: SideNavigationRailState.expandedWidth,
+      isTv: false,
+      alwaysExpanded: true,
+      sidebarFocused: false,
     );
 
     expect(expanded.left, SideNavigationRailState.expandedWidth);
     expect(expanded.width, viewportWidth - SideNavigationRailState.expandedWidth);
     expect(expanded.left + expanded.width, viewportWidth);
+  });
+
+  test('desktop content keeps its original inset beside the drawer handle', () {
+    final layout = mainScreenSideNavigationContentLayout(
+      viewportWidth: 1280,
+      isTv: false,
+      alwaysExpanded: false,
+      sidebarFocused: false,
+    );
+
+    expect(layout.left, 80);
+    expect(layout.reservedWidth, 80);
+    expect(layout.width, 1200);
   });
 
   test('tvOS Menu pass-through only enables at root with sidebar focus', () {

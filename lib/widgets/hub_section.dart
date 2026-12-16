@@ -88,6 +88,11 @@ class HubSection extends StatefulWidget {
   /// Use when the parent already provides edge spacing (e.g. inside Padding(16)).
   final bool inset;
 
+  final double? _leadingInset;
+
+  /// Space inside the leading viewport edge before the heading and first card.
+  double get leadingInset => _leadingInset ?? 0.0;
+
   /// Controls whether cards follow top-level shelf or grid geometry.
   final HubCardSizing cardSizing;
 
@@ -117,10 +122,12 @@ class HubSection extends StatefulWidget {
     this.onNavigateUp,
     this.onNavigateToSidebar,
     this.inset = false,
+    double? leadingInset,
     this.cardSizing = HubCardSizing.shelf,
     this.episodePosterModeOverride,
     this.focusScrollAlignment = 0.3,
-  }) : usesContinueWatchingAction = usesContinueWatchingAction ?? isInContinueWatching;
+  }) : _leadingInset = leadingInset,
+       usesContinueWatchingAction = usesContinueWatchingAction ?? isInContinueWatching;
 
   @override
   State<HubSection> createState() => HubSectionState();
@@ -148,7 +155,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
       : isTv
       ? TvLayoutConstants.shelfHorizontalInset
       : 12.0;
-  double get _leadingPadding => _leadingPaddingFor(PlatformDetector.isTV());
+  double get _leadingPadding => _leadingPaddingFor(PlatformDetector.isTV()) + widget.leadingInset;
   String get _focusMemoryKey {
     final serverId = widget.hub.serverId;
     return serverId == null ? widget.hub.id : '$serverId:${widget.hub.id}';
@@ -510,8 +517,8 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
           // Hub header (NOT focusable - titles should not be focusable)
           Padding(
             padding: widget.inset
-                ? EdgeInsets.symmetric(vertical: isTv ? 6 : 2)
-                : EdgeInsets.fromLTRB(leadingPadding - 4, isTv ? 6 : 2, 8, isTv ? 8 : 2),
+                ? EdgeInsets.fromLTRB(widget.leadingInset, isTv ? 6 : 2, 0, isTv ? 6 : 2)
+                : EdgeInsets.fromLTRB(leadingPadding - 4 + widget.leadingInset, isTv ? 6 : 2, 8, isTv ? 8 : 2),
             child: ExcludeFocus(
               child: InkWell(
                 mouseCursor: widget.hub.more ? SystemMouseCursors.click : MouseCursor.defer,
@@ -619,7 +626,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                           )
                         : MediaGridDelegate.cellWidth(
                             context: context,
-                            availableWidth: constraints.maxWidth,
+                            availableWidth: math.max(0.0, constraints.maxWidth - widget.leadingInset),
                             density: density,
                             useWideAspectRatio: useWideLayout,
                           );
@@ -671,7 +678,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                           addSemanticIndexes: false,
                           controller: scrollController,
                           scrollDirection: Axis.horizontal,
-                          clipBehavior: Clip.none,
+                          clipBehavior: widget.leadingInset > 0 ? Clip.hardEdge : Clip.none,
                           // On touch, don't pre-inflate off-screen cards when a row
                           // enters the viewport — the default 250px realizes 2+ extra
                           // cards per side in the same frame, fattening the row-entry
@@ -679,9 +686,12 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                           // each). TV keeps the default: d-pad animateTo benefits from
                           // the prefetch and TV rows inflate via the focus path anyway.
                           scrollCacheExtent: isTv ? null : const ScrollCacheExtent.pixels(0),
-                          padding: widget.inset
-                              ? EdgeInsets.symmetric(vertical: isTv ? 6 : 2)
-                              : EdgeInsets.symmetric(horizontal: isTv ? leadingPadding : 8, vertical: isTv ? 6 : 2),
+                          padding: EdgeInsets.fromLTRB(
+                            widget.leadingInset + (widget.inset ? 0 : (isTv ? leadingPadding : 8)),
+                            isTv ? 6 : 2,
+                            widget.inset ? 0 : (isTv ? leadingPadding : 8),
+                            isTv ? 6 : 2,
+                          ),
                           itemCount: isKeyboardMode ? _totalItemCount : widget.hub.items.length,
                           itemBuilder: (context, index) {
                             final isItemFocused = hasFocus && index == _focusedIndex;

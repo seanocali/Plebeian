@@ -770,6 +770,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final hubsSpanMultipleServers = _hubsSpanMultipleServers();
 
     final desktop = PlatformDetector.isDesktop(context);
+    final homeLeadingInset = desktop ? MainScreenFocusScope.homeLeadingInsetOf(context) : 0.0;
     final toolbarSpace = kToolbarHeight + MediaQuery.paddingOf(context).top + 16;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final theme = Theme.of(context);
@@ -789,6 +790,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       item: item,
                       client: context.tryGetMediaClientForServer(serverIdOrNull(item?.serverId)),
                       hideSpoilers: svc.read(SettingsService.hideSpoilers),
+                      leadingInset: homeLeadingInset,
                     );
                   },
                 )
@@ -807,6 +809,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                           child: HubSection(
                             key: _continueWatchingHubKey,
                             hub: continueWatchingHub,
+                            leadingInset: homeLeadingInset,
                             focusMemory: _hubFocusMemory,
                             onFocusedItemChanged: desktop ? _spotlight.select : null,
                             icon: hubIconFor(continueWatchingHub),
@@ -827,6 +830,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                           child: HubSection(
                             key: i < _orderedHubKeys.length ? _orderedHubKeys[i] : null,
                             hub: _hubs[i],
+                            leadingInset: homeLeadingInset,
                             focusMemory: _hubFocusMemory,
                             onFocusedItemChanged: desktop ? _spotlight.select : null,
                             icon: hubIconFor(_hubs[i]),

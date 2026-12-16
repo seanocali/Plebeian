@@ -234,35 +234,23 @@ void main() {
     expect(_railSurfaceOpacity(tester).opacity, 0.0);
   });
 
-  testWidgets('closed non-TV rail keeps an opaque surface', (tester) async {
+  testWidgets('closed desktop drawer shows only the handle, which opens it on tap', (tester) async {
     await _pumpBasicRail(tester);
 
     final rail = find.descendant(of: find.byType(SideNavigationRail), matching: find.byType(AnimatedContainer)).first;
+    final handle = find.byTooltip(MaterialLocalizations.of(tester.element(rail)).openAppDrawerTooltip);
+    expect(handle, findsOneWidget);
+    expect(find.byType(NavigationRailItem), findsNothing);
     expect(tester.getSize(rail).width, SideNavigationRailState.collapsedWidth);
-    expect(_railSurfaceOpacity(tester).opacity, 1.0);
-  });
+    expect(_railSurfaceOpacity(tester).opacity, 0);
 
-  testWidgets('closed desktop rail shows icon-only pill destinations', (tester) async {
-    await _pumpBasicRail(tester);
+    await tester.tap(handle);
+    await tester.pumpAndSettle();
 
-    // Collapsed destinations are icon-only; labels appear only expanded.
-    expect(find.text('Home'), findsNothing);
-
-    final homeItem = find.byType(NavigationRailItem).first;
-    final pillFinder = find.descendant(of: homeItem, matching: find.byType(Container)).first;
-    expect(
-      tester.getSize(pillFinder),
-      const Size(NavigationRailItem.collapsedIndicatorWidth, NavigationRailItem.collapsedIndicatorHeight),
-    );
-    // Home is the selected tab: the pill carries the active indicator tint.
-    expect(_railItemDecoration(tester, homeItem)?.color, testMonoTokens.text.withValues(alpha: 0.1));
-
-    // Pill (and its icon) are centered in the rail.
-    final rail = find.descendant(of: find.byType(SideNavigationRail), matching: find.byType(AnimatedContainer)).first;
-    expect(
-      tester.getCenter(pillFinder).dx - tester.getTopLeft(rail).dx,
-      closeTo(SideNavigationRailState.collapsedWidth / 2, 0.1),
-    );
+    expect(handle, findsNothing);
+    expect(find.widgetWithText(NavigationRailItem, 'Home'), findsOneWidget);
+    expect(tester.getSize(rail).width, SideNavigationRailState.expandedWidth);
+    expect(_railSurfaceOpacity(tester).opacity, 1);
   });
 
   testWidgets('expanded rail destination uses a full-width stadium indicator', (tester) async {
@@ -546,10 +534,12 @@ void main() {
     expect(selectedTab, NavigationTabId.search);
   });
 
-  testWidgets('collapsed rail with expanded Libraries skips focus-excluded library rows', (tester) async {
+  testWidgets('collapsed TV rail with expanded Libraries skips focus-excluded library rows', (tester) async {
     // The library rows render under ExcludeFocus while the rail is collapsed
     // even though the Libraries section pref is expanded; targeting one used
     // to swallow DOWN forever, cutting off everything below the header.
+    TvDetectionService.debugSetAppleTVOverride(true);
+    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
     await SettingsService.getInstance();
     await SettingsService.instance.write(SettingsService.librariesSectionExpanded, true);
 
@@ -659,6 +649,9 @@ void main() {
     addTearDown(gesture.removePointer);
     await gesture.addPointer(location: const Offset(799, 599));
     await tester.pump();
+    await gesture.moveTo(tester.getTopLeft(rail) + const Offset(12, 50));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(rail).width, SideNavigationRailState.collapsedWidth);
     await gesture.moveTo(tester.getCenter(rail));
     await tester.pumpAndSettle();
 

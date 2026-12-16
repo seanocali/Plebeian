@@ -240,14 +240,22 @@ class ContentRefreshResumeGate {
 }
 
 @visibleForTesting
-({double left, double width}) mainScreenSideNavigationContentLayout({
+({double left, double width, double reservedWidth}) mainScreenSideNavigationContentLayout({
   required double viewportWidth,
-  required double currentSideNavigationWidth,
-  required double reservedSideNavigationWidth,
+  required bool isTv,
+  required bool alwaysExpanded,
+  required bool sidebarFocused,
 }) {
+  // Keep the original desktop content gutter even when the drawer shows only
+  // its edge handle.
+  const desktopContentInset = 80.0;
+  final collapsedInset = isTv ? SideNavigationRailState.tvCollapsedWidth : desktopContentInset;
+  final reservedWidth = alwaysExpanded ? SideNavigationRailState.expandedWidth : collapsedInset;
+  final left = alwaysExpanded || sidebarFocused ? SideNavigationRailState.expandedWidth : collapsedInset;
   return (
-    left: currentSideNavigationWidth,
-    width: (viewportWidth - reservedSideNavigationWidth).clamp(0.0, double.infinity).toDouble(),
+    left: left,
+    width: (viewportWidth - reservedWidth).clamp(0.0, double.infinity).toDouble(),
+    reservedWidth: reservedWidth,
   );
 }
 
@@ -1223,10 +1231,13 @@ class _MainScreenState extends State<MainScreen>
 
   /// IndexedStack that disables tickers for offscreen children to prevent
   /// animation controllers on non-visible tabs from scheduling frames.
-  Widget _buildTickerAwareStack() {
+  Widget _buildTickerAwareStack({double homeLeadingInset = 0}) {
     return Column(
       children: [
-        const AuthErrorBanner(),
+        Padding(
+          padding: EdgeInsets.only(left: homeLeadingInset),
+          child: const AuthErrorBanner(),
+        ),
         Expanded(
           child: IndexedStack(
             index: _currentIndex,
@@ -1493,13 +1504,6 @@ class _MainScreenState extends State<MainScreen>
     if (_isOverlaySheetOpen == open) return;
     _isOverlaySheetOpen = open;
     _updateTvosMenuPassthrough();
-  }
-
-  double _sideNavigationWidth(BuildContext context, {required bool alwaysExpanded}) {
-    final isExpanded = alwaysExpanded || _isSidebarFocused;
-    return isExpanded
-        ? SideNavigationRailState.expandedWidth
-        : SideNavigationRailState.collapsedWidthForContext(context);
   }
 
   bool get _shouldPassTvosMenuToSystem {
@@ -2086,11 +2090,6 @@ class _MainScreenState extends State<MainScreen>
       return SettingValueBuilder<bool>(
         pref: SettingsService.alwaysKeepSidebarOpen,
         builder: (context, alwaysExpanded, _) {
-          final targetContentOffset = _sideNavigationWidth(context, alwaysExpanded: alwaysExpanded);
-          final reservedContentOffset = alwaysExpanded
-              ? SideNavigationRailState.expandedWidth
-              : SideNavigationRailState.collapsedWidthForContext(context);
-
           return OverlaySheetHost(
             onOpenChanged: _handleOverlaySheetOpenChanged,
             // canPop:false blocks the system route-pop (matching the old inert
@@ -2121,18 +2120,25 @@ class _MainScreenState extends State<MainScreen>
                   // of the sidebar expansion, rebuilding every dependent
                   // (the whole TV content tree) per frame. The slide is a
                   // paint-only translate on the content below instead.
+                  final isTv = PlatformDetector.isTV();
                   final contentLayout = mainScreenSideNavigationContentLayout(
                     viewportWidth: viewportWidth,
-                    currentSideNavigationWidth: targetContentOffset,
-                    reservedSideNavigationWidth: reservedContentOffset,
+                    isTv: isTv,
+                    alwaysExpanded: alwaysExpanded,
+                    sidebarFocused: _isSidebarFocused,
                   );
+                  final targetContentOffset = contentLayout.left;
+                  final homeLeadingInset = !isTv && !alwaysExpanded && _currentTab == NavigationTabId.discover
+                      ? contentLayout.reservedWidth - SideNavigationRailState.collapsedWidth
+                      : 0.0;
                   return MainScreenFocusScope(
                     focusSidebar: _focusSidebar,
                     sideNavigationWidth: targetContentOffset,
-                    reservedSideNavigationWidth: reservedContentOffset,
+                    reservedSideNavigationWidth: contentLayout.reservedWidth,
                     foregroundLeft: contentLayout.left,
                     foregroundWidth: contentLayout.width,
                     viewportWidth: viewportWidth,
+                    homeLeadingInset: homeLeadingInset,
                     selectLibrary: _selectLibrary,
                     openSettings: _openSettings,
                     child: SideNavigationScope(
@@ -2143,8 +2149,8 @@ class _MainScreenState extends State<MainScreen>
                           Positioned(
                             top: 0,
                             bottom: 0,
-                            left: contentLayout.left,
-                            width: contentLayout.width,
+                            left: contentLayout.left - homeLeadingInset,
+                            width: contentLayout.width + homeLeadingInset,
                             child: TweenAnimationBuilder<double>(
                               duration: SideNavigationRailState.expandDuration,
                               curve: SideNavigationRailState.expandCurve,
@@ -2153,7 +2159,7 @@ class _MainScreenState extends State<MainScreen>
                                 node: _contentFocusScope,
                                 // No autofocus - we control focus programmatically to prevent
                                 // autofocus from stealing focus back after setState() rebuilds
-                                child: _buildTickerAwareStack(),
+                                child: _buildTickerAwareStack(homeLeadingInset: homeLeadingInset),
                               ),
                               // Duration/curve must stay in sync with
                               // SideNavigationBleedBuilder and the rail's width

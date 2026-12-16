@@ -3,6 +3,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/navigation/main_screen_scope.dart';
 
 void main() {
+  testWidgets('setting the Home inset replaces an unset inset on an already-mounted scope', (tester) async {
+    final values = <double>[];
+    final child = Builder(
+      builder: (context) {
+        values.add(MainScreenFocusScope.homeLeadingInsetOf(context));
+        return const SizedBox.shrink();
+      },
+    );
+
+    await tester.pumpWidget(MainScreenFocusScope(focusSidebar: () {}, sideNavigationWidth: 80, child: child));
+    await tester.pumpWidget(
+      MainScreenFocusScope(focusSidebar: () {}, sideNavigationWidth: 80, homeLeadingInset: 56, child: child),
+    );
+
+    expect(values, [0.0, 56.0]);
+  });
+
   testWidgets('focusSidebarOf invokes the scope callback', (tester) async {
     var focusCalls = 0;
     late BuildContext childContext;

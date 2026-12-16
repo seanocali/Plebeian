@@ -26,6 +26,12 @@ class MainScreenFocusScope extends InheritedModel<MainScreenScopeAspect> {
   final double? foregroundLeft;
   final double? foregroundWidth;
   final double? viewportWidth;
+
+  // Widgets retained across hot reload can predate this field.
+  final double? _homeLeadingInset;
+
+  /// Extra desktop Home viewport space to the left of its content alignment.
+  double get homeLeadingInset => _homeLeadingInset ?? 0.0;
   final void Function(String libraryGlobalKey)? selectLibrary;
   final VoidCallback? openSettings;
 
@@ -37,10 +43,11 @@ class MainScreenFocusScope extends InheritedModel<MainScreenScopeAspect> {
     this.foregroundLeft,
     this.foregroundWidth,
     this.viewportWidth,
+    double? homeLeadingInset,
     this.selectLibrary,
     this.openSettings,
     required super.child,
-  });
+  }) : _homeLeadingInset = homeLeadingInset;
 
   /// Whole-scope access. With `listen: true` this registers an aspect-less
   /// dependency (notified on ANY scope change) — use the aspect-scoped static
@@ -91,13 +98,17 @@ class MainScreenFocusScope extends InheritedModel<MainScreenScopeAspect> {
     return MediaQuery.sizeOf(context).width;
   }
 
+  static double homeLeadingInsetOf(BuildContext context) =>
+      _dependOn(context, MainScreenScopeAspect.layout)?.homeLeadingInset ?? 0;
+
   @override
   bool updateShouldNotify(MainScreenFocusScope oldWidget) {
     return sideNavigationWidth != oldWidget.sideNavigationWidth ||
         reservedSideNavigationWidth != oldWidget.reservedSideNavigationWidth ||
         foregroundLeft != oldWidget.foregroundLeft ||
         foregroundWidth != oldWidget.foregroundWidth ||
-        viewportWidth != oldWidget.viewportWidth;
+        viewportWidth != oldWidget.viewportWidth ||
+        homeLeadingInset != oldWidget.homeLeadingInset;
   }
 
   @override
@@ -109,7 +120,8 @@ class MainScreenFocusScope extends InheritedModel<MainScreenScopeAspect> {
     if (dependencies.contains(MainScreenScopeAspect.layout) &&
         (foregroundWidth != oldWidget.foregroundWidth ||
             viewportWidth != oldWidget.viewportWidth ||
-            reservedSideNavigationWidth != oldWidget.reservedSideNavigationWidth)) {
+            reservedSideNavigationWidth != oldWidget.reservedSideNavigationWidth ||
+            homeLeadingInset != oldWidget.homeLeadingInset)) {
       return true;
     }
     return false;
