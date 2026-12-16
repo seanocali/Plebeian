@@ -66,10 +66,6 @@ import MediaPlayer
       registerBackupExclusionChannel(messenger: registrar.messenger())
     }
 
-    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "AppIconPlugin") {
-      AppIconPlugin.register(with: registrar)
-    }
-
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "DeepLinkPlugin") {
       DeepLinkPlugin.register(with: registrar)
     }

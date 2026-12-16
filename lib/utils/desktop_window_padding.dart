@@ -1,5 +1,5 @@
 import 'dart:io' show Platform;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/fullscreen_state_manager.dart';
 
 /// InheritedWidget to indicate that a side navigation is present in the widget tree.

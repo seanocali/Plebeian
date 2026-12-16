@@ -40,7 +40,6 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$ko app = _Translations$app$ko._(_root);
-	@override late final _Translations$appIcon$ko appIcon = _Translations$appIcon$ko._(_root);
 	@override late final _Translations$auth$ko auth = _Translations$auth$ko._(_root);
 	@override late final _Translations$common$ko common = _Translations$common$ko._(_root);
 	@override late final _Translations$screens$ko screens = _Translations$screens$ko._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$ko extends Translations$app$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$ko extends Translations$appIcon$en {
-	_Translations$appIcon$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '앱 아이콘';
-	@override String get defaultIcon => '기본';
-	@override String get current => '현재 아이콘';
-	@override String get locked => '테마 & 아이콘 팩에 포함';
-	@override String get lockedHint => '대체 아이콘은 테마 & 아이콘 팩에 포함되어 있습니다.';
-	@override String get changeFailed => '앱 아이콘을 변경하지 못했습니다';
-	@override String get launcherHint => 'Plezy를 나가면 홈 화면에 새 아이콘이 표시됩니다.';
-	@override String get tvLauncherHint => 'Plezy를 나가면 새 배너가 표시됩니다. Android TV에서는 TV를 다시 시작할 때까지 이전 배너가 계속 표시될 수 있습니다.';
-	@override late final _Translations$appIcon$names$ko names = _Translations$appIcon$names$ko._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$ko extends Translations$supporter$en {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '테마 & 아이콘 팩';
+	@override String get title => '테마 팩';
 	@override String get intro => '외형 꾸미기 기능을 추가하는 선택형 1회성 구매입니다:';
 	@override String get presetThemes => '프리셋 테마';
 	@override String get presetThemesDescription => '불씨, 빙하, 숲, 자두, 종이';
 	@override String get customTheme => '사용자 지정 테마';
 	@override String get customThemeDescription => '모든 색상을 직접 선택';
-	@override String get appIcons => '앱 아이콘';
-	@override String get appIconsDescription => '대체 Plezy 아이콘 선택';
 	@override String buy({required Object price}) => '${price}에 구매';
 	@override String get loadingPrice => '가격 불러오는 중...';
 	@override String get restore => '구매 복원';
 	@override String get pending => '구매가 결제 또는 승인 대기 중입니다. 스토어에서 처리가 완료되는 즉시 추가 기능이 잠금 해제됩니다.';
 	@override String get thankYouTitle => '구매해 주셔서 감사합니다';
-	@override String get thankYouBody => '테마 & 아이콘 팩이 잠금 해제되었습니다.';
-	@override String get tileSubtitle => '1회성 구매로 테마와 앱 아이콘 잠금 해제';
+	@override String get thankYouBody => '테마 팩이 잠금 해제되었습니다.';
 	@override String get tileSubtitleThemesOnly => '1회성 구매로 테마 잠금 해제';
 	@override String get tileUnlocked => '잠금 해제됨 — 구매해 주셔서 감사합니다';
 	@override late final _Translations$supporter$errors$ko errors = _Translations$supporter$errors$ko._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$ko extends Translations$themeEditor$en {
 	@override String get customEmpty => '아직 만들지 않음';
 	@override String get editCustom => '사용자 지정 테마 편집';
 	@override String get editCustomDescription => '모든 색상을 직접 선택';
-	@override String get locked => '테마 & 아이콘 팩으로 잠금 해제';
-	@override String get savedLocked => '저장됨 — 테마 & 아이콘 팩으로 잠금 해제';
+	@override String get locked => '테마 팩으로 잠금 해제';
+	@override String get savedLocked => '저장됨 — 테마 팩으로 잠금 해제';
 	@override String get title => '사용자 지정 테마';
 	@override String get startFrom => '기반 테마';
 	@override String get startFromDescription => '다른 테마의 모든 색상을 복사합니다';
@@ -2449,38 +2427,6 @@ class _Translations$addServer$ko extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '서버가 지원되지 않는 URL로 리디렉션했습니다. 최종 ${product} URL을 직접 입력하세요.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$ko extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => '한밤';
-	@override String get ember => '불씨';
-	@override String get paper => '종이';
-	@override String get oled => 'OLED';
-	@override String get line => '라인';
-	@override String get ocean => '바다';
-	@override String get ultraviolet => '자외선';
-	@override String get matcha => '말차';
-	@override String get sunset => '노을';
-	@override String get gold => '골드';
-	@override String get titanium => '티타늄';
-	@override String get glass => '유리';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => '신스웨이브';
-	@override String get pixel => '픽셀';
-	@override String get neon => '네온';
-	@override String get sticker => '스티커';
-	@override String get ticket => '티켓';
-	@override String get pop => '팝';
-	@override String get strata => '지층';
-	@override String get facet => '패싯';
-	@override String get tilde => '물결';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$ko extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -2532,11 +2478,11 @@ class _Translations$supporter$errors$ko extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => '구매를 이용할 수 없습니다. 스토어에 로그인되어 있고 이 기기에서 구매가 허용되어 있는지 확인하세요.';
-	@override String get productNotFound => '현재 스토어에서 테마 & 아이콘 팩을 구매할 수 없습니다.';
+	@override String get productNotFound => '현재 스토어에서 테마 팩을 구매할 수 없습니다.';
 	@override String get productQueryFailed => '가격을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.';
 	@override String get purchaseFailed => '구매가 완료되지 않았습니다. 다시 시도하세요.';
 	@override String get restoreFailed => '구매를 복원하기 위해 스토어에 연결하지 못했습니다. 다시 시도하세요.';
-	@override String get nothingToRestore => '이 스토어 계정에서 테마 & 아이콘 팩 구매 내역을 찾을 수 없습니다.';
+	@override String get nothingToRestore => '이 스토어 계정에서 테마 팩 구매 내역을 찾을 수 없습니다.';
 }
 
 // Path: themeEditor.slots
@@ -3386,38 +3332,7 @@ class _Translations$services$libraryFilter$ko extends Translations$services$libr
 extension on TranslationsKo {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => '앱 아이콘',
-			'appIcon.defaultIcon' => '기본',
-			'appIcon.current' => '현재 아이콘',
-			'appIcon.locked' => '테마 & 아이콘 팩에 포함',
-			'appIcon.lockedHint' => '대체 아이콘은 테마 & 아이콘 팩에 포함되어 있습니다.',
-			'appIcon.changeFailed' => '앱 아이콘을 변경하지 못했습니다',
-			'appIcon.launcherHint' => 'Plezy를 나가면 홈 화면에 새 아이콘이 표시됩니다.',
-			'appIcon.tvLauncherHint' => 'Plezy를 나가면 새 배너가 표시됩니다. Android TV에서는 TV를 다시 시작할 때까지 이전 배너가 계속 표시될 수 있습니다.',
-			'appIcon.names.midnight' => '한밤',
-			'appIcon.names.ember' => '불씨',
-			'appIcon.names.paper' => '종이',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => '라인',
-			'appIcon.names.ocean' => '바다',
-			'appIcon.names.ultraviolet' => '자외선',
-			'appIcon.names.matcha' => '말차',
-			'appIcon.names.sunset' => '노을',
-			'appIcon.names.gold' => '골드',
-			'appIcon.names.titanium' => '티타늄',
-			'appIcon.names.glass' => '유리',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => '신스웨이브',
-			'appIcon.names.pixel' => '픽셀',
-			'appIcon.names.neon' => '네온',
-			'appIcon.names.sticker' => '스티커',
-			'appIcon.names.ticket' => '티켓',
-			'appIcon.names.pop' => '팝',
-			'appIcon.names.strata' => '지층',
-			'appIcon.names.facet' => '패싯',
-			'appIcon.names.tilde' => '물결',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Plex 계정으로 로그인',
 			'auth.showQRCode' => 'QR 코드 표시',
 			'auth.authenticate' => '인증',
@@ -3521,29 +3436,26 @@ extension on TranslationsKo {
 			'update.viewRelease' => '릴리스 정보 보기',
 			'update.latestVersion' => '최신 버전을 사용 중입니다',
 			'update.checkFailed' => '업데이트 확인 실패',
-			'supporter.title' => '테마 & 아이콘 팩',
+			'supporter.title' => '테마 팩',
 			'supporter.intro' => '외형 꾸미기 기능을 추가하는 선택형 1회성 구매입니다:',
 			'supporter.presetThemes' => '프리셋 테마',
 			'supporter.presetThemesDescription' => '불씨, 빙하, 숲, 자두, 종이',
 			'supporter.customTheme' => '사용자 지정 테마',
 			'supporter.customThemeDescription' => '모든 색상을 직접 선택',
-			'supporter.appIcons' => '앱 아이콘',
-			'supporter.appIconsDescription' => '대체 Plezy 아이콘 선택',
 			'supporter.buy' => ({required Object price}) => '${price}에 구매',
 			'supporter.loadingPrice' => '가격 불러오는 중...',
 			'supporter.restore' => '구매 복원',
 			'supporter.pending' => '구매가 결제 또는 승인 대기 중입니다. 스토어에서 처리가 완료되는 즉시 추가 기능이 잠금 해제됩니다.',
 			'supporter.thankYouTitle' => '구매해 주셔서 감사합니다',
-			'supporter.thankYouBody' => '테마 & 아이콘 팩이 잠금 해제되었습니다.',
-			'supporter.tileSubtitle' => '1회성 구매로 테마와 앱 아이콘 잠금 해제',
+			'supporter.thankYouBody' => '테마 팩이 잠금 해제되었습니다.',
 			'supporter.tileSubtitleThemesOnly' => '1회성 구매로 테마 잠금 해제',
 			'supporter.tileUnlocked' => '잠금 해제됨 — 구매해 주셔서 감사합니다',
 			'supporter.errors.storeUnavailable' => '구매를 이용할 수 없습니다. 스토어에 로그인되어 있고 이 기기에서 구매가 허용되어 있는지 확인하세요.',
-			'supporter.errors.productNotFound' => '현재 스토어에서 테마 & 아이콘 팩을 구매할 수 없습니다.',
+			'supporter.errors.productNotFound' => '현재 스토어에서 테마 팩을 구매할 수 없습니다.',
 			'supporter.errors.productQueryFailed' => '가격을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.',
 			'supporter.errors.purchaseFailed' => '구매가 완료되지 않았습니다. 다시 시도하세요.',
 			'supporter.errors.restoreFailed' => '구매를 복원하기 위해 스토어에 연결하지 못했습니다. 다시 시도하세요.',
-			'supporter.errors.nothingToRestore' => '이 스토어 계정에서 테마 & 아이콘 팩 구매 내역을 찾을 수 없습니다.',
+			'supporter.errors.nothingToRestore' => '이 스토어 계정에서 테마 팩 구매 내역을 찾을 수 없습니다.',
 			'settings.title' => '설정',
 			'settings.supportDeveloper' => 'Plezy 후원하기',
 			'settings.supportDeveloperDescription' => 'Liberapay로 후원하여 개발 지원',
@@ -3886,8 +3798,8 @@ extension on TranslationsKo {
 			'themeEditor.customEmpty' => '아직 만들지 않음',
 			'themeEditor.editCustom' => '사용자 지정 테마 편집',
 			'themeEditor.editCustomDescription' => '모든 색상을 직접 선택',
-			'themeEditor.locked' => '테마 & 아이콘 팩으로 잠금 해제',
-			'themeEditor.savedLocked' => '저장됨 — 테마 & 아이콘 팩으로 잠금 해제',
+			'themeEditor.locked' => '테마 팩으로 잠금 해제',
+			'themeEditor.savedLocked' => '저장됨 — 테마 팩으로 잠금 해제',
 			'themeEditor.title' => '사용자 지정 테마',
 			'themeEditor.startFrom' => '기반 테마',
 			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
@@ -3898,8 +3810,6 @@ extension on TranslationsKo {
 			'themeEditor.slots.outline' => '윤곽선',
 			'themeEditor.slots.text' => '텍스트',
 			'themeEditor.slots.textMuted' => '보조 텍스트',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => '강조색',
 			'themeEditor.opacity' => '불투명도',
 			'themeEditor.hexHint' => '#RRGGBB 또는 #AARRGGBB',
@@ -3934,6 +3844,8 @@ extension on TranslationsKo {
 			'hotkeys.actions.playPause' => '재생/일시정지',
 			'hotkeys.actions.volumeUp' => '볼륨 높이기',
 			'hotkeys.actions.volumeDown' => '볼륨 낮추기',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => '앞으로 이동 (${seconds}초)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '뒤로 이동 (${seconds}초)',
 			'hotkeys.actions.fullscreenToggle' => '전체 화면 전환',
@@ -4412,8 +4324,6 @@ extension on TranslationsKo {
 			'profiles.pinsDontMatch' => 'PIN이 일치하지 않습니다',
 			'profiles.tokenIdentityMismatch' => 'Plex 프로필 토큰이 예상과 다른 서버로 확인되었습니다',
 			'connections.sectionTitle' => '연결',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => '연결 추가',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex로 로그인하거나 Jellyfin 또는 Emby 서버에 연결',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName}에 추가: Plex, Jellyfin, Emby 또는 다른 프로필 연결',
@@ -4448,6 +4358,8 @@ extension on TranslationsKo {
 			'accountPreferences.subtitleModes.defaultMode' => '트랙 플래그 따르기',
 			'accountPreferences.subtitleModes.defaultModeDescription' => '각 자막 트랙에 저장된 기본 및 강제 플래그를 사용합니다.',
 			'accountPreferences.subtitleModes.always' => '항상 활성화',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => '선호 언어의 자막 트랙이 있으면 항상 켭니다.',
 			'accountPreferences.subtitleModes.onlyForced' => '강제 자막만',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '강제로 표시된 트랙만 로드합니다.',
@@ -4926,8 +4838,6 @@ extension on TranslationsKo {
 			'liveTv.recordSettings.anyTime' => '모든 시간대에 녹화',
 			'liveTv.recordSettings.skipInLibrary' => '라이브러리에 이미 있는 에피소드 건너뛰기',
 			'liveTv.recordSettings.keepUpTo' => '보관할 에피소드 수',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0이면 모든 에피소드 보관',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes}분 후 시작',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
@@ -4962,6 +4872,8 @@ extension on TranslationsKo {
 			'playlists.create' => '재생 목록 생성',
 			'playlists.playlistName' => '재생 목록 이름',
 			'playlists.enterPlaylistName' => '재생 목록 이름 입력',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => '재생 목록 삭제',
 			'playlists.removeItem' => '재생 목록에서 항목 제거',
 			'playlists.smartPlaylist' => '스마트 재생 목록',
@@ -5440,8 +5352,6 @@ extension on TranslationsKo {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => '소프트웨어',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => '하드웨어',
 			'performanceOverlay.tunnelingActive' => '활성',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures}개 실패)',
@@ -5476,6 +5386,8 @@ extension on TranslationsKo {
 			'metadataEdit.summary' => '줄거리',
 			'metadataEdit.poster' => '포스터',
 			'metadataEdit.background' => '배경',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => '로고',
 			'metadataEdit.squareArt' => '정사각형 아트',
 			'metadataEdit.selectPoster' => '포스터 선택',

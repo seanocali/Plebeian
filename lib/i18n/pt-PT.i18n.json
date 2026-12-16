@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "Ícone da aplicação",
-    "defaultIcon": "Predefinido",
-    "current": "Ícone atual",
-    "locked": "Incluído no Pacote de temas e ícones",
-    "lockedHint": "Os ícones alternativos estão incluídos no Pacote de temas e ícones.",
-    "changeFailed": "Não foi possível alterar o ícone da aplicação",
-    "launcherHint": "O novo ícone aparece no ecrã inicial assim que sair do Plezy.",
-    "tvLauncherHint": "O novo banner aparece assim que sair do Plezy. O Android TV pode continuar a mostrar o antigo até a TV ser reiniciada.",
-    "names": {
-      "midnight": "Meia-noite",
-      "ember": "Brasa",
-      "paper": "Papel",
-      "oled": "OLED",
-      "line": "Traço",
-      "ocean": "Oceano",
-      "ultraviolet": "Ultravioleta",
-      "matcha": "Matcha",
-      "sunset": "Pôr do sol",
-      "gold": "Dourado",
-      "titanium": "Titânio",
-      "glass": "Vidro",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Pixel",
-      "neon": "Neon",
-      "sticker": "Autocolante",
-      "ticket": "Bilhete",
-      "pop": "Pop",
-      "strata": "Estratos",
-      "facet": "Faceta",
-      "tilde": "Til"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Iniciar sessão com o Plex",
@@ -153,30 +118,27 @@
     "checkFailed": "Falha ao verificar atualizações"
   },
   "supporter": {
-    "title": "Pacote de temas e ícones",
+    "title": "Pacote de temas",
     "intro": "Uma compra única e opcional que adiciona extras visuais:",
     "presetThemes": "Temas predefinidos",
     "presetThemesDescription": "Brasa, Geleira, Floresta, Ameixa e Papel",
     "customTheme": "Tema personalizado",
     "customThemeDescription": "Escolha cada cor à sua maneira",
-    "appIcons": "Ícones da aplicação",
-    "appIconsDescription": "Escolha um ícone alternativo do Plezy",
     "buy": "Comprar por ${price}",
     "loadingPrice": "A carregar preço...",
     "restore": "Restaurar compras",
     "pending": "A sua compra aguarda pagamento ou aprovação. Os extras serão desbloqueados assim que a loja a concluir.",
     "thankYouTitle": "Obrigado pela sua compra",
-    "thankYouBody": "O Pacote de temas e ícones está desbloqueado.",
-    "tileSubtitle": "Desbloqueie temas e ícones da aplicação com uma compra única",
+    "thankYouBody": "O Pacote de temas está desbloqueado.",
     "tileSubtitleThemesOnly": "Desbloqueie temas com uma compra única",
     "tileUnlocked": "Desbloqueado — obrigado pela sua compra",
     "errors": {
       "storeUnavailable": "As compras não estão disponíveis. Verifique se iniciou sessão na sua conta da loja e se as compras são permitidas neste dispositivo.",
-      "productNotFound": "O Pacote de temas e ícones não está disponível na sua loja de momento.",
+      "productNotFound": "O Pacote de temas não está disponível na sua loja de momento.",
       "productQueryFailed": "Não foi possível carregar o preço. Verifique a sua ligação e tente novamente.",
       "purchaseFailed": "A compra não foi concluída. Tente novamente.",
       "restoreFailed": "Não foi possível aceder à loja para restaurar a sua compra. Tente novamente.",
-      "nothingToRestore": "Nenhuma compra do Pacote de temas e ícones foi encontrada para esta conta da loja."
+      "nothingToRestore": "Nenhuma compra do Pacote de temas foi encontrada para esta conta da loja."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Ainda não criado",
     "editCustom": "Editar tema personalizado",
     "editCustomDescription": "Escolha cada cor à sua maneira",
-    "locked": "Desbloqueie com o Pacote de temas e ícones",
-    "savedLocked": "Guardado — desbloqueia com o Pacote de temas e ícones",
+    "locked": "Desbloqueie com o Pacote de temas",
+    "savedLocked": "Guardado — desbloqueia com o Pacote de temas",
     "title": "Tema personalizado",
     "startFrom": "Começar a partir de",
     "startFromDescription": "Copiar todas as cores de outro tema",

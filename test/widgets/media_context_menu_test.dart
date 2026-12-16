@@ -4,7 +4,7 @@ import 'dart:convert';
 
 import 'package:plezy/services/playback_launch_observer.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -982,7 +982,7 @@ void main() {
 
       expect(find.byType(ItemLinkDialog), findsOneWidget);
       // The test server knows no catalogue ids, so the Plex GUID names the movie.
-      const link = 'plezy://play?type=movie&plex=5d776825880197001ec967c2';
+      const link = 'plebeian://play?type=movie&plex=5d776825880197001ec967c2';
       expect(find.text(link), findsOneWidget);
       expect(
         (DeepLink.tryParse(link)! as PlayLink).target,

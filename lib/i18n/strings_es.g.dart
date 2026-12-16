@@ -40,7 +40,6 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$es app = _Translations$app$es._(_root);
-	@override late final _Translations$appIcon$es appIcon = _Translations$appIcon$es._(_root);
 	@override late final _Translations$auth$es auth = _Translations$auth$es._(_root);
 	@override late final _Translations$common$es common = _Translations$common$es._(_root);
 	@override late final _Translations$screens$es screens = _Translations$screens$es._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$es extends Translations$app$en {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$es extends Translations$appIcon$en {
-	_Translations$appIcon$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Icono de la aplicación';
-	@override String get defaultIcon => 'Predeterminado';
-	@override String get current => 'Icono actual';
-	@override String get locked => 'Incluido en el Pack de temas e iconos';
-	@override String get lockedHint => 'Los iconos alternativos están incluidos en el Pack de temas e iconos.';
-	@override String get changeFailed => 'No se pudo cambiar el icono de la aplicación';
-	@override String get launcherHint => 'El nuevo icono aparecerá en tu pantalla de inicio cuando salgas de Plezy.';
-	@override String get tvLauncherHint => 'El nuevo banner aparecerá cuando salgas de Plezy. Android TV puede seguir mostrando el anterior hasta que se reinicie la TV.';
-	@override late final _Translations$appIcon$names$es names = _Translations$appIcon$names$es._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$es extends Translations$supporter$en {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Pack de temas e iconos';
+	@override String get title => 'Pack de temas';
 	@override String get intro => 'Una compra única y opcional que añade extras visuales:';
 	@override String get presetThemes => 'Temas predefinidos';
 	@override String get presetThemesDescription => 'Brasa, Glaciar, Bosque, Ciruela y Papel';
 	@override String get customTheme => 'Tema personalizado';
 	@override String get customThemeDescription => 'Elige cada color tú mismo';
-	@override String get appIcons => 'Iconos de la aplicación';
-	@override String get appIconsDescription => 'Elige un icono alternativo de Plezy';
 	@override String buy({required Object price}) => 'Comprar por ${price}';
 	@override String get loadingPrice => 'Cargando precio...';
 	@override String get restore => 'Restaurar compras';
 	@override String get pending => 'Tu compra está pendiente de pago o aprobación. Los extras se desbloquearán en cuanto la tienda la complete.';
 	@override String get thankYouTitle => 'Gracias por tu compra';
-	@override String get thankYouBody => 'El Pack de temas e iconos está desbloqueado.';
-	@override String get tileSubtitle => 'Desbloquea temas e iconos de la aplicación con una compra única';
+	@override String get thankYouBody => 'El Pack de temas está desbloqueado.';
 	@override String get tileSubtitleThemesOnly => 'Desbloquea temas con una compra única';
 	@override String get tileUnlocked => 'Desbloqueado — gracias por tu compra';
 	@override late final _Translations$supporter$errors$es errors = _Translations$supporter$errors$es._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$es extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Aún no creado';
 	@override String get editCustom => 'Editar tema personalizado';
 	@override String get editCustomDescription => 'Elige cada color tú mismo';
-	@override String get locked => 'Desbloquear con el Pack de temas e iconos';
-	@override String get savedLocked => 'Guardado — se desbloquea con el Pack de temas e iconos';
+	@override String get locked => 'Desbloquear con el Pack de temas';
+	@override String get savedLocked => 'Guardado — se desbloquea con el Pack de temas';
 	@override String get title => 'Tema personalizado';
 	@override String get startFrom => 'Partir de';
 	@override String get startFromDescription => 'Copia todos los colores de otro tema';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$es extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'El servidor redirigió a una URL no compatible. Introduce directamente la URL final de ${product}.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$es extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Medianoche';
-	@override String get ember => 'Brasa';
-	@override String get paper => 'Papel';
-	@override String get oled => 'OLED';
-	@override String get line => 'Línea';
-	@override String get ocean => 'Océano';
-	@override String get ultraviolet => 'Ultravioleta';
-	@override String get matcha => 'Matcha';
-	@override String get sunset => 'Atardecer';
-	@override String get gold => 'Oro';
-	@override String get titanium => 'Titanio';
-	@override String get glass => 'Cristal';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Píxel';
-	@override String get neon => 'Neón';
-	@override String get sticker => 'Pegatina';
-	@override String get ticket => 'Entrada';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Estratos';
-	@override String get facet => 'Faceta';
-	@override String get tilde => 'Tilde';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$es extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$es extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Las compras no están disponibles. Comprueba que has iniciado sesión en la tienda y que las compras están permitidas en este dispositivo.';
-	@override String get productNotFound => 'El Pack de temas e iconos no está disponible en tu tienda en este momento.';
+	@override String get productNotFound => 'El Pack de temas no está disponible en tu tienda en este momento.';
 	@override String get productQueryFailed => 'No se pudo cargar el precio. Comprueba tu conexión e inténtalo de nuevo.';
 	@override String get purchaseFailed => 'No se pudo completar la compra. Inténtalo de nuevo.';
 	@override String get restoreFailed => 'No se pudo conectar con la tienda para restaurar tu compra. Inténtalo de nuevo.';
-	@override String get nothingToRestore => 'No se encontró ninguna compra del Pack de temas e iconos para esta cuenta de la tienda.';
+	@override String get nothingToRestore => 'No se encontró ninguna compra del Pack de temas para esta cuenta de la tienda.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$es extends Translations$services$libr
 extension on TranslationsEs {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Icono de la aplicación',
-			'appIcon.defaultIcon' => 'Predeterminado',
-			'appIcon.current' => 'Icono actual',
-			'appIcon.locked' => 'Incluido en el Pack de temas e iconos',
-			'appIcon.lockedHint' => 'Los iconos alternativos están incluidos en el Pack de temas e iconos.',
-			'appIcon.changeFailed' => 'No se pudo cambiar el icono de la aplicación',
-			'appIcon.launcherHint' => 'El nuevo icono aparecerá en tu pantalla de inicio cuando salgas de Plezy.',
-			'appIcon.tvLauncherHint' => 'El nuevo banner aparecerá cuando salgas de Plezy. Android TV puede seguir mostrando el anterior hasta que se reinicie la TV.',
-			'appIcon.names.midnight' => 'Medianoche',
-			'appIcon.names.ember' => 'Brasa',
-			'appIcon.names.paper' => 'Papel',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Línea',
-			'appIcon.names.ocean' => 'Océano',
-			'appIcon.names.ultraviolet' => 'Ultravioleta',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Atardecer',
-			'appIcon.names.gold' => 'Oro',
-			'appIcon.names.titanium' => 'Titanio',
-			'appIcon.names.glass' => 'Cristal',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Píxel',
-			'appIcon.names.neon' => 'Neón',
-			'appIcon.names.sticker' => 'Pegatina',
-			'appIcon.names.ticket' => 'Entrada',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Estratos',
-			'appIcon.names.facet' => 'Faceta',
-			'appIcon.names.tilde' => 'Tilde',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Inicia sesión con Plex',
 			'auth.showQRCode' => 'Mostrar código QR',
 			'auth.authenticate' => 'Autenticar',
@@ -3533,29 +3448,26 @@ extension on TranslationsEs {
 			'update.viewRelease' => 'Ver versión',
 			'update.latestVersion' => 'Ya estás en la última versión',
 			'update.checkFailed' => 'Error al buscar actualizaciones',
-			'supporter.title' => 'Pack de temas e iconos',
+			'supporter.title' => 'Pack de temas',
 			'supporter.intro' => 'Una compra única y opcional que añade extras visuales:',
 			'supporter.presetThemes' => 'Temas predefinidos',
 			'supporter.presetThemesDescription' => 'Brasa, Glaciar, Bosque, Ciruela y Papel',
 			'supporter.customTheme' => 'Tema personalizado',
 			'supporter.customThemeDescription' => 'Elige cada color tú mismo',
-			'supporter.appIcons' => 'Iconos de la aplicación',
-			'supporter.appIconsDescription' => 'Elige un icono alternativo de Plezy',
 			'supporter.buy' => ({required Object price}) => 'Comprar por ${price}',
 			'supporter.loadingPrice' => 'Cargando precio...',
 			'supporter.restore' => 'Restaurar compras',
 			'supporter.pending' => 'Tu compra está pendiente de pago o aprobación. Los extras se desbloquearán en cuanto la tienda la complete.',
 			'supporter.thankYouTitle' => 'Gracias por tu compra',
-			'supporter.thankYouBody' => 'El Pack de temas e iconos está desbloqueado.',
-			'supporter.tileSubtitle' => 'Desbloquea temas e iconos de la aplicación con una compra única',
+			'supporter.thankYouBody' => 'El Pack de temas está desbloqueado.',
 			'supporter.tileSubtitleThemesOnly' => 'Desbloquea temas con una compra única',
 			'supporter.tileUnlocked' => 'Desbloqueado — gracias por tu compra',
 			'supporter.errors.storeUnavailable' => 'Las compras no están disponibles. Comprueba que has iniciado sesión en la tienda y que las compras están permitidas en este dispositivo.',
-			'supporter.errors.productNotFound' => 'El Pack de temas e iconos no está disponible en tu tienda en este momento.',
+			'supporter.errors.productNotFound' => 'El Pack de temas no está disponible en tu tienda en este momento.',
 			'supporter.errors.productQueryFailed' => 'No se pudo cargar el precio. Comprueba tu conexión e inténtalo de nuevo.',
 			'supporter.errors.purchaseFailed' => 'No se pudo completar la compra. Inténtalo de nuevo.',
 			'supporter.errors.restoreFailed' => 'No se pudo conectar con la tienda para restaurar tu compra. Inténtalo de nuevo.',
-			'supporter.errors.nothingToRestore' => 'No se encontró ninguna compra del Pack de temas e iconos para esta cuenta de la tienda.',
+			'supporter.errors.nothingToRestore' => 'No se encontró ninguna compra del Pack de temas para esta cuenta de la tienda.',
 			'settings.title' => 'Configuración',
 			'settings.supportDeveloper' => 'Apoya Plezy',
 			'settings.supportDeveloperDescription' => 'Dona vía Liberapay para financiar el desarrollo',
@@ -3898,8 +3810,8 @@ extension on TranslationsEs {
 			'themeEditor.customEmpty' => 'Aún no creado',
 			'themeEditor.editCustom' => 'Editar tema personalizado',
 			'themeEditor.editCustomDescription' => 'Elige cada color tú mismo',
-			'themeEditor.locked' => 'Desbloquear con el Pack de temas e iconos',
-			'themeEditor.savedLocked' => 'Guardado — se desbloquea con el Pack de temas e iconos',
+			'themeEditor.locked' => 'Desbloquear con el Pack de temas',
+			'themeEditor.savedLocked' => 'Guardado — se desbloquea con el Pack de temas',
 			'themeEditor.title' => 'Tema personalizado',
 			'themeEditor.startFrom' => 'Partir de',
 			'themeEditor.startFromDescription' => 'Copia todos los colores de otro tema',
@@ -3910,8 +3822,6 @@ extension on TranslationsEs {
 			'themeEditor.slots.outline' => 'Contorno',
 			'themeEditor.slots.text' => 'Texto',
 			'themeEditor.slots.textMuted' => 'Texto secundario',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Acento',
 			'themeEditor.opacity' => 'Opacidad',
 			'themeEditor.hexHint' => '#RRGGBB o #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsEs {
 			'hotkeys.actions.playPause' => 'Reproducir/pausar',
 			'hotkeys.actions.volumeUp' => 'Subir volumen',
 			'hotkeys.actions.volumeDown' => 'Bajar volumen',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Avanzar (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Retroceder (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Alternar pantalla completa',
@@ -4424,8 +4336,6 @@ extension on TranslationsEs {
 			'profiles.pinsDontMatch' => 'Los PIN no coinciden',
 			'profiles.tokenIdentityMismatch' => 'El token del perfil de Plex correspondía a un servidor inesperado',
 			'connections.sectionTitle' => 'Conexiones',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Añadir conexión',
 			'connections.addConnectionSubtitleNoProfile' => 'Inicia sesión con Plex o conecta un servidor de Jellyfin o Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Añadir a ${displayName}: Plex, Jellyfin, Emby u otra conexión de perfil',
@@ -4460,6 +4370,8 @@ extension on TranslationsEs {
 			'accountPreferences.subtitleModes.defaultMode' => 'Seguir las marcas de la pista',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Usar las marcas de predeterminada y forzada guardadas en cada pista de subtítulos.',
 			'accountPreferences.subtitleModes.always' => 'Siempre activado',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Activar una pista de subtítulos en el idioma preferido siempre que exista.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Solo subtítulos forzados',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Cargar solo las pistas marcadas como forzadas.',
@@ -4938,8 +4850,6 @@ extension on TranslationsEs {
 			'liveTv.recordSettings.anyTime' => 'Grabar a cualquier hora',
 			'liveTv.recordSettings.skipInLibrary' => 'Omitir episodios que ya están en la biblioteca',
 			'liveTv.recordSettings.keepUpTo' => 'Episodios que conservar',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 conserva todos los episodios',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Empieza en ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} a las ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsEs {
 			'playlists.create' => 'Crear lista de reproducción',
 			'playlists.playlistName' => 'Nombre de la lista de reproducción',
 			'playlists.enterPlaylistName' => 'Introduce el nombre de la lista de reproducción',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Eliminar lista de reproducción',
 			'playlists.removeItem' => 'Eliminar de la lista de reproducción',
 			'playlists.smartPlaylist' => 'Lista de reproducción inteligente',
@@ -5452,8 +5364,6 @@ extension on TranslationsEs {
 			'performanceOverlay.decoderMediatekHw' => 'HW de MediaTek',
 			'performanceOverlay.decoderExynosHw' => 'HW de Exynos',
 			'performanceOverlay.decoderSoftware' => 'Software',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Activo',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} con error)',
@@ -5488,6 +5398,8 @@ extension on TranslationsEs {
 			'metadataEdit.summary' => 'Resumen',
 			'metadataEdit.poster' => 'Póster',
 			'metadataEdit.background' => 'Fondo',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Imagen cuadrada',
 			'metadataEdit.selectPoster' => 'Seleccionar póster',

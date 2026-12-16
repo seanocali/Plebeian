@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'grid_focus_node_mixin.dart';
 
 /// Tab-entry focus resolves the current first item's grid-owned node. Reorders

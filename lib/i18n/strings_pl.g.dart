@@ -40,7 +40,6 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$pl app = _Translations$app$pl._(_root);
-	@override late final _Translations$appIcon$pl appIcon = _Translations$appIcon$pl._(_root);
 	@override late final _Translations$auth$pl auth = _Translations$auth$pl._(_root);
 	@override late final _Translations$common$pl common = _Translations$common$pl._(_root);
 	@override late final _Translations$screens$pl screens = _Translations$screens$pl._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$pl extends Translations$app$en {
 	final TranslationsPl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$pl extends Translations$appIcon$en {
-	_Translations$appIcon$pl._(TranslationsPl root) : this._root = root, super.internal(root);
-
-	final TranslationsPl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Ikona aplikacji';
-	@override String get defaultIcon => 'Domyślna';
-	@override String get current => 'Bieżąca ikona';
-	@override String get locked => 'W pakiecie motywów i ikon';
-	@override String get lockedHint => 'Alternatywne ikony są dostępne w pakiecie motywów i ikon.';
-	@override String get changeFailed => 'Nie udało się zmienić ikony aplikacji';
-	@override String get launcherHint => 'Nowa ikona pojawi się na ekranie głównym po opuszczeniu Plezy.';
-	@override String get tvLauncherHint => 'Nowy baner pojawi się po opuszczeniu Plezy. Android TV może wyświetlać stary baner, dopóki telewizor nie zostanie uruchomiony ponownie.';
-	@override late final _Translations$appIcon$names$pl names = _Translations$appIcon$names$pl._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$pl extends Translations$supporter$en {
 	final TranslationsPl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Pakiet motywów i ikon';
+	@override String get title => 'Pakiet motywów';
 	@override String get intro => 'Opcjonalny jednorazowy zakup z dodatkami wizualnymi:';
 	@override String get presetThemes => 'Gotowe motywy';
 	@override String get presetThemesDescription => 'Żar, Lodowiec, Las, Śliwka i Papier';
 	@override String get customTheme => 'Własny motyw';
 	@override String get customThemeDescription => 'Wybierz każdy kolor samodzielnie';
-	@override String get appIcons => 'Ikony aplikacji';
-	@override String get appIconsDescription => 'Wybierz alternatywną ikonę Plezy';
 	@override String buy({required Object price}) => 'Kup za ${price}';
 	@override String get loadingPrice => 'Ładowanie ceny...';
 	@override String get restore => 'Przywróć zakupy';
 	@override String get pending => 'Twój zakup oczekuje na płatność lub zatwierdzenie. Dodatki zostaną odblokowane, gdy tylko sklep go sfinalizuje.';
 	@override String get thankYouTitle => 'Dziękujemy za zakup';
-	@override String get thankYouBody => 'Pakiet motywów i ikon został odblokowany.';
-	@override String get tileSubtitle => 'Odblokuj motywy i ikony aplikacji jednorazowym zakupem';
+	@override String get thankYouBody => 'Pakiet motywów został odblokowany.';
 	@override String get tileSubtitleThemesOnly => 'Odblokuj motywy jednorazowym zakupem';
 	@override String get tileUnlocked => 'Odblokowano — dziękujemy za zakup';
 	@override late final _Translations$supporter$errors$pl errors = _Translations$supporter$errors$pl._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$pl extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Jeszcze nie utworzono';
 	@override String get editCustom => 'Edytuj własny motyw';
 	@override String get editCustomDescription => 'Wybierz każdy kolor samodzielnie';
-	@override String get locked => 'Odblokuj z pakietem motywów i ikon';
-	@override String get savedLocked => 'Zapisany — wymaga pakietu motywów i ikon';
+	@override String get locked => 'Odblokuj z pakietem motywów';
+	@override String get savedLocked => 'Zapisany — wymaga pakietu motywów';
 	@override String get title => 'Własny motyw';
 	@override String get startFrom => 'Zacznij od';
 	@override String get startFromDescription => 'Skopiuj wszystkie kolory z innego motywu';
@@ -2479,38 +2457,6 @@ class _Translations$addServer$pl extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serwer przekierował do nieobsługiwanego adresu URL. Wprowadź bezpośrednio docelowy adres URL serwera ${product}.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$pl extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$pl._(TranslationsPl root) : this._root = root, super.internal(root);
-
-	final TranslationsPl _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Północ';
-	@override String get ember => 'Żar';
-	@override String get paper => 'Papier';
-	@override String get oled => 'OLED';
-	@override String get line => 'Linia';
-	@override String get ocean => 'Ocean';
-	@override String get ultraviolet => 'Ultrafiolet';
-	@override String get matcha => 'Matcha';
-	@override String get sunset => 'Zachód słońca';
-	@override String get gold => 'Złoto';
-	@override String get titanium => 'Tytan';
-	@override String get glass => 'Szkło';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Piksel';
-	@override String get neon => 'Neon';
-	@override String get sticker => 'Naklejka';
-	@override String get ticket => 'Bilet';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Warstwy';
-	@override String get facet => 'Szlif';
-	@override String get tilde => 'Tylda';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$pl extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$pl._(TranslationsPl root) : this._root = root, super.internal(root);
@@ -2562,11 +2508,11 @@ class _Translations$supporter$errors$pl extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Zakupy są niedostępne. Sprawdź, czy zalogowano się do sklepu i czy zakupy są dozwolone na tym urządzeniu.';
-	@override String get productNotFound => 'Pakiet motywów i ikon jest obecnie niedostępny w Twoim sklepie.';
+	@override String get productNotFound => 'Pakiet motywów jest obecnie niedostępny w Twoim sklepie.';
 	@override String get productQueryFailed => 'Nie udało się wczytać ceny. Sprawdź połączenie i spróbuj ponownie.';
 	@override String get purchaseFailed => 'Zakup nie powiódł się. Spróbuj ponownie.';
 	@override String get restoreFailed => 'Nie udało się połączyć ze sklepem, aby przywrócić zakup. Spróbuj ponownie.';
-	@override String get nothingToRestore => 'Nie znaleziono zakupu pakietu motywów i ikon dla tego konta sklepu.';
+	@override String get nothingToRestore => 'Nie znaleziono zakupu pakietu motywów dla tego konta sklepu.';
 }
 
 // Path: themeEditor.slots
@@ -3422,38 +3368,7 @@ class _Translations$services$libraryFilter$pl extends Translations$services$libr
 extension on TranslationsPl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Ikona aplikacji',
-			'appIcon.defaultIcon' => 'Domyślna',
-			'appIcon.current' => 'Bieżąca ikona',
-			'appIcon.locked' => 'W pakiecie motywów i ikon',
-			'appIcon.lockedHint' => 'Alternatywne ikony są dostępne w pakiecie motywów i ikon.',
-			'appIcon.changeFailed' => 'Nie udało się zmienić ikony aplikacji',
-			'appIcon.launcherHint' => 'Nowa ikona pojawi się na ekranie głównym po opuszczeniu Plezy.',
-			'appIcon.tvLauncherHint' => 'Nowy baner pojawi się po opuszczeniu Plezy. Android TV może wyświetlać stary baner, dopóki telewizor nie zostanie uruchomiony ponownie.',
-			'appIcon.names.midnight' => 'Północ',
-			'appIcon.names.ember' => 'Żar',
-			'appIcon.names.paper' => 'Papier',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Linia',
-			'appIcon.names.ocean' => 'Ocean',
-			'appIcon.names.ultraviolet' => 'Ultrafiolet',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Zachód słońca',
-			'appIcon.names.gold' => 'Złoto',
-			'appIcon.names.titanium' => 'Tytan',
-			'appIcon.names.glass' => 'Szkło',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Piksel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Naklejka',
-			'appIcon.names.ticket' => 'Bilet',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Warstwy',
-			'appIcon.names.facet' => 'Szlif',
-			'appIcon.names.tilde' => 'Tylda',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Zaloguj się przez Plex',
 			'auth.showQRCode' => 'Pokaż kod QR',
 			'auth.authenticate' => 'Uwierzytelnij',
@@ -3557,29 +3472,26 @@ extension on TranslationsPl {
 			'update.viewRelease' => 'Zobacz wydanie',
 			'update.latestVersion' => 'Masz najnowszą wersję',
 			'update.checkFailed' => 'Nie udało się sprawdzić aktualizacji',
-			'supporter.title' => 'Pakiet motywów i ikon',
+			'supporter.title' => 'Pakiet motywów',
 			'supporter.intro' => 'Opcjonalny jednorazowy zakup z dodatkami wizualnymi:',
 			'supporter.presetThemes' => 'Gotowe motywy',
 			'supporter.presetThemesDescription' => 'Żar, Lodowiec, Las, Śliwka i Papier',
 			'supporter.customTheme' => 'Własny motyw',
 			'supporter.customThemeDescription' => 'Wybierz każdy kolor samodzielnie',
-			'supporter.appIcons' => 'Ikony aplikacji',
-			'supporter.appIconsDescription' => 'Wybierz alternatywną ikonę Plezy',
 			'supporter.buy' => ({required Object price}) => 'Kup za ${price}',
 			'supporter.loadingPrice' => 'Ładowanie ceny...',
 			'supporter.restore' => 'Przywróć zakupy',
 			'supporter.pending' => 'Twój zakup oczekuje na płatność lub zatwierdzenie. Dodatki zostaną odblokowane, gdy tylko sklep go sfinalizuje.',
 			'supporter.thankYouTitle' => 'Dziękujemy za zakup',
-			'supporter.thankYouBody' => 'Pakiet motywów i ikon został odblokowany.',
-			'supporter.tileSubtitle' => 'Odblokuj motywy i ikony aplikacji jednorazowym zakupem',
+			'supporter.thankYouBody' => 'Pakiet motywów został odblokowany.',
 			'supporter.tileSubtitleThemesOnly' => 'Odblokuj motywy jednorazowym zakupem',
 			'supporter.tileUnlocked' => 'Odblokowano — dziękujemy za zakup',
 			'supporter.errors.storeUnavailable' => 'Zakupy są niedostępne. Sprawdź, czy zalogowano się do sklepu i czy zakupy są dozwolone na tym urządzeniu.',
-			'supporter.errors.productNotFound' => 'Pakiet motywów i ikon jest obecnie niedostępny w Twoim sklepie.',
+			'supporter.errors.productNotFound' => 'Pakiet motywów jest obecnie niedostępny w Twoim sklepie.',
 			'supporter.errors.productQueryFailed' => 'Nie udało się wczytać ceny. Sprawdź połączenie i spróbuj ponownie.',
 			'supporter.errors.purchaseFailed' => 'Zakup nie powiódł się. Spróbuj ponownie.',
 			'supporter.errors.restoreFailed' => 'Nie udało się połączyć ze sklepem, aby przywrócić zakup. Spróbuj ponownie.',
-			'supporter.errors.nothingToRestore' => 'Nie znaleziono zakupu pakietu motywów i ikon dla tego konta sklepu.',
+			'supporter.errors.nothingToRestore' => 'Nie znaleziono zakupu pakietu motywów dla tego konta sklepu.',
 			'settings.title' => 'Ustawienia',
 			'settings.supportDeveloper' => 'Wesprzyj Plezy',
 			'settings.supportDeveloperDescription' => 'Wspomóż rozwój darowizną na Liberapay',
@@ -3922,8 +3834,8 @@ extension on TranslationsPl {
 			'themeEditor.customEmpty' => 'Jeszcze nie utworzono',
 			'themeEditor.editCustom' => 'Edytuj własny motyw',
 			'themeEditor.editCustomDescription' => 'Wybierz każdy kolor samodzielnie',
-			'themeEditor.locked' => 'Odblokuj z pakietem motywów i ikon',
-			'themeEditor.savedLocked' => 'Zapisany — wymaga pakietu motywów i ikon',
+			'themeEditor.locked' => 'Odblokuj z pakietem motywów',
+			'themeEditor.savedLocked' => 'Zapisany — wymaga pakietu motywów',
 			'themeEditor.title' => 'Własny motyw',
 			'themeEditor.startFrom' => 'Zacznij od',
 			'themeEditor.startFromDescription' => 'Skopiuj wszystkie kolory z innego motywu',
@@ -3934,8 +3846,6 @@ extension on TranslationsPl {
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Tekst',
 			'themeEditor.slots.textMuted' => 'Tekst drugorzędny',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Akcent',
 			'themeEditor.opacity' => 'Krycie',
 			'themeEditor.hexHint' => '#RRGGBB lub #AARRGGBB',
@@ -3970,6 +3880,8 @@ extension on TranslationsPl {
 			'hotkeys.actions.playPause' => 'Odtwórz/Pauza',
 			'hotkeys.actions.volumeUp' => 'Głośniej',
 			'hotkeys.actions.volumeDown' => 'Ciszej',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Przewiń do przodu (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Przewiń do tyłu (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Pełny ekran',
@@ -4448,8 +4360,6 @@ extension on TranslationsPl {
 			'profiles.pinsDontMatch' => 'PIN-y nie pasują',
 			'profiles.tokenIdentityMismatch' => 'Token profilu Plex został powiązany z nieoczekiwanym serwerem',
 			'connections.sectionTitle' => 'Połączenia',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Dodaj połączenie',
 			'connections.addConnectionSubtitleNoProfile' => 'Zaloguj się przez Plex lub połącz serwer Jellyfin albo Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Dodaj do ${displayName}: Plex, Jellyfin, Emby lub połączenie innego profilu',
@@ -4484,6 +4394,8 @@ extension on TranslationsPl {
 			'accountPreferences.subtitleModes.defaultMode' => 'Kieruj się flagami ścieżki',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Używaj flag domyślna i wymuszona zapisanych na każdej ścieżce napisów.',
 			'accountPreferences.subtitleModes.always' => 'Zawsze włączone',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Włączaj ścieżkę napisów w preferowanym języku, gdy tylko istnieje.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Tylko wymuszone napisy',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Wczytuj tylko ścieżki oznaczone jako wymuszone.',
@@ -4962,8 +4874,6 @@ extension on TranslationsPl {
 			'liveTv.recordSettings.anyTime' => 'Nagrywaj o dowolnej porze',
 			'liveTv.recordSettings.skipInLibrary' => 'Pomijaj odcinki już obecne w bibliotece',
 			'liveTv.recordSettings.keepUpTo' => 'Odcinki do zachowania',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 zachowuje wszystkie odcinki',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Rozpocznie się za ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} o ${time}',
@@ -4998,6 +4908,8 @@ extension on TranslationsPl {
 			'playlists.create' => 'Utwórz playlistę',
 			'playlists.playlistName' => 'Nazwa playlisty',
 			'playlists.enterPlaylistName' => 'Wprowadź nazwę playlisty',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Usuń playlistę',
 			'playlists.removeItem' => 'Usuń z playlisty',
 			'playlists.smartPlaylist' => 'Inteligentna playlista',
@@ -5476,8 +5388,6 @@ extension on TranslationsPl {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek (sprzętowy)',
 			'performanceOverlay.decoderExynosHw' => 'Exynos (sprzętowy)',
 			'performanceOverlay.decoderSoftware' => 'Programowy',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Sprzętowy',
 			'performanceOverlay.tunnelingActive' => 'Aktywne',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (niepowodzenia: ${failures})',
@@ -5512,6 +5422,8 @@ extension on TranslationsPl {
 			'metadataEdit.summary' => 'Opis',
 			'metadataEdit.poster' => 'Plakat',
 			'metadataEdit.background' => 'Tło',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Kwadratowy obraz',
 			'metadataEdit.selectPoster' => 'Wybierz plakat',

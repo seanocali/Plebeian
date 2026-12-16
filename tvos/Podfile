@@ -33,13 +33,11 @@ def tvos_flutter_engine_path
   raise "tvos/Podfile: FLUTTER_LOCAL_ENGINE missing from Flutter/Generated.xcconfig"
 end
 
-def tvos_engine_output(engine, *variants)
-  variants.each do |variant|
-    candidate = File.join(engine, 'out', variant)
-    return candidate if Dir.exist?(candidate)
-  end
+def tvos_engine_output(engine, variant)
+  candidate = File.join(engine, 'out', variant)
+  raise "tvos/Podfile: missing Flutter engine output: #{candidate}" unless Dir.exist?(candidate)
 
-  raise "tvos/Podfile: none of these Flutter engine outputs exist: #{variants.join(', ')}"
+  candidate
 end
 
 def tvos_depends_on_flutter?(target, visited = {})
@@ -67,12 +65,10 @@ end
 
 post_install do |installer|
   engine = tvos_flutter_engine_path
-  simulator_engine = tvos_engine_output(engine, 'tvos_debug_sim_unopt_arm64', 'tvos_debug_sim_unopt')
-  debug_device_engine = tvos_engine_output(engine, 'tvos_debug_unopt', 'tvos_release')
-  release_device_engine = tvos_engine_output(engine, 'tvos_release')
+  simulator_engine = tvos_engine_output(engine, 'tvos_debug_sim_arm64')
+  device_engine = tvos_engine_output(engine, 'tvos_release_arm64')
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
-      is_debug = config.name.downcase.include?('debug')
       config.build_settings['TVOS_DEPLOYMENT_TARGET'] = '15.0'
       config.build_settings['FRAMEWORK_SEARCH_PATHS[sdk=appletvsimulator*]'] = [
         '$(inherited)',
@@ -80,7 +76,7 @@ post_install do |installer|
       ]
       config.build_settings['FRAMEWORK_SEARCH_PATHS[sdk=appletvos*]'] = [
         '$(inherited)',
-        is_debug ? debug_device_engine : release_device_engine,
+        device_engine,
       ]
       # Engine Flutter.framework ships arm64-only for simulator; exclude x86_64
       # so the link step doesn't look for a slice that doesn't exist.

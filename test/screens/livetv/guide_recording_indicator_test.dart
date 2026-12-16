@@ -1,7 +1,7 @@
 // Regression coverage for issue #2009: the guide's recording indicator and
 // the program sheet's Record/Manage state. Fixtures mirror the reporter's
 // PMS 1.43.3 JSON captures. Also covers the premiere badge (issue #2186).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:plezy/i18n/strings.g.dart';

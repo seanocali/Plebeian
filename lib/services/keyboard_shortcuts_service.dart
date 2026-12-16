@@ -1,7 +1,7 @@
 import 'dart:async' show unawaited;
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../media/playback_rate.dart';
 import '../models/hotkey_model.dart';

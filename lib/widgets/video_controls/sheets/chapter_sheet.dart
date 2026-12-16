@@ -1,7 +1,7 @@
 import 'dart:async' show Stream, unawaited;
 import '../../../media/ids.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import 'package:material_symbols_icons/symbols.dart';
 

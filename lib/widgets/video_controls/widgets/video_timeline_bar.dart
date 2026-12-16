@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';

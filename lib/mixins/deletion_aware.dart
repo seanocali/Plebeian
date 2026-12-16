@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../utils/deletion_notifier.dart';
 import 'event_aware.dart';
 import 'watch_state_aware.dart';

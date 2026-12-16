@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import hashlib
 import importlib.util
 import json
 import shutil
@@ -21,13 +20,6 @@ FIXTURES = (
     "pubspec.lock",
     "linux/CMakeLists.txt",
     "linux/packaging/native-inputs.json",
-    "packages/wakelock_plus/pubspec.yaml",
-    "packages/wakelock_plus/pubspec.lock",
-    "packages/wakelock_plus/provenance.json",
-    "packages/wakelock_plus/pigeons/messages.dart",
-    "packages/wakelock_plus/android/src/main/kotlin/dev/fluttercommunity/plus/wakelock/WakelockPlusMessages.g.kt",
-    "packages/wakelock_plus/ios/wakelock_plus/Sources/wakelock_plus/include/wakelock_plus/messages.g.h",
-    "packages/wakelock_plus/ios/wakelock_plus/Sources/wakelock_plus/messages.g.m",
 )
 
 
@@ -38,36 +30,10 @@ class RuntimeInputVerifierTest(unittest.TestCase):
         self._copy_fixtures(self.root)
 
     def _copy_fixtures(self, root: Path) -> None:
-        for relative in (".gitattributes", *FIXTURES):
+        for relative in FIXTURES:
             destination = root / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(REPOSITORY / relative, destination)
-
-    def _crlf_checkout(self) -> Path:
-        repository = Path(self.temporary.name) / "repository"
-        self._copy_fixtures(repository)
-        (repository / "crlf-control.txt").write_bytes(b"control\n")
-        subprocess.run(["git", "init", "-q"], cwd=repository, check=True)
-        subprocess.run(["git", "config", "user.email", "fixture@example.invalid"], cwd=repository, check=True)
-        subprocess.run(["git", "config", "user.name", "Fixture"], cwd=repository, check=True)
-        subprocess.run(["git", "config", "core.autocrlf", "false"], cwd=repository, check=True)
-        subprocess.run(["git", "add", "."], cwd=repository, check=True)
-        subprocess.run(["git", "commit", "-qm", "fixture"], cwd=repository, check=True)
-
-        checkout = Path(self.temporary.name) / "crlf-worktree"
-        subprocess.run(
-            [
-                "git",
-                "clone",
-                "-q",
-                "-c",
-                "core.autocrlf=true",
-                str(repository),
-                str(checkout),
-            ],
-            check=True,
-        )
-        return checkout
 
     def tearDown(self) -> None:
         self.temporary.cleanup()
@@ -88,34 +54,6 @@ class RuntimeInputVerifierTest(unittest.TestCase):
         )
         self.assertEqual(0, completed.returncode, completed.stdout + completed.stderr)
         self.assertIn("verified offline", completed.stdout)
-
-    def test_crlf_worktree_preserves_canonical_lf_provenance_inputs(self) -> None:
-        self.root = self._crlf_checkout()
-        self.assertIn(b"\r\n", (self.root / "crlf-control.txt").read_bytes())
-        provenance = self._json("packages/wakelock_plus/provenance.json")
-
-        for relative, expected in provenance["artifacts"].items():
-            contents = (self.root / "packages/wakelock_plus" / relative).read_bytes()
-            self.assertNotIn(b"\r\n", contents, relative)
-            self.assertEqual(expected, hashlib.sha256(contents).hexdigest(), relative)
-
-        self.assertEqual([], CHECKER.validate(self.root))
-
-    def test_crlf_artifact_drift_is_not_normalized_before_hashing(self) -> None:
-        relative = "pigeons/messages.dart"
-        path = self.root / "packages/wakelock_plus" / relative
-        canonical = path.read_bytes()
-        self.assertIn(b"\n", canonical)
-        path.write_bytes(canonical.replace(b"\n", b"\r\n"))
-
-        errors = CHECKER.validate(self.root)
-
-        self.assertTrue(any(str(path) in error and "SHA-256 drift" in error for error in errors))
-        provenance = self._json("packages/wakelock_plus/provenance.json")
-        self.assertNotEqual(
-            provenance["artifacts"][relative],
-            hashlib.sha256(path.read_bytes()).hexdigest(),
-        )
 
     def test_rejects_linux_cmake_checksum_drift(self) -> None:
         path = self.root / "linux/CMakeLists.txt"
@@ -148,87 +86,22 @@ class RuntimeInputVerifierTest(unittest.TestCase):
         self.assertTrue(any("simdutf.url" in error and "non-empty text" in error for error in errors))
         self.assertTrue(any("simdutf.sha256" in error and "lowercase full SHA-256" in error for error in errors))
 
-    def test_rejects_binding_source_or_output_drift(self) -> None:
-        schema = self.root / "packages/wakelock_plus/pigeons/messages.dart"
-        schema.write_text(schema.read_text(encoding="utf-8") + "// changed\n", encoding="utf-8")
-        kotlin = self.root / (
-            "packages/wakelock_plus/android/src/main/kotlin/"
-            "dev/fluttercommunity/plus/wakelock/WakelockPlusMessages.g.kt"
-        )
-        kotlin.write_bytes(kotlin.read_bytes() + b"\n")
-
-        errors = CHECKER.validate(self.root)
-
-        self.assertGreaterEqual(sum("SHA-256 drift" in error for error in errors), 2)
-
-    def test_rejects_generator_and_external_client_lock_drift(self) -> None:
-        pubspec = self.root / "packages/wakelock_plus/pubspec.yaml"
-        pubspec.write_text(pubspec.read_text(encoding="utf-8").replace("pigeon: 26.2.3", "pigeon: ^26.2.3"), encoding="utf-8")
-        lock = self.root / "packages/wakelock_plus/pubspec.lock"
-        lock.write_text(
-            lock.read_text(encoding="utf-8").replace(
-                "24b84143787220a403491c2e5de0877fbbb87baf3f0b18a2a988973863db4b03",
-                "04b84143787220a403491c2e5de0877fbbb87baf3f0b18a2a988973863db4b03",
-            ),
-            encoding="utf-8",
-        )
-        root_lock = self.root / "pubspec.lock"
-        root_lock.write_text(
-            root_lock.read_text(encoding="utf-8").replace(
-                "24b84143787220a403491c2e5de0877fbbb87baf3f0b18a2a988973863db4b03",
-                "14b84143787220a403491c2e5de0877fbbb87baf3f0b18a2a988973863db4b03",
-            ),
-            encoding="utf-8",
-        )
-
-        errors = CHECKER.validate(self.root)
-
-        self.assertTrue(any("Pigeon must be pinned exactly" in error for error in errors))
-        self.assertTrue(any("platform-interface version/checksum differs" in error for error in errors))
-        self.assertTrue(any("runtime platform-interface" in error for error in errors))
-
-    def test_missing_binding_reports_error_without_discarding_earlier_errors(self) -> None:
-        manifest = self._json("linux/packaging/native-inputs.json")
-        manifest["inputs"]["simdutf"].pop("url")
-        self._write_json("linux/packaging/native-inputs.json", manifest)
-        kotlin = self.root / (
-            "packages/wakelock_plus/android/src/main/kotlin/"
-            "dev/fluttercommunity/plus/wakelock/WakelockPlusMessages.g.kt"
-        )
-        kotlin.unlink()
-
-        errors = CHECKER.validate(self.root)
-
-        self.assertTrue(any("simdutf.url" in error for error in errors))
-        self.assertTrue(any(str(kotlin) in error and "cannot read generated binding" in error for error in errors))
-
     def test_accepts_benign_prose_contract_edits(self) -> None:
         native = self._json("linux/packaging/native-inputs.json")
         native["refreshContract"] = {"rules": ["Reworded maintainer guidance."]}
         native["inputs"]["simdutf"]["provenance"] = "Reviewed release evidence."
         self._write_json("linux/packaging/native-inputs.json", native)
 
-        provenance = self._json("packages/wakelock_plus/provenance.json")
-        provenance["plezyDeltas"] = ["Reworded local-change notes."]
-        provenance["refreshContract"] = ["Reworded refresh guidance."]
-        provenance["externalDartClient"]["contract"] = "Reworded client guidance."
-        self._write_json("packages/wakelock_plus/provenance.json", provenance)
-
         self.assertEqual([], CHECKER.validate(self.root))
 
-    def test_rejects_dart_output_from_host_only_schema(self) -> None:
-        schema = self.root / "packages/wakelock_plus/pigeons/messages.dart"
-        schema.write_text(
-            schema.read_text(encoding="utf-8").replace(
-                "PigeonOptions(",
-                "PigeonOptions(\n    dartOut: '../other/lib/messages.g.dart',",
-            ),
-            encoding="utf-8",
-        )
 
-        errors = CHECKER.validate(self.root)
-
-        self.assertTrue(any("must not generate Dart outputs" in error for error in errors))
+    def test_rejects_an_unhosted_wakelock_lock_entry(self) -> None:
+        lock = self.root / "pubspec.lock"
+        text = lock.read_text(encoding="utf-8")
+        start = text.index("  wakelock_plus:\n")
+        end = text.index("  wakelock_plus_platform_interface:\n", start)
+        lock.write_text(text[:start] + text[start:end].replace("source: hosted", "source: path") + text[end:], encoding="utf-8")
+        self.assertTrue(any("wakelock_plus must resolve from pub.dev" in error for error in CHECKER.validate(self.root)))
 
 
 if __name__ == "__main__":

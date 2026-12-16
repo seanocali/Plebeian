@@ -40,7 +40,6 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$nl app = _Translations$app$nl._(_root);
-	@override late final _Translations$appIcon$nl appIcon = _Translations$appIcon$nl._(_root);
 	@override late final _Translations$auth$nl auth = _Translations$auth$nl._(_root);
 	@override late final _Translations$common$nl common = _Translations$common$nl._(_root);
 	@override late final _Translations$screens$nl screens = _Translations$screens$nl._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$nl extends Translations$app$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$nl extends Translations$appIcon$en {
-	_Translations$appIcon$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'App-icoon';
-	@override String get defaultIcon => 'Standaard';
-	@override String get current => 'Huidig icoon';
-	@override String get locked => 'Onderdeel van het Thema- en iconenpakket';
-	@override String get lockedHint => 'Alternatieve iconen zijn onderdeel van het Thema- en iconenpakket.';
-	@override String get changeFailed => 'Het app-icoon kon niet worden gewijzigd';
-	@override String get launcherHint => 'Het nieuwe icoon verschijnt op je beginscherm zodra je Plezy verlaat.';
-	@override String get tvLauncherHint => 'De nieuwe banner verschijnt zodra je Plezy verlaat. Android TV kan de oude blijven tonen totdat de tv opnieuw is opgestart.';
-	@override late final _Translations$appIcon$names$nl names = _Translations$appIcon$names$nl._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$nl extends Translations$supporter$en {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Thema- en iconenpakket';
+	@override String get title => 'Themapakket';
 	@override String get intro => 'Een optionele eenmalige aankoop met cosmetische extra\'s:';
 	@override String get presetThemes => 'Kant-en-klare thema\'s';
 	@override String get presetThemesDescription => 'Sintel, Gletsjer, Woud, Pruim en Papier';
 	@override String get customTheme => 'Aangepast thema';
 	@override String get customThemeDescription => 'Kies elke kleur zelf';
-	@override String get appIcons => 'App-iconen';
-	@override String get appIconsDescription => 'Kies een alternatief Plezy-icoon';
 	@override String buy({required Object price}) => 'Kopen voor ${price}';
 	@override String get loadingPrice => 'Prijs laden...';
 	@override String get restore => 'Aankopen herstellen';
 	@override String get pending => 'Je aankoop wacht op betaling of goedkeuring. De extra\'s worden ontgrendeld zodra de store de aankoop afrondt.';
 	@override String get thankYouTitle => 'Bedankt voor je aankoop';
-	@override String get thankYouBody => 'Het Thema- en iconenpakket is ontgrendeld.';
-	@override String get tileSubtitle => 'Ontgrendel thema\'s en app-iconen met een eenmalige aankoop';
+	@override String get thankYouBody => 'Het Themapakket is ontgrendeld.';
 	@override String get tileSubtitleThemesOnly => 'Ontgrendel thema\'s met een eenmalige aankoop';
 	@override String get tileUnlocked => 'Ontgrendeld — bedankt voor je aankoop';
 	@override late final _Translations$supporter$errors$nl errors = _Translations$supporter$errors$nl._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$nl extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Nog niet gemaakt';
 	@override String get editCustom => 'Aangepast thema bewerken';
 	@override String get editCustomDescription => 'Kies elke kleur zelf';
-	@override String get locked => 'Ontgrendelen met het Thema- en iconenpakket';
-	@override String get savedLocked => 'Opgeslagen — wordt ontgrendeld met het Thema- en iconenpakket';
+	@override String get locked => 'Ontgrendelen met het Themapakket';
+	@override String get savedLocked => 'Opgeslagen — wordt ontgrendeld met het Themapakket';
 	@override String get title => 'Aangepast thema';
 	@override String get startFrom => 'Beginnen vanaf';
 	@override String get startFromDescription => 'Kopieer alle kleuren van een ander thema';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$nl extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'De server heeft doorgestuurd naar een niet-ondersteunde URL. Voer de uiteindelijke ${product}-URL rechtstreeks in.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$nl extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Middernacht';
-	@override String get ember => 'Sintel';
-	@override String get paper => 'Papier';
-	@override String get oled => 'OLED';
-	@override String get line => 'Lijn';
-	@override String get ocean => 'Oceaan';
-	@override String get ultraviolet => 'Ultraviolet';
-	@override String get matcha => 'Matcha';
-	@override String get sunset => 'Zonsondergang';
-	@override String get gold => 'Goud';
-	@override String get titanium => 'Titanium';
-	@override String get glass => 'Glas';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Pixel';
-	@override String get neon => 'Neon';
-	@override String get sticker => 'Sticker';
-	@override String get ticket => 'Kaartje';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Lagen';
-	@override String get facet => 'Facet';
-	@override String get tilde => 'Tilde';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$nl extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$nl extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Aankopen zijn niet beschikbaar. Controleer of je bent aangemeld bij de store en of aankopen op dit apparaat zijn toegestaan.';
-	@override String get productNotFound => 'Het Thema- en iconenpakket is momenteel niet beschikbaar in jouw store.';
+	@override String get productNotFound => 'Het Themapakket is momenteel niet beschikbaar in jouw store.';
 	@override String get productQueryFailed => 'De prijs kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.';
 	@override String get purchaseFailed => 'De aankoop is niet gelukt. Probeer het opnieuw.';
 	@override String get restoreFailed => 'De store kon niet worden bereikt om je aankoop te herstellen. Probeer het opnieuw.';
-	@override String get nothingToRestore => 'Er is geen aankoop van het Thema- en iconenpakket gevonden voor dit store-account.';
+	@override String get nothingToRestore => 'Er is geen aankoop van het Themapakket gevonden voor dit store-account.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$nl extends Translations$services$libr
 extension on TranslationsNl {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'App-icoon',
-			'appIcon.defaultIcon' => 'Standaard',
-			'appIcon.current' => 'Huidig icoon',
-			'appIcon.locked' => 'Onderdeel van het Thema- en iconenpakket',
-			'appIcon.lockedHint' => 'Alternatieve iconen zijn onderdeel van het Thema- en iconenpakket.',
-			'appIcon.changeFailed' => 'Het app-icoon kon niet worden gewijzigd',
-			'appIcon.launcherHint' => 'Het nieuwe icoon verschijnt op je beginscherm zodra je Plezy verlaat.',
-			'appIcon.tvLauncherHint' => 'De nieuwe banner verschijnt zodra je Plezy verlaat. Android TV kan de oude blijven tonen totdat de tv opnieuw is opgestart.',
-			'appIcon.names.midnight' => 'Middernacht',
-			'appIcon.names.ember' => 'Sintel',
-			'appIcon.names.paper' => 'Papier',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Lijn',
-			'appIcon.names.ocean' => 'Oceaan',
-			'appIcon.names.ultraviolet' => 'Ultraviolet',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Zonsondergang',
-			'appIcon.names.gold' => 'Goud',
-			'appIcon.names.titanium' => 'Titanium',
-			'appIcon.names.glass' => 'Glas',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Pixel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Sticker',
-			'appIcon.names.ticket' => 'Kaartje',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Lagen',
-			'appIcon.names.facet' => 'Facet',
-			'appIcon.names.tilde' => 'Tilde',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Inloggen met Plex',
 			'auth.showQRCode' => 'Toon QR-code',
 			'auth.authenticate' => 'Authenticeren',
@@ -3533,29 +3448,26 @@ extension on TranslationsNl {
 			'update.viewRelease' => 'Bekijk release',
 			'update.latestVersion' => 'Je hebt de nieuwste versie',
 			'update.checkFailed' => 'Kon niet controleren op updates',
-			'supporter.title' => 'Thema- en iconenpakket',
+			'supporter.title' => 'Themapakket',
 			'supporter.intro' => 'Een optionele eenmalige aankoop met cosmetische extra\'s:',
 			'supporter.presetThemes' => 'Kant-en-klare thema\'s',
 			'supporter.presetThemesDescription' => 'Sintel, Gletsjer, Woud, Pruim en Papier',
 			'supporter.customTheme' => 'Aangepast thema',
 			'supporter.customThemeDescription' => 'Kies elke kleur zelf',
-			'supporter.appIcons' => 'App-iconen',
-			'supporter.appIconsDescription' => 'Kies een alternatief Plezy-icoon',
 			'supporter.buy' => ({required Object price}) => 'Kopen voor ${price}',
 			'supporter.loadingPrice' => 'Prijs laden...',
 			'supporter.restore' => 'Aankopen herstellen',
 			'supporter.pending' => 'Je aankoop wacht op betaling of goedkeuring. De extra\'s worden ontgrendeld zodra de store de aankoop afrondt.',
 			'supporter.thankYouTitle' => 'Bedankt voor je aankoop',
-			'supporter.thankYouBody' => 'Het Thema- en iconenpakket is ontgrendeld.',
-			'supporter.tileSubtitle' => 'Ontgrendel thema\'s en app-iconen met een eenmalige aankoop',
+			'supporter.thankYouBody' => 'Het Themapakket is ontgrendeld.',
 			'supporter.tileSubtitleThemesOnly' => 'Ontgrendel thema\'s met een eenmalige aankoop',
 			'supporter.tileUnlocked' => 'Ontgrendeld — bedankt voor je aankoop',
 			'supporter.errors.storeUnavailable' => 'Aankopen zijn niet beschikbaar. Controleer of je bent aangemeld bij de store en of aankopen op dit apparaat zijn toegestaan.',
-			'supporter.errors.productNotFound' => 'Het Thema- en iconenpakket is momenteel niet beschikbaar in jouw store.',
+			'supporter.errors.productNotFound' => 'Het Themapakket is momenteel niet beschikbaar in jouw store.',
 			'supporter.errors.productQueryFailed' => 'De prijs kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
 			'supporter.errors.purchaseFailed' => 'De aankoop is niet gelukt. Probeer het opnieuw.',
 			'supporter.errors.restoreFailed' => 'De store kon niet worden bereikt om je aankoop te herstellen. Probeer het opnieuw.',
-			'supporter.errors.nothingToRestore' => 'Er is geen aankoop van het Thema- en iconenpakket gevonden voor dit store-account.',
+			'supporter.errors.nothingToRestore' => 'Er is geen aankoop van het Themapakket gevonden voor dit store-account.',
 			'settings.title' => 'Instellingen',
 			'settings.supportDeveloper' => 'Steun Plezy',
 			'settings.supportDeveloperDescription' => 'Doneer via Liberapay om de ontwikkeling te steunen',
@@ -3898,8 +3810,8 @@ extension on TranslationsNl {
 			'themeEditor.customEmpty' => 'Nog niet gemaakt',
 			'themeEditor.editCustom' => 'Aangepast thema bewerken',
 			'themeEditor.editCustomDescription' => 'Kies elke kleur zelf',
-			'themeEditor.locked' => 'Ontgrendelen met het Thema- en iconenpakket',
-			'themeEditor.savedLocked' => 'Opgeslagen — wordt ontgrendeld met het Thema- en iconenpakket',
+			'themeEditor.locked' => 'Ontgrendelen met het Themapakket',
+			'themeEditor.savedLocked' => 'Opgeslagen — wordt ontgrendeld met het Themapakket',
 			'themeEditor.title' => 'Aangepast thema',
 			'themeEditor.startFrom' => 'Beginnen vanaf',
 			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
@@ -3910,8 +3822,6 @@ extension on TranslationsNl {
 			'themeEditor.slots.outline' => 'Rand',
 			'themeEditor.slots.text' => 'Tekst',
 			'themeEditor.slots.textMuted' => 'Secundaire tekst',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Dekking',
 			'themeEditor.hexHint' => '#RRGGBB of #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsNl {
 			'hotkeys.actions.playPause' => 'Afspelen/Pauzeren',
 			'hotkeys.actions.volumeUp' => 'Volume omhoog',
 			'hotkeys.actions.volumeDown' => 'Volume omlaag',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Vooruitspoelen (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Terugspoelen (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Volledig scherm',
@@ -4424,8 +4336,6 @@ extension on TranslationsNl {
 			'profiles.pinsDontMatch' => 'De pincodes komen niet overeen',
 			'profiles.tokenIdentityMismatch' => 'Het token van het Plex-profiel bleek bij een onverwachte server te horen',
 			'connections.sectionTitle' => 'Verbindingen',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Verbinding toevoegen',
 			'connections.addConnectionSubtitleNoProfile' => 'Meld je aan met Plex of verbind een Jellyfin- of Emby-server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Toevoegen aan ${displayName}: Plex, Jellyfin, Emby of een andere profielverbinding',
@@ -4460,6 +4370,8 @@ extension on TranslationsNl {
 			'accountPreferences.subtitleModes.defaultMode' => 'Trackvlaggen volgen',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Gebruik de standaard- en geforceerde vlaggen die op elke ondertiteltrack zijn opgeslagen.',
 			'accountPreferences.subtitleModes.always' => 'Altijd ingeschakeld',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Schakel een ondertiteltrack in de voorkeurstaal in zodra er een beschikbaar is.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Alleen geforceerde ondertitels',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Laad alleen de tracks die als geforceerd zijn gemarkeerd.',
@@ -4938,8 +4850,6 @@ extension on TranslationsNl {
 			'liveTv.recordSettings.anyTime' => 'Op elk tijdstip opnemen',
 			'liveTv.recordSettings.skipInLibrary' => 'Afleveringen overslaan die al in de bibliotheek staan',
 			'liveTv.recordSettings.keepUpTo' => 'Te bewaren afleveringen',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 bewaart alle afleveringen',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Begint over ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} om ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsNl {
 			'playlists.create' => 'Afspeellijst maken',
 			'playlists.playlistName' => 'Naam van de afspeellijst',
 			'playlists.enterPlaylistName' => 'Voer een naam voor de afspeellijst in',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Afspeellijst verwijderen',
 			'playlists.removeItem' => 'Verwijderen uit afspeellijst',
 			'playlists.smartPlaylist' => 'Slimme afspeellijst',
@@ -5452,8 +5364,6 @@ extension on TranslationsNl {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Software',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Actief',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} mislukt)',
@@ -5488,6 +5398,8 @@ extension on TranslationsNl {
 			'metadataEdit.summary' => 'Samenvatting',
 			'metadataEdit.poster' => 'Poster',
 			'metadataEdit.background' => 'Achtergrond',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Vierkante afbeelding',
 			'metadataEdit.selectPoster' => 'Poster selecteren',

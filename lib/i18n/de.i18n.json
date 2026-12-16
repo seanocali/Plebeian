@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "App-Symbol",
-    "defaultIcon": "Standard",
-    "current": "Aktuelles Symbol",
-    "locked": "Teil des Design- und Symbolpakets",
-    "lockedHint": "Alternative Symbole sind Teil des Design- und Symbolpakets.",
-    "changeFailed": "App-Symbol konnte nicht geändert werden",
-    "launcherHint": "Das neue Symbol erscheint auf deinem Startbildschirm, sobald du Plezy verlässt.",
-    "tvLauncherHint": "Das neue Banner erscheint, sobald du Plezy verlässt. Android TV zeigt eventuell noch das alte an, bis der Fernseher neu gestartet wird.",
-    "names": {
-      "midnight": "Mitternacht",
-      "ember": "Glut",
-      "paper": "Papier",
-      "oled": "OLED",
-      "line": "Linie",
-      "ocean": "Ozean",
-      "ultraviolet": "Ultraviolett",
-      "matcha": "Matcha",
-      "sunset": "Abendrot",
-      "gold": "Gold",
-      "titanium": "Titan",
-      "glass": "Glas",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Pixel",
-      "neon": "Neon",
-      "sticker": "Sticker",
-      "ticket": "Ticket",
-      "pop": "Pop",
-      "strata": "Schichten",
-      "facet": "Facette",
-      "tilde": "Tilde"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Mit Plex anmelden",
@@ -153,30 +118,27 @@
     "checkFailed": "Fehler bei der Updateprüfung"
   },
   "supporter": {
-    "title": "Design- und Symbolpaket",
+    "title": "Designpaket",
     "intro": "Ein optionaler einmaliger Kauf mit kosmetischen Extras:",
     "presetThemes": "Design-Vorlagen",
     "presetThemesDescription": "Glut, Gletscher, Wald, Pflaume und Papier",
     "customTheme": "Eigenes Design",
     "customThemeDescription": "Wähle jede Farbe selbst",
-    "appIcons": "App-Symbole",
-    "appIconsDescription": "Wähle ein alternatives Plezy-Symbol",
     "buy": "Für ${price} kaufen",
     "loadingPrice": "Preis wird geladen …",
     "restore": "Käufe wiederherstellen",
     "pending": "Dein Kauf wartet auf Zahlung oder Genehmigung. Die Extras werden freigeschaltet, sobald der Store ihn abschließt.",
     "thankYouTitle": "Danke für deinen Kauf",
-    "thankYouBody": "Das Design- und Symbolpaket ist freigeschaltet.",
-    "tileSubtitle": "Designs und App-Symbole mit einem einmaligen Kauf freischalten",
+    "thankYouBody": "Das Designpaket ist freigeschaltet.",
     "tileSubtitleThemesOnly": "Designs mit einem einmaligen Kauf freischalten",
     "tileUnlocked": "Freigeschaltet – danke für deinen Kauf",
     "errors": {
       "storeUnavailable": "Käufe sind nicht verfügbar. Prüfe, ob du im Store angemeldet bist und Käufe auf diesem Gerät erlaubt sind.",
-      "productNotFound": "Das Design- und Symbolpaket ist in deinem Store derzeit nicht verfügbar.",
+      "productNotFound": "Das Designpaket ist in deinem Store derzeit nicht verfügbar.",
       "productQueryFailed": "Der Preis konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
       "purchaseFailed": "Der Kauf wurde nicht abgeschlossen. Versuche es erneut.",
       "restoreFailed": "Der Store ist nicht erreichbar, daher konnte dein Kauf nicht wiederhergestellt werden. Versuche es erneut.",
-      "nothingToRestore": "Für dieses Store-Konto wurde kein Kauf des Design- und Symbolpakets gefunden."
+      "nothingToRestore": "Für dieses Store-Konto wurde kein Kauf des Designpakets gefunden."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Noch nicht erstellt",
     "editCustom": "Eigenes Design bearbeiten",
     "editCustomDescription": "Jede Farbe selbst wählen",
-    "locked": "Mit dem Design- und Symbolpaket freischalten",
-    "savedLocked": "Gespeichert – wird mit dem Design- und Symbolpaket freigeschaltet",
+    "locked": "Mit dem Designpaket freischalten",
+    "savedLocked": "Gespeichert – wird mit dem Designpaket freigeschaltet",
     "title": "Eigenes Design",
     "startFrom": "Basierend auf",
     "startFromDescription": "Alle Farben aus einem anderen Design übernehmen",

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'card_focus_scope.dart';
 import 'focus_glow_overlay.dart';

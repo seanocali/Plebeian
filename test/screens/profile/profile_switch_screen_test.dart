@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/connection/connection.dart';
@@ -80,7 +80,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ProfileLinkDialog), findsOneWidget);
-    const link = 'plezy://open?profile=local-owner';
+    const link = 'plebeian://open?profile=local-owner';
     expect(find.text(link), findsOneWidget);
     final parsed = DeepLink.tryParse(link);
     expect(parsed, isA<OpenLink>());

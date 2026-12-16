@@ -40,7 +40,6 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$tr app = _Translations$app$tr._(_root);
-	@override late final _Translations$appIcon$tr appIcon = _Translations$appIcon$tr._(_root);
 	@override late final _Translations$auth$tr auth = _Translations$auth$tr._(_root);
 	@override late final _Translations$common$tr common = _Translations$common$tr._(_root);
 	@override late final _Translations$screens$tr screens = _Translations$screens$tr._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$tr extends Translations$app$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$tr extends Translations$appIcon$en {
-	_Translations$appIcon$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Uygulama simgesi';
-	@override String get defaultIcon => 'Varsayılan';
-	@override String get current => 'Mevcut simge';
-	@override String get locked => 'Tema ve Simge Paketi\'ne dahil';
-	@override String get lockedHint => 'Alternatif simgeler Tema ve Simge Paketi\'ne dahildir.';
-	@override String get changeFailed => 'Uygulama simgesi değiştirilemedi';
-	@override String get launcherHint => 'Yeni simge, Plezy\'den çıktığınızda ana ekranınızda görünür.';
-	@override String get tvLauncherHint => 'Yeni banner, Plezy\'den çıktığınızda görünür. Android TV, TV yeniden başlatılana kadar eskisini göstermeye devam edebilir.';
-	@override late final _Translations$appIcon$names$tr names = _Translations$appIcon$names$tr._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$tr extends Translations$supporter$en {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Tema ve Simge Paketi';
+	@override String get title => 'Tema Paketi';
 	@override String get intro => 'Kozmetik ekstralar ekleyen isteğe bağlı, tek seferlik bir satın alım:';
 	@override String get presetThemes => 'Hazır temalar';
 	@override String get presetThemesDescription => 'Kor, Buzul, Orman, Erik ve Kâğıt';
 	@override String get customTheme => 'Özel tema';
 	@override String get customThemeDescription => 'Her rengi kendiniz seçin';
-	@override String get appIcons => 'Uygulama simgeleri';
-	@override String get appIconsDescription => 'Alternatif bir Plezy simgesi seçin';
 	@override String buy({required Object price}) => '${price} karşılığında satın al';
 	@override String get loadingPrice => 'Fiyat yükleniyor...';
 	@override String get restore => 'Satın Alımları Geri Yükle';
 	@override String get pending => 'Satın alımınız ödeme veya onay bekliyor. Mağaza işlemi tamamladığı anda ekstraların kilidi açılır.';
 	@override String get thankYouTitle => 'Satın aldığınız için teşekkürler';
-	@override String get thankYouBody => 'Tema ve Simge Paketi\'nin kilidi açıldı.';
-	@override String get tileSubtitle => 'Temaların ve uygulama simgelerinin kilidini tek seferlik bir satın alımla açın';
+	@override String get thankYouBody => 'Tema Paketi\'nin kilidi açıldı.';
 	@override String get tileSubtitleThemesOnly => 'Temaların kilidini tek seferlik bir satın alımla açın';
 	@override String get tileUnlocked => 'Kilidi açıldı — satın aldığınız için teşekkürler';
 	@override late final _Translations$supporter$errors$tr errors = _Translations$supporter$errors$tr._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$tr extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Henüz oluşturulmadı';
 	@override String get editCustom => 'Özel temayı düzenle';
 	@override String get editCustomDescription => 'Her rengi kendiniz seçin';
-	@override String get locked => 'Tema ve Simge Paketi ile kilidi açın';
-	@override String get savedLocked => 'Kaydedildi — Tema ve Simge Paketi ile kilidi açılır';
+	@override String get locked => 'Tema Paketi ile kilidi açın';
+	@override String get savedLocked => 'Kaydedildi — Tema Paketi ile kilidi açılır';
 	@override String get title => 'Özel Tema';
 	@override String get startFrom => 'Başlangıç teması';
 	@override String get startFromDescription => 'Tüm renkleri başka bir temadan kopyalayın';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$tr extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Sunucu desteklenmeyen bir URL\'ye yönlendirdi. Nihai ${product} URL\'sini doğrudan girin.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$tr extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Gece Yarısı';
-	@override String get ember => 'Kor';
-	@override String get paper => 'Kâğıt';
-	@override String get oled => 'OLED';
-	@override String get line => 'Çizgi';
-	@override String get ocean => 'Okyanus';
-	@override String get ultraviolet => 'Ultraviyole';
-	@override String get matcha => 'Matcha';
-	@override String get sunset => 'Gün Batımı';
-	@override String get gold => 'Altın';
-	@override String get titanium => 'Titanyum';
-	@override String get glass => 'Cam';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Piksel';
-	@override String get neon => 'Neon';
-	@override String get sticker => 'Çıkartma';
-	@override String get ticket => 'Bilet';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Katmanlar';
-	@override String get facet => 'Faset';
-	@override String get tilde => 'Tilde';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$tr extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$tr extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Satın alımlar kullanılamıyor. Mağazada oturum açtığınızdan ve bu cihazda satın alımlara izin verildiğinden emin olun.';
-	@override String get productNotFound => 'Tema ve Simge Paketi şu anda mağazanızda kullanılamıyor.';
+	@override String get productNotFound => 'Tema Paketi şu anda mağazanızda kullanılamıyor.';
 	@override String get productQueryFailed => 'Fiyat yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.';
 	@override String get purchaseFailed => 'Satın alım gerçekleşmedi. Tekrar deneyin.';
 	@override String get restoreFailed => 'Satın alımınızı geri yüklemek için mağazaya ulaşılamadı. Tekrar deneyin.';
-	@override String get nothingToRestore => 'Bu mağaza hesabı için Tema ve Simge Paketi satın alımı bulunamadı.';
+	@override String get nothingToRestore => 'Bu mağaza hesabı için Tema Paketi satın alımı bulunamadı.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$tr extends Translations$services$libr
 extension on TranslationsTr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Uygulama simgesi',
-			'appIcon.defaultIcon' => 'Varsayılan',
-			'appIcon.current' => 'Mevcut simge',
-			'appIcon.locked' => 'Tema ve Simge Paketi\'ne dahil',
-			'appIcon.lockedHint' => 'Alternatif simgeler Tema ve Simge Paketi\'ne dahildir.',
-			'appIcon.changeFailed' => 'Uygulama simgesi değiştirilemedi',
-			'appIcon.launcherHint' => 'Yeni simge, Plezy\'den çıktığınızda ana ekranınızda görünür.',
-			'appIcon.tvLauncherHint' => 'Yeni banner, Plezy\'den çıktığınızda görünür. Android TV, TV yeniden başlatılana kadar eskisini göstermeye devam edebilir.',
-			'appIcon.names.midnight' => 'Gece Yarısı',
-			'appIcon.names.ember' => 'Kor',
-			'appIcon.names.paper' => 'Kâğıt',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Çizgi',
-			'appIcon.names.ocean' => 'Okyanus',
-			'appIcon.names.ultraviolet' => 'Ultraviyole',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Gün Batımı',
-			'appIcon.names.gold' => 'Altın',
-			'appIcon.names.titanium' => 'Titanyum',
-			'appIcon.names.glass' => 'Cam',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Piksel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Çıkartma',
-			'appIcon.names.ticket' => 'Bilet',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Katmanlar',
-			'appIcon.names.facet' => 'Faset',
-			'appIcon.names.tilde' => 'Tilde',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Plex ile Giriş Yap',
 			'auth.showQRCode' => 'QR Kodunu Göster',
 			'auth.authenticate' => 'Doğrula',
@@ -3533,29 +3448,26 @@ extension on TranslationsTr {
 			'update.viewRelease' => 'Sürümü Görüntüle',
 			'update.latestVersion' => 'En son sürümü kullanıyorsunuz',
 			'update.checkFailed' => 'Güncellemeler kontrol edilemedi',
-			'supporter.title' => 'Tema ve Simge Paketi',
+			'supporter.title' => 'Tema Paketi',
 			'supporter.intro' => 'Kozmetik ekstralar ekleyen isteğe bağlı, tek seferlik bir satın alım:',
 			'supporter.presetThemes' => 'Hazır temalar',
 			'supporter.presetThemesDescription' => 'Kor, Buzul, Orman, Erik ve Kâğıt',
 			'supporter.customTheme' => 'Özel tema',
 			'supporter.customThemeDescription' => 'Her rengi kendiniz seçin',
-			'supporter.appIcons' => 'Uygulama simgeleri',
-			'supporter.appIconsDescription' => 'Alternatif bir Plezy simgesi seçin',
 			'supporter.buy' => ({required Object price}) => '${price} karşılığında satın al',
 			'supporter.loadingPrice' => 'Fiyat yükleniyor...',
 			'supporter.restore' => 'Satın Alımları Geri Yükle',
 			'supporter.pending' => 'Satın alımınız ödeme veya onay bekliyor. Mağaza işlemi tamamladığı anda ekstraların kilidi açılır.',
 			'supporter.thankYouTitle' => 'Satın aldığınız için teşekkürler',
-			'supporter.thankYouBody' => 'Tema ve Simge Paketi\'nin kilidi açıldı.',
-			'supporter.tileSubtitle' => 'Temaların ve uygulama simgelerinin kilidini tek seferlik bir satın alımla açın',
+			'supporter.thankYouBody' => 'Tema Paketi\'nin kilidi açıldı.',
 			'supporter.tileSubtitleThemesOnly' => 'Temaların kilidini tek seferlik bir satın alımla açın',
 			'supporter.tileUnlocked' => 'Kilidi açıldı — satın aldığınız için teşekkürler',
 			'supporter.errors.storeUnavailable' => 'Satın alımlar kullanılamıyor. Mağazada oturum açtığınızdan ve bu cihazda satın alımlara izin verildiğinden emin olun.',
-			'supporter.errors.productNotFound' => 'Tema ve Simge Paketi şu anda mağazanızda kullanılamıyor.',
+			'supporter.errors.productNotFound' => 'Tema Paketi şu anda mağazanızda kullanılamıyor.',
 			'supporter.errors.productQueryFailed' => 'Fiyat yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.',
 			'supporter.errors.purchaseFailed' => 'Satın alım gerçekleşmedi. Tekrar deneyin.',
 			'supporter.errors.restoreFailed' => 'Satın alımınızı geri yüklemek için mağazaya ulaşılamadı. Tekrar deneyin.',
-			'supporter.errors.nothingToRestore' => 'Bu mağaza hesabı için Tema ve Simge Paketi satın alımı bulunamadı.',
+			'supporter.errors.nothingToRestore' => 'Bu mağaza hesabı için Tema Paketi satın alımı bulunamadı.',
 			'settings.title' => 'Ayarlar',
 			'settings.supportDeveloper' => 'Plezy\'yi Destekleyin',
 			'settings.supportDeveloperDescription' => 'Geliştirmeyi fonlamak için Liberapay üzerinden bağış yapın',
@@ -3898,8 +3810,8 @@ extension on TranslationsTr {
 			'themeEditor.customEmpty' => 'Henüz oluşturulmadı',
 			'themeEditor.editCustom' => 'Özel temayı düzenle',
 			'themeEditor.editCustomDescription' => 'Her rengi kendiniz seçin',
-			'themeEditor.locked' => 'Tema ve Simge Paketi ile kilidi açın',
-			'themeEditor.savedLocked' => 'Kaydedildi — Tema ve Simge Paketi ile kilidi açılır',
+			'themeEditor.locked' => 'Tema Paketi ile kilidi açın',
+			'themeEditor.savedLocked' => 'Kaydedildi — Tema Paketi ile kilidi açılır',
 			'themeEditor.title' => 'Özel Tema',
 			'themeEditor.startFrom' => 'Başlangıç teması',
 			'themeEditor.startFromDescription' => 'Tüm renkleri başka bir temadan kopyalayın',
@@ -3910,8 +3822,6 @@ extension on TranslationsTr {
 			'themeEditor.slots.outline' => 'Kenarlık',
 			'themeEditor.slots.text' => 'Metin',
 			'themeEditor.slots.textMuted' => 'İkincil metin',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Vurgu',
 			'themeEditor.opacity' => 'Opaklık',
 			'themeEditor.hexHint' => '#RRGGBB veya #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsTr {
 			'hotkeys.actions.playPause' => 'Oynat/Duraklat',
 			'hotkeys.actions.volumeUp' => 'Sesi Yükselt',
 			'hotkeys.actions.volumeDown' => 'Sesi Kıs',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'İleri Sar (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Geri Sar (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Tam Ekranı Aç/Kapat',
@@ -4424,8 +4336,6 @@ extension on TranslationsTr {
 			'profiles.pinsDontMatch' => 'PIN\'ler eşleşmiyor',
 			'profiles.tokenIdentityMismatch' => 'Plex profil belirtecinin beklenmeyen bir sunucuya ait olduğu belirlendi',
 			'connections.sectionTitle' => 'Bağlantılar',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Bağlantı ekle',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ile giriş yapın veya bir Jellyfin ya da Emby sunucusu bağlayın',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} profiline ekle: Plex, Jellyfin, Emby veya başka bir profil bağlantısı',
@@ -4460,6 +4370,8 @@ extension on TranslationsTr {
 			'accountPreferences.subtitleModes.defaultMode' => 'Parça bayraklarını izle',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Her altyazı parçasında saklanan varsayılan ve zorunlu bayrakları kullan.',
 			'accountPreferences.subtitleModes.always' => 'Her zaman açık',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Bir altyazı parçası varsa, tercih edilen dilde her zaman aç.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Yalnızca zorunlu altyazılar',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Yalnızca zorunlu olarak işaretlenen parçaları yükle.',
@@ -4938,8 +4850,6 @@ extension on TranslationsTr {
 			'liveTv.recordSettings.anyTime' => 'Herhangi bir saatte kaydet',
 			'liveTv.recordSettings.skipInLibrary' => 'Kitaplıkta zaten bulunan bölümleri atla',
 			'liveTv.recordSettings.keepUpTo' => 'Saklanacak bölüm sayısı',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 tüm bölümleri saklar',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} dk içinde başlıyor',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} saat ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsTr {
 			'playlists.create' => 'Oynatma Listesi Oluştur',
 			'playlists.playlistName' => 'Oynatma Listesi Adı',
 			'playlists.enterPlaylistName' => 'Oynatma listesi adını girin',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Oynatma Listesini Sil',
 			'playlists.removeItem' => 'Oynatma Listesinden Kaldır',
 			'playlists.smartPlaylist' => 'Akıllı Oynatma Listesi',
@@ -5452,8 +5364,6 @@ extension on TranslationsTr {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek Donanım',
 			'performanceOverlay.decoderExynosHw' => 'Exynos Donanım',
 			'performanceOverlay.decoderSoftware' => 'Yazılım',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Donanım',
 			'performanceOverlay.tunnelingActive' => 'Etkin',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} başarısız)',
@@ -5488,6 +5398,8 @@ extension on TranslationsTr {
 			'metadataEdit.summary' => 'Özet',
 			'metadataEdit.poster' => 'Afiş',
 			'metadataEdit.background' => 'Arka Plan',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Kare Görsel',
 			'metadataEdit.selectPoster' => 'Afiş Seç',

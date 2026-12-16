@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import '../media/ids.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../navigation/profile_navigation_scope.dart';
 import '../services/device_performance.dart';

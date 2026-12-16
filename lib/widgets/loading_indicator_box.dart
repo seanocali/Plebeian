@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Square `CircularProgressIndicator(strokeWidth: 2)` sized to fit inside a
 /// button or status row. The default 18×18 matches the

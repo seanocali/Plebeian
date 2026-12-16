@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../focus/focusable_text_field.dart';
 import '../../../i18n/strings.g.dart';

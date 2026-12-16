@@ -4,20 +4,24 @@ import 'package:flutter/services.dart';
 
 import '../utils/app_logger.dart';
 
+final class PickedFile {
+  const PickedFile({required this.name, this.path, this.bytes});
+
+  final String name;
+  final String? path;
+  final Uint8List? bytes;
+}
+
 abstract interface class FilePickerDelegate {
-  Future<FilePickerResult?> pickFiles({
-    FileType type = FileType.any,
-    List<String>? allowedExtensions,
-    bool withData = false,
-  });
+  Future<PickedFile?> pickFile({FileType type = FileType.any, List<String>? allowedExtensions, bool withData = false});
 
   Future<String?> getDirectoryPath({String? dialogTitle});
 
   Future<String?> saveFile({
     String? dialogTitle,
-    String? fileName,
-    Uint8List? bytes,
-    FileType type = FileType.any,
+    required String fileName,
+    required Uint8List bytes,
+    String mimeType = 'application/octet-stream',
     List<String>? allowedExtensions,
   });
 }
@@ -26,12 +30,14 @@ class _PluginFilePickerDelegate implements FilePickerDelegate {
   const _PluginFilePickerDelegate();
 
   @override
-  Future<FilePickerResult?> pickFiles({
+  Future<PickedFile?> pickFile({
     FileType type = FileType.any,
     List<String>? allowedExtensions,
     bool withData = false,
-  }) {
-    return FilePicker.pickFiles(type: type, allowedExtensions: allowedExtensions, withData: withData);
+  }) async {
+    final file = await FilePicker.pickFile(type: type, allowedExtensions: allowedExtensions);
+    if (file == null) return null;
+    return PickedFile(name: file.name, path: file.path, bytes: withData ? await file.readAsBytes() : null);
   }
 
   @override
@@ -42,18 +48,22 @@ class _PluginFilePickerDelegate implements FilePickerDelegate {
   @override
   Future<String?> saveFile({
     String? dialogTitle,
-    String? fileName,
-    Uint8List? bytes,
-    FileType type = FileType.any,
+    required String fileName,
+    required Uint8List bytes,
+    String mimeType = 'application/octet-stream',
     List<String>? allowedExtensions,
-  }) {
-    return FilePicker.saveFile(
+  }) async {
+    final location = await FilePicker.saveFile(
       dialogTitle: dialogTitle,
       fileName: fileName,
       bytes: bytes,
-      type: type,
-      allowedExtensions: allowedExtensions,
+      mimeType: mimeType,
+      darwinOptions: DarwinOptions(saveExtensions: allowedExtensions),
+      windowsOptions: WindowsOptions(saveExtensions: allowedExtensions),
+      linuxOptions: LinuxOptions(saveExtensions: allowedExtensions),
     );
+    if (location == null) return null;
+    return location.scheme == 'file' ? location.toFilePath() : location.toString();
   }
 }
 
@@ -88,14 +98,10 @@ class FilePickerService {
     }
   }
 
-  Future<FilePickerResult?> pickFiles({
-    FileType type = FileType.any,
-    List<String>? allowedExtensions,
-    bool withData = false,
-  }) {
+  Future<PickedFile?> pickFile({FileType type = FileType.any, List<String>? allowedExtensions, bool withData = false}) {
     return _guard(
-      'pickFiles',
-      () => _delegate.pickFiles(type: type, allowedExtensions: allowedExtensions, withData: withData),
+      'pickFile',
+      () => _delegate.pickFile(type: type, allowedExtensions: allowedExtensions, withData: withData),
     );
   }
 
@@ -105,9 +111,9 @@ class FilePickerService {
 
   Future<String?> saveFile({
     String? dialogTitle,
-    String? fileName,
-    Uint8List? bytes,
-    FileType type = FileType.any,
+    required String fileName,
+    required Uint8List bytes,
+    String mimeType = 'application/octet-stream',
     List<String>? allowedExtensions,
   }) {
     return _guard(
@@ -116,7 +122,7 @@ class FilePickerService {
         dialogTitle: dialogTitle,
         fileName: fileName,
         bytes: bytes,
-        type: type,
+        mimeType: mimeType,
         allowedExtensions: allowedExtensions,
       ),
     );

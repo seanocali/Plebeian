@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
@@ -7,7 +7,7 @@ import '../../services/supporter/supporter_service.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/supporter_sheet.dart';
 
-/// The top Settings tile in purchasable builds: names the Theme & Icon Pack,
+/// The top Settings tile in purchasable builds: names the Theme Pack,
 /// opens its sheet while locked, and thanks the user once it is unlocked.
 class SupporterSettingsTile extends StatelessWidget {
   const SupporterSettingsTile({super.key, this.focusNode});
@@ -21,11 +21,7 @@ class SupporterSettingsTile extends StatelessWidget {
       focusNode: focusNode,
       icon: Symbols.palette_rounded,
       title: t.supporter.title,
-      subtitle: unlocked
-          ? t.supporter.tileUnlocked
-          : supporterOffersAppIcons()
-          ? t.supporter.tileSubtitle
-          : t.supporter.tileSubtitleThemesOnly,
+      subtitle: unlocked ? t.supporter.tileUnlocked : t.supporter.tileSubtitleThemesOnly,
       onTap: () => showSupporterSheet(context),
     );
   }

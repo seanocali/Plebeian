@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [GappedSliderTrackShape] without the hardcoded stop indicator dot.
 class GappedTrackShape extends SliderTrackShape with BaseSliderTrackShape {

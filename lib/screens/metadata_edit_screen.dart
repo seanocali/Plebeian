@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import '../media/ids.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
@@ -509,9 +509,8 @@ class _ArtworkPickerDialogState extends State<ArtworkPickerDialog> {
   }
 
   Future<void> _uploadFile() async {
-    final result = await FilePickerService.instance.pickFiles(type: FileType.image, withData: true);
-    if (result == null || result.files.isEmpty || !mounted) return;
-    final file = result.files.first;
+    final file = await FilePickerService.instance.pickFile(type: FileType.image, withData: true);
+    if (file == null || !mounted) return;
     final bytes = file.bytes;
     if (bytes == null) return;
     await _runArtworkUpdate(() => widget.adapter.uploadArtwork(widget.draft, widget.field, bytes, fileName: file.name));

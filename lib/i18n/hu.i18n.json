@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "Alkalmazásikon",
-    "defaultIcon": "Alapértelmezett",
-    "current": "Jelenlegi ikon",
-    "locked": "A Téma- és ikoncsomag része",
-    "lockedHint": "Az alternatív ikonok a Téma- és ikoncsomag részei.",
-    "changeFailed": "Nem sikerült módosítani az alkalmazásikont",
-    "launcherHint": "Az új ikon azután jelenik meg a kezdőképernyőn, hogy kiléptél a Plezyből.",
-    "tvLauncherHint": "Az új banner azután jelenik meg, hogy kiléptél a Plezyből. Az Android TV a TV újraindításáig még a régit is mutathatja.",
-    "names": {
-      "midnight": "Éjfél",
-      "ember": "Parázs",
-      "paper": "Papír",
-      "oled": "OLED",
-      "line": "Vonal",
-      "ocean": "Óceán",
-      "ultraviolet": "Ultraibolya",
-      "matcha": "Matcha",
-      "sunset": "Naplemente",
-      "gold": "Arany",
-      "titanium": "Titán",
-      "glass": "Üveg",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Pixel",
-      "neon": "Neon",
-      "sticker": "Matrica",
-      "ticket": "Jegy",
-      "pop": "Pop",
-      "strata": "Rétegek",
-      "facet": "Fazetta",
-      "tilde": "Tilde"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Bejelentkezés Plexszel",
@@ -153,30 +118,27 @@
     "checkFailed": "Nem sikerült az újabb frissítések ellenőrzése"
   },
   "supporter": {
-    "title": "Téma- és ikoncsomag",
+    "title": "Témacsomag",
     "intro": "Opcionális, egyszeri vásárlás kozmetikai extrákkal:",
     "presetThemes": "Előre beállított témák",
     "presetThemesDescription": "Parázs, Gleccser, Erdő, Szilva és Papír",
     "customTheme": "Egyéni téma",
     "customThemeDescription": "Minden színt te választasz ki",
-    "appIcons": "Alkalmazásikonok",
-    "appIconsDescription": "Válassz egy alternatív Plezy-ikont",
     "buy": "Megvásárlás: ${price}",
     "loadingPrice": "Ár betöltése...",
     "restore": "Vásárlások visszaállítása",
     "pending": "A vásárlásod fizetésre vagy jóváhagyásra vár. Az extrák azonnal feloldódnak, amint az áruház lezárja a folyamatot.",
     "thankYouTitle": "Köszönjük a vásárlást",
-    "thankYouBody": "A Téma- és ikoncsomag fel van oldva.",
-    "tileSubtitle": "Témák és alkalmazásikonok feloldása egyszeri vásárlással",
+    "thankYouBody": "A Témacsomag fel van oldva.",
     "tileSubtitleThemesOnly": "Témák feloldása egyszeri vásárlással",
     "tileUnlocked": "Feloldva — köszönjük a vásárlást",
     "errors": {
       "storeUnavailable": "A vásárlás nem érhető el. Ellenőrizd, hogy be vagy-e jelentkezve az áruházba, és engedélyezett-e a vásárlás ezen az eszközön.",
-      "productNotFound": "A Téma- és ikoncsomag jelenleg nem érhető el az áruházadban.",
+      "productNotFound": "A Témacsomag jelenleg nem érhető el az áruházadban.",
       "productQueryFailed": "Nem sikerült betölteni az árat. Ellenőrizd a kapcsolatot, majd próbáld újra.",
       "purchaseFailed": "A vásárlás nem sikerült. Próbáld újra.",
       "restoreFailed": "Nem sikerült elérni az áruházat a vásárlás visszaállításához. Próbáld újra.",
-      "nothingToRestore": "Ehhez az áruházfiókhoz nem található Téma- és ikoncsomag-vásárlás."
+      "nothingToRestore": "Ehhez az áruházfiókhoz nem található Témacsomag-vásárlás."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Még nincs létrehozva",
     "editCustom": "Egyéni téma szerkesztése",
     "editCustomDescription": "Válaszd ki magad az összes színt",
-    "locked": "A Téma- és ikoncsomaggal oldható fel",
-    "savedLocked": "Mentve — a Téma- és ikoncsomaggal oldható fel",
+    "locked": "A Témacsomaggal oldható fel",
+    "savedLocked": "Mentve — a Témacsomaggal oldható fel",
     "title": "Egyéni téma",
     "startFrom": "Kiindulási téma",
     "startFromDescription": "Az összes szín átmásolása egy másik témából",

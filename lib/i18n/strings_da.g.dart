@@ -40,7 +40,6 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$da app = _Translations$app$da._(_root);
-	@override late final _Translations$appIcon$da appIcon = _Translations$appIcon$da._(_root);
 	@override late final _Translations$auth$da auth = _Translations$auth$da._(_root);
 	@override late final _Translations$common$da common = _Translations$common$da._(_root);
 	@override late final _Translations$screens$da screens = _Translations$screens$da._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$da extends Translations$app$en {
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$da extends Translations$appIcon$en {
-	_Translations$appIcon$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Appikon';
-	@override String get defaultIcon => 'Standard';
-	@override String get current => 'Nuværende ikon';
-	@override String get locked => 'Del af Tema- og ikonpakken';
-	@override String get lockedHint => 'Alternative ikoner er en del af Tema- og ikonpakken.';
-	@override String get changeFailed => 'Kunne ikke ændre appikonet';
-	@override String get launcherHint => 'Det nye ikon vises på din startskærm, når du forlader Plezy.';
-	@override String get tvLauncherHint => 'Det nye banner vises, når du forlader Plezy. Android TV kan blive ved med at vise det gamle, indtil tv\'et genstartes.';
-	@override late final _Translations$appIcon$names$da names = _Translations$appIcon$names$da._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$da extends Translations$supporter$en {
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Tema- og ikonpakke';
+	@override String get title => 'Temapakke';
 	@override String get intro => 'Et valgfrit engangskøb med kosmetiske tilføjelser:';
 	@override String get presetThemes => 'Forudindstillede temaer';
 	@override String get presetThemesDescription => 'Glød, Gletsjer, Skov, Blomme og Papir';
 	@override String get customTheme => 'Brugerdefineret tema';
 	@override String get customThemeDescription => 'Vælg selv alle farver';
-	@override String get appIcons => 'Appikoner';
-	@override String get appIconsDescription => 'Vælg et alternativt Plezy-ikon';
 	@override String buy({required Object price}) => 'Køb for ${price}';
 	@override String get loadingPrice => 'Indlæser pris...';
 	@override String get restore => 'Gendan køb';
 	@override String get pending => 'Dit køb afventer betaling eller godkendelse. Tilføjelserne låses op, så snart butikken har gennemført det.';
 	@override String get thankYouTitle => 'Tak for dit køb';
-	@override String get thankYouBody => 'Tema- og ikonpakken er låst op.';
-	@override String get tileSubtitle => 'Lås temaer og appikoner op med et engangskøb';
+	@override String get thankYouBody => 'Temapakken er låst op.';
 	@override String get tileSubtitleThemesOnly => 'Lås temaer op med et engangskøb';
 	@override String get tileUnlocked => 'Låst op — tak for dit køb';
 	@override late final _Translations$supporter$errors$da errors = _Translations$supporter$errors$da._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$da extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Ikke oprettet endnu';
 	@override String get editCustom => 'Rediger brugerdefineret tema';
 	@override String get editCustomDescription => 'Vælg selv alle farver';
-	@override String get locked => 'Lås op med Tema- og ikonpakken';
-	@override String get savedLocked => 'Gemt — låses op med Tema- og ikonpakken';
+	@override String get locked => 'Lås op med Temapakken';
+	@override String get savedLocked => 'Gemt — låses op med Temapakken';
 	@override String get title => 'Brugerdefineret tema';
 	@override String get startFrom => 'Start fra';
 	@override String get startFromDescription => 'Kopiér alle farver fra et andet tema';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$da extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Serveren videresendte til en URL, der ikke understøttes. Indtast den endelige ${product}-URL direkte.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$da extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Midnat';
-	@override String get ember => 'Glød';
-	@override String get paper => 'Papir';
-	@override String get oled => 'OLED';
-	@override String get line => 'Streg';
-	@override String get ocean => 'Hav';
-	@override String get ultraviolet => 'Ultraviolet';
-	@override String get matcha => 'Matcha';
-	@override String get sunset => 'Solnedgang';
-	@override String get gold => 'Guld';
-	@override String get titanium => 'Titan';
-	@override String get glass => 'Glas';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Pixel';
-	@override String get neon => 'Neon';
-	@override String get sticker => 'Klistermærke';
-	@override String get ticket => 'Billet';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Lag';
-	@override String get facet => 'Facet';
-	@override String get tilde => 'Tilde';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$da extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$da extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Køb er ikke tilgængelige. Tjek, at du er logget ind i butikken, og at køb er tilladt på denne enhed.';
-	@override String get productNotFound => 'Tema- og ikonpakken er ikke tilgængelig i din butik lige nu.';
+	@override String get productNotFound => 'Temapakken er ikke tilgængelig i din butik lige nu.';
 	@override String get productQueryFailed => 'Kunne ikke indlæse prisen. Tjek din forbindelse, og prøv igen.';
 	@override String get purchaseFailed => 'Købet blev ikke gennemført. Prøv igen.';
 	@override String get restoreFailed => 'Kunne ikke kontakte butikken for at gendanne dit køb. Prøv igen.';
-	@override String get nothingToRestore => 'Der blev ikke fundet noget køb af Tema- og ikonpakken for denne butikskonto.';
+	@override String get nothingToRestore => 'Der blev ikke fundet noget køb af Temapakken for denne butikskonto.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$da extends Translations$services$libr
 extension on TranslationsDa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Appikon',
-			'appIcon.defaultIcon' => 'Standard',
-			'appIcon.current' => 'Nuværende ikon',
-			'appIcon.locked' => 'Del af Tema- og ikonpakken',
-			'appIcon.lockedHint' => 'Alternative ikoner er en del af Tema- og ikonpakken.',
-			'appIcon.changeFailed' => 'Kunne ikke ændre appikonet',
-			'appIcon.launcherHint' => 'Det nye ikon vises på din startskærm, når du forlader Plezy.',
-			'appIcon.tvLauncherHint' => 'Det nye banner vises, når du forlader Plezy. Android TV kan blive ved med at vise det gamle, indtil tv\'et genstartes.',
-			'appIcon.names.midnight' => 'Midnat',
-			'appIcon.names.ember' => 'Glød',
-			'appIcon.names.paper' => 'Papir',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Streg',
-			'appIcon.names.ocean' => 'Hav',
-			'appIcon.names.ultraviolet' => 'Ultraviolet',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Solnedgang',
-			'appIcon.names.gold' => 'Guld',
-			'appIcon.names.titanium' => 'Titan',
-			'appIcon.names.glass' => 'Glas',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Pixel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Klistermærke',
-			'appIcon.names.ticket' => 'Billet',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Lag',
-			'appIcon.names.facet' => 'Facet',
-			'appIcon.names.tilde' => 'Tilde',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Log ind med Plex',
 			'auth.showQRCode' => 'Vis QR-kode',
 			'auth.authenticate' => 'Godkend',
@@ -3533,29 +3448,26 @@ extension on TranslationsDa {
 			'update.viewRelease' => 'Vis udgivelse',
 			'update.latestVersion' => 'Du har den nyeste version',
 			'update.checkFailed' => 'Kunne ikke søge efter opdateringer',
-			'supporter.title' => 'Tema- og ikonpakke',
+			'supporter.title' => 'Temapakke',
 			'supporter.intro' => 'Et valgfrit engangskøb med kosmetiske tilføjelser:',
 			'supporter.presetThemes' => 'Forudindstillede temaer',
 			'supporter.presetThemesDescription' => 'Glød, Gletsjer, Skov, Blomme og Papir',
 			'supporter.customTheme' => 'Brugerdefineret tema',
 			'supporter.customThemeDescription' => 'Vælg selv alle farver',
-			'supporter.appIcons' => 'Appikoner',
-			'supporter.appIconsDescription' => 'Vælg et alternativt Plezy-ikon',
 			'supporter.buy' => ({required Object price}) => 'Køb for ${price}',
 			'supporter.loadingPrice' => 'Indlæser pris...',
 			'supporter.restore' => 'Gendan køb',
 			'supporter.pending' => 'Dit køb afventer betaling eller godkendelse. Tilføjelserne låses op, så snart butikken har gennemført det.',
 			'supporter.thankYouTitle' => 'Tak for dit køb',
-			'supporter.thankYouBody' => 'Tema- og ikonpakken er låst op.',
-			'supporter.tileSubtitle' => 'Lås temaer og appikoner op med et engangskøb',
+			'supporter.thankYouBody' => 'Temapakken er låst op.',
 			'supporter.tileSubtitleThemesOnly' => 'Lås temaer op med et engangskøb',
 			'supporter.tileUnlocked' => 'Låst op — tak for dit køb',
 			'supporter.errors.storeUnavailable' => 'Køb er ikke tilgængelige. Tjek, at du er logget ind i butikken, og at køb er tilladt på denne enhed.',
-			'supporter.errors.productNotFound' => 'Tema- og ikonpakken er ikke tilgængelig i din butik lige nu.',
+			'supporter.errors.productNotFound' => 'Temapakken er ikke tilgængelig i din butik lige nu.',
 			'supporter.errors.productQueryFailed' => 'Kunne ikke indlæse prisen. Tjek din forbindelse, og prøv igen.',
 			'supporter.errors.purchaseFailed' => 'Købet blev ikke gennemført. Prøv igen.',
 			'supporter.errors.restoreFailed' => 'Kunne ikke kontakte butikken for at gendanne dit køb. Prøv igen.',
-			'supporter.errors.nothingToRestore' => 'Der blev ikke fundet noget køb af Tema- og ikonpakken for denne butikskonto.',
+			'supporter.errors.nothingToRestore' => 'Der blev ikke fundet noget køb af Temapakken for denne butikskonto.',
 			'settings.title' => 'Indstillinger',
 			'settings.supportDeveloper' => 'Støt Plezy',
 			'settings.supportDeveloperDescription' => 'Doner via Liberapay for at finansiere udviklingen',
@@ -3898,8 +3810,8 @@ extension on TranslationsDa {
 			'themeEditor.customEmpty' => 'Ikke oprettet endnu',
 			'themeEditor.editCustom' => 'Rediger brugerdefineret tema',
 			'themeEditor.editCustomDescription' => 'Vælg selv alle farver',
-			'themeEditor.locked' => 'Lås op med Tema- og ikonpakken',
-			'themeEditor.savedLocked' => 'Gemt — låses op med Tema- og ikonpakken',
+			'themeEditor.locked' => 'Lås op med Temapakken',
+			'themeEditor.savedLocked' => 'Gemt — låses op med Temapakken',
 			'themeEditor.title' => 'Brugerdefineret tema',
 			'themeEditor.startFrom' => 'Start fra',
 			'themeEditor.startFromDescription' => 'Kopiér alle farver fra et andet tema',
@@ -3910,8 +3822,6 @@ extension on TranslationsDa {
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Tekst',
 			'themeEditor.slots.textMuted' => 'Sekundær tekst',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Accentfarve',
 			'themeEditor.opacity' => 'Opacitet',
 			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsDa {
 			'hotkeys.actions.playPause' => 'Afspil/Pause',
 			'hotkeys.actions.volumeUp' => 'Lydstyrke op',
 			'hotkeys.actions.volumeDown' => 'Lydstyrke ned',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Spol frem (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Spol tilbage (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Slå fuldskærm til/fra',
@@ -4424,8 +4336,6 @@ extension on TranslationsDa {
 			'profiles.pinsDontMatch' => 'PIN-koderne matcher ikke',
 			'profiles.tokenIdentityMismatch' => 'Plex-profiltokenet blev knyttet til en uventet server',
 			'connections.sectionTitle' => 'Forbindelser',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Tilføj forbindelse',
 			'connections.addConnectionSubtitleNoProfile' => 'Log ind med Plex eller forbind til en Jellyfin- eller Emby-server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Føj til ${displayName}: Plex, Jellyfin, Emby eller en anden profilforbindelse',
@@ -4460,6 +4370,8 @@ extension on TranslationsDa {
 			'accountPreferences.subtitleModes.defaultMode' => 'Følg sporets flag',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Brug standard- og tvungne flag, der er gemt på hvert undertekstspor.',
 			'accountPreferences.subtitleModes.always' => 'Altid aktiveret',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Slå et undertekstspor til på det foretrukne sprog, når der findes ét.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Kun tvungne undertekster',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Indlæs kun spor, der er markeret som tvungne.',
@@ -4938,8 +4850,6 @@ extension on TranslationsDa {
 			'liveTv.recordSettings.anyTime' => 'Optag på alle tidspunkter',
 			'liveTv.recordSettings.skipInLibrary' => 'Spring afsnit over, der allerede er i biblioteket',
 			'liveTv.recordSettings.keepUpTo' => 'Afsnit der skal beholdes',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 beholder alle afsnit',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Starter om ${minutes} min',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} kl. ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsDa {
 			'playlists.create' => 'Opret playliste',
 			'playlists.playlistName' => 'Playlistenavn',
 			'playlists.enterPlaylistName' => 'Indtast playlistenavn',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Slet playliste',
 			'playlists.removeItem' => 'Fjern fra playliste',
 			'playlists.smartPlaylist' => 'Smart playliste',
@@ -5452,8 +5364,6 @@ extension on TranslationsDa {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Software',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardware',
 			'performanceOverlay.tunnelingActive' => 'Aktiv',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} mislykkedes)',
@@ -5488,6 +5398,8 @@ extension on TranslationsDa {
 			'metadataEdit.summary' => 'Resumé',
 			'metadataEdit.poster' => 'Plakat',
 			'metadataEdit.background' => 'Baggrund',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Kvadratisk billede',
 			'metadataEdit.selectPoster' => 'Vælg plakat',

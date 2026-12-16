@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "Appikon",
-    "defaultIcon": "Standard",
-    "current": "Gjeldende ikon",
-    "locked": "Del av Tema- og ikonpakken",
-    "lockedHint": "Alternative ikoner er en del av Tema- og ikonpakken.",
-    "changeFailed": "Kunne ikke endre appikonet",
-    "launcherHint": "Det nye ikonet vises på startskjermen når du forlater Plezy.",
-    "tvLauncherHint": "Det nye banneret vises når du forlater Plezy. Android TV kan fortsette å vise det gamle til TV-en startes på nytt.",
-    "names": {
-      "midnight": "Midnatt",
-      "ember": "Glød",
-      "paper": "Papir",
-      "oled": "OLED",
-      "line": "Strek",
-      "ocean": "Hav",
-      "ultraviolet": "Ultrafiolett",
-      "matcha": "Matcha",
-      "sunset": "Solnedgang",
-      "gold": "Gull",
-      "titanium": "Titan",
-      "glass": "Glass",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Piksel",
-      "neon": "Neon",
-      "sticker": "Klistremerke",
-      "ticket": "Billett",
-      "pop": "Pop",
-      "strata": "Sjikt",
-      "facet": "Fasett",
-      "tilde": "Tilde"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Logg inn med Plex",
@@ -153,30 +118,27 @@
     "checkFailed": "Kunne ikke se etter oppdateringer"
   },
   "supporter": {
-    "title": "Tema- og ikonpakke",
+    "title": "Temapakke",
     "intro": "Et valgfritt engangskjøp med kosmetiske tillegg:",
     "presetThemes": "Forhåndsinnstilte temaer",
     "presetThemesDescription": "Glød, Isbre, Skog, Plomme og Papir",
     "customTheme": "Egendefinert tema",
     "customThemeDescription": "Velg alle fargene selv",
-    "appIcons": "Appikoner",
-    "appIconsDescription": "Velg et alternativt Plezy-ikon",
     "buy": "Kjøp for ${price}",
     "loadingPrice": "Laster pris...",
     "restore": "Gjenopprett kjøp",
     "pending": "Kjøpet ditt venter på betaling eller godkjenning. Tilleggene låses opp så snart butikken har fullført kjøpet.",
     "thankYouTitle": "Takk for kjøpet",
-    "thankYouBody": "Tema- og ikonpakken er låst opp.",
-    "tileSubtitle": "Lås opp temaer og appikoner med et engangskjøp",
+    "thankYouBody": "Temapakken er låst opp.",
     "tileSubtitleThemesOnly": "Lås opp temaer med et engangskjøp",
     "tileUnlocked": "Låst opp – takk for kjøpet",
     "errors": {
       "storeUnavailable": "Kjøp er ikke tilgjengelig. Sjekk at du er logget inn i butikken, og at kjøp er tillatt på denne enheten.",
-      "productNotFound": "Tema- og ikonpakken er ikke tilgjengelig i butikken din akkurat nå.",
+      "productNotFound": "Temapakken er ikke tilgjengelig i butikken din akkurat nå.",
       "productQueryFailed": "Kunne ikke laste inn prisen. Sjekk tilkoblingen og prøv igjen.",
       "purchaseFailed": "Kjøpet gikk ikke gjennom. Prøv igjen.",
       "restoreFailed": "Kunne ikke nå butikken for å gjenopprette kjøpet. Prøv igjen.",
-      "nothingToRestore": "Fant ikke noe kjøp av Tema- og ikonpakken for denne butikkontoen."
+      "nothingToRestore": "Fant ikke noe kjøp av Temapakken for denne butikkontoen."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Ikke opprettet ennå",
     "editCustom": "Rediger egendefinert tema",
     "editCustomDescription": "Velg alle fargene selv",
-    "locked": "Lås opp med Tema- og ikonpakken",
-    "savedLocked": "Lagret – låses opp med Tema- og ikonpakken",
+    "locked": "Lås opp med Temapakken",
+    "savedLocked": "Lagret – låses opp med Temapakken",
     "title": "Egendefinert tema",
     "startFrom": "Start fra",
     "startFromDescription": "Kopier alle fargene fra et annet tema",

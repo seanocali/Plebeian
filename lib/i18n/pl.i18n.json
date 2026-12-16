@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "Ikona aplikacji",
-    "defaultIcon": "Domyślna",
-    "current": "Bieżąca ikona",
-    "locked": "W pakiecie motywów i ikon",
-    "lockedHint": "Alternatywne ikony są dostępne w pakiecie motywów i ikon.",
-    "changeFailed": "Nie udało się zmienić ikony aplikacji",
-    "launcherHint": "Nowa ikona pojawi się na ekranie głównym po opuszczeniu Plezy.",
-    "tvLauncherHint": "Nowy baner pojawi się po opuszczeniu Plezy. Android TV może wyświetlać stary baner, dopóki telewizor nie zostanie uruchomiony ponownie.",
-    "names": {
-      "midnight": "Północ",
-      "ember": "Żar",
-      "paper": "Papier",
-      "oled": "OLED",
-      "line": "Linia",
-      "ocean": "Ocean",
-      "ultraviolet": "Ultrafiolet",
-      "matcha": "Matcha",
-      "sunset": "Zachód słońca",
-      "gold": "Złoto",
-      "titanium": "Tytan",
-      "glass": "Szkło",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Piksel",
-      "neon": "Neon",
-      "sticker": "Naklejka",
-      "ticket": "Bilet",
-      "pop": "Pop",
-      "strata": "Warstwy",
-      "facet": "Szlif",
-      "tilde": "Tylda"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Zaloguj się przez Plex",
@@ -153,30 +118,27 @@
     "checkFailed": "Nie udało się sprawdzić aktualizacji"
   },
   "supporter": {
-    "title": "Pakiet motywów i ikon",
+    "title": "Pakiet motywów",
     "intro": "Opcjonalny jednorazowy zakup z dodatkami wizualnymi:",
     "presetThemes": "Gotowe motywy",
     "presetThemesDescription": "Żar, Lodowiec, Las, Śliwka i Papier",
     "customTheme": "Własny motyw",
     "customThemeDescription": "Wybierz każdy kolor samodzielnie",
-    "appIcons": "Ikony aplikacji",
-    "appIconsDescription": "Wybierz alternatywną ikonę Plezy",
     "buy": "Kup za ${price}",
     "loadingPrice": "Ładowanie ceny...",
     "restore": "Przywróć zakupy",
     "pending": "Twój zakup oczekuje na płatność lub zatwierdzenie. Dodatki zostaną odblokowane, gdy tylko sklep go sfinalizuje.",
     "thankYouTitle": "Dziękujemy za zakup",
-    "thankYouBody": "Pakiet motywów i ikon został odblokowany.",
-    "tileSubtitle": "Odblokuj motywy i ikony aplikacji jednorazowym zakupem",
+    "thankYouBody": "Pakiet motywów został odblokowany.",
     "tileSubtitleThemesOnly": "Odblokuj motywy jednorazowym zakupem",
     "tileUnlocked": "Odblokowano — dziękujemy za zakup",
     "errors": {
       "storeUnavailable": "Zakupy są niedostępne. Sprawdź, czy zalogowano się do sklepu i czy zakupy są dozwolone na tym urządzeniu.",
-      "productNotFound": "Pakiet motywów i ikon jest obecnie niedostępny w Twoim sklepie.",
+      "productNotFound": "Pakiet motywów jest obecnie niedostępny w Twoim sklepie.",
       "productQueryFailed": "Nie udało się wczytać ceny. Sprawdź połączenie i spróbuj ponownie.",
       "purchaseFailed": "Zakup nie powiódł się. Spróbuj ponownie.",
       "restoreFailed": "Nie udało się połączyć ze sklepem, aby przywrócić zakup. Spróbuj ponownie.",
-      "nothingToRestore": "Nie znaleziono zakupu pakietu motywów i ikon dla tego konta sklepu."
+      "nothingToRestore": "Nie znaleziono zakupu pakietu motywów dla tego konta sklepu."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Jeszcze nie utworzono",
     "editCustom": "Edytuj własny motyw",
     "editCustomDescription": "Wybierz każdy kolor samodzielnie",
-    "locked": "Odblokuj z pakietem motywów i ikon",
-    "savedLocked": "Zapisany — wymaga pakietu motywów i ikon",
+    "locked": "Odblokuj z pakietem motywów",
+    "savedLocked": "Zapisany — wymaga pakietu motywów",
     "title": "Własny motyw",
     "startFrom": "Zacznij od",
     "startFromDescription": "Skopiuj wszystkie kolory z innego motywu",

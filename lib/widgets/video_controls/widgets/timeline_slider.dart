@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart' show DragStartBehavior;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../media/media_source_info.dart';
 import '../../../mpv/models.dart';
 import '../../../i18n/strings.g.dart';

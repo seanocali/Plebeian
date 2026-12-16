@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plezy/theme/mono_tokens.dart';
 
 /// Default [MonoTokens] for widget tests: production-shaped metrics with

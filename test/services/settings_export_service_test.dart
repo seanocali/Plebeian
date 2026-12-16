@@ -959,7 +959,7 @@ void main() {
     test('imports in-memory bytes and path-backed files', () async {
       await seedActiveProfile();
       final prefs = await BaseSharedPreferencesService.sharedCache();
-      picker.pickResult = FilePickerResult([PlatformFile(name: 'settings.json', size: 1, bytes: importBytes())]);
+      picker.pickResult = PickedFile(name: 'settings.json', bytes: importBytes());
 
       final memoryResult = await SettingsExportService.importFromFile();
       expect(memoryResult?.keysImported, 1);
@@ -969,9 +969,7 @@ void main() {
       addTearDown(() => directory.delete(recursive: true));
       final file = File('${directory.path}/settings.json');
       await file.writeAsBytes(importBytes(enableHdr: true));
-      picker.pickResult = FilePickerResult([
-        PlatformFile(name: 'settings.json', size: await file.length(), path: file.path),
-      ]);
+      picker.pickResult = PickedFile(name: 'settings.json', path: file.path);
 
       final pathResult = await SettingsExportService.importFromFile();
       expect(pathResult?.keysImported, 1);
@@ -983,17 +981,13 @@ void main() {
       picker.pickResult = null;
       expect(await SettingsExportService.importFromFile(), isNull);
 
-      picker.pickResult = FilePickerResult([
-        PlatformFile(name: 'bad.json', size: 1, bytes: Uint8List.fromList(utf8.encode('{bad'))),
-      ]);
+      picker.pickResult = PickedFile(name: 'bad.json', bytes: Uint8List.fromList(utf8.encode('{bad')));
       await expectLater(SettingsExportService.importFromFile(), throwsA(isA<InvalidExportFileException>()));
 
-      picker.pickResult = FilePickerResult([
-        PlatformFile(name: 'missing.json', size: 1, path: '/path/that/does/not/exist.json'),
-      ]);
+      picker.pickResult = const PickedFile(name: 'missing.json', path: '/path/that/does/not/exist.json');
       await expectLater(SettingsExportService.importFromFile(), throwsA(isA<FileSystemException>()));
 
-      picker.pickResult = FilePickerResult([PlatformFile(name: 'settings.json', size: 1, bytes: importBytes())]);
+      picker.pickResult = PickedFile(name: 'settings.json', bytes: importBytes());
       expect((await SettingsExportService.importFromFile())?.keysImported, 1);
       expect(picker.pickCalls, 4);
 
@@ -1012,7 +1006,7 @@ class _FakeFilePicker implements FilePickerDelegate {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 
-  FilePickerResult? pickResult;
+  PickedFile? pickResult;
   String? saveResult;
   Object? pickError;
   Object? saveError;
@@ -1023,19 +1017,10 @@ class _FakeFilePicker implements FilePickerDelegate {
   Uint8List? lastSaveBytes;
 
   @override
-  Future<FilePickerResult?> pickFiles({
-    String? dialogTitle,
-    String? initialDirectory,
+  Future<PickedFile?> pickFile({
     FileType type = FileType.any,
     List<String>? allowedExtensions,
-    Function(FilePickerStatus)? onFileLoading,
-    bool allowCompression = false,
-    int compressionQuality = 0,
-    bool allowMultiple = false,
     bool withData = false,
-    bool withReadStream = false,
-    bool lockParentWindow = false,
-    bool readSequential = false,
   }) async {
     pickCalls++;
     final error = pickError;
@@ -1046,12 +1031,10 @@ class _FakeFilePicker implements FilePickerDelegate {
   @override
   Future<String?> saveFile({
     String? dialogTitle,
-    String? fileName,
-    String? initialDirectory,
-    FileType type = FileType.any,
+    required String fileName,
+    required Uint8List bytes,
+    String mimeType = 'application/octet-stream',
     List<String>? allowedExtensions,
-    Uint8List? bytes,
-    bool lockParentWindow = false,
   }) async {
     saveCalls++;
     lastSaveName = fileName;

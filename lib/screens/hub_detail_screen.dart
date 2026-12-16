@@ -2,7 +2,7 @@ import 'dart:async';
 import '../media/catalog_item_ref.dart';
 import '../media/ids.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import '../media/library_query.dart';
 import '../media/media_hub.dart';

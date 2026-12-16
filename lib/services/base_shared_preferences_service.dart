@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences/util/legacy_to_async_migration_util.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
+import '../database/sqlite_preferences.dart';
 import '../utils/app_logger.dart';
 import 'prefs_recovery.dart';
 import 'sensitive_prefs.dart';
@@ -23,10 +25,18 @@ abstract class BaseSharedPreferencesService {
   // visible to reads from another without per-instance cache divergence.
   static Future<SharedPreferencesWithCache>? _cacheFuture;
   static Future<SharedPreferencesWithCache> Function() _cacheLoader = _loadSharedCache;
+  static bool _useSqlite = false;
 
   late SharedPreferencesWithCache _cache;
 
   BaseSharedPreferencesService();
+
+  static void useSqlite() => _useSqlite = true;
+
+  static SqlitePreferences? get sqlitePreferences => switch (SharedPreferencesAsyncPlatform.instance) {
+    final SqlitePreferences storage => storage,
+    _ => null,
+  };
 
   SharedPreferencesWithCache get prefs => _cache;
 
@@ -86,6 +96,8 @@ abstract class BaseSharedPreferencesService {
   }
 
   static Future<SharedPreferencesWithCache> _loadSharedCache() async {
+    if (_useSqlite || sqlitePreferences != null) return _openSqliteCache();
+
     // Validate before the plugin reads anything: the desktop backends memoise
     // the document they parse and never re-read it, so a store rejected only
     // after the fact could not be repaired in-process (#1732).
@@ -106,6 +118,29 @@ abstract class BaseSharedPreferencesService {
       // still quarantine the file, but the process has to restart afterwards.
       appLogger.e('Preference store could not be parsed', error: error, stackTrace: stackTrace);
       throw damage;
+    }
+  }
+
+  static Future<SharedPreferencesWithCache> _openSqliteCache() async {
+    final existing = SharedPreferencesAsyncPlatform.instance;
+    final storage = existing is SqlitePreferences ? existing : await SqlitePreferences.openDefault();
+    SharedPreferencesAsyncPlatform.instance = storage;
+    try {
+      return await SharedPreferencesWithCache.create(cacheOptions: const SharedPreferencesWithCacheOptions());
+    } catch (_) {
+      if (!identical(storage, existing)) {
+        SharedPreferencesAsyncPlatform.instance = existing;
+        try {
+          await storage.close();
+        } catch (error, stackTrace) {
+          appLogger.d(
+            'Could not close the preference database after a failed startup',
+            error: error,
+            stackTrace: stackTrace,
+          );
+        }
+      }
+      rethrow;
     }
   }
 
@@ -212,7 +247,7 @@ abstract class BaseSharedPreferencesService {
   /// The file is *copied* first, not moved — it is still the app's live store,
   /// and the copy is the only record of the pre-repair state.
   static Future<PrefsRepairOutcome> dropUnreadableCredential(String key) async {
-    final backupPath = await PrefsRecovery.backupStore();
+    final backupPath = sqlitePreferences == null ? await PrefsRecovery.backupStore() : null;
 
     final cache = await sharedCache();
     await cache.remove(key);

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:background_downloader/background_downloader.dart' show RequireWiFi;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
@@ -849,11 +849,7 @@ class _FakeDirectoryPicker implements FilePickerDelegate {
   Completer<String?>? directoryGate;
 
   @override
-  Future<String?> getDirectoryPath({
-    String? dialogTitle,
-    String? initialDirectory,
-    bool lockParentWindow = false,
-  }) async {
+  Future<String?> getDirectoryPath({String? dialogTitle}) async {
     final gate = directoryGate;
     if (gate != null) return gate.future;
     final error = directoryError;

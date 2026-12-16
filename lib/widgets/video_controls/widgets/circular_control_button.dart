@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
 
 /// A circular semi-transparent button used in the mobile video controls.

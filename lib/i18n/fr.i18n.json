@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "Icône de l’application",
-    "defaultIcon": "Par défaut",
-    "current": "Icône actuelle",
-    "locked": "Inclus dans le Pack de thèmes et d’icônes",
-    "lockedHint": "Les icônes alternatives sont incluses dans le Pack de thèmes et d’icônes.",
-    "changeFailed": "Impossible de changer l’icône de l’application",
-    "launcherHint": "La nouvelle icône apparaîtra sur votre écran d’accueil une fois que vous aurez quitté Plezy.",
-    "tvLauncherHint": "La nouvelle bannière apparaîtra une fois que vous aurez quitté Plezy. Android TV peut continuer à afficher l’ancienne jusqu’au redémarrage du téléviseur.",
-    "names": {
-      "midnight": "Minuit",
-      "ember": "Braise",
-      "paper": "Papier",
-      "oled": "OLED",
-      "line": "Trait",
-      "ocean": "Océan",
-      "ultraviolet": "Ultraviolet",
-      "matcha": "Matcha",
-      "sunset": "Crépuscule",
-      "gold": "Or",
-      "titanium": "Titane",
-      "glass": "Verre",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Pixel",
-      "neon": "Néon",
-      "sticker": "Autocollant",
-      "ticket": "Ticket",
-      "pop": "Pop",
-      "strata": "Strates",
-      "facet": "Facettes",
-      "tilde": "Tilde"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Se connecter avec Plex",
@@ -153,30 +118,27 @@
     "checkFailed": "Échec de la vérification des mises à jour"
   },
   "supporter": {
-    "title": "Pack de thèmes et d’icônes",
+    "title": "Pack de thèmes",
     "intro": "Un achat unique et facultatif qui ajoute des bonus esthétiques :",
     "presetThemes": "Thèmes prédéfinis",
     "presetThemesDescription": "Braise, Glacier, Forêt, Prune et Papier",
     "customTheme": "Thème personnalisé",
     "customThemeDescription": "Choisissez vous-même chaque couleur",
-    "appIcons": "Icônes de l’application",
-    "appIconsDescription": "Choisissez une autre icône Plezy",
     "buy": "Acheter pour ${price}",
     "loadingPrice": "Chargement du prix...",
     "restore": "Restaurer les achats",
     "pending": "Votre achat est en attente de paiement ou d’approbation. Les bonus seront débloqués dès que la boutique l’aura finalisé.",
     "thankYouTitle": "Merci pour votre achat",
-    "thankYouBody": "Le Pack de thèmes et d’icônes est débloqué.",
-    "tileSubtitle": "Débloquez des thèmes et des icônes d’application grâce à un achat unique",
+    "thankYouBody": "Le Pack de thèmes est débloqué.",
     "tileSubtitleThemesOnly": "Débloquez des thèmes grâce à un achat unique",
     "tileUnlocked": "Débloqué — merci pour votre achat",
     "errors": {
       "storeUnavailable": "Les achats ne sont pas disponibles. Vérifiez que vous êtes connecté à la boutique et que les achats sont autorisés sur cet appareil.",
-      "productNotFound": "Le Pack de thèmes et d’icônes n’est pas disponible dans votre boutique pour le moment.",
+      "productNotFound": "Le Pack de thèmes n’est pas disponible dans votre boutique pour le moment.",
       "productQueryFailed": "Impossible de charger le prix. Vérifiez votre connexion et réessayez.",
       "purchaseFailed": "L’achat n’a pas abouti. Réessayez.",
       "restoreFailed": "Impossible de joindre la boutique pour restaurer votre achat. Réessayez.",
-      "nothingToRestore": "Aucun achat du Pack de thèmes et d’icônes n’a été trouvé pour ce compte de la boutique."
+      "nothingToRestore": "Aucun achat du Pack de thèmes n’a été trouvé pour ce compte de la boutique."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Pas encore créé",
     "editCustom": "Modifier le thème personnalisé",
     "editCustomDescription": "Choisissez vous-même chaque couleur",
-    "locked": "Débloquer avec le Pack de thèmes et d’icônes",
-    "savedLocked": "Enregistré — se débloque avec le Pack de thèmes et d’icônes",
+    "locked": "Débloquer avec le Pack de thèmes",
+    "savedLocked": "Enregistré — se débloque avec le Pack de thèmes",
     "title": "Thème personnalisé",
     "startFrom": "Partir d’un thème",
     "startFromDescription": "Copier toutes les couleurs d’un autre thème",

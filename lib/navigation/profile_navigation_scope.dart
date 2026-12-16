@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tracks the currently mounted profile-scoped navigator and main
 /// ScaffoldMessenger without making their GlobalKeys app-lifetime widgets.

@@ -40,7 +40,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final Translations$app$zh app = Translations$app$zh.internal(_root);
-	@override late final Translations$appIcon$zh appIcon = Translations$appIcon$zh.internal(_root);
 	@override late final Translations$auth$zh auth = Translations$auth$zh.internal(_root);
 	@override late final Translations$common$zh common = Translations$common$zh.internal(_root);
 	@override late final Translations$screens$zh screens = Translations$screens$zh.internal(_root);
@@ -102,25 +101,7 @@ class Translations$app$zh extends Translations$app$en {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class Translations$appIcon$zh extends Translations$appIcon$en {
-	Translations$appIcon$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '应用图标';
-	@override String get defaultIcon => '默认';
-	@override String get current => '当前图标';
-	@override String get locked => '包含在主题与图标包中';
-	@override String get lockedHint => '备用图标包含在主题与图标包中。';
-	@override String get changeFailed => '无法更改应用图标';
-	@override String get launcherHint => '离开 Plezy 后，新图标将显示在主屏幕上。';
-	@override String get tvLauncherHint => '离开 Plezy 后将显示新横幅。在电视重启之前，Android TV 可能仍会显示旧横幅。';
-	@override late final Translations$appIcon$names$zh names = Translations$appIcon$names$zh.internal(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class Translations$supporter$zh extends Translations$supporter$en {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '主题与图标包';
+	@override String get title => '主题包';
 	@override String get intro => '可选的一次性购买，提供以下外观类附加内容：';
 	@override String get presetThemes => '预设主题';
 	@override String get presetThemesDescription => '余烬、冰川、森林、梅子和纸张';
 	@override String get customTheme => '自定义主题';
 	@override String get customThemeDescription => '自行挑选每种颜色';
-	@override String get appIcons => '应用图标';
-	@override String get appIconsDescription => '选择备用 Plezy 图标';
 	@override String buy({required Object price}) => '以 ${price} 购买';
 	@override String get loadingPrice => '正在加载价格…';
 	@override String get restore => '恢复购买';
 	@override String get pending => '你的购买正在等待付款或批准。商店完成处理后，附加内容将立即解锁。';
 	@override String get thankYouTitle => '感谢你的购买';
-	@override String get thankYouBody => '主题与图标包已解锁。';
-	@override String get tileSubtitle => '一次性购买即可解锁主题和应用图标';
+	@override String get thankYouBody => '主题包已解锁。';
 	@override String get tileSubtitleThemesOnly => '一次性购买即可解锁主题';
 	@override String get tileUnlocked => '已解锁 — 感谢你的购买';
 	@override late final Translations$supporter$errors$zh errors = Translations$supporter$errors$zh.internal(_root);
@@ -624,8 +602,8 @@ class Translations$themeEditor$zh extends Translations$themeEditor$en {
 	@override String get customEmpty => '尚未创建';
 	@override String get editCustom => '编辑自定义主题';
 	@override String get editCustomDescription => '自行选择每种颜色';
-	@override String get locked => '通过主题与图标包解锁';
-	@override String get savedLocked => '已保存 — 通过主题与图标包解锁';
+	@override String get locked => '通过主题包解锁';
+	@override String get savedLocked => '已保存 — 通过主题包解锁';
 	@override String get title => '自定义主题';
 	@override String get startFrom => '从现有主题开始';
 	@override String get startFromDescription => '从其他主题复制所有颜色';
@@ -2449,38 +2427,6 @@ class Translations$addServer$zh extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '服务器重定向到了不受支持的 URL。请直接输入最终的 ${product} URL。';
 }
 
-// Path: appIcon.names
-class Translations$appIcon$names$zh extends Translations$appIcon$names$en {
-	Translations$appIcon$names$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => '午夜';
-	@override String get ember => '余烬';
-	@override String get paper => '纸张';
-	@override String get oled => 'OLED';
-	@override String get line => '线条';
-	@override String get ocean => '海洋';
-	@override String get ultraviolet => '紫外';
-	@override String get matcha => '抹茶';
-	@override String get sunset => '日落';
-	@override String get gold => '金色';
-	@override String get titanium => '钛金';
-	@override String get glass => '玻璃';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => '合成波';
-	@override String get pixel => '像素';
-	@override String get neon => '霓虹';
-	@override String get sticker => '贴纸';
-	@override String get ticket => '票根';
-	@override String get pop => '波普';
-	@override String get strata => '地层';
-	@override String get facet => '切面';
-	@override String get tilde => '波浪号';
-}
-
 // Path: common.ratingSource
 class Translations$common$ratingSource$zh extends Translations$common$ratingSource$en {
 	Translations$common$ratingSource$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2532,11 +2478,11 @@ class Translations$supporter$errors$zh extends Translations$supporter$errors$en 
 
 	// Translations
 	@override String get storeUnavailable => '无法进行购买。请确认你已登录商店，且此设备允许购买。';
-	@override String get productNotFound => '你的商店目前无法购买主题与图标包。';
+	@override String get productNotFound => '你的商店目前无法购买主题包。';
 	@override String get productQueryFailed => '无法加载价格。请检查网络连接后重试。';
 	@override String get purchaseFailed => '购买未完成。请重试。';
 	@override String get restoreFailed => '无法连接到商店以恢复你的购买。请重试。';
-	@override String get nothingToRestore => '未在此商店账户中找到主题与图标包购买记录。';
+	@override String get nothingToRestore => '未在此商店账户中找到主题包购买记录。';
 }
 
 // Path: themeEditor.slots
@@ -3386,38 +3332,7 @@ class Translations$services$libraryFilter$zh extends Translations$services$libra
 extension on TranslationsZh {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => '应用图标',
-			'appIcon.defaultIcon' => '默认',
-			'appIcon.current' => '当前图标',
-			'appIcon.locked' => '包含在主题与图标包中',
-			'appIcon.lockedHint' => '备用图标包含在主题与图标包中。',
-			'appIcon.changeFailed' => '无法更改应用图标',
-			'appIcon.launcherHint' => '离开 Plezy 后，新图标将显示在主屏幕上。',
-			'appIcon.tvLauncherHint' => '离开 Plezy 后将显示新横幅。在电视重启之前，Android TV 可能仍会显示旧横幅。',
-			'appIcon.names.midnight' => '午夜',
-			'appIcon.names.ember' => '余烬',
-			'appIcon.names.paper' => '纸张',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => '线条',
-			'appIcon.names.ocean' => '海洋',
-			'appIcon.names.ultraviolet' => '紫外',
-			'appIcon.names.matcha' => '抹茶',
-			'appIcon.names.sunset' => '日落',
-			'appIcon.names.gold' => '金色',
-			'appIcon.names.titanium' => '钛金',
-			'appIcon.names.glass' => '玻璃',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => '合成波',
-			'appIcon.names.pixel' => '像素',
-			'appIcon.names.neon' => '霓虹',
-			'appIcon.names.sticker' => '贴纸',
-			'appIcon.names.ticket' => '票根',
-			'appIcon.names.pop' => '波普',
-			'appIcon.names.strata' => '地层',
-			'appIcon.names.facet' => '切面',
-			'appIcon.names.tilde' => '波浪号',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => '使用 Plex 登录',
 			'auth.showQRCode' => '显示二维码',
 			'auth.authenticate' => '验证',
@@ -3521,29 +3436,26 @@ extension on TranslationsZh {
 			'update.viewRelease' => '查看发布详情',
 			'update.latestVersion' => '当前已是最新版本',
 			'update.checkFailed' => '无法检查更新',
-			'supporter.title' => '主题与图标包',
+			'supporter.title' => '主题包',
 			'supporter.intro' => '可选的一次性购买，提供以下外观类附加内容：',
 			'supporter.presetThemes' => '预设主题',
 			'supporter.presetThemesDescription' => '余烬、冰川、森林、梅子和纸张',
 			'supporter.customTheme' => '自定义主题',
 			'supporter.customThemeDescription' => '自行挑选每种颜色',
-			'supporter.appIcons' => '应用图标',
-			'supporter.appIconsDescription' => '选择备用 Plezy 图标',
 			'supporter.buy' => ({required Object price}) => '以 ${price} 购买',
 			'supporter.loadingPrice' => '正在加载价格…',
 			'supporter.restore' => '恢复购买',
 			'supporter.pending' => '你的购买正在等待付款或批准。商店完成处理后，附加内容将立即解锁。',
 			'supporter.thankYouTitle' => '感谢你的购买',
-			'supporter.thankYouBody' => '主题与图标包已解锁。',
-			'supporter.tileSubtitle' => '一次性购买即可解锁主题和应用图标',
+			'supporter.thankYouBody' => '主题包已解锁。',
 			'supporter.tileSubtitleThemesOnly' => '一次性购买即可解锁主题',
 			'supporter.tileUnlocked' => '已解锁 — 感谢你的购买',
 			'supporter.errors.storeUnavailable' => '无法进行购买。请确认你已登录商店，且此设备允许购买。',
-			'supporter.errors.productNotFound' => '你的商店目前无法购买主题与图标包。',
+			'supporter.errors.productNotFound' => '你的商店目前无法购买主题包。',
 			'supporter.errors.productQueryFailed' => '无法加载价格。请检查网络连接后重试。',
 			'supporter.errors.purchaseFailed' => '购买未完成。请重试。',
 			'supporter.errors.restoreFailed' => '无法连接到商店以恢复你的购买。请重试。',
-			'supporter.errors.nothingToRestore' => '未在此商店账户中找到主题与图标包购买记录。',
+			'supporter.errors.nothingToRestore' => '未在此商店账户中找到主题包购买记录。',
 			'settings.title' => '设置',
 			'settings.supportDeveloper' => '支持 Plezy',
 			'settings.supportDeveloperDescription' => '通过 Liberapay 捐赠支持开发',
@@ -3886,8 +3798,8 @@ extension on TranslationsZh {
 			'themeEditor.customEmpty' => '尚未创建',
 			'themeEditor.editCustom' => '编辑自定义主题',
 			'themeEditor.editCustomDescription' => '自行选择每种颜色',
-			'themeEditor.locked' => '通过主题与图标包解锁',
-			'themeEditor.savedLocked' => '已保存 — 通过主题与图标包解锁',
+			'themeEditor.locked' => '通过主题包解锁',
+			'themeEditor.savedLocked' => '已保存 — 通过主题包解锁',
 			'themeEditor.title' => '自定义主题',
 			'themeEditor.startFrom' => '从现有主题开始',
 			'themeEditor.startFromDescription' => '从其他主题复制所有颜色',
@@ -3898,8 +3810,6 @@ extension on TranslationsZh {
 			'themeEditor.slots.outline' => '描边',
 			'themeEditor.slots.text' => '文字',
 			'themeEditor.slots.textMuted' => '次要文字',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => '强调色',
 			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
@@ -3934,6 +3844,8 @@ extension on TranslationsZh {
 			'hotkeys.actions.playPause' => '播放/暂停',
 			'hotkeys.actions.volumeUp' => '增大音量',
 			'hotkeys.actions.volumeDown' => '减小音量',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => '快进 (${seconds}秒)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '快退 (${seconds}秒)',
 			'hotkeys.actions.fullscreenToggle' => '切换全屏',
@@ -4412,8 +4324,6 @@ extension on TranslationsZh {
 			'profiles.pinsDontMatch' => 'PIN 不匹配',
 			'profiles.tokenIdentityMismatch' => 'Plex 用户资料令牌解析到了非预期服务器',
 			'connections.sectionTitle' => '连接',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => '添加连接',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登录，或连接 Jellyfin 或 Emby 服务器',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '添加到 ${displayName}：Plex、Jellyfin、Emby，或其他用户资料的连接',
@@ -4448,6 +4358,8 @@ extension on TranslationsZh {
 			'accountPreferences.subtitleModes.defaultMode' => '遵循轨道标记',
 			'accountPreferences.subtitleModes.defaultModeDescription' => '使用存储在各字幕轨道上的默认和强制标记。',
 			'accountPreferences.subtitleModes.always' => '始终启用',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => '只要有首选语言的字幕轨道就将其打开。',
 			'accountPreferences.subtitleModes.onlyForced' => '仅强制字幕',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '只加载标记为强制的轨道。',
@@ -4926,8 +4838,6 @@ extension on TranslationsZh {
 			'liveTv.recordSettings.anyTime' => '在任意时间录制',
 			'liveTv.recordSettings.skipInLibrary' => '跳过媒体库中已有的剧集',
 			'liveTv.recordSettings.keepUpTo' => '保留的剧集数',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 表示保留全部剧集',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} 分钟后开始',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
@@ -4962,6 +4872,8 @@ extension on TranslationsZh {
 			'playlists.create' => '创建播放列表',
 			'playlists.playlistName' => '播放列表名称',
 			'playlists.enterPlaylistName' => '输入播放列表名称',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => '删除播放列表',
 			'playlists.removeItem' => '从播放列表中移除',
 			'playlists.smartPlaylist' => '智能播放列表',
@@ -5440,8 +5352,6 @@ extension on TranslationsZh {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek 硬件',
 			'performanceOverlay.decoderExynosHw' => 'Exynos 硬件',
 			'performanceOverlay.decoderSoftware' => '软件',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => '硬件',
 			'performanceOverlay.tunnelingActive' => '已启用',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted}（${failures} 个失败）',
@@ -5476,6 +5386,8 @@ extension on TranslationsZh {
 			'metadataEdit.summary' => '简介',
 			'metadataEdit.poster' => '海报',
 			'metadataEdit.background' => '背景',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => '标志',
 			'metadataEdit.squareArt' => '方形图片',
 			'metadataEdit.selectPoster' => '选择海报',

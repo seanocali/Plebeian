@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Side-by-side pair of sheet columns separated by a hairline rule.
 ///

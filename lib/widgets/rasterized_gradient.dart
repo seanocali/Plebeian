@@ -2,7 +2,7 @@ import 'dart:async' show unawaited;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Paints an axis-aligned [LinearGradient] as a pre-rasterized 1-D strip
 /// texture stretched across the box instead of evaluating Skia's gradient

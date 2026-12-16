@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/focused_scroll_scaffold.dart';

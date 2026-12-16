@@ -1,10 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/services.dart';
 import 'package:saf_util/saf_util.dart';
+
 import '../utils/app_logger.dart';
 import '../utils/platform_detector.dart';
-import 'package:saf_util/saf_util_platform_interface.dart';
 
 abstract interface class SafStorageOperations {
   Future<SafDocumentFile?> getChild(String parentUri, List<String> names);
@@ -44,6 +45,7 @@ class SafStorageService implements SafStorageOperations {
   }
 
   final SafUtil _safUtil = SafUtil();
+  static const _folderChannel = MethodChannel('com.plezy/saf_download_folder');
 
   /// Check if SAF is available (Android only)
   bool get isAvailable => Platform.isAndroid;
@@ -60,8 +62,7 @@ class SafStorageService implements SafStorageOperations {
   Future<String?> pickDirectory() async {
     if (!supportsDirectoryPicker) return null;
     try {
-      final doc = await _safUtil.pickDirectory(writePermission: true, persistablePermission: true);
-      return doc?.uri;
+      return await _folderChannel.invokeMethod<String>('pickDirectory');
     } catch (error, stackTrace) {
       appLogger.w('SAF pickDirectory failed', error: error, stackTrace: stackTrace);
       rethrow;
@@ -77,7 +78,7 @@ class SafStorageService implements SafStorageOperations {
   Future<String?> resolvePersistedPermissionUri(String uri) async {
     if (!isAvailable) return null;
     try {
-      return await _safUtil.resolvePersistedPermissionUri(uri);
+      return await _folderChannel.invokeMethod<String>('resolvePersistedPermissionUri', {'uri': uri});
     } catch (e) {
       appLogger.w('SAF persisted permission resolution failed', error: e);
       return null;
@@ -92,7 +93,7 @@ class SafStorageService implements SafStorageOperations {
   Future<List<String>?> getPersistedPermissionUris() async {
     if (!isAvailable) return const [];
     try {
-      return await _safUtil.getPersistedPermissionUris();
+      return await _folderChannel.invokeListMethod<String>('getPersistedPermissionUris');
     } catch (e) {
       appLogger.w('SAF persisted permission enumeration failed', error: e);
       return null;
@@ -101,13 +102,13 @@ class SafStorageService implements SafStorageOperations {
 
   /// Releases both read and write access to the canonical grant covering [uri].
   ///
-  /// The package operation is idempotent. A false result is reserved for a
+  /// The Android operation is idempotent. A false result is reserved for a
   /// native failure and tells the owner to retry during startup reconciliation.
   @override
   Future<bool> releasePersistedPermission(String uri) async {
     if (!isAvailable) return true;
     try {
-      await _safUtil.releasePersistedPermission(uri, read: true, write: true);
+      await _folderChannel.invokeMethod<void>('releasePersistedPermission', {'uri': uri});
       return true;
     } catch (e) {
       appLogger.w('SAF persisted permission release failed', error: e);

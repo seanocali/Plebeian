@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../media/media_item.dart' show CardShape;
 import '../services/settings_service.dart';
 import '../utils/grid_size_calculator.dart';

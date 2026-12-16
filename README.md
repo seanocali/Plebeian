@@ -1,23 +1,18 @@
-<h1>
-  <img src="assets/plezy.png" alt="Plezy Logo" height="24" style="vertical-align: middle;" />
-  Plezy
-</h1>
+# Plebeian
 
-A modern client for Plex, Jellyfin, and Emby on desktop, mobile, and TV. Built with Flutter for native performance and a clean interface.
+Plebeian is a fork of [Plezy](https://github.com/edde746/plezy), a client for Plex, Jellyfin, and Emby on desktop, mobile, and TV. Built with Flutter for native performance and a clean interface.
 
 <p>
-  <a href="https://plezy.app">Website</a> ·
-  <a href="https://plezy.app/#screenshots">Screenshots</a> ·
-  <a href="#download">Download</a> ·
+  <a href="https://plezy.app">Upstream website</a> ·
+  <a href="https://plezy.app/#screenshots">Upstream screenshots</a> ·
+  <a href="#download">Upstream downloads</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="LICENSE">License</a>
 </p>
 
-<p align="center">
-  <img src="assets/readme-showcase.webp" alt="Plezy mobile screenshots" width="900" />
-</p>
-
 ## Download
+
+The downloads below are for the upstream Plezy app.
 
 <a href='https://apps.apple.com/app/apple-store/id6754315964?pt=128238902&ct=GitHub&mt=8'><img height='60' alt='Download on the App Store' src='./assets/app-store-badge.png'/></a>
 <a href='https://play.google.com/store/apps/details?id=com.edde746.plezy&referrer=utm_source%3Dgithub%26utm_campaign%3Dreadme_badge'><img height='60' alt='Get it on Google Play' src='./assets/play-store-badge.png'/></a>
@@ -181,7 +176,7 @@ sudo moss pad plezy
 - Scores from connected trackers on detail pages — Trakt, Simkl, MyAnimeList, and AniList, plus Rotten Tomatoes, Metacritic, Letterboxd, IMDb, and TMDB through MDBList
 - Plezy Remote — control desktop and TV from mobile
 - Watch Next row and tvOS Top Shelf[^shelf]
-- [`plezy://` links](#plezy-links) to open a profile, play a title, or tune a channel from Home Assistant, launchers, or an NFC tag; any movie, show, or episode menu shows its link[^links]
+- [`plebeian://` links](#plebeian-links) to open a profile, play a title, or tune a channel from Home Assistant, launchers, or an NFC tag; any movie, show, or episode menu shows its link[^links]
 
 ### <img src="assets/readme_icons/customization.svg" height="20" alt="" align="center" /> Platform & Customization
 - Desktop, mobile, and TV — full D-pad, keyboard, and gamepad support
@@ -212,24 +207,24 @@ sudo moss pad plezy
 [^shelf]: Android TV / Fire TV and tvOS.
 [^links]: Android, iOS, macOS, and tvOS.
 
-## plezy:// links
+## plebeian:// links
 
-Links start Plezy from outside the app. Any link may add `profile=<profile>`: a profile id, a Plex Home user UUID, or a display name (ignoring case; it must match one profile). Plezy switches to that profile first, and a protected profile still asks for its PIN. A link replaces whatever is playing.
+Links start Plebeian from outside the app. Any link may add `profile=<profile>`: a profile id, a Plex Home user UUID, or a display name (ignoring case; it must match one profile). Plebeian switches to that profile first, and a protected profile still asks for its PIN. A link replaces whatever is playing.
 
 | Link | Does |
 |---|---|
-| `plezy://open` | Opens Plezy |
-| `plezy://play?server=<server>&id=<item>` | Plays one item on one server, any backend |
-| `plezy://play?type=movie\|show&tmdb=<n>` | Plays a title from whichever server has it. Use `tmdb`, `tvdb`, `imdb=tt<n>`, or `plex=<hash>` (the Plex GUID without `plex://movie/`) |
-| `plezy://live?channel=<channel>` | Tunes a Live TV channel by key, number, or call sign. Optional `server=<server>` and `start=beginning\|live` |
+| `plebeian://open` | Opens Plebeian |
+| `plebeian://play?server=<server>&id=<item>` | Plays one item on one server, any backend |
+| `plebeian://play?type=movie\|show&tmdb=<n>` | Plays a title from whichever server has it. Use `tmdb`, `tvdb`, `imdb=tt<n>`, or `plex=<hash>` (the Plex GUID without `plex://movie/`) |
+| `plebeian://live?channel=<channel>` | Tunes a Live TV channel by key, number, or call sign. Optional `server=<server>` and `start=beginning\|live` |
 
 For a show, `mode=next` (the default) plays the next episode to watch, and `mode=shuffle` plays the show shuffled. The menu of any movie, show, or episode has **Show link**, and each profile's menu in **Switch Profile** has **Show profile link**. Both show the link as text and a QR code.
 
 ```sh
-# Android / Android TV, over adb (Home Assistant: remote.turn_on with activity: plezy://...)
-adb shell am start -a android.intent.action.VIEW -d "plezy://play?type=show\&tvdb=81189\&profile=Kids"
+# Android / Android TV, over adb (Home Assistant: remote.turn_on with activity: plebeian://...)
+adb shell am start -a android.intent.action.VIEW -d "plebeian://play?type=show\&tvdb=81189\&profile=Kids"
 # macOS
-open "plezy://play?type=movie&tmdb=603"
+open "plebeian://play?type=movie&tmdb=603"
 ```
 
 On iOS, use the Open URLs action in Shortcuts.
@@ -237,7 +232,8 @@ On iOS, use the Open URLs action in Shortcuts.
 ## Building from Source
 
 ### Prerequisites
-- Flutter SDK 3.47.0+
+- Flutter SDK 3.50.3 for development. Patched Windows release builds use Flutter 3.47.1 with `scripts/flutter-3.47.1.lock`.
+- Apple TV uses the published [FlutterTV engine](https://github.com/fluttertv/flutter-tvos/releases/tag/v3.50.2-tvos.1.13.2). On a Mac with Xcode, use Flutter 3.50.2 from `tvos/engine.version`, then run `flutter pub get --enforce-lockfile --no-example`, `tvos/scripts/fetch_engine.sh`, and `tvos/scripts/pod_install.sh` before opening `tvos/Runner.xcworkspace`.
 - A Plex account, or a Jellyfin or Emby server with user credentials
 
 ### Setup

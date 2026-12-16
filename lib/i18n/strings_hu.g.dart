@@ -40,7 +40,6 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$hu app = _Translations$app$hu._(_root);
-	@override late final _Translations$appIcon$hu appIcon = _Translations$appIcon$hu._(_root);
 	@override late final _Translations$auth$hu auth = _Translations$auth$hu._(_root);
 	@override late final _Translations$common$hu common = _Translations$common$hu._(_root);
 	@override late final _Translations$screens$hu screens = _Translations$screens$hu._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$hu extends Translations$app$en {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$hu extends Translations$appIcon$en {
-	_Translations$appIcon$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Alkalmazásikon';
-	@override String get defaultIcon => 'Alapértelmezett';
-	@override String get current => 'Jelenlegi ikon';
-	@override String get locked => 'A Téma- és ikoncsomag része';
-	@override String get lockedHint => 'Az alternatív ikonok a Téma- és ikoncsomag részei.';
-	@override String get changeFailed => 'Nem sikerült módosítani az alkalmazásikont';
-	@override String get launcherHint => 'Az új ikon azután jelenik meg a kezdőképernyőn, hogy kiléptél a Plezyből.';
-	@override String get tvLauncherHint => 'Az új banner azután jelenik meg, hogy kiléptél a Plezyből. Az Android TV a TV újraindításáig még a régit is mutathatja.';
-	@override late final _Translations$appIcon$names$hu names = _Translations$appIcon$names$hu._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$hu extends Translations$supporter$en {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Téma- és ikoncsomag';
+	@override String get title => 'Témacsomag';
 	@override String get intro => 'Opcionális, egyszeri vásárlás kozmetikai extrákkal:';
 	@override String get presetThemes => 'Előre beállított témák';
 	@override String get presetThemesDescription => 'Parázs, Gleccser, Erdő, Szilva és Papír';
 	@override String get customTheme => 'Egyéni téma';
 	@override String get customThemeDescription => 'Minden színt te választasz ki';
-	@override String get appIcons => 'Alkalmazásikonok';
-	@override String get appIconsDescription => 'Válassz egy alternatív Plezy-ikont';
 	@override String buy({required Object price}) => 'Megvásárlás: ${price}';
 	@override String get loadingPrice => 'Ár betöltése...';
 	@override String get restore => 'Vásárlások visszaállítása';
 	@override String get pending => 'A vásárlásod fizetésre vagy jóváhagyásra vár. Az extrák azonnal feloldódnak, amint az áruház lezárja a folyamatot.';
 	@override String get thankYouTitle => 'Köszönjük a vásárlást';
-	@override String get thankYouBody => 'A Téma- és ikoncsomag fel van oldva.';
-	@override String get tileSubtitle => 'Témák és alkalmazásikonok feloldása egyszeri vásárlással';
+	@override String get thankYouBody => 'A Témacsomag fel van oldva.';
 	@override String get tileSubtitleThemesOnly => 'Témák feloldása egyszeri vásárlással';
 	@override String get tileUnlocked => 'Feloldva — köszönjük a vásárlást';
 	@override late final _Translations$supporter$errors$hu errors = _Translations$supporter$errors$hu._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$hu extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Még nincs létrehozva';
 	@override String get editCustom => 'Egyéni téma szerkesztése';
 	@override String get editCustomDescription => 'Válaszd ki magad az összes színt';
-	@override String get locked => 'A Téma- és ikoncsomaggal oldható fel';
-	@override String get savedLocked => 'Mentve — a Téma- és ikoncsomaggal oldható fel';
+	@override String get locked => 'A Témacsomaggal oldható fel';
+	@override String get savedLocked => 'Mentve — a Témacsomaggal oldható fel';
 	@override String get title => 'Egyéni téma';
 	@override String get startFrom => 'Kiindulási téma';
 	@override String get startFromDescription => 'Az összes szín átmásolása egy másik témából';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$hu extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'A szerver nem támogatott URL-re irányított át. Add meg közvetlenül a végleges ${product} URL-t.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$hu extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Éjfél';
-	@override String get ember => 'Parázs';
-	@override String get paper => 'Papír';
-	@override String get oled => 'OLED';
-	@override String get line => 'Vonal';
-	@override String get ocean => 'Óceán';
-	@override String get ultraviolet => 'Ultraibolya';
-	@override String get matcha => 'Matcha';
-	@override String get sunset => 'Naplemente';
-	@override String get gold => 'Arany';
-	@override String get titanium => 'Titán';
-	@override String get glass => 'Üveg';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Pixel';
-	@override String get neon => 'Neon';
-	@override String get sticker => 'Matrica';
-	@override String get ticket => 'Jegy';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Rétegek';
-	@override String get facet => 'Fazetta';
-	@override String get tilde => 'Tilde';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$hu extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$hu extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'A vásárlás nem érhető el. Ellenőrizd, hogy be vagy-e jelentkezve az áruházba, és engedélyezett-e a vásárlás ezen az eszközön.';
-	@override String get productNotFound => 'A Téma- és ikoncsomag jelenleg nem érhető el az áruházadban.';
+	@override String get productNotFound => 'A Témacsomag jelenleg nem érhető el az áruházadban.';
 	@override String get productQueryFailed => 'Nem sikerült betölteni az árat. Ellenőrizd a kapcsolatot, majd próbáld újra.';
 	@override String get purchaseFailed => 'A vásárlás nem sikerült. Próbáld újra.';
 	@override String get restoreFailed => 'Nem sikerült elérni az áruházat a vásárlás visszaállításához. Próbáld újra.';
-	@override String get nothingToRestore => 'Ehhez az áruházfiókhoz nem található Téma- és ikoncsomag-vásárlás.';
+	@override String get nothingToRestore => 'Ehhez az áruházfiókhoz nem található Témacsomag-vásárlás.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$hu extends Translations$services$libr
 extension on TranslationsHu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Alkalmazásikon',
-			'appIcon.defaultIcon' => 'Alapértelmezett',
-			'appIcon.current' => 'Jelenlegi ikon',
-			'appIcon.locked' => 'A Téma- és ikoncsomag része',
-			'appIcon.lockedHint' => 'Az alternatív ikonok a Téma- és ikoncsomag részei.',
-			'appIcon.changeFailed' => 'Nem sikerült módosítani az alkalmazásikont',
-			'appIcon.launcherHint' => 'Az új ikon azután jelenik meg a kezdőképernyőn, hogy kiléptél a Plezyből.',
-			'appIcon.tvLauncherHint' => 'Az új banner azután jelenik meg, hogy kiléptél a Plezyből. Az Android TV a TV újraindításáig még a régit is mutathatja.',
-			'appIcon.names.midnight' => 'Éjfél',
-			'appIcon.names.ember' => 'Parázs',
-			'appIcon.names.paper' => 'Papír',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Vonal',
-			'appIcon.names.ocean' => 'Óceán',
-			'appIcon.names.ultraviolet' => 'Ultraibolya',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Naplemente',
-			'appIcon.names.gold' => 'Arany',
-			'appIcon.names.titanium' => 'Titán',
-			'appIcon.names.glass' => 'Üveg',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Pixel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Matrica',
-			'appIcon.names.ticket' => 'Jegy',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Rétegek',
-			'appIcon.names.facet' => 'Fazetta',
-			'appIcon.names.tilde' => 'Tilde',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Bejelentkezés Plexszel',
 			'auth.showQRCode' => 'QR-kód megjelenítése',
 			'auth.authenticate' => 'Hitelesítés',
@@ -3533,29 +3448,26 @@ extension on TranslationsHu {
 			'update.viewRelease' => 'Kiadási megjegyzések',
 			'update.latestVersion' => 'A legújabb verziót használod',
 			'update.checkFailed' => 'Nem sikerült az újabb frissítések ellenőrzése',
-			'supporter.title' => 'Téma- és ikoncsomag',
+			'supporter.title' => 'Témacsomag',
 			'supporter.intro' => 'Opcionális, egyszeri vásárlás kozmetikai extrákkal:',
 			'supporter.presetThemes' => 'Előre beállított témák',
 			'supporter.presetThemesDescription' => 'Parázs, Gleccser, Erdő, Szilva és Papír',
 			'supporter.customTheme' => 'Egyéni téma',
 			'supporter.customThemeDescription' => 'Minden színt te választasz ki',
-			'supporter.appIcons' => 'Alkalmazásikonok',
-			'supporter.appIconsDescription' => 'Válassz egy alternatív Plezy-ikont',
 			'supporter.buy' => ({required Object price}) => 'Megvásárlás: ${price}',
 			'supporter.loadingPrice' => 'Ár betöltése...',
 			'supporter.restore' => 'Vásárlások visszaállítása',
 			'supporter.pending' => 'A vásárlásod fizetésre vagy jóváhagyásra vár. Az extrák azonnal feloldódnak, amint az áruház lezárja a folyamatot.',
 			'supporter.thankYouTitle' => 'Köszönjük a vásárlást',
-			'supporter.thankYouBody' => 'A Téma- és ikoncsomag fel van oldva.',
-			'supporter.tileSubtitle' => 'Témák és alkalmazásikonok feloldása egyszeri vásárlással',
+			'supporter.thankYouBody' => 'A Témacsomag fel van oldva.',
 			'supporter.tileSubtitleThemesOnly' => 'Témák feloldása egyszeri vásárlással',
 			'supporter.tileUnlocked' => 'Feloldva — köszönjük a vásárlást',
 			'supporter.errors.storeUnavailable' => 'A vásárlás nem érhető el. Ellenőrizd, hogy be vagy-e jelentkezve az áruházba, és engedélyezett-e a vásárlás ezen az eszközön.',
-			'supporter.errors.productNotFound' => 'A Téma- és ikoncsomag jelenleg nem érhető el az áruházadban.',
+			'supporter.errors.productNotFound' => 'A Témacsomag jelenleg nem érhető el az áruházadban.',
 			'supporter.errors.productQueryFailed' => 'Nem sikerült betölteni az árat. Ellenőrizd a kapcsolatot, majd próbáld újra.',
 			'supporter.errors.purchaseFailed' => 'A vásárlás nem sikerült. Próbáld újra.',
 			'supporter.errors.restoreFailed' => 'Nem sikerült elérni az áruházat a vásárlás visszaállításához. Próbáld újra.',
-			'supporter.errors.nothingToRestore' => 'Ehhez az áruházfiókhoz nem található Téma- és ikoncsomag-vásárlás.',
+			'supporter.errors.nothingToRestore' => 'Ehhez az áruházfiókhoz nem található Témacsomag-vásárlás.',
 			'settings.title' => 'Beállítások',
 			'settings.supportDeveloper' => 'Plezy támogatása',
 			'settings.supportDeveloperDescription' => 'A fejlesztés támogatása Liberapay-en keresztül',
@@ -3898,8 +3810,8 @@ extension on TranslationsHu {
 			'themeEditor.customEmpty' => 'Még nincs létrehozva',
 			'themeEditor.editCustom' => 'Egyéni téma szerkesztése',
 			'themeEditor.editCustomDescription' => 'Válaszd ki magad az összes színt',
-			'themeEditor.locked' => 'A Téma- és ikoncsomaggal oldható fel',
-			'themeEditor.savedLocked' => 'Mentve — a Téma- és ikoncsomaggal oldható fel',
+			'themeEditor.locked' => 'A Témacsomaggal oldható fel',
+			'themeEditor.savedLocked' => 'Mentve — a Témacsomaggal oldható fel',
 			'themeEditor.title' => 'Egyéni téma',
 			'themeEditor.startFrom' => 'Kiindulási téma',
 			'themeEditor.startFromDescription' => 'Az összes szín átmásolása egy másik témából',
@@ -3910,8 +3822,6 @@ extension on TranslationsHu {
 			'themeEditor.slots.outline' => 'Körvonal',
 			'themeEditor.slots.text' => 'Szöveg',
 			'themeEditor.slots.textMuted' => 'Másodlagos szöveg',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Kiemelőszín',
 			'themeEditor.opacity' => 'Átlátszatlanság',
 			'themeEditor.hexHint' => '#RRGGBB vagy #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsHu {
 			'hotkeys.actions.playPause' => 'Lejátszás/Szünet',
 			'hotkeys.actions.volumeUp' => 'Hangerő fel',
 			'hotkeys.actions.volumeDown' => 'Hangerő le',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Tekerés előre (${seconds} mp)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Tekerés hátra (${seconds} mp)',
 			'hotkeys.actions.fullscreenToggle' => 'Teljes képernyős mód váltása',
@@ -4424,8 +4336,6 @@ extension on TranslationsHu {
 			'profiles.pinsDontMatch' => 'A PIN-kódok nem egyeznek',
 			'profiles.tokenIdentityMismatch' => 'A Plex-profil tokenje nem a várt szerverhez tartozik',
 			'connections.sectionTitle' => 'Kapcsolatok',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Kapcsolat hozzáadása',
 			'connections.addConnectionSubtitleNoProfile' => 'Jelentkezz be Plexszel, vagy csatlakoztass egy Jellyfin- vagy Emby-szervert',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Hozzáadás a következőhöz (${displayName}): Plex, Jellyfin, Emby vagy más profilkapcsolat',
@@ -4460,6 +4370,8 @@ extension on TranslationsHu {
 			'accountPreferences.subtitleModes.defaultMode' => 'A sáv jelzőinek követése',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Az egyes feliratsávokon tárolt alapértelmezett és kényszerített jelzők használata.',
 			'accountPreferences.subtitleModes.always' => 'Mindig engedélyezve',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Feliratsáv bekapcsolása az elsődleges nyelven, ha van ilyen.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Csak kényszerített feliratok',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Csak a kényszerítettként megjelölt sávok betöltése.',
@@ -4938,8 +4850,6 @@ extension on TranslationsHu {
 			'liveTv.recordSettings.anyTime' => 'Felvétel bármikor',
 			'liveTv.recordSettings.skipInLibrary' => 'A könyvtárban már meglévő epizódok kihagyása',
 			'liveTv.recordSettings.keepUpTo' => 'Megtartandó epizódok',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => 'A 0 minden epizódot megtart',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} perc múlva kezdődik',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsHu {
 			'playlists.create' => 'Lejátszási lista létrehozása',
 			'playlists.playlistName' => 'Lejátszási lista neve',
 			'playlists.enterPlaylistName' => 'Add meg a lejátszási lista nevét',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Lejátszási lista törlése',
 			'playlists.removeItem' => 'Eltávolítás a lejátszási listáról',
 			'playlists.smartPlaylist' => 'Okos lejátszási lista',
@@ -5452,8 +5364,6 @@ extension on TranslationsHu {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Szoftveres',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Hardveres',
 			'performanceOverlay.tunnelingActive' => 'Aktív',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} sikertelen)',
@@ -5488,6 +5398,8 @@ extension on TranslationsHu {
 			'metadataEdit.summary' => 'Összefoglaló',
 			'metadataEdit.poster' => 'Poszter',
 			'metadataEdit.background' => 'Háttér',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logó',
 			'metadataEdit.squareArt' => 'Négyzetes kép',
 			'metadataEdit.selectPoster' => 'Poszter kiválasztása',

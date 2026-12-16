@@ -9,7 +9,7 @@ export '../navigation/main_screen_scope.dart'
     show MainScreenFocusScope, MainScreenScopeAspect, SideNavigationBleedBuilder;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart'
     show HardwareKeyboard, KeyDownEvent, KeyRepeatEvent, KeyUpEvent, LogicalKeyboardKey;
 import 'package:material_symbols_icons/symbols.dart';
@@ -871,7 +871,7 @@ class _MainScreenState extends State<MainScreen>
 
   DeepLinkSession? _deepLinkSession;
 
-  /// Acts on `plezy://` links for this profile session ([DeepLinkService]).
+  /// Acts on `plebeian://` links for this profile session ([DeepLinkService]).
   void _attachDeepLinks() {
     if (!mounted || _isShowingProfileSelection) return;
     final session = _deepLinkSession ??= DeepLinkSession(

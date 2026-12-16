@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../media/media_library.dart';
 import '../media/media_server_client.dart';
 import '../utils/provider_extensions.dart';

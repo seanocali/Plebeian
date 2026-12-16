@@ -56,7 +56,7 @@ class SharedPreferencesFavoriteChannelsRepository implements FavoriteChannelsRep
       final sources = <(String?, Future<void> Function())>[
         (readTolerantString(prefs, legacyKey), () => prefs.remove(legacyKey)),
       ];
-      if (PrefsRecovery.isSupportedPlatform) {
+      if (BaseSharedPreferencesService.sqlitePreferences != null || PrefsRecovery.isSupportedPlatform) {
         // Windows and Linux keep the legacy store in the same JSON file as the
         // shared cache, under the `flutter.` prefix. The legacy plugin writes
         // that whole file back from the copy it parsed at launch, so removing

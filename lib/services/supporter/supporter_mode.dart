@@ -1,5 +1,4 @@
-/// How this build offers the Supporter perks: preset and custom themes and
-/// alternate app icons.
+/// How this build offers the Supporter perks: preset and custom themes.
 ///
 /// Chosen per build with `--dart-define=SUPPORTER_MODE=<name>`. Leaving it unset
 /// compiles the perks out.

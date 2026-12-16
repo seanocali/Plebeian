@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// First grapheme of [name] uppercased, or `?` when [name] is empty.
 String initialOf(String name) {

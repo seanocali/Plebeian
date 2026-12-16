@@ -40,7 +40,6 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$az app = _Translations$app$az._(_root);
-	@override late final _Translations$appIcon$az appIcon = _Translations$appIcon$az._(_root);
 	@override late final _Translations$auth$az auth = _Translations$auth$az._(_root);
 	@override late final _Translations$common$az common = _Translations$common$az._(_root);
 	@override late final _Translations$screens$az screens = _Translations$screens$az._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$az extends Translations$app$en {
 	final TranslationsAz _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$az extends Translations$appIcon$en {
-	_Translations$appIcon$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Tətbiq ikonu';
-	@override String get defaultIcon => 'Defolt';
-	@override String get current => 'Cari ikon';
-	@override String get locked => 'Mövzu və ikon paketinə daxildir';
-	@override String get lockedHint => 'Alternativ ikonlar Mövzu və ikon paketinə daxildir.';
-	@override String get changeFailed => 'Tətbiq ikonu dəyişdirilə bilmədi';
-	@override String get launcherHint => 'Plezy-dən çıxdıqdan sonra yeni ikon ana ekranınızda görünəcək.';
-	@override String get tvLauncherHint => 'Plezy-dən çıxdıqdan sonra yeni banner görünəcək. Android TV televizor yenidən başladılana qədər köhnəsini göstərə bilər.';
-	@override late final _Translations$appIcon$names$az names = _Translations$appIcon$names$az._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$az extends Translations$supporter$en {
 	final TranslationsAz _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Mövzu və ikon paketi';
+	@override String get title => 'Mövzu paketi';
 	@override String get intro => 'Kosmetik əlavələr gətirən istəyə bağlı birdəfəlik alış:';
 	@override String get presetThemes => 'Hazır mövzular';
 	@override String get presetThemesDescription => 'Köz, Buzlaq, Meşə, Gavalı və Kağız';
 	@override String get customTheme => 'Xüsusi mövzu';
 	@override String get customThemeDescription => 'Bütün rəngləri özünüz seçin';
-	@override String get appIcons => 'Tətbiq ikonları';
-	@override String get appIconsDescription => 'Alternativ Plezy ikonu seçin';
 	@override String buy({required Object price}) => '${price} qiymətinə al';
 	@override String get loadingPrice => 'Qiymət yüklənir...';
 	@override String get restore => 'Alışları bərpa et';
 	@override String get pending => 'Alışınız ödəniş və ya təsdiq gözləyir. Mağaza onu tamamlayan kimi əlavələr açılacaq.';
 	@override String get thankYouTitle => 'Alışınız üçün təşəkkür edirik';
-	@override String get thankYouBody => 'Mövzu və ikon paketi açıldı.';
-	@override String get tileSubtitle => 'Mövzuları və tətbiq ikonlarını birdəfəlik alışla açın';
+	@override String get thankYouBody => 'Mövzu paketi açıldı.';
 	@override String get tileSubtitleThemesOnly => 'Mövzuları birdəfəlik alışla açın';
 	@override String get tileUnlocked => 'Açıldı — alışınız üçün təşəkkür edirik';
 	@override late final _Translations$supporter$errors$az errors = _Translations$supporter$errors$az._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$az extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Hələ yaradılmayıb';
 	@override String get editCustom => 'Xüsusi mövzuya düzəliş et';
 	@override String get editCustomDescription => 'Bütün rəngləri özünüz seçin';
-	@override String get locked => 'Mövzu və ikon paketi ilə açın';
-	@override String get savedLocked => 'Yadda saxlanılıb — Mövzu və ikon paketi ilə açılır';
+	@override String get locked => 'Mövzu paketi ilə açın';
+	@override String get savedLocked => 'Yadda saxlanılıb — Mövzu paketi ilə açılır';
 	@override String get title => 'Xüsusi mövzu';
 	@override String get startFrom => 'Başlanğıc mövzu';
 	@override String get startFromDescription => 'Bütün rəngləri başqa mövzudan kopyala';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$az extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server dəstəklənməyən URL-ə yönləndirdi. Son ${product} URL-ni birbaşa daxil edin.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$az extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Gecəyarısı';
-	@override String get ember => 'Köz';
-	@override String get paper => 'Kağız';
-	@override String get oled => 'OLED';
-	@override String get line => 'Xətt';
-	@override String get ocean => 'Okean';
-	@override String get ultraviolet => 'Ultrabənövşəyi';
-	@override String get matcha => 'Matça';
-	@override String get sunset => 'Gün batımı';
-	@override String get gold => 'Qızıl';
-	@override String get titanium => 'Titan';
-	@override String get glass => 'Şüşə';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Piksel';
-	@override String get neon => 'Neon';
-	@override String get sticker => 'Stiker';
-	@override String get ticket => 'Bilet';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Laylar';
-	@override String get facet => 'Faset';
-	@override String get tilde => 'Tilda';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$az extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$az extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Alışlar əlçatan deyil. Mağazaya daxil olduğunuzu və bu cihazda alışlara icazə verildiyini yoxlayın.';
-	@override String get productNotFound => 'Mövzu və ikon paketi hazırda mağazanızda əlçatan deyil.';
+	@override String get productNotFound => 'Mövzu paketi hazırda mağazanızda əlçatan deyil.';
 	@override String get productQueryFailed => 'Qiymət yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.';
 	@override String get purchaseFailed => 'Alış baş tutmadı. Yenidən cəhd edin.';
 	@override String get restoreFailed => 'Alışınızı bərpa etmək üçün mağazaya qoşulmaq mümkün olmadı. Yenidən cəhd edin.';
-	@override String get nothingToRestore => 'Bu mağaza hesabı üçün Mövzu və ikon paketi alışı tapılmadı.';
+	@override String get nothingToRestore => 'Bu mağaza hesabı üçün Mövzu paketi alışı tapılmadı.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$az extends Translations$services$libr
 extension on TranslationsAz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Tətbiq ikonu',
-			'appIcon.defaultIcon' => 'Defolt',
-			'appIcon.current' => 'Cari ikon',
-			'appIcon.locked' => 'Mövzu və ikon paketinə daxildir',
-			'appIcon.lockedHint' => 'Alternativ ikonlar Mövzu və ikon paketinə daxildir.',
-			'appIcon.changeFailed' => 'Tətbiq ikonu dəyişdirilə bilmədi',
-			'appIcon.launcherHint' => 'Plezy-dən çıxdıqdan sonra yeni ikon ana ekranınızda görünəcək.',
-			'appIcon.tvLauncherHint' => 'Plezy-dən çıxdıqdan sonra yeni banner görünəcək. Android TV televizor yenidən başladılana qədər köhnəsini göstərə bilər.',
-			'appIcon.names.midnight' => 'Gecəyarısı',
-			'appIcon.names.ember' => 'Köz',
-			'appIcon.names.paper' => 'Kağız',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Xətt',
-			'appIcon.names.ocean' => 'Okean',
-			'appIcon.names.ultraviolet' => 'Ultrabənövşəyi',
-			'appIcon.names.matcha' => 'Matça',
-			'appIcon.names.sunset' => 'Gün batımı',
-			'appIcon.names.gold' => 'Qızıl',
-			'appIcon.names.titanium' => 'Titan',
-			'appIcon.names.glass' => 'Şüşə',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Piksel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Stiker',
-			'appIcon.names.ticket' => 'Bilet',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Laylar',
-			'appIcon.names.facet' => 'Faset',
-			'appIcon.names.tilde' => 'Tilda',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Plex ilə daxil ol',
 			'auth.showQRCode' => 'QR kodu göstər',
 			'auth.authenticate' => 'Təsdiqlə',
@@ -3533,29 +3448,26 @@ extension on TranslationsAz {
 			'update.viewRelease' => 'Buraxılışa bax',
 			'update.latestVersion' => 'Siz ən son versiyadasınız',
 			'update.checkFailed' => 'Yenilənmələr yoxlanıla bilmədi',
-			'supporter.title' => 'Mövzu və ikon paketi',
+			'supporter.title' => 'Mövzu paketi',
 			'supporter.intro' => 'Kosmetik əlavələr gətirən istəyə bağlı birdəfəlik alış:',
 			'supporter.presetThemes' => 'Hazır mövzular',
 			'supporter.presetThemesDescription' => 'Köz, Buzlaq, Meşə, Gavalı və Kağız',
 			'supporter.customTheme' => 'Xüsusi mövzu',
 			'supporter.customThemeDescription' => 'Bütün rəngləri özünüz seçin',
-			'supporter.appIcons' => 'Tətbiq ikonları',
-			'supporter.appIconsDescription' => 'Alternativ Plezy ikonu seçin',
 			'supporter.buy' => ({required Object price}) => '${price} qiymətinə al',
 			'supporter.loadingPrice' => 'Qiymət yüklənir...',
 			'supporter.restore' => 'Alışları bərpa et',
 			'supporter.pending' => 'Alışınız ödəniş və ya təsdiq gözləyir. Mağaza onu tamamlayan kimi əlavələr açılacaq.',
 			'supporter.thankYouTitle' => 'Alışınız üçün təşəkkür edirik',
-			'supporter.thankYouBody' => 'Mövzu və ikon paketi açıldı.',
-			'supporter.tileSubtitle' => 'Mövzuları və tətbiq ikonlarını birdəfəlik alışla açın',
+			'supporter.thankYouBody' => 'Mövzu paketi açıldı.',
 			'supporter.tileSubtitleThemesOnly' => 'Mövzuları birdəfəlik alışla açın',
 			'supporter.tileUnlocked' => 'Açıldı — alışınız üçün təşəkkür edirik',
 			'supporter.errors.storeUnavailable' => 'Alışlar əlçatan deyil. Mağazaya daxil olduğunuzu və bu cihazda alışlara icazə verildiyini yoxlayın.',
-			'supporter.errors.productNotFound' => 'Mövzu və ikon paketi hazırda mağazanızda əlçatan deyil.',
+			'supporter.errors.productNotFound' => 'Mövzu paketi hazırda mağazanızda əlçatan deyil.',
 			'supporter.errors.productQueryFailed' => 'Qiymət yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.',
 			'supporter.errors.purchaseFailed' => 'Alış baş tutmadı. Yenidən cəhd edin.',
 			'supporter.errors.restoreFailed' => 'Alışınızı bərpa etmək üçün mağazaya qoşulmaq mümkün olmadı. Yenidən cəhd edin.',
-			'supporter.errors.nothingToRestore' => 'Bu mağaza hesabı üçün Mövzu və ikon paketi alışı tapılmadı.',
+			'supporter.errors.nothingToRestore' => 'Bu mağaza hesabı üçün Mövzu paketi alışı tapılmadı.',
 			'settings.title' => 'Tənzimləmələr',
 			'settings.supportDeveloper' => 'Plezy-yə dəstək ol',
 			'settings.supportDeveloperDescription' => 'İnkişafı maliyyələşdirmək üçün Liberapay vasitəsilə iyanə edin',
@@ -3898,8 +3810,8 @@ extension on TranslationsAz {
 			'themeEditor.customEmpty' => 'Hələ yaradılmayıb',
 			'themeEditor.editCustom' => 'Xüsusi mövzuya düzəliş et',
 			'themeEditor.editCustomDescription' => 'Bütün rəngləri özünüz seçin',
-			'themeEditor.locked' => 'Mövzu və ikon paketi ilə açın',
-			'themeEditor.savedLocked' => 'Yadda saxlanılıb — Mövzu və ikon paketi ilə açılır',
+			'themeEditor.locked' => 'Mövzu paketi ilə açın',
+			'themeEditor.savedLocked' => 'Yadda saxlanılıb — Mövzu paketi ilə açılır',
 			'themeEditor.title' => 'Xüsusi mövzu',
 			'themeEditor.startFrom' => 'Başlanğıc mövzu',
 			'themeEditor.startFromDescription' => 'Bütün rəngləri başqa mövzudan kopyala',
@@ -3910,8 +3822,6 @@ extension on TranslationsAz {
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Mətn',
 			'themeEditor.slots.textMuted' => 'Köməkçi mətn',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Vurğu',
 			'themeEditor.opacity' => 'Şəffaflıq',
 			'themeEditor.hexHint' => '#RRGGBB və ya #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsAz {
 			'hotkeys.actions.playPause' => 'Oynat/Fasilə',
 			'hotkeys.actions.volumeUp' => 'Səsi artır',
 			'hotkeys.actions.volumeDown' => 'Səsi azalt',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'İrəli sar (${seconds}san)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Geri sar (${seconds}san)',
 			'hotkeys.actions.fullscreenToggle' => 'Tam ekranı dəyişdir',
@@ -4424,8 +4336,6 @@ extension on TranslationsAz {
 			'profiles.pinsDontMatch' => 'PIN-lər uyğun gəlmir',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni gözlənilməyən serveri müəyyən etdi',
 			'connections.sectionTitle' => 'Qoşulmalar',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Qoşulma əlavə et',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex ilə daxil olun və ya Jellyfin yaxud Emby serverinə qoşulun',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} profilinə əlavə et: Plex, Jellyfin, Emby və ya başqa profil qoşulması',
@@ -4460,6 +4370,8 @@ extension on TranslationsAz {
 			'accountPreferences.subtitleModes.defaultMode' => 'Trek bayraqlarına əməl et',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Hər altyazı trekində saxlanılan defolt və məcburi bayraqları istifadə et.',
 			'accountPreferences.subtitleModes.always' => 'Həmişə aktivdir',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Üstünlük verilən dildə altyazı treki mövcuddursa, onu aç.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Yalnız məcburi altyazılar',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Yalnız məcburi işarələnmiş trekləri yüklə.',
@@ -4938,8 +4850,6 @@ extension on TranslationsAz {
 			'liveTv.recordSettings.anyTime' => 'İstənilən vaxt yaz',
 			'liveTv.recordSettings.skipInLibrary' => 'Kitabxanada artıq olan epizodları ötür',
 			'liveTv.recordSettings.keepUpTo' => 'Saxlanılacaq epizodlar',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 bütün epizodları saxlayır',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} dəq sonra başlayır',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, saat ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsAz {
 			'playlists.create' => 'Oynatma siyahısı yarat',
 			'playlists.playlistName' => 'Oynatma siyahısı adı',
 			'playlists.enterPlaylistName' => 'Oynatma siyahısı adını daxil edin',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Oynatma siyahısını sil',
 			'playlists.removeItem' => 'Oynatma siyahısından sil',
 			'playlists.smartPlaylist' => 'Ağıllı oynatma siyahısı',
@@ -5452,8 +5364,6 @@ extension on TranslationsAz {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Proqram təminatı',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Aparat təminatı',
 			'performanceOverlay.tunnelingActive' => 'Aktiv',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} uğursuz)',
@@ -5488,6 +5398,8 @@ extension on TranslationsAz {
 			'metadataEdit.summary' => 'Məzmun/Xülasə',
 			'metadataEdit.poster' => 'Poster',
 			'metadataEdit.background' => 'Arxa fon',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Loqo',
 			'metadataEdit.squareArt' => 'Kvadrat şəkil',
 			'metadataEdit.selectPoster' => 'Poster seç',

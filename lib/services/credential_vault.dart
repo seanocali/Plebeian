@@ -6,13 +6,14 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../utils/app_logger.dart';
 import 'base_shared_preferences_service.dart';
+import 'prefs_recovery.dart';
 import 'sensitive_prefs.dart';
 
 /// Encrypts credentials before they are persisted in Drift config/token
 /// columns. The database no longer stores raw server tokens; registries
 /// decrypt at their boundaries and rewrite legacy plaintext values on read.
 ///
-/// Security model: the key is stored in SharedPreferences, so this is
+/// Security model: the key is stored in the separate preferences database, so this is
 /// obfuscation-at-rest against casual database inspection/export rather than
 /// OS-backed Keychain/Keystore protection. Anyone with full access to both app
 /// prefs and the database can recover the tokens.
@@ -173,41 +174,64 @@ class CredentialVault {
   }
 
   static Future<SecretKey> _getSecretKey() {
-    return _secretKey ??= () async {
-      final prefs = await BaseSharedPreferencesService.sharedCache();
-      // The cached snapshot can predate a key written by another isolate
-      // (background downloader, first-run migration); generating "fresh" over
-      // it would clobber the real key and orphan every stored ciphertext.
-      // Reload before deciding, and after writing re-read and adopt whatever
-      // actually landed so all isolates converge on a single key.
+    final generation = _cacheGeneration;
+    return _secretKey ??= _loadSecretKey().onError<Object>((error, stackTrace) {
+      if (generation == _cacheGeneration) _secretKey = null;
+      Error.throwWithStackTrace(error, stackTrace);
+    });
+  }
+
+  static Future<SecretKey> _loadSecretKey() async {
+    final prefs = await BaseSharedPreferencesService.sharedCache();
+    final sqlite = BaseSharedPreferencesService.sqlitePreferences;
+    if (sqlite != null) {
+      final String key;
       try {
-        await prefs.reloadCache();
-      } catch (e) {
-        appLogger.d('CredentialVault: prefs reload before key check failed', error: e);
+        key = await sqlite.getOrCreateString(_keyPref, _generateKey);
+      } on TypeError catch (error) {
+        throw UnreadableSensitivePreferenceException(_keyPref, error);
       }
-      // Tolerant read: a wrong-typed key must surface as a repairable
-      // failure, not be mistaken for 'no key yet' and silently replaced —
-      // that would orphan every ciphertext in the database (#1732).
-      final stored = readTolerantString(prefs, _keyPref);
-      if (stored != null && stored.isNotEmpty) {
-        return SecretKey(base64Decode(stored));
-      }
-      final bytes = List<int>.generate(32, (_) => Random.secure().nextInt(256));
-      await prefs.setString(_keyPref, base64Encode(bytes));
-      try {
-        await prefs.reloadCache();
-      } catch (e) {
-        appLogger.d('CredentialVault: prefs re-read after key write failed', error: e);
-      }
-      // Outside the catch: if another isolate raced us and left a wrong-typed
-      // value, swallowing it here would return a key that never durably
-      // landed, and every ciphertext written under it would be unreadable on
-      // the next launch. Surface it for repair instead (#1732).
-      final settled = readTolerantString(prefs, _keyPref);
-      if (settled != null && settled.isNotEmpty) {
-        return SecretKey(base64Decode(settled));
-      }
-      return SecretKey(bytes);
-    }();
+      await prefs.reloadCache();
+      return SecretKey(base64Decode(key));
+    }
+
+    // The cached snapshot can predate a key written by another isolate
+    // (background downloader, first-run migration); generating "fresh" over
+    // it would clobber the real key and orphan every stored ciphertext.
+    // Reload before deciding, and after writing re-read and adopt whatever
+    // actually landed so all isolates converge on a single key.
+    try {
+      await prefs.reloadCache();
+    } catch (e) {
+      appLogger.d('CredentialVault: prefs reload before key check failed', error: e);
+    }
+    // Tolerant read: a wrong-typed key must surface as a repairable
+    // failure, not be mistaken for 'no key yet' and silently replaced —
+    // that would orphan every ciphertext in the database (#1732).
+    final stored = readTolerantString(prefs, _keyPref);
+    if (stored != null && stored.isNotEmpty) {
+      return SecretKey(base64Decode(stored));
+    }
+    final generated = _generateKey();
+    await prefs.setString(_keyPref, generated);
+    try {
+      await prefs.reloadCache();
+    } catch (e) {
+      appLogger.d('CredentialVault: prefs re-read after key write failed', error: e);
+    }
+    // Outside the catch: if another isolate raced us and left a wrong-typed
+    // value, swallowing it here would return a key that never durably
+    // landed, and every ciphertext written under it would be unreadable on
+    // the next launch. Surface it for repair instead (#1732).
+    final settled = readTolerantString(prefs, _keyPref);
+    if (settled != null && settled.isNotEmpty) {
+      return SecretKey(base64Decode(settled));
+    }
+    return SecretKey(base64Decode(generated));
+  }
+
+  static String _generateKey() {
+    final random = Random.secure();
+    return base64Encode(List<int>.generate(32, (_) => random.nextInt(256)));
   }
 }

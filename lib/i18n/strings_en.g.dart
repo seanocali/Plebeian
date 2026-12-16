@@ -41,7 +41,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$app$en app = Translations$app$en.internal(_root);
-	late final Translations$appIcon$en appIcon = Translations$appIcon$en.internal(_root);
 	late final Translations$auth$en auth = Translations$auth$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$screens$en screens = Translations$screens$en.internal(_root);
@@ -105,43 +104,8 @@ class Translations$app$en {
 
 	// Translations
 
-	/// en: 'Plezy'
-	String get title => 'Plezy';
-}
-
-// Path: appIcon
-class Translations$appIcon$en {
-	Translations$appIcon$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'App icon'
-	String get title => 'App icon';
-
-	/// en: 'Default'
-	String get defaultIcon => 'Default';
-
-	/// en: 'Current icon'
-	String get current => 'Current icon';
-
-	/// en: 'Part of the Theme & Icon Pack'
-	String get locked => 'Part of the Theme & Icon Pack';
-
-	/// en: 'Alternate icons are part of the Theme & Icon Pack.'
-	String get lockedHint => 'Alternate icons are part of the Theme & Icon Pack.';
-
-	/// en: 'Couldn't change the app icon'
-	String get changeFailed => 'Couldn\'t change the app icon';
-
-	/// en: 'The new icon appears on your home screen once you leave Plezy.'
-	String get launcherHint => 'The new icon appears on your home screen once you leave Plezy.';
-
-	/// en: 'The new banner appears once you leave Plezy. Android TV can keep showing the old one until the TV restarts.'
-	String get tvLauncherHint => 'The new banner appears once you leave Plezy. Android TV can keep showing the old one until the TV restarts.';
-
-	late final Translations$appIcon$names$en names = Translations$appIcon$names$en.internal(_root);
+	/// en: 'Plebeian'
+	String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -426,8 +390,8 @@ class Translations$supporter$en {
 
 	// Translations
 
-	/// en: 'Theme & Icon Pack'
-	String get title => 'Theme & Icon Pack';
+	/// en: 'Theme Pack'
+	String get title => 'Theme Pack';
 
 	/// en: 'An optional one-time purchase that adds cosmetic extras:'
 	String get intro => 'An optional one-time purchase that adds cosmetic extras:';
@@ -444,12 +408,6 @@ class Translations$supporter$en {
 	/// en: 'Pick every color yourself'
 	String get customThemeDescription => 'Pick every color yourself';
 
-	/// en: 'App icons'
-	String get appIcons => 'App icons';
-
-	/// en: 'Choose an alternate Plezy icon'
-	String get appIconsDescription => 'Choose an alternate Plezy icon';
-
 	/// en: 'Buy for ${price}'
 	String buy({required Object price}) => 'Buy for ${price}';
 
@@ -465,11 +423,8 @@ class Translations$supporter$en {
 	/// en: 'Thanks for your purchase'
 	String get thankYouTitle => 'Thanks for your purchase';
 
-	/// en: 'The Theme & Icon Pack is unlocked.'
-	String get thankYouBody => 'The Theme & Icon Pack is unlocked.';
-
-	/// en: 'Unlock themes and app icons with a one-time purchase'
-	String get tileSubtitle => 'Unlock themes and app icons with a one-time purchase';
+	/// en: 'The Theme Pack is unlocked.'
+	String get thankYouBody => 'The Theme Pack is unlocked.';
 
 	/// en: 'Unlock themes with a one-time purchase'
 	String get tileSubtitleThemesOnly => 'Unlock themes with a one-time purchase';
@@ -1523,11 +1478,11 @@ class Translations$themeEditor$en {
 	/// en: 'Choose every color yourself'
 	String get editCustomDescription => 'Choose every color yourself';
 
-	/// en: 'Unlock with the Theme & Icon Pack'
-	String get locked => 'Unlock with the Theme & Icon Pack';
+	/// en: 'Unlock with the Theme Pack'
+	String get locked => 'Unlock with the Theme Pack';
 
-	/// en: 'Saved — unlocks with the Theme & Icon Pack'
-	String get savedLocked => 'Saved — unlocks with the Theme & Icon Pack';
+	/// en: 'Saved — unlocks with the Theme Pack'
+	String get savedLocked => 'Saved — unlocks with the Theme Pack';
 
 	/// en: 'Custom Theme'
 	String get title => 'Custom Theme';
@@ -6176,84 +6131,6 @@ class Translations$deepLinks$en {
 	String get copied => 'Link copied';
 }
 
-// Path: appIcon.names
-class Translations$appIcon$names$en {
-	Translations$appIcon$names$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Midnight'
-	String get midnight => 'Midnight';
-
-	/// en: 'Ember'
-	String get ember => 'Ember';
-
-	/// en: 'Paper'
-	String get paper => 'Paper';
-
-	/// en: 'OLED'
-	String get oled => 'OLED';
-
-	/// en: 'Line'
-	String get line => 'Line';
-
-	/// en: 'Ocean'
-	String get ocean => 'Ocean';
-
-	/// en: 'Ultraviolet'
-	String get ultraviolet => 'Ultraviolet';
-
-	/// en: 'Matcha'
-	String get matcha => 'Matcha';
-
-	/// en: 'Sunset'
-	String get sunset => 'Sunset';
-
-	/// en: 'Gold'
-	String get gold => 'Gold';
-
-	/// en: 'Titanium'
-	String get titanium => 'Titanium';
-
-	/// en: 'Glass'
-	String get glass => 'Glass';
-
-	/// en: 'CRT'
-	String get crt => 'CRT';
-
-	/// en: 'VHS'
-	String get vhs => 'VHS';
-
-	/// en: 'Synthwave'
-	String get synthwave => 'Synthwave';
-
-	/// en: 'Pixel'
-	String get pixel => 'Pixel';
-
-	/// en: 'Neon'
-	String get neon => 'Neon';
-
-	/// en: 'Sticker'
-	String get sticker => 'Sticker';
-
-	/// en: 'Ticket'
-	String get ticket => 'Ticket';
-
-	/// en: 'Pop'
-	String get pop => 'Pop';
-
-	/// en: 'Strata'
-	String get strata => 'Strata';
-
-	/// en: 'Facet'
-	String get facet => 'Facet';
-
-	/// en: 'Tilde'
-	String get tilde => 'Tilde';
-}
-
 // Path: common.ratingSource
 class Translations$common$ratingSource$en {
 	Translations$common$ratingSource$en.internal(this._root);
@@ -6358,8 +6235,8 @@ class Translations$supporter$errors$en {
 	/// en: 'Purchases aren't available. Check that you're signed in to the store and purchases are allowed on this device.'
 	String get storeUnavailable => 'Purchases aren\'t available. Check that you\'re signed in to the store and purchases are allowed on this device.';
 
-	/// en: 'The Theme & Icon Pack isn't available in your store right now.'
-	String get productNotFound => 'The Theme & Icon Pack isn\'t available in your store right now.';
+	/// en: 'The Theme Pack isn't available in your store right now.'
+	String get productNotFound => 'The Theme Pack isn\'t available in your store right now.';
 
 	/// en: 'Couldn't load the price. Check your connection and try again.'
 	String get productQueryFailed => 'Couldn\'t load the price. Check your connection and try again.';
@@ -6370,8 +6247,8 @@ class Translations$supporter$errors$en {
 	/// en: 'Couldn't reach the store to restore your purchase. Try again.'
 	String get restoreFailed => 'Couldn\'t reach the store to restore your purchase. Try again.';
 
-	/// en: 'No Theme & Icon Pack purchase was found for this store account.'
-	String get nothingToRestore => 'No Theme & Icon Pack purchase was found for this store account.';
+	/// en: 'No Theme Pack purchase was found for this store account.'
+	String get nothingToRestore => 'No Theme Pack purchase was found for this store account.';
 }
 
 // Path: themeEditor.slots
@@ -8122,38 +7999,7 @@ class Translations$services$libraryFilter$en {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'App icon',
-			'appIcon.defaultIcon' => 'Default',
-			'appIcon.current' => 'Current icon',
-			'appIcon.locked' => 'Part of the Theme & Icon Pack',
-			'appIcon.lockedHint' => 'Alternate icons are part of the Theme & Icon Pack.',
-			'appIcon.changeFailed' => 'Couldn\'t change the app icon',
-			'appIcon.launcherHint' => 'The new icon appears on your home screen once you leave Plezy.',
-			'appIcon.tvLauncherHint' => 'The new banner appears once you leave Plezy. Android TV can keep showing the old one until the TV restarts.',
-			'appIcon.names.midnight' => 'Midnight',
-			'appIcon.names.ember' => 'Ember',
-			'appIcon.names.paper' => 'Paper',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Line',
-			'appIcon.names.ocean' => 'Ocean',
-			'appIcon.names.ultraviolet' => 'Ultraviolet',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Sunset',
-			'appIcon.names.gold' => 'Gold',
-			'appIcon.names.titanium' => 'Titanium',
-			'appIcon.names.glass' => 'Glass',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Pixel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Sticker',
-			'appIcon.names.ticket' => 'Ticket',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Strata',
-			'appIcon.names.facet' => 'Facet',
-			'appIcon.names.tilde' => 'Tilde',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Sign in with Plex',
 			'auth.showQRCode' => 'Show QR Code',
 			'auth.authenticate' => 'Authenticate',
@@ -8257,29 +8103,26 @@ extension on Translations {
 			'update.viewRelease' => 'View Release',
 			'update.latestVersion' => 'You are on the latest version',
 			'update.checkFailed' => 'Failed to check for updates',
-			'supporter.title' => 'Theme & Icon Pack',
+			'supporter.title' => 'Theme Pack',
 			'supporter.intro' => 'An optional one-time purchase that adds cosmetic extras:',
 			'supporter.presetThemes' => 'Preset themes',
 			'supporter.presetThemesDescription' => 'Ember, Glacier, Forest, Plum and Paper',
 			'supporter.customTheme' => 'Custom theme',
 			'supporter.customThemeDescription' => 'Pick every color yourself',
-			'supporter.appIcons' => 'App icons',
-			'supporter.appIconsDescription' => 'Choose an alternate Plezy icon',
 			'supporter.buy' => ({required Object price}) => 'Buy for ${price}',
 			'supporter.loadingPrice' => 'Loading price...',
 			'supporter.restore' => 'Restore Purchases',
 			'supporter.pending' => 'Your purchase is waiting for payment or approval. The extras unlock as soon as the store completes it.',
 			'supporter.thankYouTitle' => 'Thanks for your purchase',
-			'supporter.thankYouBody' => 'The Theme & Icon Pack is unlocked.',
-			'supporter.tileSubtitle' => 'Unlock themes and app icons with a one-time purchase',
+			'supporter.thankYouBody' => 'The Theme Pack is unlocked.',
 			'supporter.tileSubtitleThemesOnly' => 'Unlock themes with a one-time purchase',
 			'supporter.tileUnlocked' => 'Unlocked — thanks for your purchase',
 			'supporter.errors.storeUnavailable' => 'Purchases aren\'t available. Check that you\'re signed in to the store and purchases are allowed on this device.',
-			'supporter.errors.productNotFound' => 'The Theme & Icon Pack isn\'t available in your store right now.',
+			'supporter.errors.productNotFound' => 'The Theme Pack isn\'t available in your store right now.',
 			'supporter.errors.productQueryFailed' => 'Couldn\'t load the price. Check your connection and try again.',
 			'supporter.errors.purchaseFailed' => 'The purchase didn\'t go through. Try again.',
 			'supporter.errors.restoreFailed' => 'Couldn\'t reach the store to restore your purchase. Try again.',
-			'supporter.errors.nothingToRestore' => 'No Theme & Icon Pack purchase was found for this store account.',
+			'supporter.errors.nothingToRestore' => 'No Theme Pack purchase was found for this store account.',
 			'settings.title' => 'Settings',
 			'settings.supportDeveloper' => 'Support Plezy',
 			'settings.supportDeveloperDescription' => 'Donate via Liberapay to fund development',
@@ -8622,8 +8465,8 @@ extension on Translations {
 			'themeEditor.customEmpty' => 'Not created yet',
 			'themeEditor.editCustom' => 'Edit custom theme',
 			'themeEditor.editCustomDescription' => 'Choose every color yourself',
-			'themeEditor.locked' => 'Unlock with the Theme & Icon Pack',
-			'themeEditor.savedLocked' => 'Saved — unlocks with the Theme & Icon Pack',
+			'themeEditor.locked' => 'Unlock with the Theme Pack',
+			'themeEditor.savedLocked' => 'Saved — unlocks with the Theme Pack',
 			'themeEditor.title' => 'Custom Theme',
 			'themeEditor.startFrom' => 'Start from',
 			'themeEditor.startFromDescription' => 'Copy all colors from another theme',
@@ -8634,8 +8477,6 @@ extension on Translations {
 			'themeEditor.slots.outline' => 'Outline',
 			'themeEditor.slots.text' => 'Text',
 			'themeEditor.slots.textMuted' => 'Secondary text',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Accent',
 			'themeEditor.opacity' => 'Opacity',
 			'themeEditor.hexHint' => '#RRGGBB or #AARRGGBB',
@@ -8670,6 +8511,8 @@ extension on Translations {
 			'hotkeys.actions.playPause' => 'Play/Pause',
 			'hotkeys.actions.volumeUp' => 'Volume Up',
 			'hotkeys.actions.volumeDown' => 'Volume Down',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Seek Forward (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Seek Backward (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Toggle Fullscreen',
@@ -9148,8 +8991,6 @@ extension on Translations {
 			'profiles.profileNameHint' => 'e.g. Guests, Kids, Family Room',
 			'profiles.pinProtectionOptional' => 'PIN protection (optional)',
 			'profiles.pinExplain' => '4-digit PIN required to switch profiles.',
-			_ => null,
-		} ?? switch (path) {
 			'profiles.continueButton' => 'Continue',
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'profiles.tokenIdentityMismatch' => 'The Plex profile token resolved to an unexpected server',
@@ -9184,6 +9025,8 @@ extension on Translations {
 			'accountPreferences.preferredSubtitleLanguage' => 'Preferred subtitle language',
 			'accountPreferences.subtitleMode' => 'Turn subtitles on',
 			'accountPreferences.subtitleModes.none' => 'Manually selected',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			'accountPreferences.subtitleModes.defaultMode' => 'Follow the track flags',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Use the default and forced flags stored on each subtitle track.',
@@ -9662,8 +9505,6 @@ extension on Translations {
 			'liveTv.guideReloadRequested' => 'Guide refresh requested',
 			'liveTv.guideReloadFailed' => 'Couldn\'t refresh the guide',
 			'liveTv.rulesProcessRequested' => 'Rule re-evaluation requested',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.rulesProcessFailed' => 'Couldn\'t re-evaluate recording rules',
 			'liveTv.recordShow' => 'Record show',
 			'liveTv.recordSettings.startEarly' => 'Start early (seconds)',
@@ -9698,6 +9539,8 @@ extension on Translations {
 			'collections.removeFromCollection' => 'Remove from collection',
 			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Remove "${title}" from this collection?',
 			'collections.removedFromCollection' => 'Removed from collection',
+			_ => null,
+		} ?? switch (path) {
 			'collections.removeFromCollectionFailed' => 'Failed to remove from collection',
 			'collections.removeFromCollectionError' => ({required Object error}) => 'Error removing from collection: ${error}',
 			'collections.searchCollections' => 'Search collections...',
@@ -10176,8 +10019,6 @@ extension on Translations {
 			'performanceOverlay.cacheLimit' => 'Cache Limit',
 			'performanceOverlay.speed' => 'Speed',
 			'performanceOverlay.player' => 'Player',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.playMethod' => 'Play Method',
 			'performanceOverlay.memory' => 'Memory',
 			'performanceOverlay.uiFps' => 'UI FPS',
@@ -10212,6 +10053,8 @@ extension on Translations {
 			'metadataEdit.basicInfo' => 'Basic Info',
 			'metadataEdit.artwork' => 'Artwork',
 			'metadataEdit.advancedSettings' => 'Advanced Settings',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.title' => 'Title',
 			'metadataEdit.sortTitle' => 'Sort Title',
 			'metadataEdit.originalTitle' => 'Original Title',

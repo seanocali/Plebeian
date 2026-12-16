@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Keeps list-tile ink (hover, focus, and tile colors) inside a bounded scroll
 /// view that sits on a larger [Material], such as a dialog's.

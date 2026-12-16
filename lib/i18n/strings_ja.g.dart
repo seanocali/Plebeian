@@ -40,7 +40,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$ja app = _Translations$app$ja._(_root);
-	@override late final _Translations$appIcon$ja appIcon = _Translations$appIcon$ja._(_root);
 	@override late final _Translations$auth$ja auth = _Translations$auth$ja._(_root);
 	@override late final _Translations$common$ja common = _Translations$common$ja._(_root);
 	@override late final _Translations$screens$ja screens = _Translations$screens$ja._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$ja extends Translations$app$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$ja extends Translations$appIcon$en {
-	_Translations$appIcon$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'アプリアイコン';
-	@override String get defaultIcon => 'デフォルト';
-	@override String get current => '現在のアイコン';
-	@override String get locked => 'テーマ＆アイコンパックに含まれます';
-	@override String get lockedHint => '別のアイコンはテーマ＆アイコンパックに含まれます。';
-	@override String get changeFailed => 'アプリアイコンを変更できませんでした';
-	@override String get launcherHint => 'Plezyを離れると、ホーム画面に新しいアイコンが表示されます。';
-	@override String get tvLauncherHint => 'Plezyを離れると、新しいバナーが表示されます。Android TVでは、テレビを再起動するまで古いバナーが表示され続ける場合があります。';
-	@override late final _Translations$appIcon$names$ja names = _Translations$appIcon$names$ja._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$ja extends Translations$supporter$en {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'テーマ＆アイコンパック';
+	@override String get title => 'テーマパック';
 	@override String get intro => '見た目の特典を追加する、任意の1回限りの購入です：';
 	@override String get presetThemes => 'プリセットテーマ';
 	@override String get presetThemesDescription => '残り火、氷河、森、プラム、ペーパー';
 	@override String get customTheme => 'カスタムテーマ';
 	@override String get customThemeDescription => 'すべての色を自分で選択';
-	@override String get appIcons => 'アプリアイコン';
-	@override String get appIconsDescription => 'Plezyの別のアイコンを選択';
 	@override String buy({required Object price}) => '${price}で購入';
 	@override String get loadingPrice => '価格を読み込み中…';
 	@override String get restore => '購入を復元';
 	@override String get pending => '購入は支払いまたは承認を待っています。ストアでの処理が完了すると、すぐに特典のロックが解除されます。';
 	@override String get thankYouTitle => 'ご購入ありがとうございます';
-	@override String get thankYouBody => 'テーマ＆アイコンパックのロックが解除されました。';
-	@override String get tileSubtitle => '1回限りの購入でテーマとアプリアイコンのロックを解除';
+	@override String get thankYouBody => 'テーマパックのロックが解除されました。';
 	@override String get tileSubtitleThemesOnly => '1回限りの購入でテーマのロックを解除';
 	@override String get tileUnlocked => 'ロック解除済み — ご購入ありがとうございます';
 	@override late final _Translations$supporter$errors$ja errors = _Translations$supporter$errors$ja._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$ja extends Translations$themeEditor$en {
 	@override String get customEmpty => '未作成';
 	@override String get editCustom => 'カスタムテーマを編集';
 	@override String get editCustomDescription => 'すべての色を自分で選択';
-	@override String get locked => 'テーマ＆アイコンパックでロック解除';
-	@override String get savedLocked => '保存済み — テーマ＆アイコンパックでロック解除';
+	@override String get locked => 'テーマパックでロック解除';
+	@override String get savedLocked => '保存済み — テーマパックでロック解除';
 	@override String get title => 'カスタムテーマ';
 	@override String get startFrom => '元にするテーマ';
 	@override String get startFromDescription => '別のテーマからすべての色をコピー';
@@ -2449,38 +2427,6 @@ class _Translations$addServer$ja extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'サーバーからサポートされていないURLにリダイレクトされました。最終的な${product}のURLを直接入力してください。';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$ja extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'ミッドナイト';
-	@override String get ember => '残り火';
-	@override String get paper => 'ペーパー';
-	@override String get oled => 'OLED';
-	@override String get line => 'ライン';
-	@override String get ocean => 'オーシャン';
-	@override String get ultraviolet => 'ウルトラバイオレット';
-	@override String get matcha => '抹茶';
-	@override String get sunset => 'サンセット';
-	@override String get gold => 'ゴールド';
-	@override String get titanium => 'チタニウム';
-	@override String get glass => 'ガラス';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'シンセウェイブ';
-	@override String get pixel => 'ピクセル';
-	@override String get neon => 'ネオン';
-	@override String get sticker => 'ステッカー';
-	@override String get ticket => 'チケット';
-	@override String get pop => 'ポップ';
-	@override String get strata => '地層';
-	@override String get facet => 'ファセット';
-	@override String get tilde => 'チルダ';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$ja extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2532,11 +2478,11 @@ class _Translations$supporter$errors$ja extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => '購入を利用できません。ストアにサインインしていること、およびこのデバイスで購入が許可されていることを確認してください。';
-	@override String get productNotFound => '現在、お使いのストアではテーマ＆アイコンパックを購入できません。';
+	@override String get productNotFound => '現在、お使いのストアではテーマパックを購入できません。';
 	@override String get productQueryFailed => '価格を読み込めませんでした。接続を確認してもう一度お試しください。';
 	@override String get purchaseFailed => '購入を完了できませんでした。もう一度お試しください。';
 	@override String get restoreFailed => '購入を復元するためにストアに接続できませんでした。もう一度お試しください。';
-	@override String get nothingToRestore => 'このストアアカウントではテーマ＆アイコンパックの購入が見つかりませんでした。';
+	@override String get nothingToRestore => 'このストアアカウントではテーマパックの購入が見つかりませんでした。';
 }
 
 // Path: themeEditor.slots
@@ -3386,38 +3332,7 @@ class _Translations$services$libraryFilter$ja extends Translations$services$libr
 extension on TranslationsJa {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'アプリアイコン',
-			'appIcon.defaultIcon' => 'デフォルト',
-			'appIcon.current' => '現在のアイコン',
-			'appIcon.locked' => 'テーマ＆アイコンパックに含まれます',
-			'appIcon.lockedHint' => '別のアイコンはテーマ＆アイコンパックに含まれます。',
-			'appIcon.changeFailed' => 'アプリアイコンを変更できませんでした',
-			'appIcon.launcherHint' => 'Plezyを離れると、ホーム画面に新しいアイコンが表示されます。',
-			'appIcon.tvLauncherHint' => 'Plezyを離れると、新しいバナーが表示されます。Android TVでは、テレビを再起動するまで古いバナーが表示され続ける場合があります。',
-			'appIcon.names.midnight' => 'ミッドナイト',
-			'appIcon.names.ember' => '残り火',
-			'appIcon.names.paper' => 'ペーパー',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'ライン',
-			'appIcon.names.ocean' => 'オーシャン',
-			'appIcon.names.ultraviolet' => 'ウルトラバイオレット',
-			'appIcon.names.matcha' => '抹茶',
-			'appIcon.names.sunset' => 'サンセット',
-			'appIcon.names.gold' => 'ゴールド',
-			'appIcon.names.titanium' => 'チタニウム',
-			'appIcon.names.glass' => 'ガラス',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'シンセウェイブ',
-			'appIcon.names.pixel' => 'ピクセル',
-			'appIcon.names.neon' => 'ネオン',
-			'appIcon.names.sticker' => 'ステッカー',
-			'appIcon.names.ticket' => 'チケット',
-			'appIcon.names.pop' => 'ポップ',
-			'appIcon.names.strata' => '地層',
-			'appIcon.names.facet' => 'ファセット',
-			'appIcon.names.tilde' => 'チルダ',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Plexでサインイン',
 			'auth.showQRCode' => 'QRコードを表示',
 			'auth.authenticate' => '認証',
@@ -3521,29 +3436,26 @@ extension on TranslationsJa {
 			'update.viewRelease' => 'リリースを表示',
 			'update.latestVersion' => '最新バージョンです',
 			'update.checkFailed' => 'アップデートの確認に失敗しました',
-			'supporter.title' => 'テーマ＆アイコンパック',
+			'supporter.title' => 'テーマパック',
 			'supporter.intro' => '見た目の特典を追加する、任意の1回限りの購入です：',
 			'supporter.presetThemes' => 'プリセットテーマ',
 			'supporter.presetThemesDescription' => '残り火、氷河、森、プラム、ペーパー',
 			'supporter.customTheme' => 'カスタムテーマ',
 			'supporter.customThemeDescription' => 'すべての色を自分で選択',
-			'supporter.appIcons' => 'アプリアイコン',
-			'supporter.appIconsDescription' => 'Plezyの別のアイコンを選択',
 			'supporter.buy' => ({required Object price}) => '${price}で購入',
 			'supporter.loadingPrice' => '価格を読み込み中…',
 			'supporter.restore' => '購入を復元',
 			'supporter.pending' => '購入は支払いまたは承認を待っています。ストアでの処理が完了すると、すぐに特典のロックが解除されます。',
 			'supporter.thankYouTitle' => 'ご購入ありがとうございます',
-			'supporter.thankYouBody' => 'テーマ＆アイコンパックのロックが解除されました。',
-			'supporter.tileSubtitle' => '1回限りの購入でテーマとアプリアイコンのロックを解除',
+			'supporter.thankYouBody' => 'テーマパックのロックが解除されました。',
 			'supporter.tileSubtitleThemesOnly' => '1回限りの購入でテーマのロックを解除',
 			'supporter.tileUnlocked' => 'ロック解除済み — ご購入ありがとうございます',
 			'supporter.errors.storeUnavailable' => '購入を利用できません。ストアにサインインしていること、およびこのデバイスで購入が許可されていることを確認してください。',
-			'supporter.errors.productNotFound' => '現在、お使いのストアではテーマ＆アイコンパックを購入できません。',
+			'supporter.errors.productNotFound' => '現在、お使いのストアではテーマパックを購入できません。',
 			'supporter.errors.productQueryFailed' => '価格を読み込めませんでした。接続を確認してもう一度お試しください。',
 			'supporter.errors.purchaseFailed' => '購入を完了できませんでした。もう一度お試しください。',
 			'supporter.errors.restoreFailed' => '購入を復元するためにストアに接続できませんでした。もう一度お試しください。',
-			'supporter.errors.nothingToRestore' => 'このストアアカウントではテーマ＆アイコンパックの購入が見つかりませんでした。',
+			'supporter.errors.nothingToRestore' => 'このストアアカウントではテーマパックの購入が見つかりませんでした。',
 			'settings.title' => '設定',
 			'settings.supportDeveloper' => 'Plezyを支援',
 			'settings.supportDeveloperDescription' => 'Liberapayで寄付して開発を支援',
@@ -3886,8 +3798,8 @@ extension on TranslationsJa {
 			'themeEditor.customEmpty' => '未作成',
 			'themeEditor.editCustom' => 'カスタムテーマを編集',
 			'themeEditor.editCustomDescription' => 'すべての色を自分で選択',
-			'themeEditor.locked' => 'テーマ＆アイコンパックでロック解除',
-			'themeEditor.savedLocked' => '保存済み — テーマ＆アイコンパックでロック解除',
+			'themeEditor.locked' => 'テーマパックでロック解除',
+			'themeEditor.savedLocked' => '保存済み — テーマパックでロック解除',
 			'themeEditor.title' => 'カスタムテーマ',
 			'themeEditor.startFrom' => '元にするテーマ',
 			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
@@ -3898,8 +3810,6 @@ extension on TranslationsJa {
 			'themeEditor.slots.outline' => '枠線',
 			'themeEditor.slots.text' => 'テキスト',
 			'themeEditor.slots.textMuted' => '補助テキスト',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'アクセント',
 			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB または #AARRGGBB',
@@ -3934,6 +3844,8 @@ extension on TranslationsJa {
 			'hotkeys.actions.playPause' => '再生/一時停止',
 			'hotkeys.actions.volumeUp' => '音量を上げる',
 			'hotkeys.actions.volumeDown' => '音量を下げる',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => '早送り（${seconds}秒）',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '巻き戻し（${seconds}秒）',
 			'hotkeys.actions.fullscreenToggle' => 'フルスクリーン切替',
@@ -4412,8 +4324,6 @@ extension on TranslationsJa {
 			'profiles.pinsDontMatch' => 'PINが一致しません',
 			'profiles.tokenIdentityMismatch' => 'Plexプロフィールのトークンから予期しないサーバーが特定されました',
 			'connections.sectionTitle' => '接続',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => '接続を追加',
 			'connections.addConnectionSubtitleNoProfile' => 'Plexでサインインするか、JellyfinまたはEmbyサーバーに接続',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName}に追加：Plex、Jellyfin、Emby、または別のプロフィールの接続',
@@ -4448,6 +4358,8 @@ extension on TranslationsJa {
 			'accountPreferences.subtitleModes.defaultMode' => 'トラックのフラグに従う',
 			'accountPreferences.subtitleModes.defaultModeDescription' => '各字幕トラックに保存されたデフォルトと強制のフラグを使用します。',
 			'accountPreferences.subtitleModes.always' => '常に有効',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => '優先言語の字幕トラックがあれば、常にオンにします。',
 			'accountPreferences.subtitleModes.onlyForced' => '強制字幕のみ',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '強制とマークされたトラックのみ読み込みます。',
@@ -4926,8 +4838,6 @@ extension on TranslationsJa {
 			'liveTv.recordSettings.anyTime' => 'すべての時間帯で録画',
 			'liveTv.recordSettings.skipInLibrary' => 'ライブラリにあるエピソードをスキップ',
 			'liveTv.recordSettings.keepUpTo' => '保持するエピソード数',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 ですべてのエピソードを保持',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes}分後に開始',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
@@ -4962,6 +4872,8 @@ extension on TranslationsJa {
 			'playlists.create' => 'プレイリストを作成',
 			'playlists.playlistName' => 'プレイリスト名',
 			'playlists.enterPlaylistName' => 'プレイリスト名を入力',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'プレイリストを削除',
 			'playlists.removeItem' => 'プレイリストから削除',
 			'playlists.smartPlaylist' => 'スマートプレイリスト',
@@ -5440,8 +5352,6 @@ extension on TranslationsJa {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'ソフトウェア',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'ハードウェア',
 			'performanceOverlay.tunnelingActive' => '有効',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted}（${failures}件失敗）',
@@ -5476,6 +5386,8 @@ extension on TranslationsJa {
 			'metadataEdit.summary' => 'あらすじ',
 			'metadataEdit.poster' => 'ポスター',
 			'metadataEdit.background' => '背景',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'ロゴ',
 			'metadataEdit.squareArt' => '正方形アート',
 			'metadataEdit.selectPoster' => 'ポスターを選択',

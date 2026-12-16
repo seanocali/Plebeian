@@ -179,9 +179,6 @@ import wakelock_plus
     if let r = pluginRegistry.registrar(forPlugin: "DeepLinkPlugin") {
       DeepLinkPlugin.register(with: r)
     }
-    if let r = pluginRegistry.registrar(forPlugin: "AppIconPlugin") {
-      AppIconPlugin.register(with: r)
-    }
     if let r = pluginRegistry.registrar(forPlugin: "VideoDecodeCapabilitiesPlugin") {
       VideoDecodeCapabilitiesPlugin.register(with: r)
     }

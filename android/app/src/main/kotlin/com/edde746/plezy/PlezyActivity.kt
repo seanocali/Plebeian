@@ -49,12 +49,6 @@ import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.roundToInt
 
-/**
- * The Flutter activity. It has no launcher entry of its own: the launcher components are the
- * activity-aliases in AndroidManifest.xml that target it (`.MainActivity` for the default icon,
- * `.appicon.<id>` for the alternates), and [AppIconChannel] switches the icon by enabling one
- * of them.
- */
 class PlezyActivity : FlutterActivity() {
 
   companion object {
@@ -101,7 +95,6 @@ class PlezyActivity : FlutterActivity() {
     // acts on rather than a cancellation of the show it never finished.
     private const val SYSTEM_BARS_SETTLE_MS = 400L
 
-    private var selectedFlutterRenderer = FlutterRenderer.IMPELLER
   }
 
   private val PIP_CHANNEL = "com.plezy/pip"
@@ -132,8 +125,8 @@ class PlezyActivity : FlutterActivity() {
   private var flutterSurfaceReconnectPending = false
   private var activityStarted = false
   private val externalPlayerChannel = ExternalPlayerChannel(this)
+  private val safDownloadFolderChannel = SafDownloadFolderChannel(this)
   private val userCertificateChannel = UserCertificateChannel()
-  private val appIconChannel = AppIconChannel(this)
   private val exitDiagnosticsRequested = AtomicBoolean(false)
 
   private inline fun logTextInputDiag(message: () -> String) {
@@ -617,6 +610,7 @@ class PlezyActivity : FlutterActivity() {
   }
 
   override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    if (safDownloadFolderChannel.onActivityResult(requestCode, resultCode, data)) return
     if (!externalPlayerChannel.onActivityResult(requestCode, resultCode, data)) {
       super.onActivityResult(requestCode, resultCode, data)
     }
@@ -624,6 +618,7 @@ class PlezyActivity : FlutterActivity() {
 
   override fun onDestroy() {
     externalPlayerChannel.dispose()
+    safDownloadFolderChannel.dispose()
     systemBarsInsetsHost?.setOnApplyWindowInsetsListener(null)
     systemBarsInsetsHost = null
     cancelPendingSystemBarsHide()
@@ -668,8 +663,6 @@ class PlezyActivity : FlutterActivity() {
 
   override fun getFlutterShellArgs(): FlutterShellArgs {
     val args = super.getFlutterShellArgs()
-    selectedFlutterRenderer = selectFlutterRenderer()
-    selectedFlutterRenderer.shellArgument?.let { args.add(it) }
     // FlutterLoader appends its own defaults after these args and the engine
     // keeps the last value of a flag. The manifest's OldGenHeapSize meta-data
     // suppresses the loader's old-gen default, so the value set here is the
@@ -679,11 +672,7 @@ class PlezyActivity : FlutterActivity() {
       // The Dart old gen defaults to half of physical RAM, which drives LMK
       // kills on 2GB boxes (#1349).
       args.add("--old-gen-heap-size=256")
-      Log.i(
-        TAG,
-        "Low-RAM device: capped engine caches " +
-          "(renderer=${selectedFlutterRenderer.diagnosticName}, oldGen=256MB)"
-      )
+      Log.i(TAG, "Low-RAM device: capped Dart old-gen heap at 256 MB")
     } else {
       args.add("--old-gen-heap-size=${defaultOldGenHeapSizeMegabytes()}")
     }
@@ -696,19 +685,6 @@ class PlezyActivity : FlutterActivity() {
     val memoryInfo = ActivityManager.MemoryInfo()
     activityManager.getMemoryInfo(memoryInfo)
     return (memoryInfo.totalMem / 1e6 / 2).toInt()
-  }
-
-  private fun selectFlutterRenderer(): FlutterRenderer {
-    val isAndroidTv = isAndroidTvDevice()
-    val vulkan11 = 0x401000 // FEATURE_VULKAN_HARDWARE_VERSION encodes 1.1.0 as 0x401000
-    return FlutterRendererPolicy.select(
-      isEWaste = DeviceQuirks.isEWaste,
-      manufacturer = Build.MANUFACTURER,
-      isAndroidTv = isAndroidTv,
-      sdkInt = Build.VERSION.SDK_INT,
-      supportsVulkan11 = packageManager.hasSystemFeature(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION, vulkan11),
-      is64Bit = Process.is64Bit()
-    )
   }
 
   override fun getRenderMode(): RenderMode {
@@ -745,14 +721,12 @@ class PlezyActivity : FlutterActivity() {
   override fun onStop() {
     activityStarted = false
     if (isAndroidTvDevice()) flutterSurfaceReconnectPending = true
-    appIconChannel.onStop()
     super.onStop()
   }
 
   override fun onStart() {
     super.onStart()
     activityStarted = true
-    appIconChannel.onStart()
     tryReconnectFlutterSurface()
   }
 
@@ -975,13 +949,13 @@ class PlezyActivity : FlutterActivity() {
     }
 
     externalPlayerChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
+    safDownloadFolderChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     userCertificateChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
-    appIconChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
 
     // Splash screen theme: persist user's chosen theme for next launch (API 31+)
     MethodChannel(flutterEngine.dartExecutor.binaryMessenger, THEME_CHANNEL).setMethodCallHandler { call, result ->
       when (call.method) {
-        "getRenderer" -> result.success(selectedFlutterRenderer.diagnosticName)
+        "getRenderer" -> result.success("Flutter default")
         "setSplashTheme" -> {
           val mode = call.argument<String>("mode")
 
@@ -1171,7 +1145,6 @@ class PlezyActivity : FlutterActivity() {
 
   override fun onUserLeaveHint() {
     super.onUserLeaveHint()
-    appIconChannel.onUserLeaveHint()
     // Auto PiP for API 26-30 (API 31+ uses setAutoEnterEnabled)
     if (isPipSupportedDevice() &&
       Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&

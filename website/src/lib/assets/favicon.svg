@@ -1,9 +1,90 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 32 358.32 399.86'>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14.15 21 240 240" role="img">
+  <title>Plebeian icon</title>
   <defs>
-    <linearGradient id='logo-gradient' x1='22.67' y1='425.72' x2='201.83' y2='115.4' gradientUnits='userSpaceOnUse'>
-      <stop offset='0' stop-color='#ab543a'/>
-      <stop offset='1' stop-color='#ff7e57'/>
+    <clipPath id="ribbon-outline">
+      <path clip-rule="evenodd" d="M 123,38.6
+  C 130.1,34.4 138.5,34.2 145.9,38.1
+  L 212.1,76.8
+  C 223,83.1 229,91.1 229,101.2
+  V 178.5
+  C 229,190.3 223.1,199.5 212.2,205.5
+  L 145.2,243.2
+  C 136.3,248.1 127.3,247.8 119.1,242.9
+  L 53.4,204.3
+  C 44.1,198.8 39.3,189.8 39.3,178.4
+  V 107.0
+  C 39.3,94.1 44.6,86 54.8,79.7 Z
+  M 103.3000,106.6282
+  A 4 4 0 0 1 109.3000,103.1641
+  L 175.5887,141.4359
+  A 4 4 0 0 1 175.5887,148.3641
+  L 109.3000,186.6359
+  A 4 4 0 0 1 103.3000,183.1718
+  Z"/>
+    </clipPath>
+    <linearGradient id="scarlet" gradientUnits="userSpaceOnUse" x1="65" y1="88" x2="217" y2="102">
+      <stop offset="0" stop-color="#ff334a"/>
+      <stop offset=".48" stop-color="#fa0a2a"/>
+      <stop offset="1" stop-color="#ac0417"/>
+    </linearGradient>
+    <linearGradient id="crimson" gradientUnits="userSpaceOnUse" x1="67" y1="85" x2="80" y2="218">
+      <stop offset="0" stop-color="#650011"/>
+      <stop offset=".43" stop-color="#97021c"/>
+      <stop offset=".72" stop-color="#ac0222"/>
+      <stop offset="1" stop-color="#a30220"/>
+    </linearGradient>
+    <radialGradient id="crimson-reflection" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(39 156) scale(29 70)" cx="0" cy="0" r="1">
+      <stop stop-color="#ef1945" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#ef1945" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="113" y1="175" x2="211" y2="139">
+      <stop offset="0" stop-color="#b18032"/>
+      <stop offset=".54" stop-color="#edbb63"/>
+      <stop offset="1" stop-color="#f8ce77"/>
+    </linearGradient>
+    <radialGradient id="gold-shadow" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(104 198) rotate(-21) scale(79 49)" cx="0" cy="0" r="1">
+      <stop stop-color="#794b0e" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#794b0e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold-reflection" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(161 230) rotate(-27) scale(88 24)" cx="0" cy="0" r="1">
+      <stop stop-color="#ffdb8b" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffdb8b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fold-highlight" gradientUnits="userSpaceOnUse" x1="45" x2="111">
+      <stop stop-color="#ff6170" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#ff6170" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <path fill='url(#logo-gradient)' d='M335.65,192.66L68.01,38.14C37.78,20.69,0,42.5,0,77.41v309.04c0,34.91,37.78,56.72,68.01,39.27l267.64-154.52c30.23-17.45,30.23-61.08,0-78.54ZM255.53,276.8c-19.1,17.66-38.75,26.49-58.4,26.49s-39.29-8.83-58.39-26.49c-14.39-13.3-28.55-20.05-42.11-20.05s-27.72,6.75-42.1,20.05c-4.87,4.5-12.46,4.2-16.96-.67-4.5-4.86-4.2-12.45.67-16.95,38.2-35.33,78.59-35.33,116.79,0,14.38,13.3,28.55,20.04,42.1,20.04s27.72-6.74,42.11-20.04c4.86-4.5,12.46-4.21,16.95.66,4.5,4.87,4.21,12.46-.66,16.96ZM255.53,204.04c-19.1,17.67-38.75,26.5-58.4,26.5s-39.29-8.83-58.39-26.5c-14.39-13.3-28.55-20.04-42.11-20.04s-27.72,6.74-42.1,20.04c-4.87,4.5-12.46,4.21-16.96-.66s-4.2-12.46.67-16.96c38.2-35.32,78.59-35.32,116.79,0,14.38,13.3,28.55,20.05,42.1,20.05s27.72-6.75,42.11-20.05c4.86-4.5,12.46-4.2,16.95.67,4.5,4.86,4.21,12.45-.66,16.95Z'/>
+  <g id="folded-ribbon" clip-path="url(#ribbon-outline)">
+    <g id="crimson-face">
+      <path fill="url(#crimson)" d="M 36,32 H 232 V 250 H 36 Z"/>
+      <path fill="url(#crimson-reflection)" d="M 36,32 H 232 V 250 H 36 Z"/>
+    </g>
+    <g id="scarlet-face">
+      <path fill="url(#scarlet)" d="M 36,104 C 42,74 69,79.8969 109.3,103.1641
+        L 120,119 143,142 177,166 233,146 V 32 H 36 Z"/>
+      <path fill="none" stroke="url(#fold-highlight)" stroke-width="1"
+        d="M 36,104 C 42,74 69,79.8969 109.3,103.1641"/>
+    </g>
+    <g id="gold-face">
+      <path fill="url(#gold)" d="M 229,101.2
+        C 228.2,117.3 209.8,128.6124 175.5887,148.3641
+        L 154,145 103.3,160 V 183.1718
+        C 103.3,216 100.3,232 119.1,242.9
+        L 129,251 H 233 V 101.2 Z"/>
+      <path fill="url(#gold-shadow)" d="M 229,101.2
+        C 228.2,117.3 209.8,128.6124 175.5887,148.3641
+        L 154,145 103.3,160 V 183.1718
+        C 103.3,216 100.3,232 119.1,242.9
+        L 129,251 H 233 V 101.2 Z"/>
+      <path fill="url(#gold-reflection)" d="M 229,101.2
+        C 228.2,117.3 209.8,128.6124 175.5887,148.3641
+        L 154,145 103.3,160 V 183.1718
+        C 103.3,216 100.3,232 119.1,242.9
+        L 129,251 H 233 V 101.2 Z"/>
+    </g>
+  </g>
 </svg>

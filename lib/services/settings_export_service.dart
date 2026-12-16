@@ -460,7 +460,7 @@ class SettingsExportService {
       dialogTitle: t.settings.exportDialogTitle,
       fileName: fileName,
       bytes: bytes,
-      type: FileType.custom,
+      mimeType: 'application/json',
       allowedExtensions: const [fileExtension],
     );
   }
@@ -485,14 +485,12 @@ class SettingsExportService {
       throw const NoUserSignedInException();
     }
 
-    final picked = await FilePickerService.instance.pickFiles(
+    final file = await FilePickerService.instance.pickFile(
       type: FileType.custom,
       allowedExtensions: const [fileExtension],
       withData: true,
     );
-    if (picked == null || picked.files.isEmpty) return null;
-
-    final file = picked.files.first;
+    if (file == null) return null;
     String contents;
     final bytes = file.bytes;
     if (bytes != null) {

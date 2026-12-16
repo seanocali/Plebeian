@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -1420,12 +1420,9 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
   }
 
   Future<void> _importCustomShader(ShaderProvider shaderProvider) async {
-    final result = await FilePickerService.instance.pickFiles(type: FileType.custom, allowedExtensions: ['glsl']);
-
-    if (result == null || result.files.isEmpty || !mounted) return;
-
-    final filePath = result.files.first.path;
-    if (filePath == null) return;
+    final file = await FilePickerService.instance.pickFile(type: FileType.custom, allowedExtensions: ['glsl']);
+    final filePath = file?.path;
+    if (filePath == null || !mounted) return;
 
     try {
       final displayName = path.basenameWithoutExtension(filePath);

@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "Uygulama simgesi",
-    "defaultIcon": "Varsayılan",
-    "current": "Mevcut simge",
-    "locked": "Tema ve Simge Paketi'ne dahil",
-    "lockedHint": "Alternatif simgeler Tema ve Simge Paketi'ne dahildir.",
-    "changeFailed": "Uygulama simgesi değiştirilemedi",
-    "launcherHint": "Yeni simge, Plezy'den çıktığınızda ana ekranınızda görünür.",
-    "tvLauncherHint": "Yeni banner, Plezy'den çıktığınızda görünür. Android TV, TV yeniden başlatılana kadar eskisini göstermeye devam edebilir.",
-    "names": {
-      "midnight": "Gece Yarısı",
-      "ember": "Kor",
-      "paper": "Kâğıt",
-      "oled": "OLED",
-      "line": "Çizgi",
-      "ocean": "Okyanus",
-      "ultraviolet": "Ultraviyole",
-      "matcha": "Matcha",
-      "sunset": "Gün Batımı",
-      "gold": "Altın",
-      "titanium": "Titanyum",
-      "glass": "Cam",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Piksel",
-      "neon": "Neon",
-      "sticker": "Çıkartma",
-      "ticket": "Bilet",
-      "pop": "Pop",
-      "strata": "Katmanlar",
-      "facet": "Faset",
-      "tilde": "Tilde"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Plex ile Giriş Yap",
@@ -153,30 +118,27 @@
     "checkFailed": "Güncellemeler kontrol edilemedi"
   },
   "supporter": {
-    "title": "Tema ve Simge Paketi",
+    "title": "Tema Paketi",
     "intro": "Kozmetik ekstralar ekleyen isteğe bağlı, tek seferlik bir satın alım:",
     "presetThemes": "Hazır temalar",
     "presetThemesDescription": "Kor, Buzul, Orman, Erik ve Kâğıt",
     "customTheme": "Özel tema",
     "customThemeDescription": "Her rengi kendiniz seçin",
-    "appIcons": "Uygulama simgeleri",
-    "appIconsDescription": "Alternatif bir Plezy simgesi seçin",
     "buy": "${price} karşılığında satın al",
     "loadingPrice": "Fiyat yükleniyor...",
     "restore": "Satın Alımları Geri Yükle",
     "pending": "Satın alımınız ödeme veya onay bekliyor. Mağaza işlemi tamamladığı anda ekstraların kilidi açılır.",
     "thankYouTitle": "Satın aldığınız için teşekkürler",
-    "thankYouBody": "Tema ve Simge Paketi'nin kilidi açıldı.",
-    "tileSubtitle": "Temaların ve uygulama simgelerinin kilidini tek seferlik bir satın alımla açın",
+    "thankYouBody": "Tema Paketi'nin kilidi açıldı.",
     "tileSubtitleThemesOnly": "Temaların kilidini tek seferlik bir satın alımla açın",
     "tileUnlocked": "Kilidi açıldı — satın aldığınız için teşekkürler",
     "errors": {
       "storeUnavailable": "Satın alımlar kullanılamıyor. Mağazada oturum açtığınızdan ve bu cihazda satın alımlara izin verildiğinden emin olun.",
-      "productNotFound": "Tema ve Simge Paketi şu anda mağazanızda kullanılamıyor.",
+      "productNotFound": "Tema Paketi şu anda mağazanızda kullanılamıyor.",
       "productQueryFailed": "Fiyat yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
       "purchaseFailed": "Satın alım gerçekleşmedi. Tekrar deneyin.",
       "restoreFailed": "Satın alımınızı geri yüklemek için mağazaya ulaşılamadı. Tekrar deneyin.",
-      "nothingToRestore": "Bu mağaza hesabı için Tema ve Simge Paketi satın alımı bulunamadı."
+      "nothingToRestore": "Bu mağaza hesabı için Tema Paketi satın alımı bulunamadı."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Henüz oluşturulmadı",
     "editCustom": "Özel temayı düzenle",
     "editCustomDescription": "Her rengi kendiniz seçin",
-    "locked": "Tema ve Simge Paketi ile kilidi açın",
-    "savedLocked": "Kaydedildi — Tema ve Simge Paketi ile kilidi açılır",
+    "locked": "Tema Paketi ile kilidi açın",
+    "savedLocked": "Kaydedildi — Tema Paketi ile kilidi açılır",
     "title": "Özel Tema",
     "startFrom": "Başlangıç teması",
     "startFromDescription": "Tüm renkleri başka bir temadan kopyalayın",

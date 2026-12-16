@@ -40,7 +40,6 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$kk app = _Translations$app$kk._(_root);
-	@override late final _Translations$appIcon$kk appIcon = _Translations$appIcon$kk._(_root);
 	@override late final _Translations$auth$kk auth = _Translations$auth$kk._(_root);
 	@override late final _Translations$common$kk common = _Translations$common$kk._(_root);
 	@override late final _Translations$screens$kk screens = _Translations$screens$kk._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$kk extends Translations$app$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$kk extends Translations$appIcon$en {
-	_Translations$appIcon$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Қолданба белгішесі';
-	@override String get defaultIcon => 'Әдепкі';
-	@override String get current => 'Ағымдағы белгіше';
-	@override String get locked => 'Тақырыптар мен белгішелер жинағына кіреді';
-	@override String get lockedHint => 'Балама белгішелер Тақырыптар мен белгішелер жинағына кіреді.';
-	@override String get changeFailed => 'Қолданба белгішесін өзгерту мүмкін болмады';
-	@override String get launcherHint => 'Plezy-ден шыққаннан кейін жаңа белгіше басты экранда пайда болады.';
-	@override String get tvLauncherHint => 'Plezy-ден шыққаннан кейін жаңа баннер пайда болады. Android TV теледидар қайта іске қосылғанша ескісін көрсете беруі мүмкін.';
-	@override late final _Translations$appIcon$names$kk names = _Translations$appIcon$names$kk._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$kk extends Translations$supporter$en {
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Тақырыптар мен белгішелер жинағы';
+	@override String get title => 'Тақырыптар жинағы';
 	@override String get intro => 'Безендіру мүмкіндіктерін қосатын міндетті емес бір реттік сатып алу:';
 	@override String get presetThemes => 'Дайын тақырыптар';
 	@override String get presetThemesDescription => 'Шоқ, Мұздық, Орман, Алхоры және Қағаз';
 	@override String get customTheme => 'Жеке тақырып';
 	@override String get customThemeDescription => 'Әр түсті өзіңіз таңдаңыз';
-	@override String get appIcons => 'Қолданба белгішелері';
-	@override String get appIconsDescription => 'Plezy-дің балама белгішесін таңдаңыз';
 	@override String buy({required Object price}) => '${price} бағасына сатып алу';
 	@override String get loadingPrice => 'Баға жүктелуде...';
 	@override String get restore => 'Сатып алуларды қалпына келтіру';
 	@override String get pending => 'Сатып алуыңыз төлемді немесе растауды күтуде. Дүкен оны аяқтаған бойда қосымша мүмкіндіктер ашылады.';
 	@override String get thankYouTitle => 'Сатып алғаныңыз үшін рахмет';
-	@override String get thankYouBody => 'Тақырыптар мен белгішелер жинағы ашылды.';
-	@override String get tileSubtitle => 'Тақырыптар мен қолданба белгішелерін бір реттік сатып алумен ашыңыз';
+	@override String get thankYouBody => 'Тақырыптар жинағы ашылды.';
 	@override String get tileSubtitleThemesOnly => 'Тақырыптарды бір реттік сатып алумен ашыңыз';
 	@override String get tileUnlocked => 'Ашылды — сатып алғаныңыз үшін рахмет';
 	@override late final _Translations$supporter$errors$kk errors = _Translations$supporter$errors$kk._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$kk extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Әлі жасалмаған';
 	@override String get editCustom => 'Жеке тақырыпты өңдеу';
 	@override String get editCustomDescription => 'Әр түсті өзіңіз таңдаңыз';
-	@override String get locked => 'Тақырыптар мен белгішелер жинағы арқылы ашу';
-	@override String get savedLocked => 'Сақталды — Тақырыптар мен белгішелер жинағы арқылы ашылады';
+	@override String get locked => 'Тақырыптар жинағы арқылы ашу';
+	@override String get savedLocked => 'Сақталды — Тақырыптар жинағы арқылы ашылады';
 	@override String get title => 'Жеке тақырып';
 	@override String get startFrom => 'Негізге алу';
 	@override String get startFromDescription => 'Барлық түстерді басқа тақырыптан көшіру';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$kk extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сервер қолдау көрсетілмейтін URL-ге қайта бағыттады. Соңғы ${product} URL-ін тікелей енгізіңіз.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$kk extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Түн ортасы';
-	@override String get ember => 'Шоқ';
-	@override String get paper => 'Қағаз';
-	@override String get oled => 'OLED';
-	@override String get line => 'Сызық';
-	@override String get ocean => 'Мұхит';
-	@override String get ultraviolet => 'Ультракүлгін';
-	@override String get matcha => 'Матча';
-	@override String get sunset => 'Күн батуы';
-	@override String get gold => 'Алтын';
-	@override String get titanium => 'Титан';
-	@override String get glass => 'Шыны';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Пиксель';
-	@override String get neon => 'Неон';
-	@override String get sticker => 'Стикер';
-	@override String get ticket => 'Билет';
-	@override String get pop => 'Поп';
-	@override String get strata => 'Қабаттар';
-	@override String get facet => 'Қырлы';
-	@override String get tilde => 'Тильда';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$kk extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$kk extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Сатып алу қолжетімсіз. Дүкенге кіргеніңізді және осы құрылғыда сатып алуға рұқсат етілгенін тексеріңіз.';
-	@override String get productNotFound => 'Тақырыптар мен белгішелер жинағы қазір дүкеніңізде қолжетімсіз.';
+	@override String get productNotFound => 'Тақырыптар жинағы қазір дүкеніңізде қолжетімсіз.';
 	@override String get productQueryFailed => 'Бағаны жүктеу мүмкін болмады. Қосылымды тексеріп, қайтадан байқап көріңіз.';
 	@override String get purchaseFailed => 'Сатып алу орындалмады. Қайтадан байқап көріңіз.';
 	@override String get restoreFailed => 'Сатып алуды қалпына келтіру үшін дүкенге қосылу мүмкін болмады. Қайтадан байқап көріңіз.';
-	@override String get nothingToRestore => 'Осы дүкен тіркелгісінде Тақырыптар мен белгішелер жинағын сатып алу табылмады.';
+	@override String get nothingToRestore => 'Осы дүкен тіркелгісінде Тақырыптар жинағын сатып алу табылмады.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$kk extends Translations$services$libr
 extension on TranslationsKk {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Қолданба белгішесі',
-			'appIcon.defaultIcon' => 'Әдепкі',
-			'appIcon.current' => 'Ағымдағы белгіше',
-			'appIcon.locked' => 'Тақырыптар мен белгішелер жинағына кіреді',
-			'appIcon.lockedHint' => 'Балама белгішелер Тақырыптар мен белгішелер жинағына кіреді.',
-			'appIcon.changeFailed' => 'Қолданба белгішесін өзгерту мүмкін болмады',
-			'appIcon.launcherHint' => 'Plezy-ден шыққаннан кейін жаңа белгіше басты экранда пайда болады.',
-			'appIcon.tvLauncherHint' => 'Plezy-ден шыққаннан кейін жаңа баннер пайда болады. Android TV теледидар қайта іске қосылғанша ескісін көрсете беруі мүмкін.',
-			'appIcon.names.midnight' => 'Түн ортасы',
-			'appIcon.names.ember' => 'Шоқ',
-			'appIcon.names.paper' => 'Қағаз',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Сызық',
-			'appIcon.names.ocean' => 'Мұхит',
-			'appIcon.names.ultraviolet' => 'Ультракүлгін',
-			'appIcon.names.matcha' => 'Матча',
-			'appIcon.names.sunset' => 'Күн батуы',
-			'appIcon.names.gold' => 'Алтын',
-			'appIcon.names.titanium' => 'Титан',
-			'appIcon.names.glass' => 'Шыны',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Пиксель',
-			'appIcon.names.neon' => 'Неон',
-			'appIcon.names.sticker' => 'Стикер',
-			'appIcon.names.ticket' => 'Билет',
-			'appIcon.names.pop' => 'Поп',
-			'appIcon.names.strata' => 'Қабаттар',
-			'appIcon.names.facet' => 'Қырлы',
-			'appIcon.names.tilde' => 'Тильда',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Plex арқылы кіру',
 			'auth.showQRCode' => 'QR кодты көрсету',
 			'auth.authenticate' => 'Растау',
@@ -3533,29 +3448,26 @@ extension on TranslationsKk {
 			'update.viewRelease' => 'Релизді көру',
 			'update.latestVersion' => 'Сізде ең соңғы нұсқа орнатылған',
 			'update.checkFailed' => 'Жаңартуларды тексеру мүмкін болмады',
-			'supporter.title' => 'Тақырыптар мен белгішелер жинағы',
+			'supporter.title' => 'Тақырыптар жинағы',
 			'supporter.intro' => 'Безендіру мүмкіндіктерін қосатын міндетті емес бір реттік сатып алу:',
 			'supporter.presetThemes' => 'Дайын тақырыптар',
 			'supporter.presetThemesDescription' => 'Шоқ, Мұздық, Орман, Алхоры және Қағаз',
 			'supporter.customTheme' => 'Жеке тақырып',
 			'supporter.customThemeDescription' => 'Әр түсті өзіңіз таңдаңыз',
-			'supporter.appIcons' => 'Қолданба белгішелері',
-			'supporter.appIconsDescription' => 'Plezy-дің балама белгішесін таңдаңыз',
 			'supporter.buy' => ({required Object price}) => '${price} бағасына сатып алу',
 			'supporter.loadingPrice' => 'Баға жүктелуде...',
 			'supporter.restore' => 'Сатып алуларды қалпына келтіру',
 			'supporter.pending' => 'Сатып алуыңыз төлемді немесе растауды күтуде. Дүкен оны аяқтаған бойда қосымша мүмкіндіктер ашылады.',
 			'supporter.thankYouTitle' => 'Сатып алғаныңыз үшін рахмет',
-			'supporter.thankYouBody' => 'Тақырыптар мен белгішелер жинағы ашылды.',
-			'supporter.tileSubtitle' => 'Тақырыптар мен қолданба белгішелерін бір реттік сатып алумен ашыңыз',
+			'supporter.thankYouBody' => 'Тақырыптар жинағы ашылды.',
 			'supporter.tileSubtitleThemesOnly' => 'Тақырыптарды бір реттік сатып алумен ашыңыз',
 			'supporter.tileUnlocked' => 'Ашылды — сатып алғаныңыз үшін рахмет',
 			'supporter.errors.storeUnavailable' => 'Сатып алу қолжетімсіз. Дүкенге кіргеніңізді және осы құрылғыда сатып алуға рұқсат етілгенін тексеріңіз.',
-			'supporter.errors.productNotFound' => 'Тақырыптар мен белгішелер жинағы қазір дүкеніңізде қолжетімсіз.',
+			'supporter.errors.productNotFound' => 'Тақырыптар жинағы қазір дүкеніңізде қолжетімсіз.',
 			'supporter.errors.productQueryFailed' => 'Бағаны жүктеу мүмкін болмады. Қосылымды тексеріп, қайтадан байқап көріңіз.',
 			'supporter.errors.purchaseFailed' => 'Сатып алу орындалмады. Қайтадан байқап көріңіз.',
 			'supporter.errors.restoreFailed' => 'Сатып алуды қалпына келтіру үшін дүкенге қосылу мүмкін болмады. Қайтадан байқап көріңіз.',
-			'supporter.errors.nothingToRestore' => 'Осы дүкен тіркелгісінде Тақырыптар мен белгішелер жинағын сатып алу табылмады.',
+			'supporter.errors.nothingToRestore' => 'Осы дүкен тіркелгісінде Тақырыптар жинағын сатып алу табылмады.',
 			'settings.title' => 'Баптаулар',
 			'settings.supportDeveloper' => 'Plezy жобасын қолдау',
 			'settings.supportDeveloperDescription' => 'Дамытуды қаржыландыру үшін Liberapay арқылы демеушілік жасаңыз',
@@ -3898,8 +3810,8 @@ extension on TranslationsKk {
 			'themeEditor.customEmpty' => 'Әлі жасалмаған',
 			'themeEditor.editCustom' => 'Жеке тақырыпты өңдеу',
 			'themeEditor.editCustomDescription' => 'Әр түсті өзіңіз таңдаңыз',
-			'themeEditor.locked' => 'Тақырыптар мен белгішелер жинағы арқылы ашу',
-			'themeEditor.savedLocked' => 'Сақталды — Тақырыптар мен белгішелер жинағы арқылы ашылады',
+			'themeEditor.locked' => 'Тақырыптар жинағы арқылы ашу',
+			'themeEditor.savedLocked' => 'Сақталды — Тақырыптар жинағы арқылы ашылады',
 			'themeEditor.title' => 'Жеке тақырып',
 			'themeEditor.startFrom' => 'Негізге алу',
 			'themeEditor.startFromDescription' => 'Барлық түстерді басқа тақырыптан көшіру',
@@ -3910,8 +3822,6 @@ extension on TranslationsKk {
 			'themeEditor.slots.outline' => 'Контур',
 			'themeEditor.slots.text' => 'Мәтін',
 			'themeEditor.slots.textMuted' => 'Қосалқы мәтін',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Мөлдірлік',
 			'themeEditor.hexHint' => '#RRGGBB немесе #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsKk {
 			'hotkeys.actions.playPause' => 'Ойнату/Кідірту',
 			'hotkeys.actions.volumeUp' => 'Дыбысты үлкейту',
 			'hotkeys.actions.volumeDown' => 'Дыбысты азайту',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Алға айналдыру (${seconds}сек)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Артқа айналдыру (${seconds}сек)',
 			'hotkeys.actions.fullscreenToggle' => 'Толық экранды ауыстыру',
@@ -4424,8 +4336,6 @@ extension on TranslationsKk {
 			'profiles.pinsDontMatch' => 'PIN кодтар сәйкес келмейді',
 			'profiles.tokenIdentityMismatch' => 'Plex профилінің токені күтілмеген серверді анықтады',
 			'connections.sectionTitle' => 'Қосылымдар',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Қосылым қосу',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex арқылы кіріңіз немесе Jellyfin не Emby серверіне қосылыңыз',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} профиліне қосу: Plex, Jellyfin, Emby немесе басқа қосылым',
@@ -4460,6 +4370,8 @@ extension on TranslationsKk {
 			'accountPreferences.subtitleModes.defaultMode' => 'Трек белгілерін қолдану',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Әр субтитр трегінде сақталған әдепкі және мәжбүрлі белгілерді пайдалану.',
 			'accountPreferences.subtitleModes.always' => 'Әрдайым қосылған',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Қалаулы тілдегі субтитр трегі бар болса, оны қосу.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Тек мәжбүрлі субтитрлер',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Тек мәжбүрлі деп белгіленген тректерді жүктеу.',
@@ -4938,8 +4850,6 @@ extension on TranslationsKk {
 			'liveTv.recordSettings.anyTime' => 'Кез келген уақытта жазу',
 			'liveTv.recordSettings.skipInLibrary' => 'Кітапханада бар эпизодтарды өткізіп жіберу',
 			'liveTv.recordSettings.keepUpTo' => 'Сақталатын эпизодтар',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 барлық эпизодты сақтайды',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} мин кейін басталады',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsKk {
 			'playlists.create' => 'Ойнату тізімін жасау',
 			'playlists.playlistName' => 'Ойнату тізімінің атауы',
 			'playlists.enterPlaylistName' => 'Тізім атауын енгізіңіз',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Ойнату тізімін өшіру',
 			'playlists.removeItem' => 'Тізімнен өшіру',
 			'playlists.smartPlaylist' => 'Ақылды ойнату тізімі',
@@ -5452,8 +5364,6 @@ extension on TranslationsKk {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Бағдарламалық',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Аппараттық',
 			'performanceOverlay.tunnelingActive' => 'Белсенді',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} сәтсіз аяқталды)',
@@ -5488,6 +5398,8 @@ extension on TranslationsKk {
 			'metadataEdit.summary' => 'Сипаттамасы/Күйі',
 			'metadataEdit.poster' => 'Постер',
 			'metadataEdit.background' => 'Фон',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Логотип',
 			'metadataEdit.squareArt' => 'Шаршы сурет',
 			'metadataEdit.selectPoster' => 'Постерді таңдау',

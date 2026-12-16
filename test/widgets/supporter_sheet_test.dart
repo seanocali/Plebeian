@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
@@ -93,7 +93,6 @@ void main() {
     expect(find.text(t.supporter.title), findsOneWidget);
     expect(find.text(t.supporter.presetThemes), findsOneWidget);
     expect(find.text(t.supporter.customTheme), findsOneWidget);
-    expect(find.text(t.supporter.appIcons), findsOneWidget);
     expect(_enabled(tester, t.supporter.loadingPrice), isFalse);
     expect(_enabled(tester, t.supporter.restore), isTrue);
 
@@ -109,17 +108,6 @@ void main() {
     expect(_enabled(tester, buy), isFalse);
     expect(_enabled(tester, t.supporter.restore), isFalse);
   });
-
-  testWidgets('platforms without alternate app icons do not offer them', (tester) async {
-    final harness = _Harness();
-    addTearDown(harness.dispose);
-    await harness.pump(tester);
-
-    await harness.open(tester);
-
-    expect(find.text(t.supporter.presetThemes), findsOneWidget);
-    expect(find.text(t.supporter.appIcons), findsNothing);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
   testWidgets('an unavailable price explains why and Retry loads it', (tester) async {
     final harness = _Harness();
@@ -353,10 +341,10 @@ void main() {
       expect(inView(intro), isTrue);
       expect(inView(retry), isTrue);
 
-      // UP on the top button also brings the intro back from any scroll.
+      // UP on the top button also returns the sheet to its initial scroll position.
       position.jumpTo(position.maxScrollExtent);
       await tester.pump();
-      expect(inView(intro), isFalse);
+      expect(position.pixels, greaterThan(0));
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
       await tester.pumpAndSettle();
       expect(position.pixels, 0);
@@ -372,7 +360,7 @@ void main() {
       addTearDown(harness.dispose);
       await harness.pump(tester, body: const SupporterSettingsTile());
 
-      expect(find.text(t.supporter.tileSubtitle), findsOneWidget);
+      expect(find.text(t.supporter.tileSubtitleThemesOnly), findsOneWidget);
       await tester.tap(find.text(t.supporter.title));
       await tester.pumpAndSettle();
       expect(find.byType(SupporterSheet), findsOneWidget);
@@ -385,7 +373,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(t.supporter.tileUnlocked), findsOneWidget);
-      expect(find.text(t.supporter.tileSubtitle), findsNothing);
+      expect(find.text(t.supporter.tileSubtitleThemesOnly), findsNothing);
     });
   });
 }

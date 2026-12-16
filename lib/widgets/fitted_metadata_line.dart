@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../media/media_rating.dart';
 import '../utils/text_measure_cache.dart';

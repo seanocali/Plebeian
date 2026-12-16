@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../focus/input_mode_tracker.dart';
 import '../../../media/media_item.dart';
 import '../../../mixins/grid_focus_node_mixin.dart';

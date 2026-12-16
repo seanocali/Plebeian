@@ -3,7 +3,7 @@ import 'dart:collection';
 
 import 'package:drift/native.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -264,12 +264,7 @@ void main() {
   });
 
   testWidgets('upload failure keeps artwork dialog mounted and restores cancellation', (tester) async {
-    final picker = _FakeFilePicker()
-      ..queueResult(
-        FilePickerResult([
-          PlatformFile(name: 'poster.png', size: 3, bytes: Uint8List.fromList([1, 2, 3])),
-        ]),
-      );
+    final picker = _FakeFilePicker()..queueResult(PickedFile(name: 'poster.png', bytes: Uint8List.fromList([1, 2, 3])));
     FilePickerService.setDelegateForTesting(picker);
     addTearDown(() => FilePickerService.setDelegateForTesting(null));
 
@@ -308,7 +303,7 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
 
-    final pendingPicker = Completer<FilePickerResult?>();
+    final pendingPicker = Completer<PickedFile?>();
     picker.queueFuture(pendingPicker.future);
     final staleResult = _DialogResult();
     await _pumpArtworkDialog(tester, adapter, staleResult);
@@ -317,11 +312,7 @@ void main() {
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
 
-    pendingPicker.complete(
-      FilePickerResult([
-        PlatformFile(name: 'stale.png', size: 1, bytes: Uint8List.fromList([1])),
-      ]),
-    );
+    pendingPicker.complete(PickedFile(name: 'stale.png', bytes: Uint8List.fromList([1])));
     await tester.pumpAndSettle();
 
     expect(adapter.uploadCalls, 0);
@@ -739,31 +730,18 @@ class _FakeFilePicker implements FilePickerDelegate {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 
-  final Queue<Future<FilePickerResult?>> _results = Queue();
+  final Queue<Future<PickedFile?>> _results = Queue();
 
-  void queueResult(FilePickerResult? result) {
+  void queueResult(PickedFile? result) {
     _results.add(Future.value(result));
   }
 
-  void queueFuture(Future<FilePickerResult?> result) {
+  void queueFuture(Future<PickedFile?> result) {
     _results.add(result);
   }
 
   @override
-  Future<FilePickerResult?> pickFiles({
-    String? dialogTitle,
-    String? initialDirectory,
-    FileType type = FileType.any,
-    List<String>? allowedExtensions,
-    Function(FilePickerStatus)? onFileLoading,
-    bool allowCompression = false,
-    int compressionQuality = 0,
-    bool allowMultiple = false,
-    bool withData = false,
-    bool withReadStream = false,
-    bool lockParentWindow = false,
-    bool readSequential = false,
-  }) {
+  Future<PickedFile?> pickFile({FileType type = FileType.any, List<String>? allowedExtensions, bool withData = false}) {
     return _results.removeFirst();
   }
 }

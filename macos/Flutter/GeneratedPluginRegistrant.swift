@@ -8,7 +8,7 @@ import Foundation
 import auto_updater_macos
 import connectivity_plus
 import device_info_plus
-import file_picker
+import file_picker_darwin
 import in_app_purchase_storekit
 import os_media_controls
 import package_info_plus

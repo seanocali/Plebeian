@@ -40,7 +40,6 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$ru app = _Translations$app$ru._(_root);
-	@override late final _Translations$appIcon$ru appIcon = _Translations$appIcon$ru._(_root);
 	@override late final _Translations$auth$ru auth = _Translations$auth$ru._(_root);
 	@override late final _Translations$common$ru common = _Translations$common$ru._(_root);
 	@override late final _Translations$screens$ru screens = _Translations$screens$ru._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$ru extends Translations$app$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$ru extends Translations$appIcon$en {
-	_Translations$appIcon$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Значок приложения';
-	@override String get defaultIcon => 'Стандартный';
-	@override String get current => 'Текущий значок';
-	@override String get locked => 'Входит в набор тем и значков';
-	@override String get lockedHint => 'Альтернативные значки входят в набор тем и значков.';
-	@override String get changeFailed => 'Не удалось сменить значок приложения';
-	@override String get launcherHint => 'Новый значок появится на главном экране, когда вы выйдете из Plezy.';
-	@override String get tvLauncherHint => 'Новый баннер появится, когда вы выйдете из Plezy. Android TV может показывать старый до перезапуска телевизора.';
-	@override late final _Translations$appIcon$names$ru names = _Translations$appIcon$names$ru._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$ru extends Translations$supporter$en {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Набор тем и значков';
+	@override String get title => 'Набор тем';
 	@override String get intro => 'Необязательная разовая покупка, которая добавляет косметические дополнения:';
 	@override String get presetThemes => 'Готовые темы';
 	@override String get presetThemesDescription => 'Уголёк, Ледник, Лес, Слива и Бумага';
 	@override String get customTheme => 'Своя тема';
 	@override String get customThemeDescription => 'Выберите каждый цвет сами';
-	@override String get appIcons => 'Значки приложения';
-	@override String get appIconsDescription => 'Выберите альтернативный значок Plezy';
 	@override String buy({required Object price}) => 'Купить за ${price}';
 	@override String get loadingPrice => 'Загрузка цены...';
 	@override String get restore => 'Восстановить покупки';
 	@override String get pending => 'Покупка ожидает оплаты или подтверждения. Дополнения откроются, как только магазин её завершит.';
 	@override String get thankYouTitle => 'Спасибо за покупку';
-	@override String get thankYouBody => 'Набор тем и значков разблокирован.';
-	@override String get tileSubtitle => 'Откройте темы и значки приложения разовой покупкой';
+	@override String get thankYouBody => 'Набор тем разблокирован.';
 	@override String get tileSubtitleThemesOnly => 'Откройте темы разовой покупкой';
 	@override String get tileUnlocked => 'Разблокировано — спасибо за покупку';
 	@override late final _Translations$supporter$errors$ru errors = _Translations$supporter$errors$ru._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$ru extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Ещё не создана';
 	@override String get editCustom => 'Изменить свою тему';
 	@override String get editCustomDescription => 'Выберите каждый цвет сами';
-	@override String get locked => 'Доступно с набором тем и значков';
-	@override String get savedLocked => 'Сохранено — станет доступно с набором тем и значков';
+	@override String get locked => 'Доступно с набором тем';
+	@override String get savedLocked => 'Сохранено — станет доступно с набором тем';
 	@override String get title => 'Своя тема';
 	@override String get startFrom => 'Взять за основу';
 	@override String get startFromDescription => 'Скопировать все цвета из другой темы';
@@ -2479,38 +2457,6 @@ class _Translations$addServer$ru extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сервер перенаправил на неподдерживаемый URL. Введите конечный URL ${product} напрямую.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$ru extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Полночь';
-	@override String get ember => 'Уголёк';
-	@override String get paper => 'Бумага';
-	@override String get oled => 'OLED';
-	@override String get line => 'Контур';
-	@override String get ocean => 'Океан';
-	@override String get ultraviolet => 'Ультрафиолет';
-	@override String get matcha => 'Матча';
-	@override String get sunset => 'Закат';
-	@override String get gold => 'Золото';
-	@override String get titanium => 'Титан';
-	@override String get glass => 'Стекло';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Пиксель';
-	@override String get neon => 'Неон';
-	@override String get sticker => 'Наклейка';
-	@override String get ticket => 'Билет';
-	@override String get pop => 'Поп-арт';
-	@override String get strata => 'Слои';
-	@override String get facet => 'Грани';
-	@override String get tilde => 'Тильда';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$ru extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -2562,11 +2508,11 @@ class _Translations$supporter$errors$ru extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Покупки недоступны. Убедитесь, что вы вошли в магазин и покупки разрешены на этом устройстве.';
-	@override String get productNotFound => 'Набор тем и значков сейчас недоступен в вашем магазине.';
+	@override String get productNotFound => 'Набор тем сейчас недоступен в вашем магазине.';
 	@override String get productQueryFailed => 'Не удалось загрузить цену. Проверьте подключение и попробуйте снова.';
 	@override String get purchaseFailed => 'Покупка не прошла. Попробуйте снова.';
 	@override String get restoreFailed => 'Не удалось связаться с магазином для восстановления покупки. Попробуйте снова.';
-	@override String get nothingToRestore => 'Для этой учётной записи магазина покупка набора тем и значков не найдена.';
+	@override String get nothingToRestore => 'Для этой учётной записи магазина покупка набора тем не найдена.';
 }
 
 // Path: themeEditor.slots
@@ -3422,38 +3368,7 @@ class _Translations$services$libraryFilter$ru extends Translations$services$libr
 extension on TranslationsRu {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Значок приложения',
-			'appIcon.defaultIcon' => 'Стандартный',
-			'appIcon.current' => 'Текущий значок',
-			'appIcon.locked' => 'Входит в набор тем и значков',
-			'appIcon.lockedHint' => 'Альтернативные значки входят в набор тем и значков.',
-			'appIcon.changeFailed' => 'Не удалось сменить значок приложения',
-			'appIcon.launcherHint' => 'Новый значок появится на главном экране, когда вы выйдете из Plezy.',
-			'appIcon.tvLauncherHint' => 'Новый баннер появится, когда вы выйдете из Plezy. Android TV может показывать старый до перезапуска телевизора.',
-			'appIcon.names.midnight' => 'Полночь',
-			'appIcon.names.ember' => 'Уголёк',
-			'appIcon.names.paper' => 'Бумага',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Контур',
-			'appIcon.names.ocean' => 'Океан',
-			'appIcon.names.ultraviolet' => 'Ультрафиолет',
-			'appIcon.names.matcha' => 'Матча',
-			'appIcon.names.sunset' => 'Закат',
-			'appIcon.names.gold' => 'Золото',
-			'appIcon.names.titanium' => 'Титан',
-			'appIcon.names.glass' => 'Стекло',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Пиксель',
-			'appIcon.names.neon' => 'Неон',
-			'appIcon.names.sticker' => 'Наклейка',
-			'appIcon.names.ticket' => 'Билет',
-			'appIcon.names.pop' => 'Поп-арт',
-			'appIcon.names.strata' => 'Слои',
-			'appIcon.names.facet' => 'Грани',
-			'appIcon.names.tilde' => 'Тильда',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Войти через Plex',
 			'auth.showQRCode' => 'Показать QR-код',
 			'auth.authenticate' => 'Войти',
@@ -3557,29 +3472,26 @@ extension on TranslationsRu {
 			'update.viewRelease' => 'Посмотреть релиз',
 			'update.latestVersion' => 'У вас последняя версия',
 			'update.checkFailed' => 'Не удалось проверить обновления',
-			'supporter.title' => 'Набор тем и значков',
+			'supporter.title' => 'Набор тем',
 			'supporter.intro' => 'Необязательная разовая покупка, которая добавляет косметические дополнения:',
 			'supporter.presetThemes' => 'Готовые темы',
 			'supporter.presetThemesDescription' => 'Уголёк, Ледник, Лес, Слива и Бумага',
 			'supporter.customTheme' => 'Своя тема',
 			'supporter.customThemeDescription' => 'Выберите каждый цвет сами',
-			'supporter.appIcons' => 'Значки приложения',
-			'supporter.appIconsDescription' => 'Выберите альтернативный значок Plezy',
 			'supporter.buy' => ({required Object price}) => 'Купить за ${price}',
 			'supporter.loadingPrice' => 'Загрузка цены...',
 			'supporter.restore' => 'Восстановить покупки',
 			'supporter.pending' => 'Покупка ожидает оплаты или подтверждения. Дополнения откроются, как только магазин её завершит.',
 			'supporter.thankYouTitle' => 'Спасибо за покупку',
-			'supporter.thankYouBody' => 'Набор тем и значков разблокирован.',
-			'supporter.tileSubtitle' => 'Откройте темы и значки приложения разовой покупкой',
+			'supporter.thankYouBody' => 'Набор тем разблокирован.',
 			'supporter.tileSubtitleThemesOnly' => 'Откройте темы разовой покупкой',
 			'supporter.tileUnlocked' => 'Разблокировано — спасибо за покупку',
 			'supporter.errors.storeUnavailable' => 'Покупки недоступны. Убедитесь, что вы вошли в магазин и покупки разрешены на этом устройстве.',
-			'supporter.errors.productNotFound' => 'Набор тем и значков сейчас недоступен в вашем магазине.',
+			'supporter.errors.productNotFound' => 'Набор тем сейчас недоступен в вашем магазине.',
 			'supporter.errors.productQueryFailed' => 'Не удалось загрузить цену. Проверьте подключение и попробуйте снова.',
 			'supporter.errors.purchaseFailed' => 'Покупка не прошла. Попробуйте снова.',
 			'supporter.errors.restoreFailed' => 'Не удалось связаться с магазином для восстановления покупки. Попробуйте снова.',
-			'supporter.errors.nothingToRestore' => 'Для этой учётной записи магазина покупка набора тем и значков не найдена.',
+			'supporter.errors.nothingToRestore' => 'Для этой учётной записи магазина покупка набора тем не найдена.',
 			'settings.title' => 'Настройки',
 			'settings.supportDeveloper' => 'Поддержать Plezy',
 			'settings.supportDeveloperDescription' => 'Пожертвуйте через Liberapay на развитие',
@@ -3922,8 +3834,8 @@ extension on TranslationsRu {
 			'themeEditor.customEmpty' => 'Ещё не создана',
 			'themeEditor.editCustom' => 'Изменить свою тему',
 			'themeEditor.editCustomDescription' => 'Выберите каждый цвет сами',
-			'themeEditor.locked' => 'Доступно с набором тем и значков',
-			'themeEditor.savedLocked' => 'Сохранено — станет доступно с набором тем и значков',
+			'themeEditor.locked' => 'Доступно с набором тем',
+			'themeEditor.savedLocked' => 'Сохранено — станет доступно с набором тем',
 			'themeEditor.title' => 'Своя тема',
 			'themeEditor.startFrom' => 'Взять за основу',
 			'themeEditor.startFromDescription' => 'Скопировать все цвета из другой темы',
@@ -3934,8 +3846,6 @@ extension on TranslationsRu {
 			'themeEditor.slots.outline' => 'Обводка',
 			'themeEditor.slots.text' => 'Текст',
 			'themeEditor.slots.textMuted' => 'Второстепенный текст',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Непрозрачность',
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
@@ -3970,6 +3880,8 @@ extension on TranslationsRu {
 			'hotkeys.actions.playPause' => 'Воспроизведение/Пауза',
 			'hotkeys.actions.volumeUp' => 'Громкость выше',
 			'hotkeys.actions.volumeDown' => 'Громкость ниже',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Перемотка вперёд (${seconds}с)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Перемотка назад (${seconds}с)',
 			'hotkeys.actions.fullscreenToggle' => 'Полноэкранный режим',
@@ -4448,8 +4360,6 @@ extension on TranslationsRu {
 			'profiles.pinsDontMatch' => 'PIN-коды не совпадают',
 			'profiles.tokenIdentityMismatch' => 'Токен профиля Plex указал на неожиданный сервер',
 			'connections.sectionTitle' => 'Подключения',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Добавить подключение',
 			'connections.addConnectionSubtitleNoProfile' => 'Войдите через Plex или подключите сервер Jellyfin или Emby',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Добавить к ${displayName}: Plex, Jellyfin, Emby или подключение другого профиля',
@@ -4484,6 +4394,8 @@ extension on TranslationsRu {
 			'accountPreferences.subtitleModes.defaultMode' => 'Следовать флагам дорожки',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Использовать флаги «по умолчанию» и «принудительная», сохранённые на каждой дорожке субтитров.',
 			'accountPreferences.subtitleModes.always' => 'Всегда включены',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Включать дорожку субтитров на предпочитаемом языке, когда такая существует.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Только принудительные субтитры',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Загружать только дорожки, помеченные как принудительные.',
@@ -4962,8 +4874,6 @@ extension on TranslationsRu {
 			'liveTv.recordSettings.anyTime' => 'Записывать в любое время',
 			'liveTv.recordSettings.skipInLibrary' => 'Пропускать эпизоды, уже имеющиеся в библиотеке',
 			'liveTv.recordSettings.keepUpTo' => 'Сколько эпизодов хранить',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 — хранить все эпизоды',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Начало через ${minutes} мин',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} в ${time}',
@@ -4998,6 +4908,8 @@ extension on TranslationsRu {
 			'playlists.create' => 'Создать плейлист',
 			'playlists.playlistName' => 'Название плейлиста',
 			'playlists.enterPlaylistName' => 'Введите название плейлиста',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Удалить плейлист',
 			'playlists.removeItem' => 'Удалить из плейлиста',
 			'playlists.smartPlaylist' => 'Умный плейлист',
@@ -5476,8 +5388,6 @@ extension on TranslationsRu {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek, аппаратный',
 			'performanceOverlay.decoderExynosHw' => 'Exynos, аппаратный',
 			'performanceOverlay.decoderSoftware' => 'Программный',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Аппаратный',
 			'performanceOverlay.tunnelingActive' => 'Активно',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (ошибок: ${failures})',
@@ -5512,6 +5422,8 @@ extension on TranslationsRu {
 			'metadataEdit.summary' => 'Описание',
 			'metadataEdit.poster' => 'Постер',
 			'metadataEdit.background' => 'Фон',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Логотип',
 			'metadataEdit.squareArt' => 'Квадратное изображение',
 			'metadataEdit.selectPoster' => 'Выбрать постер',

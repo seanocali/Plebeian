@@ -7,19 +7,6 @@
 # Exit on error
 set -e
 
-debug_sim=""
-
-
-if [[ $(uname -m) == "arm64" ]]; then
-  TARGET_POSTFIX='_arm64'
-  CLANG_POSTFIX='_arm64'
-  SIM_ARCH='arm64'
-else 
-  TARGET_POSTFIX=''
-  CLANG_POSTFIX='_X86'
-  SIM_ARCH='x86_64'
-fi
-
 ReadPubspecVersion() {
   local fallback_build_name="${FLUTTER_BUILD_NAME:-}"
   local fallback_build_number="${FLUTTER_BUILD_NUMBER:-}"
@@ -287,89 +274,30 @@ SyncRunnerVersion() {
   EmbedFlutterFrameworks
 }
 
-EngineOutputExists() {
-  local variant="$1"
-  [[ -d "$FLUTTER_LOCAL_ENGINE/out/$variant" ]]
-}
-
-ResolveEngineOutput() {
-  local variant
-  for variant in "$@"; do
-    local candidate="$FLUTTER_LOCAL_ENGINE/out/$variant"
-    if [[ -d "$candidate" ]]; then
-      printf '%s\n' "$candidate"
-      return 0
-    fi
-  done
-
-  echo " └─ERROR: none of these Flutter engine outputs exist: $*" >&2
-  return 1
-}
-
-ResolveDartAotRuntime() {
+CompileTvosKernel() {
   local host_tools="$1"
-  local packaged_runtime="$host_tools/dart-sdk/bin/dartaotruntime"
-  if [[ -x "$packaged_runtime" ]] && "$packaged_runtime" --version >/dev/null 2>&1; then
-    printf '%s\n' "$packaged_runtime"
-    return 0
-  fi
-
-  local flutter_runtime="${FLUTTER_ROOT:-}/bin/cache/dart-sdk/bin/dartaotruntime"
-  local packaged_version_file="$host_tools/dart-sdk/version"
-  local flutter_version_file="${FLUTTER_ROOT:-}/bin/cache/dart-sdk/version"
-  if [[ ! -x "$flutter_runtime" || ! -f "$packaged_version_file" || ! -f "$flutter_version_file" ]]; then
-    echo " └─ERROR: the packaged Dart runtime cannot execute on this host and no compatible Flutter runtime was found" >&2
-    return 1
-  fi
-
-  local packaged_version
-  local flutter_version
-  packaged_version="$(tr -d '[:space:]' < "$packaged_version_file")"
-  flutter_version="$(tr -d '[:space:]' < "$flutter_version_file")"
-  if [[ "$packaged_version" != "$flutter_version" ]]; then
-    echo " └─ERROR: the packaged Dart runtime cannot execute on this host and Flutter's Dart version does not match ($flutter_version != $packaged_version)" >&2
-    return 1
-  fi
-  if ! "$flutter_runtime" --version >/dev/null 2>&1; then
-    echo " └─ERROR: Flutter's Dart runtime cannot execute on this host" >&2
-    return 1
-  fi
-
-  printf '%s\n' "$flutter_runtime"
+  shift
+  local dart_bin="$FLUTTER_ROOT/bin/cache/dart-sdk/bin"
+  local sdk_root="$host_tools/flutter_patched_sdk"
+  # Use the matched Flutter SDK's host compiler and FlutterTV's patched platform.
+  # Leave --target-os unset so Dart resolves its platform identity on tvOS.
+  "$dart_bin/dartaotruntime" "$dart_bin/snapshots/frontend_server_aot.dart.snapshot" \
+    --sdk-root "$sdk_root/" \
+    --platform "$sdk_root/platform_strong.dill" \
+    --packages "$FLUTTER_APPLICATION_PATH/.dart_tool/package_config.json" \
+    --target=flutter \
+    -DTVOS_BUILD=true \
+    -DSUPPORTER_MODE=iap \
+    "$@" "$FLUTTER_APPLICATION_PATH/lib/main.dart"
 }
 
-ResolveFrontendServer() {
-  local host_tools="$1"
-  local dart_aot_runtime="$2"
-  local frontend_server="$host_tools/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot"
-  if [[ "$dart_aot_runtime" != "$host_tools/dart-sdk/bin/dartaotruntime" ]]; then
-    frontend_server="$FLUTTER_ROOT/bin/cache/dart-sdk/bin/snapshots/frontend_server_aot.dart.snapshot"
-  elif [[ ! -f "$frontend_server" ]]; then
-    frontend_server="$host_tools/gen/frontend_server_aot.dart.snapshot"
-  fi
-
-  if [[ ! -f "$frontend_server" ]]; then
-    echo " └─ERROR: compatible frontend_server snapshot was not found" >&2
-    return 1
-  fi
-  printf '%s\n' "$frontend_server"
-}
-
-BuildAppDebug() {
-  # Host tools (frontend_server, patched SDK, dartaotruntime) ship in
-  # host_release for both debug and release consumers — the frontend_server
-  # compiles debug kernels regardless of the host build flavor.
-  HOST_TOOLS=$FLUTTER_LOCAL_ENGINE/out/host_release
-  if [[ "$debug_sim" == "true" ]]; then
-    DEVICE_TOOLS=$(ResolveEngineOutput "tvos_debug_sim_unopt$TARGET_POSTFIX" "tvos_debug_sim_unopt_arm64" "tvos_debug_sim_unopt") || return 1
-  else
-    # Device build is always arm64; gn outputs `tvos_debug_unopt` without suffix.
-    DEVICE_TOOLS=$(ResolveEngineOutput "tvos_debug_unopt") || return 1
-  fi
+BuildAppSimulator() {
+  HOST_TOOLS=$FLUTTER_LOCAL_ENGINE/out/host_debug_unopt
+  DEVICE_TOOLS=$FLUTTER_LOCAL_ENGINE/out/tvos_debug_sim_arm64
 
   ROOTDIR=$(dirname "$PROJECT_DIR")
   OUTDIR=$ROOTDIR/build/ios/Release-iphoneos
-  mkdir -p $OUTDIR
+  mkdir -p "$OUTDIR"
   echo " └─OUTDIR: $OUTDIR"
   echo " └─BUILT_PRODUCTS_DIR: $BUILT_PRODUCTS_DIR"
  
@@ -377,10 +305,6 @@ BuildAppDebug() {
   echo " └─Copying Flutter.framework"
   rm -rf "$OUTDIR/Flutter.framework"
   cp -R "$DEVICE_TOOLS/Flutter.framework" "$OUTDIR"
-  # The engine tarball's Flutter.framework/Info.plist declares MinimumOSVersion
-  # 13.0 but the binary is linked with the resolved deployment target. Apple's
-  # validator compares both against the host app, so keep the plist aligned.
-  plutil -replace MinimumOSVersion -string "$TVOS_DEPLOYMENT_TARGET" "$OUTDIR/Flutter.framework/Info.plist"
 
 
   tvos_deployment_target="$TVOS_DEPLOYMENT_TARGET"
@@ -401,16 +325,10 @@ BuildAppDebug() {
     return 1
   fi
 
-  DART_AOT_RUNTIME=$(ResolveDartAotRuntime "$HOST_TOOLS") || return 1
-
-  # flutter build bundle produces: AssetManifest, FontManifest, NOTICES,
-  # shaders, fonts, assets, packages, plus a kernel_blob.bin and
-  # isolate_snapshot_data compiled against the stock flutter engine. We
-  # overwrite kernel_blob.bin and both snapshot blobs below with versions
-  # from our tvOS engine so the tvOS VM can load them.
+  # FlutterTV's debug bundle uses the matching Flutter SDK's VM and isolate
+  # snapshots, with the app kernel compiled against FlutterTV's patched SDK.
   (
-    # Flutter 3.47's tool rejects FLUTTER_BUILD_NAME/NUMBER in the environment;
-    # they are consumed by this script's plist sync, not by `build bundle`.
+    # This script uses these variables to synchronize the app's Info.plist.
     cd "$FLUTTER_APPLICATION_PATH" && \
     env -u FLUTTER_BUILD_NAME -u FLUTTER_BUILD_NUMBER \
     "$FLUTTER_BIN" build bundle \
@@ -423,55 +341,21 @@ BuildAppDebug() {
   }
 
   echo " └─Compiling tvOS kernel via compatible frontend_server"
-  FRONTEND_SERVER=$(ResolveFrontendServer "$HOST_TOOLS" "$DART_AOT_RUNTIME") || return 1
-  "$DART_AOT_RUNTIME" \
-    "$FRONTEND_SERVER" \
-    --sdk-root "$HOST_TOOLS/flutter_patched_sdk" \
-    --tfa --target=flutter \
-    -DTVOS_BUILD=true \
-    -DSUPPORTER_MODE=iap \
-    --output-dill "$OUTDIR/App.framework/flutter_assets/kernel_blob.bin" \
-    "$FLUTTER_APPLICATION_PATH/lib/main.dart"
+  CompileTvosKernel "$HOST_TOOLS" --no-link-platform \
+    --output-dill "$OUTDIR/App.framework/flutter_assets/kernel_blob.bin"
 
-  echo " └─Copying tvOS VM + isolate snapshots (pure JIT, no gen_snapshot)"
-  cp "$DEVICE_TOOLS/gen/flutter/lib/snapshot/vm_isolate_snapshot.bin" \
-     "$OUTDIR/App.framework/flutter_assets/vm_snapshot_data"
-  cp "$DEVICE_TOOLS/gen/flutter/lib/snapshot/isolate_snapshot.bin" \
-     "$OUTDIR/App.framework/flutter_assets/isolate_snapshot_data"
-
-
-  if [[ "$debug_sim" == "true" ]]; then
-    SYSROOT=$(xcrun --sdk appletvsimulator --show-sdk-path)
-  else
-    SYSROOT=$(xcrun --sdk appletvos --show-sdk-path)
-  fi
-
+  SYSROOT=$(xcrun --sdk appletvsimulator --show-sdk-path)
   echo " └─Creating stub App using $SYSROOT"
-
-
-  if [[ "$debug_sim" == "true" ]]; then
-    echo "static const int Moo = 88;" | xcrun clang -x c \
-      -arch $SIM_ARCH \
-      -L"$SYSROOT/usr/lib" \
-      -isysroot "$SYSROOT" \
-      -mappletvsimulator-version-min=$tvos_deployment_target \
-      -dynamiclib \
-      -Xlinker -rpath -Xlinker '@executable_path/Frameworks' \
-      -Xlinker -rpath -Xlinker '@loader_path/Frameworks' \
-      -install_name '@rpath/App.framework/App' \
-      -o "$OUTDIR/App.framework/App" -
-
-  else
-    echo "static const int Moo = 88;" | xcrun clang -x c \
-      -arch arm64 \
-      -isysroot "$SYSROOT" \
-      -mtvos-version-min=$tvos_deployment_target \
-      -dynamiclib \
-      -Xlinker -rpath -Xlinker '@executable_path/Frameworks' \
-      -Xlinker -rpath -Xlinker '@loader_path/Frameworks' \
-      -install_name '@rpath/App.framework/App' \
-      -o "$OUTDIR/App.framework/App" -
-  fi
+  echo 'static const int stub = 0;' | xcrun clang -x c \
+    -arch arm64 \
+    -L"$SYSROOT/usr/lib" \
+    -isysroot "$SYSROOT" \
+    -mappletvsimulator-version-min="$tvos_deployment_target" \
+    -dynamiclib \
+    -Xlinker -rpath -Xlinker '@executable_path/Frameworks' \
+    -Xlinker -rpath -Xlinker '@loader_path/Frameworks' \
+    -install_name '@rpath/App.framework/App' \
+    -o "$OUTDIR/App.framework/App" -
 
   echo " └─copy frameworks"
   CopyAppFrameworkInfoPlist "$OUTDIR/App.framework/Info.plist" "$tvos_deployment_target"
@@ -487,15 +371,6 @@ BuildAppDebug() {
   rm -rf "$BUILT_PRODUCTS_DIR/App.framework" "$BUILT_PRODUCTS_DIR/Flutter.framework"
   cp -R "${OUTDIR}/"{App.framework,Flutter.framework} "$BUILT_PRODUCTS_DIR"
 
-  # Sign the published build products. Skip when signing is disabled.
-  echo " └─Sign"
-  if [[ "$debug_sim" != "true" && -n "${EXPANDED_CODE_SIGN_IDENTITY:-}" && "${CODE_SIGNING_ALLOWED:-YES}" != "NO" ]]; then
-    codesign --force --verbose --sign "${EXPANDED_CODE_SIGN_IDENTITY}" -- "${BUILT_PRODUCTS_DIR}/App.framework/App"
-    codesign --force --verbose --sign "${EXPANDED_CODE_SIGN_IDENTITY}" -- "${BUILT_PRODUCTS_DIR}/Flutter.framework/Flutter"
-  else
-    echo "   (skipped — no code sign identity or signing disabled)"
-  fi
-
   echo " └─Done"
 
   return 0
@@ -504,24 +379,14 @@ BuildAppDebug() {
 
 BuildAppRelease() {
   HOST_TOOLS=$FLUTTER_LOCAL_ENGINE/out/host_release
-  DEVICE_TOOLS=$FLUTTER_LOCAL_ENGINE/out/tvos_release
+  DEVICE_TOOLS=$FLUTTER_LOCAL_ENGINE/out/tvos_release_arm64
 
   # Locate gen_snapshot. Use the cross-compile variant that targets iOS/tvOS
   # arm64 (emits arm64-ios assembly). The plain host gen_snapshot targets
   # macOS and its snapshots are rejected at runtime by the iOS/tvOS VM.
-  GEN_SNAPSHOT=""
-  for cand in \
-      "$DEVICE_TOOLS/artifacts_arm64/gen_snapshot_arm64" \
-      "$DEVICE_TOOLS/universal/gen_snapshot_arm64" \
-      "$DEVICE_TOOLS/artifacts_x64/gen_snapshot_arm64" \
-      "$DEVICE_TOOLS/gen_snapshot_arm64"; do
-    if [ -x "$cand" ]; then
-      GEN_SNAPSHOT="$cand"
-      break
-    fi
-  done
-  if [ -z "$GEN_SNAPSHOT" ]; then
-    echo " └─ERROR: gen_snapshot not found under $DEVICE_TOOLS or $HOST_TOOLS"
+  GEN_SNAPSHOT="$DEVICE_TOOLS/clang_arm64/gen_snapshot"
+  if [[ ! -x "$GEN_SNAPSHOT" ]]; then
+    echo " └─ERROR: gen_snapshot not found at $GEN_SNAPSHOT"
     return 1
   fi
 
@@ -535,10 +400,6 @@ BuildAppRelease() {
   echo " └─Copying Flutter.framework"
   rm -rf "$OUTDIR/Flutter.framework"
   cp -R "$DEVICE_TOOLS/Flutter.framework" "$OUTDIR"
-  # The engine tarball's Flutter.framework/Info.plist declares MinimumOSVersion
-  # 13.0 but the binary is linked with the resolved deployment target. Apple's
-  # validator compares both against the host app, so keep the plist aligned.
-  plutil -replace MinimumOSVersion -string "$TVOS_DEPLOYMENT_TARGET" "$OUTDIR/Flutter.framework/Info.plist"
 
   tvos_deployment_target="$TVOS_DEPLOYMENT_TARGET"
 
@@ -554,13 +415,10 @@ BuildAppRelease() {
     return 1
   fi
 
-  DART_AOT_RUNTIME=$(ResolveDartAotRuntime "$HOST_TOOLS") || return 1
-
   echo " └─Generate flutter_assets via flutter build bundle (release)"
   mkdir -p "$OUTDIR/App.framework/flutter_assets"
   (
-    # Flutter 3.47's tool rejects FLUTTER_BUILD_NAME/NUMBER in the environment;
-    # they are consumed by this script's plist sync, not by `build bundle`.
+    # This script uses these variables to synchronize the app's Info.plist.
     cd "$FLUTTER_APPLICATION_PATH" && \
     env -u FLUTTER_BUILD_NAME -u FLUTTER_BUILD_NUMBER \
     "$FLUTTER_BIN" build bundle \
@@ -577,21 +435,12 @@ BuildAppRelease() {
   rm -f "$OUTDIR/App.framework/flutter_assets/kernel_blob.bin"
 
   echo " └─Compiling AOT kernel via local engine frontend_server"
-  # The snapshot under dart-sdk/bin/snapshots/ is the actual AOT-compiled one;
-  # the one under gen/ is a stale/placeholder kernel.
-  FRONTEND_SERVER=$(ResolveFrontendServer "$HOST_TOOLS" "$DART_AOT_RUNTIME") || return 1
-  "$DART_AOT_RUNTIME" \
-    "$FRONTEND_SERVER" \
-    --sdk-root "$HOST_TOOLS/flutter_patched_sdk" \
-    --aot --tfa --target=flutter \
+  CompileTvosKernel "$HOST_TOOLS" --aot --tfa \
     -Ddart.vm.product=true \
     -Ddart.vm.profile=false \
     -DFLUTTER_BUILD_MODE=release \
     -DTARGET_PLATFORM=TVOS \
-    -DTVOS_BUILD=true \
-    -DSUPPORTER_MODE=iap \
-    --output-dill "$OUTDIR/app.dill" \
-    "$FLUTTER_APPLICATION_PATH/lib/main.dart"
+    --output-dill "$OUTDIR/app.dill"
 
   echo " └─Compiling AOT Assembly"
   "$GEN_SNAPSHOT" \
@@ -661,18 +510,13 @@ BuildApp() {
 
 
   if [[ "$PLATFORM_NAME" == "appletvsimulator" ]]; then
-    debug_sim="true"
     if [[ ! "$build_mode" =~ "debug" ]]; then
       echo " └─simulator builds use the debug simulator engine"
     fi
-    BuildAppDebug
+    BuildAppSimulator
   elif [[ "$build_mode" =~ "debug" ]]; then
-    if EngineOutputExists "tvos_debug_unopt"; then
-      BuildAppDebug
-    else
-      echo " └─debug tvOS device engine not found; building release Flutter app"
-      BuildAppRelease
-    fi
+    echo " └─device debug configurations use the release Flutter engine"
+    BuildAppRelease
   elif [[ "$build_mode" =~ "release" ]]; then
     # release/archive   (archive: build mode == "release" && ${ACTION} == "install")
     BuildAppRelease

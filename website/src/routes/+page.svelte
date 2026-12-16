@@ -1,7 +1,6 @@
 <script lang="ts">
   import Hero from '$lib/components/Hero.svelte';
   import Features from '$lib/components/Features.svelte';
-  import Screenshots from '$lib/components/Screenshots.svelte';
   import Reviews from '$lib/components/Reviews.svelte';
   import FAQ from '$lib/components/FAQ.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -59,7 +58,6 @@
 
 <Hero />
 <Features />
-<Screenshots />
 <Reviews />
 <FAQ />
 <Footer />

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:plezy/navigation/profile_navigation_scope.dart';
 
 Widget withProfileNavigationScope({required Widget child}) {

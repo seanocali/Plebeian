@@ -1,41 +1,6 @@
 {
   "app": {
-    "title": "Plezy"
-  },
-  "appIcon": {
-    "title": "Icona dell'app",
-    "defaultIcon": "Predefinita",
-    "current": "Icona attuale",
-    "locked": "Incluso nel Pacchetto temi e icone",
-    "lockedHint": "Le icone alternative sono incluse nel Pacchetto temi e icone.",
-    "changeFailed": "Impossibile cambiare l'icona dell'app",
-    "launcherHint": "La nuova icona appare nella schermata Home quando esci da Plezy.",
-    "tvLauncherHint": "Il nuovo banner appare quando esci da Plezy. Android TV potrebbe continuare a mostrare quello precedente fino al riavvio del televisore.",
-    "names": {
-      "midnight": "Mezzanotte",
-      "ember": "Brace",
-      "paper": "Carta",
-      "oled": "OLED",
-      "line": "Linea",
-      "ocean": "Oceano",
-      "ultraviolet": "Ultravioletto",
-      "matcha": "Matcha",
-      "sunset": "Tramonto",
-      "gold": "Oro",
-      "titanium": "Titanio",
-      "glass": "Vetro",
-      "crt": "CRT",
-      "vhs": "VHS",
-      "synthwave": "Synthwave",
-      "pixel": "Pixel",
-      "neon": "Neon",
-      "sticker": "Adesivo",
-      "ticket": "Biglietto",
-      "pop": "Pop",
-      "strata": "Strati",
-      "facet": "Sfaccettature",
-      "tilde": "Tilde"
-    }
+    "title": "Plebeian"
   },
   "auth": {
     "signInWithPlex": "Accedi con Plex",
@@ -153,30 +118,27 @@
     "checkFailed": "Impossibile controllare gli aggiornamenti"
   },
   "supporter": {
-    "title": "Pacchetto temi e icone",
+    "title": "Pacchetto temi",
     "intro": "Un acquisto una tantum facoltativo che aggiunge extra estetici:",
     "presetThemes": "Temi preimpostati",
     "presetThemesDescription": "Brace, Ghiacciaio, Foresta, Prugna e Carta",
     "customTheme": "Tema personalizzato",
     "customThemeDescription": "Scegli tu ogni colore",
-    "appIcons": "Icone dell'app",
-    "appIconsDescription": "Scegli un'icona alternativa per Plezy",
     "buy": "Acquista a ${price}",
     "loadingPrice": "Caricamento del prezzo...",
     "restore": "Ripristina acquisti",
     "pending": "Il tuo acquisto è in attesa di pagamento o approvazione. Gli extra verranno sbloccati non appena lo store lo avrà completato.",
     "thankYouTitle": "Grazie per l'acquisto",
-    "thankYouBody": "Il Pacchetto temi e icone è sbloccato.",
-    "tileSubtitle": "Sblocca temi e icone dell'app con un acquisto una tantum",
+    "thankYouBody": "Il Pacchetto temi è sbloccato.",
     "tileSubtitleThemesOnly": "Sblocca i temi con un acquisto una tantum",
     "tileUnlocked": "Sbloccato — grazie per l'acquisto",
     "errors": {
       "storeUnavailable": "Gli acquisti non sono disponibili. Verifica di aver effettuato l'accesso allo store e che gli acquisti siano consentiti su questo dispositivo.",
-      "productNotFound": "Il Pacchetto temi e icone non è al momento disponibile nel tuo store.",
+      "productNotFound": "Il Pacchetto temi non è al momento disponibile nel tuo store.",
       "productQueryFailed": "Impossibile caricare il prezzo. Controlla la connessione e riprova.",
       "purchaseFailed": "L'acquisto non è andato a buon fine. Riprova.",
       "restoreFailed": "Impossibile raggiungere lo store per ripristinare l'acquisto. Riprova.",
-      "nothingToRestore": "Nessun acquisto del Pacchetto temi e icone trovato per questo account dello store."
+      "nothingToRestore": "Nessun acquisto del Pacchetto temi trovato per questo account dello store."
     }
   },
   "settings": {
@@ -524,8 +486,8 @@
     "customEmpty": "Non ancora creato",
     "editCustom": "Modifica tema personalizzato",
     "editCustomDescription": "Scegli tu ogni colore",
-    "locked": "Sblocca con il Pacchetto temi e icone",
-    "savedLocked": "Salvato — si sblocca con il Pacchetto temi e icone",
+    "locked": "Sblocca con il Pacchetto temi",
+    "savedLocked": "Salvato — si sblocca con il Pacchetto temi",
     "title": "Tema personalizzato",
     "startFrom": "Parti da",
     "startFromDescription": "Copia tutti i colori da un altro tema",

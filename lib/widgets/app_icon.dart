@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Wrapper around [Icon] that centralizes our Material Symbols defaults.
 /// Defaults: fill=1 (filled) and weight=700 (bold). Update [AppIconDefaults]

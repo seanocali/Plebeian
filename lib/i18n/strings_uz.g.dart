@@ -40,7 +40,6 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$uz app = _Translations$app$uz._(_root);
-	@override late final _Translations$appIcon$uz appIcon = _Translations$appIcon$uz._(_root);
 	@override late final _Translations$auth$uz auth = _Translations$auth$uz._(_root);
 	@override late final _Translations$common$uz common = _Translations$common$uz._(_root);
 	@override late final _Translations$screens$uz screens = _Translations$screens$uz._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$uz extends Translations$app$en {
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$uz extends Translations$appIcon$en {
-	_Translations$appIcon$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Ilova belgisi';
-	@override String get defaultIcon => 'Standart';
-	@override String get current => 'Joriy belgi';
-	@override String get locked => 'Mavzu va belgilar toʻplamiga kiradi';
-	@override String get lockedHint => 'Muqobil belgilar Mavzu va belgilar toʻplamiga kiradi.';
-	@override String get changeFailed => 'Ilova belgisini oʻzgartirib boʻlmadi';
-	@override String get launcherHint => 'Yangi belgi Plezy-dan chiqqaningizdan soʻng bosh ekranda paydo boʻladi.';
-	@override String get tvLauncherHint => 'Yangi banner Plezy-dan chiqqaningizdan soʻng paydo boʻladi. Android TV televizor qayta ishga tushirilmaguncha eskisini koʻrsatishda davom etishi mumkin.';
-	@override late final _Translations$appIcon$names$uz names = _Translations$appIcon$names$uz._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$uz extends Translations$supporter$en {
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Mavzu va belgilar toʻplami';
+	@override String get title => 'Mavzu toʻplami';
 	@override String get intro => 'Tashqi koʻrinish uchun qoʻshimchalar beradigan ixtiyoriy bir martalik xarid:';
 	@override String get presetThemes => 'Tayyor mavzular';
 	@override String get presetThemesDescription => 'Choʻgʻ, Muzlik, Oʻrmon, Olxoʻri va Qogʻoz';
 	@override String get customTheme => 'Shaxsiy mavzu';
 	@override String get customThemeDescription => 'Har bir rangni oʻzingiz tanlang';
-	@override String get appIcons => 'Ilova belgilari';
-	@override String get appIconsDescription => 'Muqobil Plezy belgisini tanlang';
 	@override String buy({required Object price}) => '${price} evaziga sotib olish';
 	@override String get loadingPrice => 'Narx yuklanmoqda...';
 	@override String get restore => 'Xaridlarni tiklash';
 	@override String get pending => 'Xaridingiz toʻlov yoki tasdiqlashni kutmoqda. Doʻkon uni yakunlashi bilanoq qoʻshimchalar ochiladi.';
 	@override String get thankYouTitle => 'Xaridingiz uchun rahmat';
-	@override String get thankYouBody => 'Mavzu va belgilar toʻplami ochildi.';
-	@override String get tileSubtitle => 'Bir martalik xarid bilan mavzular va ilova belgilarini oching';
+	@override String get thankYouBody => 'Mavzu toʻplami ochildi.';
 	@override String get tileSubtitleThemesOnly => 'Bir martalik xarid bilan mavzularni oching';
 	@override String get tileUnlocked => 'Ochildi — xaridingiz uchun rahmat';
 	@override late final _Translations$supporter$errors$uz errors = _Translations$supporter$errors$uz._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$uz extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Hali yaratilmagan';
 	@override String get editCustom => 'Shaxsiy mavzuni tahrirlash';
 	@override String get editCustomDescription => 'Har bir rangni oʻzingiz tanlang';
-	@override String get locked => 'Mavzu va belgilar toʻplami bilan ochiladi';
-	@override String get savedLocked => 'Saqlangan — Mavzu va belgilar toʻplami bilan ochiladi';
+	@override String get locked => 'Mavzu toʻplami bilan ochiladi';
+	@override String get savedLocked => 'Saqlangan — Mavzu toʻplami bilan ochiladi';
 	@override String get title => 'Shaxsiy mavzu';
 	@override String get startFrom => 'Asos qilib olish';
 	@override String get startFromDescription => 'Boshqa mavzudan barcha ranglarni nusxalash';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$uz extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Server qoʻllab-quvvatlanmaydigan URL-ga yoʻnaltirdi. Yakuniy ${product} URL-ini bevosita kiriting.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$uz extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Yarim tun';
-	@override String get ember => 'Choʻgʻ';
-	@override String get paper => 'Qogʻoz';
-	@override String get oled => 'OLED';
-	@override String get line => 'Chiziq';
-	@override String get ocean => 'Okean';
-	@override String get ultraviolet => 'Ultrabinafsha';
-	@override String get matcha => 'Matcha';
-	@override String get sunset => 'Shafaq';
-	@override String get gold => 'Oltin';
-	@override String get titanium => 'Titan';
-	@override String get glass => 'Shisha';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Piksel';
-	@override String get neon => 'Neon';
-	@override String get sticker => 'Stiker';
-	@override String get ticket => 'Chipta';
-	@override String get pop => 'Pop';
-	@override String get strata => 'Qatlamlar';
-	@override String get facet => 'Qirra';
-	@override String get tilde => 'Tilda';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$uz extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$uz extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Xaridlar mavjud emas. Doʻkonga kirganingizni va bu qurilmada xaridlarga ruxsat berilganini tekshiring.';
-	@override String get productNotFound => 'Mavzu va belgilar toʻplami hozircha doʻkoningizda mavjud emas.';
+	@override String get productNotFound => 'Mavzu toʻplami hozircha doʻkoningizda mavjud emas.';
 	@override String get productQueryFailed => 'Narxni yuklab boʻlmadi. Ulanishni tekshirib, qaytadan urinib koʻring.';
 	@override String get purchaseFailed => 'Xarid amalga oshmadi. Qaytadan urinib koʻring.';
 	@override String get restoreFailed => 'Xaridni tiklash uchun doʻkonga ulanib boʻlmadi. Qaytadan urinib koʻring.';
-	@override String get nothingToRestore => 'Ushbu doʻkon hisobi uchun Mavzu va belgilar toʻplami xaridi topilmadi.';
+	@override String get nothingToRestore => 'Ushbu doʻkon hisobi uchun Mavzu toʻplami xaridi topilmadi.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$uz extends Translations$services$libr
 extension on TranslationsUz {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Ilova belgisi',
-			'appIcon.defaultIcon' => 'Standart',
-			'appIcon.current' => 'Joriy belgi',
-			'appIcon.locked' => 'Mavzu va belgilar toʻplamiga kiradi',
-			'appIcon.lockedHint' => 'Muqobil belgilar Mavzu va belgilar toʻplamiga kiradi.',
-			'appIcon.changeFailed' => 'Ilova belgisini oʻzgartirib boʻlmadi',
-			'appIcon.launcherHint' => 'Yangi belgi Plezy-dan chiqqaningizdan soʻng bosh ekranda paydo boʻladi.',
-			'appIcon.tvLauncherHint' => 'Yangi banner Plezy-dan chiqqaningizdan soʻng paydo boʻladi. Android TV televizor qayta ishga tushirilmaguncha eskisini koʻrsatishda davom etishi mumkin.',
-			'appIcon.names.midnight' => 'Yarim tun',
-			'appIcon.names.ember' => 'Choʻgʻ',
-			'appIcon.names.paper' => 'Qogʻoz',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Chiziq',
-			'appIcon.names.ocean' => 'Okean',
-			'appIcon.names.ultraviolet' => 'Ultrabinafsha',
-			'appIcon.names.matcha' => 'Matcha',
-			'appIcon.names.sunset' => 'Shafaq',
-			'appIcon.names.gold' => 'Oltin',
-			'appIcon.names.titanium' => 'Titan',
-			'appIcon.names.glass' => 'Shisha',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Piksel',
-			'appIcon.names.neon' => 'Neon',
-			'appIcon.names.sticker' => 'Stiker',
-			'appIcon.names.ticket' => 'Chipta',
-			'appIcon.names.pop' => 'Pop',
-			'appIcon.names.strata' => 'Qatlamlar',
-			'appIcon.names.facet' => 'Qirra',
-			'appIcon.names.tilde' => 'Tilda',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Plex orqali kirish',
 			'auth.showQRCode' => 'QR kodni koʻrsatish',
 			'auth.authenticate' => 'Tasdiqlash',
@@ -3533,29 +3448,26 @@ extension on TranslationsUz {
 			'update.viewRelease' => 'Tafsilotlarni koʻrish',
 			'update.latestVersion' => 'Sizda eng soʻnggi versiya oʻrnatilgan',
 			'update.checkFailed' => 'Yangilanishlarni tekshirish imkoni boʻlmadi',
-			'supporter.title' => 'Mavzu va belgilar toʻplami',
+			'supporter.title' => 'Mavzu toʻplami',
 			'supporter.intro' => 'Tashqi koʻrinish uchun qoʻshimchalar beradigan ixtiyoriy bir martalik xarid:',
 			'supporter.presetThemes' => 'Tayyor mavzular',
 			'supporter.presetThemesDescription' => 'Choʻgʻ, Muzlik, Oʻrmon, Olxoʻri va Qogʻoz',
 			'supporter.customTheme' => 'Shaxsiy mavzu',
 			'supporter.customThemeDescription' => 'Har bir rangni oʻzingiz tanlang',
-			'supporter.appIcons' => 'Ilova belgilari',
-			'supporter.appIconsDescription' => 'Muqobil Plezy belgisini tanlang',
 			'supporter.buy' => ({required Object price}) => '${price} evaziga sotib olish',
 			'supporter.loadingPrice' => 'Narx yuklanmoqda...',
 			'supporter.restore' => 'Xaridlarni tiklash',
 			'supporter.pending' => 'Xaridingiz toʻlov yoki tasdiqlashni kutmoqda. Doʻkon uni yakunlashi bilanoq qoʻshimchalar ochiladi.',
 			'supporter.thankYouTitle' => 'Xaridingiz uchun rahmat',
-			'supporter.thankYouBody' => 'Mavzu va belgilar toʻplami ochildi.',
-			'supporter.tileSubtitle' => 'Bir martalik xarid bilan mavzular va ilova belgilarini oching',
+			'supporter.thankYouBody' => 'Mavzu toʻplami ochildi.',
 			'supporter.tileSubtitleThemesOnly' => 'Bir martalik xarid bilan mavzularni oching',
 			'supporter.tileUnlocked' => 'Ochildi — xaridingiz uchun rahmat',
 			'supporter.errors.storeUnavailable' => 'Xaridlar mavjud emas. Doʻkonga kirganingizni va bu qurilmada xaridlarga ruxsat berilganini tekshiring.',
-			'supporter.errors.productNotFound' => 'Mavzu va belgilar toʻplami hozircha doʻkoningizda mavjud emas.',
+			'supporter.errors.productNotFound' => 'Mavzu toʻplami hozircha doʻkoningizda mavjud emas.',
 			'supporter.errors.productQueryFailed' => 'Narxni yuklab boʻlmadi. Ulanishni tekshirib, qaytadan urinib koʻring.',
 			'supporter.errors.purchaseFailed' => 'Xarid amalga oshmadi. Qaytadan urinib koʻring.',
 			'supporter.errors.restoreFailed' => 'Xaridni tiklash uchun doʻkonga ulanib boʻlmadi. Qaytadan urinib koʻring.',
-			'supporter.errors.nothingToRestore' => 'Ushbu doʻkon hisobi uchun Mavzu va belgilar toʻplami xaridi topilmadi.',
+			'supporter.errors.nothingToRestore' => 'Ushbu doʻkon hisobi uchun Mavzu toʻplami xaridi topilmadi.',
 			'settings.title' => 'Sozlamalar',
 			'settings.supportDeveloper' => 'Plezy-ni qoʻllab-quvvatlash',
 			'settings.supportDeveloperDescription' => 'Dasturchini Liberapay orqali qoʻllab-quvvatlang',
@@ -3898,8 +3810,8 @@ extension on TranslationsUz {
 			'themeEditor.customEmpty' => 'Hali yaratilmagan',
 			'themeEditor.editCustom' => 'Shaxsiy mavzuni tahrirlash',
 			'themeEditor.editCustomDescription' => 'Har bir rangni oʻzingiz tanlang',
-			'themeEditor.locked' => 'Mavzu va belgilar toʻplami bilan ochiladi',
-			'themeEditor.savedLocked' => 'Saqlangan — Mavzu va belgilar toʻplami bilan ochiladi',
+			'themeEditor.locked' => 'Mavzu toʻplami bilan ochiladi',
+			'themeEditor.savedLocked' => 'Saqlangan — Mavzu toʻplami bilan ochiladi',
 			'themeEditor.title' => 'Shaxsiy mavzu',
 			'themeEditor.startFrom' => 'Asos qilib olish',
 			'themeEditor.startFromDescription' => 'Boshqa mavzudan barcha ranglarni nusxalash',
@@ -3910,8 +3822,6 @@ extension on TranslationsUz {
 			'themeEditor.slots.outline' => 'Kontur',
 			'themeEditor.slots.text' => 'Matn',
 			'themeEditor.slots.textMuted' => 'Ikkilamchi matn',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Urgʻu rangi',
 			'themeEditor.opacity' => 'Noshaffoflik',
 			'themeEditor.hexHint' => '#RRGGBB yoki #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsUz {
 			'hotkeys.actions.playPause' => 'Ijro/Pauza',
 			'hotkeys.actions.volumeUp' => 'Ovozni balandlatish',
 			'hotkeys.actions.volumeDown' => 'Ovozni pastlatish',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Oldinga oʻtkazish (${seconds}son)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Orqaga oʻtkazish (${seconds}son)',
 			'hotkeys.actions.fullscreenToggle' => 'Toʻliq ekranga oʻtish/chiqish',
@@ -4424,8 +4336,6 @@ extension on TranslationsUz {
 			'profiles.pinsDontMatch' => 'PIN kodlar mos kelmadi',
 			'profiles.tokenIdentityMismatch' => 'Plex profil tokeni kutilmagan serverga tegishli boʻlib chiqdi',
 			'connections.sectionTitle' => 'Ulanishlar',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Ulanish qoʻshish',
 			'connections.addConnectionSubtitleNoProfile' => 'Plex orqali kiring yoki Jellyfin yoki Emby serveriga ulaning',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '${displayName} profiliga qoʻshish: Plex, Jellyfin, Emby yoki boshqa ulanish',
@@ -4460,6 +4370,8 @@ extension on TranslationsUz {
 			'accountPreferences.subtitleModes.defaultMode' => 'Trek bayroqlariga amal qilish',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Har bir subtitr trekida saqlangan standart va majburiy bayroqlardan foydalanish.',
 			'accountPreferences.subtitleModes.always' => 'Har doim yoqilgan',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Mavjud boʻlganda afzal koʻrilgan tildagi subtitr treki yoqiladi.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Faqat majburiy subtitrlar',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Faqat majburiy deb belgilangan treklar yuklanadi.',
@@ -4938,8 +4850,6 @@ extension on TranslationsUz {
 			'liveTv.recordSettings.anyTime' => 'Istalgan vaqtda yozib olish',
 			'liveTv.recordSettings.skipInLibrary' => 'Kutubxonada mavjud epizodlarni oʻtkazib yuborish',
 			'liveTv.recordSettings.keepUpTo' => 'Saqlanadigan epizodlar',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 barcha epizodlarni saqlaydi',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} daqiqadan keyin boshlanadi',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day}, soat ${time} da',
@@ -4974,6 +4884,8 @@ extension on TranslationsUz {
 			'playlists.create' => 'Ijro roʻyxatini yaratish',
 			'playlists.playlistName' => 'Ijro roʻyxati nomi',
 			'playlists.enterPlaylistName' => 'Roʻyxat nomini kiriting',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Ijro roʻyxatini oʻchirish',
 			'playlists.removeItem' => 'Roʻyxatdan oʻchirish',
 			'playlists.smartPlaylist' => 'Aqlli ijro roʻyxati',
@@ -5452,8 +5364,6 @@ extension on TranslationsUz {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Dasturiy',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Apparat',
 			'performanceOverlay.tunnelingActive' => 'Faol',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (${failures} ta muvaffaqiyatsiz)',
@@ -5488,6 +5398,8 @@ extension on TranslationsUz {
 			'metadataEdit.summary' => 'Tavsif/Qisqacha',
 			'metadataEdit.poster' => 'Poster',
 			'metadataEdit.background' => 'Fon',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logotip',
 			'metadataEdit.squareArt' => 'Kvadrat rasm',
 			'metadataEdit.selectPoster' => 'Posterni tanlash',

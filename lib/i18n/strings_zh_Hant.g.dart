@@ -41,7 +41,6 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 
 	// Translations
 	@override late final _Translations$app$zh_Hant app = _Translations$app$zh_Hant._(_root);
-	@override late final _Translations$appIcon$zh_Hant appIcon = _Translations$appIcon$zh_Hant._(_root);
 	@override late final _Translations$auth$zh_Hant auth = _Translations$auth$zh_Hant._(_root);
 	@override late final _Translations$common$zh_Hant common = _Translations$common$zh_Hant._(_root);
 	@override late final _Translations$screens$zh_Hant screens = _Translations$screens$zh_Hant._(_root);
@@ -103,25 +102,7 @@ class _Translations$app$zh_Hant extends Translations$app$zh {
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$zh_Hant extends Translations$appIcon$zh {
-	_Translations$appIcon$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '應用程式圖示';
-	@override String get defaultIcon => '預設';
-	@override String get current => '目前圖示';
-	@override String get locked => '包含在主題與圖示包中';
-	@override String get lockedHint => '其他圖示包含在主題與圖示包中。';
-	@override String get changeFailed => '無法變更應用程式圖示';
-	@override String get launcherHint => '離開 Plezy 後，新圖示就會出現在主畫面上。';
-	@override String get tvLauncherHint => '離開 Plezy 後就會顯示新橫幅。在電視重新啟動前，Android TV 可能仍會顯示舊橫幅。';
-	@override late final _Translations$appIcon$names$zh_Hant names = _Translations$appIcon$names$zh_Hant._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -247,21 +228,18 @@ class _Translations$supporter$zh_Hant extends Translations$supporter$zh {
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '主題與圖示包';
+	@override String get title => '主題包';
 	@override String get intro => '可選的一次性購買，提供外觀加值項目：';
 	@override String get presetThemes => '精選主題';
 	@override String get presetThemesDescription => '餘燼、冰河、森林、李子與紙張';
 	@override String get customTheme => '自訂主題';
 	@override String get customThemeDescription => '自行挑選每一種顏色';
-	@override String get appIcons => '應用程式圖示';
-	@override String get appIconsDescription => '選擇其他 Plezy 圖示';
 	@override String buy({required Object price}) => '以 ${price} 購買';
 	@override String get loadingPrice => '正在載入價格…';
 	@override String get restore => '恢復購買';
 	@override String get pending => '您的購買正在等待付款或核准。商店完成交易後，加值項目就會立即解鎖。';
 	@override String get thankYouTitle => '感謝您的購買';
-	@override String get thankYouBody => '主題與圖示包已解鎖。';
-	@override String get tileSubtitle => '一次性購買即可解鎖主題與應用程式圖示';
+	@override String get thankYouBody => '主題包已解鎖。';
 	@override String get tileSubtitleThemesOnly => '一次性購買即可解鎖主題';
 	@override String get tileUnlocked => '已解鎖 — 感謝您的購買';
 	@override late final _Translations$supporter$errors$zh_Hant errors = _Translations$supporter$errors$zh_Hant._(_root);
@@ -625,8 +603,8 @@ class _Translations$themeEditor$zh_Hant extends Translations$themeEditor$zh {
 	@override String get customEmpty => '尚未建立';
 	@override String get editCustom => '編輯自訂主題';
 	@override String get editCustomDescription => '自行選擇每一種顏色';
-	@override String get locked => '透過主題與圖示包解鎖';
-	@override String get savedLocked => '已儲存 — 透過主題與圖示包解鎖';
+	@override String get locked => '透過主題包解鎖';
+	@override String get savedLocked => '已儲存 — 透過主題包解鎖';
 	@override String get title => '自訂主題';
 	@override String get startFrom => '從現有主題開始';
 	@override String get startFromDescription => '從其他主題複製所有顏色';
@@ -2450,38 +2428,6 @@ class _Translations$addServer$zh_Hant extends Translations$addServer$zh {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => '伺服器重新導向至不支援的 URL。請直接輸入最終的 ${product} URL。';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$zh_Hant extends Translations$appIcon$names$zh {
-	_Translations$appIcon$names$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => '午夜';
-	@override String get ember => '餘燼';
-	@override String get paper => '紙張';
-	@override String get oled => 'OLED';
-	@override String get line => '線條';
-	@override String get ocean => '海洋';
-	@override String get ultraviolet => '紫外線';
-	@override String get matcha => '抹茶';
-	@override String get sunset => '日落';
-	@override String get gold => '金色';
-	@override String get titanium => '鈦金屬';
-	@override String get glass => '玻璃';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => '像素';
-	@override String get neon => '霓虹';
-	@override String get sticker => '貼紙';
-	@override String get ticket => '票券';
-	@override String get pop => '普普風';
-	@override String get strata => '層疊';
-	@override String get facet => '切面';
-	@override String get tilde => '波浪號';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$zh_Hant extends Translations$common$ratingSource$zh {
 	_Translations$common$ratingSource$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -2533,11 +2479,11 @@ class _Translations$supporter$errors$zh_Hant extends Translations$supporter$erro
 
 	// Translations
 	@override String get storeUnavailable => '目前無法購買。請確認您已登入商店，且此裝置允許購買。';
-	@override String get productNotFound => '您的商店目前無法購買主題與圖示包。';
+	@override String get productNotFound => '您的商店目前無法購買主題包。';
 	@override String get productQueryFailed => '無法載入價格。請檢查網路連線後重試。';
 	@override String get purchaseFailed => '購買未完成。請重試。';
 	@override String get restoreFailed => '無法連線至商店以恢復您的購買。請重試。';
-	@override String get nothingToRestore => '此商店帳號找不到主題與圖示包的購買紀錄。';
+	@override String get nothingToRestore => '此商店帳號找不到主題包的購買紀錄。';
 }
 
 // Path: themeEditor.slots
@@ -3387,38 +3333,7 @@ class _Translations$services$libraryFilter$zh_Hant extends Translations$services
 extension on TranslationsZhHant {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => '應用程式圖示',
-			'appIcon.defaultIcon' => '預設',
-			'appIcon.current' => '目前圖示',
-			'appIcon.locked' => '包含在主題與圖示包中',
-			'appIcon.lockedHint' => '其他圖示包含在主題與圖示包中。',
-			'appIcon.changeFailed' => '無法變更應用程式圖示',
-			'appIcon.launcherHint' => '離開 Plezy 後，新圖示就會出現在主畫面上。',
-			'appIcon.tvLauncherHint' => '離開 Plezy 後就會顯示新橫幅。在電視重新啟動前，Android TV 可能仍會顯示舊橫幅。',
-			'appIcon.names.midnight' => '午夜',
-			'appIcon.names.ember' => '餘燼',
-			'appIcon.names.paper' => '紙張',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => '線條',
-			'appIcon.names.ocean' => '海洋',
-			'appIcon.names.ultraviolet' => '紫外線',
-			'appIcon.names.matcha' => '抹茶',
-			'appIcon.names.sunset' => '日落',
-			'appIcon.names.gold' => '金色',
-			'appIcon.names.titanium' => '鈦金屬',
-			'appIcon.names.glass' => '玻璃',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => '像素',
-			'appIcon.names.neon' => '霓虹',
-			'appIcon.names.sticker' => '貼紙',
-			'appIcon.names.ticket' => '票券',
-			'appIcon.names.pop' => '普普風',
-			'appIcon.names.strata' => '層疊',
-			'appIcon.names.facet' => '切面',
-			'appIcon.names.tilde' => '波浪號',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => '使用 Plex 登入',
 			'auth.showQRCode' => '顯示 QR 碼',
 			'auth.authenticate' => '驗證',
@@ -3522,29 +3437,26 @@ extension on TranslationsZhHant {
 			'update.viewRelease' => '查看版本詳情',
 			'update.latestVersion' => '已安裝的版本為最新版本',
 			'update.checkFailed' => '無法檢查更新',
-			'supporter.title' => '主題與圖示包',
+			'supporter.title' => '主題包',
 			'supporter.intro' => '可選的一次性購買，提供外觀加值項目：',
 			'supporter.presetThemes' => '精選主題',
 			'supporter.presetThemesDescription' => '餘燼、冰河、森林、李子與紙張',
 			'supporter.customTheme' => '自訂主題',
 			'supporter.customThemeDescription' => '自行挑選每一種顏色',
-			'supporter.appIcons' => '應用程式圖示',
-			'supporter.appIconsDescription' => '選擇其他 Plezy 圖示',
 			'supporter.buy' => ({required Object price}) => '以 ${price} 購買',
 			'supporter.loadingPrice' => '正在載入價格…',
 			'supporter.restore' => '恢復購買',
 			'supporter.pending' => '您的購買正在等待付款或核准。商店完成交易後，加值項目就會立即解鎖。',
 			'supporter.thankYouTitle' => '感謝您的購買',
-			'supporter.thankYouBody' => '主題與圖示包已解鎖。',
-			'supporter.tileSubtitle' => '一次性購買即可解鎖主題與應用程式圖示',
+			'supporter.thankYouBody' => '主題包已解鎖。',
 			'supporter.tileSubtitleThemesOnly' => '一次性購買即可解鎖主題',
 			'supporter.tileUnlocked' => '已解鎖 — 感謝您的購買',
 			'supporter.errors.storeUnavailable' => '目前無法購買。請確認您已登入商店，且此裝置允許購買。',
-			'supporter.errors.productNotFound' => '您的商店目前無法購買主題與圖示包。',
+			'supporter.errors.productNotFound' => '您的商店目前無法購買主題包。',
 			'supporter.errors.productQueryFailed' => '無法載入價格。請檢查網路連線後重試。',
 			'supporter.errors.purchaseFailed' => '購買未完成。請重試。',
 			'supporter.errors.restoreFailed' => '無法連線至商店以恢復您的購買。請重試。',
-			'supporter.errors.nothingToRestore' => '此商店帳號找不到主題與圖示包的購買紀錄。',
+			'supporter.errors.nothingToRestore' => '此商店帳號找不到主題包的購買紀錄。',
 			'settings.title' => '設定',
 			'settings.supportDeveloper' => '贊助 Plezy',
 			'settings.supportDeveloperDescription' => '透過 Liberapay 捐款支持開發者',
@@ -3887,8 +3799,8 @@ extension on TranslationsZhHant {
 			'themeEditor.customEmpty' => '尚未建立',
 			'themeEditor.editCustom' => '編輯自訂主題',
 			'themeEditor.editCustomDescription' => '自行選擇每一種顏色',
-			'themeEditor.locked' => '透過主題與圖示包解鎖',
-			'themeEditor.savedLocked' => '已儲存 — 透過主題與圖示包解鎖',
+			'themeEditor.locked' => '透過主題包解鎖',
+			'themeEditor.savedLocked' => '已儲存 — 透過主題包解鎖',
 			'themeEditor.title' => '自訂主題',
 			'themeEditor.startFrom' => '從現有主題開始',
 			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
@@ -3899,8 +3811,6 @@ extension on TranslationsZhHant {
 			'themeEditor.slots.outline' => '外框',
 			'themeEditor.slots.text' => '文字',
 			'themeEditor.slots.textMuted' => '次要文字',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => '強調色',
 			'themeEditor.opacity' => '不透明度',
 			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
@@ -3935,6 +3845,8 @@ extension on TranslationsZhHant {
 			'hotkeys.actions.playPause' => '播放/暫停',
 			'hotkeys.actions.volumeUp' => '調大音量',
 			'hotkeys.actions.volumeDown' => '調小音量',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => '快進（${seconds} 秒）',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '快退（${seconds} 秒）',
 			'hotkeys.actions.fullscreenToggle' => '切換全螢幕',
@@ -4413,8 +4325,6 @@ extension on TranslationsZhHant {
 			'profiles.pinsDontMatch' => 'PIN 碼不符合',
 			'profiles.tokenIdentityMismatch' => 'Plex 使用者設定檔權杖解析到非預期的伺服器',
 			'connections.sectionTitle' => '連線',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => '新增連線',
 			'connections.addConnectionSubtitleNoProfile' => '使用 Plex 登入或連線至 Jellyfin 或 Emby 伺服器',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => '新增至 ${displayName}：Plex、Jellyfin、Emby 或其他設定檔連線',
@@ -4449,6 +4359,8 @@ extension on TranslationsZhHant {
 			'accountPreferences.subtitleModes.defaultMode' => '遵循軌道旗標',
 			'accountPreferences.subtitleModes.defaultModeDescription' => '使用每個字幕軌上儲存的預設與強制旗標。',
 			'accountPreferences.subtitleModes.always' => '一律啟用',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => '只要有偏好語言的字幕軌就自動開啟。',
 			'accountPreferences.subtitleModes.onlyForced' => '僅強制字幕',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '僅載入標記為強制的軌道。',
@@ -4927,8 +4839,6 @@ extension on TranslationsZhHant {
 			'liveTv.recordSettings.anyTime' => '在任何時間錄影',
 			'liveTv.recordSettings.skipInLibrary' => '略過媒體庫中已有的劇集',
 			'liveTv.recordSettings.keepUpTo' => '要保留的劇集數',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 表示保留所有劇集',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => '${minutes} 分鐘後開始',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} ${time}',
@@ -4963,6 +4873,8 @@ extension on TranslationsZhHant {
 			'playlists.create' => '建立播放清單',
 			'playlists.playlistName' => '播放清單名稱',
 			'playlists.enterPlaylistName' => '輸入播放清單名稱',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => '刪除播放清單',
 			'playlists.removeItem' => '從播放清單中移除',
 			'playlists.smartPlaylist' => '智慧播放清單',
@@ -5441,8 +5353,6 @@ extension on TranslationsZhHant {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek 硬體',
 			'performanceOverlay.decoderExynosHw' => 'Exynos 硬體',
 			'performanceOverlay.decoderSoftware' => '軟體',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => '硬體',
 			'performanceOverlay.tunnelingActive' => '已啟用',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted}（${failures} 個失敗）',
@@ -5477,6 +5387,8 @@ extension on TranslationsZhHant {
 			'metadataEdit.summary' => '大綱簡介',
 			'metadataEdit.poster' => '海報',
 			'metadataEdit.background' => '背景圖',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => '標誌（Logo）',
 			'metadataEdit.squareArt' => '方形圖片',
 			'metadataEdit.selectPoster' => '選擇海報',

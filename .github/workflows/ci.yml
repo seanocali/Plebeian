@@ -19,8 +19,9 @@ on:
         type: boolean
 
 env:
-  # Only place this workflow names the SDK; .github/actions/setup-flutter-git pins the same release.
-  FLUTTER_VERSION: "3.47.1"
+  FLUTTER_VERSION: "3.50.3"
+  # The patched Windows engine must match its host Flutter SDK.
+  PATCHED_ENGINE_FLUTTER_VERSION: "3.47.1"
 
 jobs:
   analyze:
@@ -53,10 +54,6 @@ jobs:
         run: |
 
           flutter pub get
-
-      - name: Install wakelock_plus development dependencies
-        working-directory: packages/wakelock_plus
-        run: flutter pub get --enforce-lockfile --no-example
 
       - name: Verify generated files committed
         run: scripts/codegen.sh --check
@@ -143,26 +140,6 @@ jobs:
             echo "No tests found, skipping test execution"
           fi
 
-      - name: Install wakelock_plus test dependencies
-        working-directory: packages/wakelock_plus
-        run: flutter pub get --enforce-lockfile
-
-      - name: Run wakelock_plus VM tests
-        working-directory: packages/wakelock_plus
-        run: flutter test test/wakelock_plus_linux_plugin_test.dart
-
-      - name: Run wakelock_plus Chrome tests
-        working-directory: packages/wakelock_plus
-        run: flutter test --platform chrome --dart-define=WEB_PLUGIN_TESTS=true test/wakelock_plus_web_plugin_test.dart
-
-      # The vendored atomic-write patch has to keep the upstream contract, not
-      # just the new behaviour. Upstream's own suites are the check for that.
-      - name: Run the vendored desktop preference store tests
-        run: |
-          for pkg in shared_preferences_linux shared_preferences_windows; do
-            (cd "packages/$pkg" && flutter pub get --enforce-lockfile && flutter test)
-          done
-
   android-test:
     name: Android JVM and Native Tests
     runs-on: ubuntu-latest
@@ -226,7 +203,7 @@ jobs:
 
       - name: Run Android JVM unit tests
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest :saf_util:testDebugUnitTest :libass:testDebugUnitTest -x :app:compileFlutterBuildDebug --continue
+        run: ./gradlew :app:testDebugUnitTest :libass:testDebugUnitTest -x :app:compileFlutterBuildDebug --continue
 
       - name: Check Android API compatibility
         working-directory: android
@@ -355,11 +332,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Read FlutterTV SDK version
+        if: matrix.platform == 'tvOS'
+        id: flutter-tvos
+        run: echo "version=$(cat tvos/engine.version)" >> "$GITHUB_OUTPUT"
+
       - name: Setup Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: "stable"
-          flutter-version: ${{ env.FLUTTER_VERSION }}
+          flutter-version: ${{ steps.flutter-tvos.outputs.version || env.FLUTTER_VERSION }}
           cache: true
           pub-cache: false
 
@@ -484,7 +466,7 @@ jobs:
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: "stable"
-          flutter-version: ${{ env.FLUTTER_VERSION }}
+          flutter-version: ${{ env.PATCHED_ENGINE_FLUTTER_VERSION }}
           cache: true
           pub-cache: false
 
@@ -494,16 +476,9 @@ jobs:
 
       - name: Install locked Dart dependencies
         shell: pwsh
-        run: flutter pub get --enforce-lockfile --no-example
-
-      # Windows replacement semantics (`MoveFileExW` with
-      # MOVEFILE_REPLACE_EXISTING) cannot be proven on the POSIX runners, and a
-      # memory file system proves nothing about either. The vendored
-      # shared_preferences_windows store write is the fix for #1732, so exercise
-      # it here, on a real NTFS volume, against the real backend.
-      - name: Run the vendored Windows preference store tests
-        shell: pwsh
-        run: flutter test test/services/prefs_store_atomic_write_windows_test.dart
+        run: |
+          Copy-Item -LiteralPath scripts/flutter-3.47.1.lock -Destination pubspec.lock
+          flutter pub get --enforce-lockfile --no-example
 
       - name: Install patched Flutter engine
         shell: pwsh

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/widgets/video_controls/helpers/mobile_edge_adjustment_tracker.dart';
 

@@ -4,9 +4,8 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/foundation.dart';
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_foundation/shared_preferences_foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/material.dart' as material show ThemeMode;
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' as material show ThemeMode;
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
@@ -53,7 +52,6 @@ import 'services/discord_rpc_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'services/image_cache_service.dart';
-import 'services/app_icon/app_icon_service.dart';
 import 'services/gamepad_service.dart';
 import 'services/trackers/tracker_coordinator.dart';
 import 'services/playback_coordinator.dart';
@@ -165,6 +163,7 @@ void main() {
   // target in Flutter's tool), so register platform stores manually for
   // the plugins we use.
   _registerTvosPlatformPlugins();
+  BaseSharedPreferencesService.useSqlite();
   _registerAppLicenses();
   _bootstrapApp();
 }
@@ -852,7 +851,7 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
             theme: resolved?.lightTheme ?? widget.lightTheme,
             darkTheme: resolved?.darkTheme ?? widget.darkTheme,
             themeMode: resolved?.themeMode ?? widget.themeMode,
-            builder: (context, child) => AppSystemUiStyle(child: child!),
+            builder: (context, child) => AppSystemUiStyle(child: _withLegacyMaterial(child!)),
             home: Builder(builder: _buildBootstrapHome),
           ),
         ),
@@ -1922,16 +1921,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
         // Shader presets are app-global — deliberately outside the
         // profile-scoped session in ProfileSessionScreen.
         ChangeNotifierProvider(create: (context) => ShaderProvider()),
-        // Created eagerly: it must be listening when a Supporter refund is
-        // confirmed, so the default app icon comes back even with Settings closed.
-        ChangeNotifierProvider(
-          lazy: false,
-          create: (context) {
-            final appIcons = AppIconService(supporter: context.read<SupporterService>());
-            unawaited(appIcons.refresh());
-            return appIcons;
-          },
-        ),
       ],
       child: _AppShell(databaseRecoveryOutcome: widget.databaseRecoveryOutcome),
     );
@@ -1999,7 +1988,7 @@ class _AppShell extends StatelessWidget {
                       const SingleActivator(LogicalKeyboardKey.gameButtonB): const DismissIntent(),
                     },
                     builder: (context, child) {
-                      final shell = rootShell(child);
+                      final shell = _withLegacyMaterial(rootShell(child));
                       if (!agentControlEnabled) return shell;
                       return AgentControlScope(
                         commandContext: () => rootNavigatorKey.currentState?.overlay?.context,
@@ -2015,6 +2004,13 @@ class _AppShell extends StatelessWidget {
       },
     );
   }
+}
+
+Widget _withLegacyMaterial(Widget child) {
+  // Dependencies still on Flutter's SDK Material library need its inherited
+  // theme and translations inside the standalone Material app.
+  // ignore: deprecated_member_use
+  return MaterialUiCompatibilityBridge(child: child);
 }
 
 /// The root shell every route renders inside.
@@ -2527,7 +2523,7 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SvgPicture.asset('assets/plezy_adaptive_foreground.svg', width: 160, height: 160),
+                  SvgPicture.asset('assets/plebeian_adaptive_foreground.svg', width: 160, height: 160),
                   _buildStatusText(context),
                   const SizedBox(height: 16),
                   Center(
@@ -2550,7 +2546,7 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
       color: Theme.of(context).scaffoldBackgroundColor,
       child: Stack(
         children: [
-          Center(child: SvgPicture.asset('assets/plezy_adaptive_foreground.svg', width: 288, height: 288)),
+          Center(child: SvgPicture.asset('assets/plebeian_adaptive_foreground.svg', width: 288, height: 288)),
           Positioned(left: 0, right: 0, bottom: height * 0.5 - 170, child: _buildStatusText(context)),
           Positioned(
             left: 0,

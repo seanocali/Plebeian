@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable focus memory tracker for screens with multiple focusable items.
 /// Tracks which item was last focused and provides focus restoration.

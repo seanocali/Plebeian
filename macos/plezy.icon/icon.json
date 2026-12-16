@@ -24,8 +24,8 @@
           ],
           "glass" : true,
           "hidden" : false,
-          "image-name" : "plezy-cropped.svg",
-          "name" : "plezy-cropped",
+          "image-name" : "plebeian.svg",
+          "name" : "plebeian",
           "position" : {
             "scale" : 2,
             "translation-in-points" : [

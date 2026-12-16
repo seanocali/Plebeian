@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A standardized placeholder container used for loading states,
 /// error states, and missing images throughout the app.

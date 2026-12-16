@@ -40,7 +40,6 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 
 	// Translations
 	@override late final _Translations$app$bg app = _Translations$app$bg._(_root);
-	@override late final _Translations$appIcon$bg appIcon = _Translations$appIcon$bg._(_root);
 	@override late final _Translations$auth$bg auth = _Translations$auth$bg._(_root);
 	@override late final _Translations$common$bg common = _Translations$common$bg._(_root);
 	@override late final _Translations$screens$bg screens = _Translations$screens$bg._(_root);
@@ -102,25 +101,7 @@ class _Translations$app$bg extends Translations$app$en {
 	final TranslationsBg _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Plezy';
-}
-
-// Path: appIcon
-class _Translations$appIcon$bg extends Translations$appIcon$en {
-	_Translations$appIcon$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Икона на приложението';
-	@override String get defaultIcon => 'По подразбиране';
-	@override String get current => 'Текуща икона';
-	@override String get locked => 'Част от пакета с теми и икони';
-	@override String get lockedHint => 'Алтернативните икони са част от пакета с теми и икони.';
-	@override String get changeFailed => 'Иконата на приложението не можа да бъде сменена';
-	@override String get launcherHint => 'Новата икона ще се появи на началния ви екран, след като излезете от Plezy.';
-	@override String get tvLauncherHint => 'Новият банер ще се появи, след като излезете от Plezy. Android TV може да продължи да показва стария, докато телевизорът не бъде рестартиран.';
-	@override late final _Translations$appIcon$names$bg names = _Translations$appIcon$names$bg._(_root);
+	@override String get title => 'Plebeian';
 }
 
 // Path: auth
@@ -246,21 +227,18 @@ class _Translations$supporter$bg extends Translations$supporter$en {
 	final TranslationsBg _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Пакет с теми и икони';
+	@override String get title => 'Пакет с теми';
 	@override String get intro => 'Незадължителна еднократна покупка, която добавя козметични екстри:';
 	@override String get presetThemes => 'Готови теми';
 	@override String get presetThemesDescription => 'Жарава, Ледник, Гора, Слива и Хартия';
 	@override String get customTheme => 'Персонализирана тема';
 	@override String get customThemeDescription => 'Изберете всеки цвят сами';
-	@override String get appIcons => 'Икони на приложението';
-	@override String get appIconsDescription => 'Изберете алтернативна икона на Plezy';
 	@override String buy({required Object price}) => 'Купи за ${price}';
 	@override String get loadingPrice => 'Зареждане на цената...';
 	@override String get restore => 'Възстанови покупките';
 	@override String get pending => 'Покупката ви очаква плащане или одобрение. Екстрите ще се отключат веднага щом магазинът я обработи.';
 	@override String get thankYouTitle => 'Благодарим ви за покупката';
-	@override String get thankYouBody => 'Пакетът с теми и икони е отключен.';
-	@override String get tileSubtitle => 'Отключете теми и икони на приложението с еднократна покупка';
+	@override String get thankYouBody => 'Пакетът с теми е отключен.';
 	@override String get tileSubtitleThemesOnly => 'Отключете теми с еднократна покупка';
 	@override String get tileUnlocked => 'Отключен — благодарим ви за покупката';
 	@override late final _Translations$supporter$errors$bg errors = _Translations$supporter$errors$bg._(_root);
@@ -624,8 +602,8 @@ class _Translations$themeEditor$bg extends Translations$themeEditor$en {
 	@override String get customEmpty => 'Все още не е създадена';
 	@override String get editCustom => 'Редактирай персонализираната тема';
 	@override String get editCustomDescription => 'Изберете всеки цвят сами';
-	@override String get locked => 'Отключва се с пакета с теми и икони';
-	@override String get savedLocked => 'Запазена — отключва се с пакета с теми и икони';
+	@override String get locked => 'Отключва се с пакета с теми';
+	@override String get savedLocked => 'Запазена — отключва се с пакета с теми';
 	@override String get title => 'Персонализирана тема';
 	@override String get startFrom => 'Започни от';
 	@override String get startFromDescription => 'Копирай всички цветове от друга тема';
@@ -2459,38 +2437,6 @@ class _Translations$addServer$bg extends Translations$addServer$en {
 	@override String redirectUnsupportedEnterFinal({required Object product}) => 'Сървърът пренасочи към неподдържан URL. Въведете директно крайния URL на ${product}.';
 }
 
-// Path: appIcon.names
-class _Translations$appIcon$names$bg extends Translations$appIcon$names$en {
-	_Translations$appIcon$names$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get midnight => 'Полунощ';
-	@override String get ember => 'Жарава';
-	@override String get paper => 'Хартия';
-	@override String get oled => 'OLED';
-	@override String get line => 'Линия';
-	@override String get ocean => 'Океан';
-	@override String get ultraviolet => 'Ултравиолет';
-	@override String get matcha => 'Матча';
-	@override String get sunset => 'Залез';
-	@override String get gold => 'Злато';
-	@override String get titanium => 'Титан';
-	@override String get glass => 'Стъкло';
-	@override String get crt => 'CRT';
-	@override String get vhs => 'VHS';
-	@override String get synthwave => 'Synthwave';
-	@override String get pixel => 'Пиксел';
-	@override String get neon => 'Неон';
-	@override String get sticker => 'Стикер';
-	@override String get ticket => 'Билет';
-	@override String get pop => 'Поп';
-	@override String get strata => 'Пластове';
-	@override String get facet => 'Фасета';
-	@override String get tilde => 'Тилда';
-}
-
 // Path: common.ratingSource
 class _Translations$common$ratingSource$bg extends Translations$common$ratingSource$en {
 	_Translations$common$ratingSource$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -2542,11 +2488,11 @@ class _Translations$supporter$errors$bg extends Translations$supporter$errors$en
 
 	// Translations
 	@override String get storeUnavailable => 'Покупките не са налични. Проверете дали сте влезли в магазина и дали покупките са разрешени на това устройство.';
-	@override String get productNotFound => 'Пакетът с теми и икони в момента не е наличен във вашия магазин.';
+	@override String get productNotFound => 'Пакетът с теми в момента не е наличен във вашия магазин.';
 	@override String get productQueryFailed => 'Цената не можа да бъде заредена. Проверете връзката си и опитайте отново.';
 	@override String get purchaseFailed => 'Покупката не беше осъществена. Опитайте отново.';
 	@override String get restoreFailed => 'Няма връзка с магазина и покупката ви не можа да бъде възстановена. Опитайте отново.';
-	@override String get nothingToRestore => 'Не е намерена покупка на пакета с теми и икони за този акаунт в магазина.';
+	@override String get nothingToRestore => 'Не е намерена покупка на пакета с теми за този акаунт в магазина.';
 }
 
 // Path: themeEditor.slots
@@ -3398,38 +3344,7 @@ class _Translations$services$libraryFilter$bg extends Translations$services$libr
 extension on TranslationsBg {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
-			'app.title' => 'Plezy',
-			'appIcon.title' => 'Икона на приложението',
-			'appIcon.defaultIcon' => 'По подразбиране',
-			'appIcon.current' => 'Текуща икона',
-			'appIcon.locked' => 'Част от пакета с теми и икони',
-			'appIcon.lockedHint' => 'Алтернативните икони са част от пакета с теми и икони.',
-			'appIcon.changeFailed' => 'Иконата на приложението не можа да бъде сменена',
-			'appIcon.launcherHint' => 'Новата икона ще се появи на началния ви екран, след като излезете от Plezy.',
-			'appIcon.tvLauncherHint' => 'Новият банер ще се появи, след като излезете от Plezy. Android TV може да продължи да показва стария, докато телевизорът не бъде рестартиран.',
-			'appIcon.names.midnight' => 'Полунощ',
-			'appIcon.names.ember' => 'Жарава',
-			'appIcon.names.paper' => 'Хартия',
-			'appIcon.names.oled' => 'OLED',
-			'appIcon.names.line' => 'Линия',
-			'appIcon.names.ocean' => 'Океан',
-			'appIcon.names.ultraviolet' => 'Ултравиолет',
-			'appIcon.names.matcha' => 'Матча',
-			'appIcon.names.sunset' => 'Залез',
-			'appIcon.names.gold' => 'Злато',
-			'appIcon.names.titanium' => 'Титан',
-			'appIcon.names.glass' => 'Стъкло',
-			'appIcon.names.crt' => 'CRT',
-			'appIcon.names.vhs' => 'VHS',
-			'appIcon.names.synthwave' => 'Synthwave',
-			'appIcon.names.pixel' => 'Пиксел',
-			'appIcon.names.neon' => 'Неон',
-			'appIcon.names.sticker' => 'Стикер',
-			'appIcon.names.ticket' => 'Билет',
-			'appIcon.names.pop' => 'Поп',
-			'appIcon.names.strata' => 'Пластове',
-			'appIcon.names.facet' => 'Фасета',
-			'appIcon.names.tilde' => 'Тилда',
+			'app.title' => 'Plebeian',
 			'auth.signInWithPlex' => 'Вход с Plex',
 			'auth.showQRCode' => 'Покажи QR код',
 			'auth.authenticate' => 'Удостовери се',
@@ -3533,29 +3448,26 @@ extension on TranslationsBg {
 			'update.viewRelease' => 'Виж версията',
 			'update.latestVersion' => 'Използвате най-новата версия',
 			'update.checkFailed' => 'Неуспешна проверка за актуализации',
-			'supporter.title' => 'Пакет с теми и икони',
+			'supporter.title' => 'Пакет с теми',
 			'supporter.intro' => 'Незадължителна еднократна покупка, която добавя козметични екстри:',
 			'supporter.presetThemes' => 'Готови теми',
 			'supporter.presetThemesDescription' => 'Жарава, Ледник, Гора, Слива и Хартия',
 			'supporter.customTheme' => 'Персонализирана тема',
 			'supporter.customThemeDescription' => 'Изберете всеки цвят сами',
-			'supporter.appIcons' => 'Икони на приложението',
-			'supporter.appIconsDescription' => 'Изберете алтернативна икона на Plezy',
 			'supporter.buy' => ({required Object price}) => 'Купи за ${price}',
 			'supporter.loadingPrice' => 'Зареждане на цената...',
 			'supporter.restore' => 'Възстанови покупките',
 			'supporter.pending' => 'Покупката ви очаква плащане или одобрение. Екстрите ще се отключат веднага щом магазинът я обработи.',
 			'supporter.thankYouTitle' => 'Благодарим ви за покупката',
-			'supporter.thankYouBody' => 'Пакетът с теми и икони е отключен.',
-			'supporter.tileSubtitle' => 'Отключете теми и икони на приложението с еднократна покупка',
+			'supporter.thankYouBody' => 'Пакетът с теми е отключен.',
 			'supporter.tileSubtitleThemesOnly' => 'Отключете теми с еднократна покупка',
 			'supporter.tileUnlocked' => 'Отключен — благодарим ви за покупката',
 			'supporter.errors.storeUnavailable' => 'Покупките не са налични. Проверете дали сте влезли в магазина и дали покупките са разрешени на това устройство.',
-			'supporter.errors.productNotFound' => 'Пакетът с теми и икони в момента не е наличен във вашия магазин.',
+			'supporter.errors.productNotFound' => 'Пакетът с теми в момента не е наличен във вашия магазин.',
 			'supporter.errors.productQueryFailed' => 'Цената не можа да бъде заредена. Проверете връзката си и опитайте отново.',
 			'supporter.errors.purchaseFailed' => 'Покупката не беше осъществена. Опитайте отново.',
 			'supporter.errors.restoreFailed' => 'Няма връзка с магазина и покупката ви не можа да бъде възстановена. Опитайте отново.',
-			'supporter.errors.nothingToRestore' => 'Не е намерена покупка на пакета с теми и икони за този акаунт в магазина.',
+			'supporter.errors.nothingToRestore' => 'Не е намерена покупка на пакета с теми за този акаунт в магазина.',
 			'settings.title' => 'Настройки',
 			'settings.supportDeveloper' => 'Подкрепи Plezy',
 			'settings.supportDeveloperDescription' => 'Дарение чрез Liberapay за финансиране на разработката',
@@ -3898,8 +3810,8 @@ extension on TranslationsBg {
 			'themeEditor.customEmpty' => 'Все още не е създадена',
 			'themeEditor.editCustom' => 'Редактирай персонализираната тема',
 			'themeEditor.editCustomDescription' => 'Изберете всеки цвят сами',
-			'themeEditor.locked' => 'Отключва се с пакета с теми и икони',
-			'themeEditor.savedLocked' => 'Запазена — отключва се с пакета с теми и икони',
+			'themeEditor.locked' => 'Отключва се с пакета с теми',
+			'themeEditor.savedLocked' => 'Запазена — отключва се с пакета с теми',
 			'themeEditor.title' => 'Персонализирана тема',
 			'themeEditor.startFrom' => 'Започни от',
 			'themeEditor.startFromDescription' => 'Копирай всички цветове от друга тема',
@@ -3910,8 +3822,6 @@ extension on TranslationsBg {
 			'themeEditor.slots.outline' => 'Контур',
 			'themeEditor.slots.text' => 'Текст',
 			'themeEditor.slots.textMuted' => 'Вторичен текст',
-			_ => null,
-		} ?? switch (path) {
 			'themeEditor.slots.accent' => 'Акцент',
 			'themeEditor.opacity' => 'Непрозрачност',
 			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
@@ -3946,6 +3856,8 @@ extension on TranslationsBg {
 			'hotkeys.actions.playPause' => 'Пускане/пауза',
 			'hotkeys.actions.volumeUp' => 'Увеличи звука',
 			'hotkeys.actions.volumeDown' => 'Намали звука',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Превърти напред (${seconds} сек.)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Превърти назад (${seconds} сек.)',
 			'hotkeys.actions.fullscreenToggle' => 'Превключи цял екран',
@@ -4424,8 +4336,6 @@ extension on TranslationsBg {
 			'profiles.pinsDontMatch' => 'PIN кодовете не съвпадат',
 			'profiles.tokenIdentityMismatch' => 'Токенът на профила в Plex съответства на неочакван сървър',
 			'connections.sectionTitle' => 'Връзки',
-			_ => null,
-		} ?? switch (path) {
 			'connections.addConnection' => 'Добави връзка',
 			'connections.addConnectionSubtitleNoProfile' => 'Влезте с Plex или свържете Jellyfin или Emby сървър',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Добави към ${displayName}: Plex, Jellyfin, Emby или връзка от друг профил',
@@ -4460,6 +4370,8 @@ extension on TranslationsBg {
 			'accountPreferences.subtitleModes.defaultMode' => 'Следвай флаговете на пътечката',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Използвай флаговете по подразбиране и принудителните, съхранени на всяка пътечка със субтитри.',
 			'accountPreferences.subtitleModes.always' => 'Винаги включени',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Включвай пътечка със субтитри на предпочитания език, когато има такава.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Само принудителни субтитри',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Зареждай само пътечките, маркирани като принудителни.',
@@ -4938,8 +4850,6 @@ extension on TranslationsBg {
 			'liveTv.recordSettings.anyTime' => 'Записване по всяко време',
 			'liveTv.recordSettings.skipInLibrary' => 'Пропускане на епизоди, които вече са в библиотеката',
 			'liveTv.recordSettings.keepUpTo' => 'Епизоди за запазване',
-			_ => null,
-		} ?? switch (path) {
 			'liveTv.recordSettings.keepUpToHint' => '0 запазва всички епизоди',
 			'liveTv.startingInMinutes' => ({required Object minutes}) => 'Започва след ${minutes} мин',
 			'liveTv.dayAtTime' => ({required Object day, required Object time}) => '${day} в ${time}',
@@ -4974,6 +4884,8 @@ extension on TranslationsBg {
 			'playlists.create' => 'Създай плейлист',
 			'playlists.playlistName' => 'Име на плейлист',
 			'playlists.enterPlaylistName' => 'Въведете име на плейлист',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.delete' => 'Изтрий плейлист',
 			'playlists.removeItem' => 'Премахни от плейлист',
 			'playlists.smartPlaylist' => 'Умен плейлист',
@@ -5452,8 +5364,6 @@ extension on TranslationsBg {
 			'performanceOverlay.decoderMediatekHw' => 'MediaTek HW',
 			'performanceOverlay.decoderExynosHw' => 'Exynos HW',
 			'performanceOverlay.decoderSoftware' => 'Софтуерен',
-			_ => null,
-		} ?? switch (path) {
 			'performanceOverlay.decoderHardware' => 'Хардуерен',
 			'performanceOverlay.tunnelingActive' => 'Активно',
 			'performanceOverlay.dvRpuFailed' => ({required Object converted, required Object failures}) => '${converted} (неуспешни: ${failures})',
@@ -5488,6 +5398,8 @@ extension on TranslationsBg {
 			'metadataEdit.summary' => 'Резюме',
 			'metadataEdit.poster' => 'Постер',
 			'metadataEdit.background' => 'Фон',
+			_ => null,
+		} ?? switch (path) {
 			'metadataEdit.logo' => 'Лого',
 			'metadataEdit.squareArt' => 'Квадратно изображение',
 			'metadataEdit.selectPoster' => 'Избери постер',
