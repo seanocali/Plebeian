@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img">
+  <title>Plebeian</title>
+  <g transform="translate(145.85 -13)"><defs>
+    <clipPath id="ribbon-outline">
+      <path clip-rule="evenodd" d="M 123,38.6
+  C 130.1,34.4 138.5,34.2 145.9,38.1
+  L 212.1,76.8
+  C 223,83.1 229,91.1 229,101.2
+  V 178.5
+  C 229,190.3 223.1,199.5 212.2,205.5
+  L 145.2,243.2
+  C 136.3,248.1 127.3,247.8 119.1,242.9
+  L 53.4,204.3
+  C 44.1,198.8 39.3,189.8 39.3,178.4
+  V 107.0
+  C 39.3,94.1 44.6,86 54.8,79.7 Z
+  M 103.3000,106.6282
+  A 4 4 0 0 1 109.3000,103.1641
+  L 175.5887,141.4359
+  A 4 4 0 0 1 175.5887,148.3641
+  L 109.3000,186.6359
+  A 4 4 0 0 1 103.3000,183.1718
+  Z"/>
+    </clipPath>
+    <linearGradient id="scarlet" gradientUnits="userSpaceOnUse" x1="65" y1="88" x2="217" y2="102">
+      <stop offset="0" stop-color="#ff334a"/>
+      <stop offset=".48" stop-color="#fa0a2a"/>
+      <stop offset="1" stop-color="#ac0417"/>
+    </linearGradient>
+    <linearGradient id="crimson" gradientUnits="userSpaceOnUse" x1="67" y1="85" x2="80" y2="218">
+      <stop offset="0" stop-color="#650011"/>
+      <stop offset=".43" stop-color="#97021c"/>
+      <stop offset=".72" stop-color="#ac0222"/>
+      <stop offset="1" stop-color="#a30220"/>
+    </linearGradient>
+    <radialGradient id="crimson-reflection" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(39 156) scale(29 70)" cx="0" cy="0" r="1">
+      <stop stop-color="#ef1945" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#ef1945" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="113" y1="175" x2="211" y2="139">
+      <stop offset="0" stop-color="#b18032"/>
+      <stop offset=".54" stop-color="#edbb63"/>
+      <stop offset="1" stop-color="#f8ce77"/>
+    </linearGradient>
+    <radialGradient id="gold-shadow" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(104 198) rotate(-21) scale(79 49)" cx="0" cy="0" r="1">
+      <stop stop-color="#794b0e" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#794b0e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gold-reflection" gradientUnits="userSpaceOnUse"
+      gradientTransform="translate(161 230) rotate(-27) scale(88 24)" cx="0" cy="0" r="1">
+      <stop stop-color="#ffdb8b" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ffdb8b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fold-highlight" gradientUnits="userSpaceOnUse" x1="45" x2="111">
+      <stop stop-color="#ff6170" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#ff6170" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="folded-ribbon" clip-path="url(#ribbon-outline)">
+    <g id="crimson-face">
+      <path fill="url(#crimson)" d="M 36,32 H 232 V 250 H 36 Z"/>
+      <path fill="url(#crimson-reflection)" d="M 36,32 H 232 V 250 H 36 Z"/>
+    </g>
+    <g id="scarlet-face">
+      <path fill="url(#scarlet)" d="M 36,104 C 42,74 69,79.8969 109.3,103.1641
+        L 120,119 143,142 177,166 233,146 V 32 H 36 Z"/>
+      <path fill="none" stroke="url(#fold-highlight)" stroke-width="1"
+        d="M 36,104 C 42,74 69,79.8969 109.3,103.1641"/>
+    </g>
+    <g id="gold-face">
+      <path fill="url(#gold)" d="M 229,101.2
+        C 228.2,117.3 209.8,128.6124 175.5887,148.3641
+        L 154,145 103.3,160 V 183.1718
+        C 103.3,216 100.3,232 119.1,242.9
+        L 129,251 H 233 V 101.2 Z"/>
+      <path fill="url(#gold-shadow)" d="M 229,101.2
+        C 228.2,117.3 209.8,128.6124 175.5887,148.3641
+        L 154,145 103.3,160 V 183.1718
+        C 103.3,216 100.3,232 119.1,242.9
+        L 129,251 H 233 V 101.2 Z"/>
+      <path fill="url(#gold-reflection)" d="M 229,101.2
+        C 228.2,117.3 209.8,128.6124 175.5887,148.3641
+        L 154,145 103.3,160 V 183.1718
+        C 103.3,216 100.3,232 119.1,242.9
+        L 129,251 H 233 V 101.2 Z"/>
+    </g>
+  </g></g>
+  <g transform="translate(-229.65 181)"><g id="plebeian-wordmark" fill="#15151c" fill-rule="evenodd">
+    <path id="letter-p" d="M 260.3,106.1 H 298.5 C 311,106.1 318.7,113.4 318.7,124.8
+      C 318.7,135.6 311,143.5 298.5,143.5 H 274.5 V 161
+      Q 274.5,162 273.5,162 H 260 Q 258.7,162 258.7,160.8 V 107.7 Q 258.7,106.1 260.3,106.1 Z
+      M 274.5,118.2 V 131.6 H 296.3 C 301.5,131.6 304.1,129.1 304.1,124.9
+      C 304.1,120.8 301.5,118.2 296.3,118.2 Z"/>
+    <path id="letter-l" d="M 327.5,106.1 H 340.5 Q 342,106.1 342,107.5 V 150.1 H 379.5
+      Q 381.1,150.1 381.1,151.6 V 160.5 Q 381.1,162 379.5,162 H 327.5
+      Q 326.1,162 326.1,160.4 V 107.6 Q 326.1,106.1 327.5,106.1 Z"/>
+    <path id="letter-e-first" d="M 390,106.1 H 442.9 Q 444.2,106.1 444.2,107.4 V 116.8
+      Q 444.2,118.1 442.9,118.1 H 404.1 V 128.6 H 436.9 Q 438,128.6 438,129.7 V 138.3
+      Q 438,139.6 436.9,139.6 H 404.1 V 150 H 442.9 Q 444.3,150 444.3,151.5 V 160.5
+      Q 444.3,162 442.9,162 H 390 Q 388.4,162 388.4,160.5 V 107.6 Q 388.4,106.1 390,106.1 Z"/>
+    <path id="letter-b" d="M 456.1,106.1 H 499.1 C 509.6,106.1 516.1,111.5 516.1,120.4
+      C 516.1,126.2 513.5,130.5 507.5,133 C 513.6,134.7 517,139.2 517,146.6
+      C 517,156.4 510,162 498.8,162 H 456.1 Q 454.2,162 454.2,160.3 V 107.9
+      Q 454.2,106.1 456.1,106.1 Z
+      M 469.3,118.1 V 128.8 H 494.4 C 498.6,128.8 501,127.1 501,123.4
+      C 501,119.9 498.6,118.1 494.4,118.1 Z
+      M 469.3,138.8 V 150.1 H 496 C 500.2,150.1 502.7,148.3 502.7,144.4
+      C 502.7,140.8 500.2,138.8 496,138.8 Z"/>
+    <path id="letter-e-second" d="M 528,106.1 H 581.1 Q 582.5,106.1 582.5,107.4 V 116.8
+      Q 582.5,118.1 581.1,118.1 H 542.4 V 128.6 H 575.1 Q 576.3,128.6 576.3,129.7 V 138.3
+      Q 576.3,139.6 575.1,139.6 H 542.4 V 150 H 581.7 Q 583,150 583,151.5 V 160.5
+      Q 583,162 581.7,162 H 528 Q 526.5,162 526.5,160.5 V 107.6 Q 526.5,106.1 528,106.1 Z"/>
+    <path id="letter-i" d="M 595,106.1 H 607.9 Q 609.3,106.1 609.3,107.5 V 160.5
+      Q 609.3,162 607.9,162 H 595 Q 593.6,162 593.6,160.5 V 107.5 Q 593.6,106.1 595,106.1 Z"/>
+    <path id="letter-a" d="M 644.3,106.1 H 659.8 Q 660.5,106.1 661,107
+      L 689.7,161.3 Q 690,162 689.2,162 H 674.8 Q 673.8,162 673.3,161 L 668,151.8
+      H 635.7 L 630.7,161 Q 630.2,162 629.3,162 H 614.6 Q 613.9,162 614.3,161.2
+      L 643.2,107 Q 643.6,106.1 644.3,106.1 Z M 652.1,119.5 L 641.1,140.7 H 662.9 Z"/>
+    <path id="letter-n" d="M 695.3,106.1 H 710.7 Q 711.4,106.1 712,106.8
+      L 745.6,143.8 V 107.2 Q 745.6,106.1 746.8,106.1 H 759.3 Q 760.6,106.1 760.6,107.5
+      V 160.5 Q 760.6,162 759.3,162 H 744.7 Q 743.6,162 743,161.1
+      L 709.9,125.4 V 160.6 Q 709.9,162 708.6,162 H 695.4 Q 694.1,162 694.1,160.6
+      V 107.6 Q 694.1,106.1 695.3,106.1 Z"/>
+  </g></g>
+</svg>
