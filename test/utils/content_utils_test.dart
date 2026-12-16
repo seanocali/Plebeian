@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart' as mui;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/media/media_backend.dart';
 import 'package:plezy/media/media_item.dart';
 import 'package:plezy/media/media_item_types.dart';
@@ -96,12 +96,12 @@ void main() {
     });
 
     test('getLibraryIcon normalizes type and falls back to folder', () {
-      expect(ContentTypeHelper.getLibraryIcon('MOVIE'), Symbols.movie_rounded);
-      expect(ContentTypeHelper.getLibraryIcon('show'), Symbols.tv_rounded);
-      expect(ContentTypeHelper.getLibraryIcon('artist'), Symbols.music_note_rounded);
-      expect(ContentTypeHelper.getLibraryIcon('photo'), Symbols.photo_rounded);
-      expect(ContentTypeHelper.getLibraryIcon('mixed'), Symbols.share_rounded);
-      expect(ContentTypeHelper.getLibraryIcon('unknown'), Symbols.folder_rounded);
+      expect(ContentTypeHelper.getLibraryIcon('MOVIE'), mui.Icons.movie);
+      expect(ContentTypeHelper.getLibraryIcon('show'), mui.Icons.tv);
+      expect(ContentTypeHelper.getLibraryIcon('artist'), mui.Icons.music_note);
+      expect(ContentTypeHelper.getLibraryIcon('photo'), mui.Icons.photo);
+      expect(ContentTypeHelper.getLibraryIcon('mixed'), mui.Icons.share);
+      expect(ContentTypeHelper.getLibraryIcon('unknown'), mui.Icons.folder);
     });
   });
 }

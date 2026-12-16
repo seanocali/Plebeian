@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/dpad_navigator.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/tv_virtual_keyboard.dart';
@@ -187,9 +186,9 @@ void main() {
     await _pumpKeyboard(tester, controller: controller);
 
     expect(find.text('='), findsOneWidget);
-    expect(find.byIcon(Symbols.functions_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.functions), findsOneWidget);
 
-    await tester.tap(find.byIcon(Symbols.functions_rounded));
+    await tester.tap(find.byIcon(Icons.functions));
     await tester.pumpAndSettle();
 
     expect(find.text('ABC'), findsOneWidget);
@@ -260,7 +259,7 @@ void main() {
       );
       await _pumpKeyboard(tester, controller: controller);
 
-      await tester.tap(find.byIcon(Symbols.backspace_rounded));
+      await tester.tap(find.byIcon(Icons.backspace));
       await tester.pump();
 
       expect(controller.text, 'AB');
@@ -313,7 +312,7 @@ void main() {
       onChanged: changes.add,
     );
 
-    await tester.tap(find.byIcon(Symbols.backspace_rounded));
+    await tester.tap(find.byIcon(Icons.backspace));
     await tester.pump();
 
     expect(formatterCandidates.single.text, 'AB');

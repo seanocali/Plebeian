@@ -315,16 +315,7 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
       scrolledUnderElevation: 0,
       centerTitle: false,
       foregroundColor: c.text,
-      titleTextStyle: TextStyle(color: c.text, fontSize: 18, fontWeight: .w700, letterSpacing: -0.2),
     ),
-    textTheme: Typography.englishLike2021
-        .apply(bodyColor: c.text, displayColor: c.text)
-        .copyWith(
-          displayLarge: const TextStyle(fontWeight: .w700, letterSpacing: -0.5),
-          titleMedium: const TextStyle(fontWeight: .w600),
-          bodyMedium: TextStyle(color: c.text),
-          bodySmall: TextStyle(color: c.textMuted),
-        ),
     cardTheme: CardThemeData(
       color: c.surface,
       elevation: 0,
@@ -383,6 +374,7 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
   );
 
   return base.copyWith(
+    textTheme: base.textTheme.copyWith(bodySmall: base.textTheme.bodySmall?.copyWith(color: c.textMuted)),
     extensions: [
       MonoTokens(
         radiusSm: 8,

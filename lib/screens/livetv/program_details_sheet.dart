@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/focusable_button.dart';
 import '../../i18n/strings.g.dart';
@@ -204,7 +203,7 @@ class _ProgramDetailsSheetContentState extends State<_ProgramDetailsSheetContent
       actions.add(
         _SheetAction(
           label: isLive ? t.common.play : t.liveTv.watchChannel,
-          icon: isLive ? Symbols.play_arrow_rounded : Symbols.live_tv_rounded,
+          icon: isLive ? Icons.play_arrow : Icons.live_tv,
           style: isLive ? _ActionStyle.filled : _ActionStyle.tonal,
           onPressed: () {
             _closeSheet();
@@ -220,7 +219,7 @@ class _ProgramDetailsSheetContentState extends State<_ProgramDetailsSheetContent
         actions.add(
           _SheetAction(
             label: t.liveTv.manageRecording,
-            icon: Symbols.fiber_manual_record_rounded,
+            icon: Icons.fiber_manual_record,
             style: _ActionStyle.filled,
             onPressed: () async {
               final deleted = await confirmDeleteRule(context, client, existing);
@@ -235,7 +234,7 @@ class _ProgramDetailsSheetContentState extends State<_ProgramDetailsSheetContent
         actions.add(
           _SheetAction(
             label: t.liveTv.record,
-            icon: Symbols.fiber_manual_record_rounded,
+            icon: Icons.fiber_manual_record,
             style: _ActionStyle.filled,
             onPressed: () async {
               final outcome = await recordProgram(context, client, program);

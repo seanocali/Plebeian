@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/focus/locked_hub_controller.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -50,7 +49,7 @@ void main() {
         child: HubSection(
           hub: _hubWith(item),
           focusMemory: HubFocusMemory(),
-          icon: Symbols.live_tv_rounded,
+          icon: Icons.live_tv,
           onItemTap: (value) => tappedItem = value,
           onItemLongPress: (value) => longPressedItem = value,
         ),
@@ -82,7 +81,7 @@ void main() {
             key: hubKey,
             hub: _hubWith(item),
             focusMemory: HubFocusMemory(),
-            icon: Symbols.live_tv_rounded,
+            icon: Icons.live_tv,
             onItemTap: (value) => tappedItem = value,
             onItemLongPress: (value) => longPressedItem = value,
           ),
@@ -128,7 +127,7 @@ void main() {
                     key: hubKey,
                     hub: _hubWith(item),
                     focusMemory: HubFocusMemory(),
-                    icon: Symbols.live_tv_rounded,
+                    icon: Icons.live_tv,
                   ),
                 ],
               ),
@@ -167,7 +166,7 @@ void main() {
         child: HubSection(
           hub: _hubWith(item),
           focusMemory: HubFocusMemory(),
-          icon: Symbols.live_tv_rounded,
+          icon: Icons.live_tv,
           cardSizing: HubCardSizing.grid,
           episodePosterModeOverride: EpisodePosterMode.seriesPoster,
         ),
@@ -203,7 +202,7 @@ void main() {
         child: HubSection(
           hub: _hubWith(item),
           focusMemory: HubFocusMemory(),
-          icon: Symbols.movie_rounded,
+          icon: Icons.movie,
           episodePosterModeOverride: EpisodePosterMode.seriesPoster,
         ),
       ),
@@ -232,7 +231,7 @@ void main() {
 
     await tester.pumpWidget(
       _TestApp(
-        child: HubSection(hub: _hubWith(item), focusMemory: HubFocusMemory(), icon: Symbols.movie_rounded),
+        child: HubSection(hub: _hubWith(item), focusMemory: HubFocusMemory(), icon: Icons.movie),
       ),
     );
 
@@ -264,7 +263,7 @@ void main() {
 
     await tester.pumpWidget(
       _TestApp(
-        child: HubSection(hub: hub, focusMemory: HubFocusMemory(), icon: Symbols.movie_rounded),
+        child: HubSection(hub: hub, focusMemory: HubFocusMemory(), icon: Icons.movie),
       ),
     );
 
@@ -306,7 +305,7 @@ void main() {
 
     await tester.pumpWidget(
       _TestApp(
-        child: HubSection(hub: _hubWith(item), focusMemory: HubFocusMemory(), icon: Symbols.movie_rounded),
+        child: HubSection(hub: _hubWith(item), focusMemory: HubFocusMemory(), icon: Icons.movie),
       ),
     );
 
@@ -339,14 +338,14 @@ void main() {
 
     await tester.pumpWidget(
       _TestApp(
-        child: HubSection(hub: hub, focusMemory: HubFocusMemory(), icon: Symbols.movie_rounded),
+        child: HubSection(hub: hub, focusMemory: HubFocusMemory(), icon: Icons.movie),
       ),
     );
     expect(find.text(t.explore.totalResults(n: 237)), findsNothing);
 
     await tester.pumpWidget(
       _TestApp(
-        child: HubSection(hub: hub, focusMemory: HubFocusMemory(), icon: Symbols.movie_rounded, totalResults: 237),
+        child: HubSection(hub: hub, focusMemory: HubFocusMemory(), icon: Icons.movie, totalResults: 237),
       ),
     );
     expect(find.text(t.explore.totalResults(n: 237)), findsOneWidget);
@@ -374,7 +373,7 @@ void main() {
             key: key,
             hub: hub(hubId),
             focusMemory: owner,
-            icon: Symbols.movie_rounded,
+            icon: Icons.movie,
             onFocusedItemChanged: (item) => focusedItemId = item.id,
           ),
         ),
@@ -440,7 +439,7 @@ void main() {
               key: hubKey,
               hub: hub(hubItems),
               focusMemory: memory,
-              icon: Symbols.play_circle_rounded,
+              icon: Icons.play_circle,
               isInContinueWatching: true,
               onFocusedItemChanged: (item) => focusedItemId = item.id,
             ),
@@ -511,7 +510,7 @@ void main() {
                 size: hubItems.length,
               ),
               focusMemory: memory,
-              icon: Symbols.play_circle_rounded,
+              icon: Icons.play_circle,
               isInContinueWatching: true,
               onFocusedItemChanged: (item) => focusedItemId = item.id,
             ),

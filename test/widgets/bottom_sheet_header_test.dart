@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/widgets/bottom_sheet_header.dart';
 
 void main() {
@@ -13,15 +12,15 @@ void main() {
           body: Column(
             children: [
               BottomSheetHeader(title: 'Back', onBack: () => backPressed = true),
-              const BottomSheetHeader(title: 'Icon', icon: Symbols.filter_alt_rounded),
+              const BottomSheetHeader(title: 'Icon', icon: Icons.filter_alt),
             ],
           ),
         ),
       ),
     );
 
-    final backArrow = find.byWidgetPredicate((widget) => widget is Icon && widget.icon == Symbols.arrow_back_rounded);
-    final regularIcon = find.byWidgetPredicate((widget) => widget is Icon && widget.icon == Symbols.filter_alt_rounded);
+    final backArrow = find.byWidgetPredicate((widget) => widget is Icon && widget.icon == Icons.arrow_back);
+    final regularIcon = find.byWidgetPredicate((widget) => widget is Icon && widget.icon == Icons.filter_alt);
 
     expect(backArrow, findsOneWidget);
     expect(regularIcon, findsOneWidget);
@@ -41,7 +40,7 @@ void main() {
       ),
     );
 
-    final backArrow = find.byWidgetPredicate((widget) => widget is Icon && widget.icon == Symbols.arrow_back_rounded);
+    final backArrow = find.byWidgetPredicate((widget) => widget is Icon && widget.icon == Icons.arrow_back);
     // The circular hover/press highlight of an InkResponse is centered on its
     // reference box, so the box itself must be centered on the arrow glyph.
     final backTarget = find.byType(InkResponse);

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../focus/card_focus_scope.dart';
 import '../focus/focusable_wrapper.dart';
@@ -133,7 +132,7 @@ class PersonSearchRow extends StatelessWidget {
                         height: avatarSize,
                         fit: BoxFit.cover,
                         placeholder: _buildAvatarLoadingPlaceholder,
-                        fallbackIcon: Symbols.person_rounded,
+                        fallbackIcon: Icons.person,
                         imageType: ImageType.avatar,
                       ),
                     ),

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../../media/library_query.dart';
 import '../../../media/media_kind.dart';
 import '../../../media/media_playlist.dart';
@@ -35,7 +34,7 @@ class _LibraryPlaylistsTabState extends PaginatedCardGridTabState<MediaPlaylist,
   String get focusNodeDebugLabel => 'playlists_first_item';
 
   @override
-  IconData get emptyIcon => Symbols.playlist_play_rounded;
+  IconData get emptyIcon => Icons.playlist_play;
 
   @override
   String get emptyMessage => t.playlists.noPlaylists;

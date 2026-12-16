@@ -6,7 +6,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 import 'package:os_media_controls/os_media_controls.dart';
 import 'package:provider/provider.dart';
@@ -2697,7 +2696,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     // Visible chrome already renders the play/pause state.
     if (_chromeController.controlsVisible) return;
     _toastController.showTransport(
-      willPlay ? Symbols.play_arrow_rounded : Symbols.pause_rounded,
+      willPlay ? Icons.play_arrow : Icons.pause,
       willPlay ? t.videoControls.playbackResumed : t.videoControls.playbackPaused,
     );
   }
@@ -2712,10 +2711,10 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     if (!mounted) return;
     final percent = volume.round();
     final icon = percent == 0
-        ? Symbols.volume_off_rounded
+        ? Icons.volume_off
         : percent < 50
-        ? Symbols.volume_down_rounded
-        : Symbols.volume_up_rounded;
+        ? Icons.volume_down
+        : Icons.volume_up;
     _toastController.show(icon, t.videoControls.volumePercent(percent: percent));
   }
 

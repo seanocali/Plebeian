@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/focusable_button.dart';
 import '../../i18n/strings.g.dart';
@@ -28,7 +27,7 @@ class PinStatusRow extends StatelessWidget {
           child: Row(
             mainAxisSize: .min,
             children: [
-              AppIcon(Symbols.lock_rounded, fill: 1, color: theme.colorScheme.onPrimaryContainer, size: 18),
+              AppIcon(Icons.lock, fill: 1, color: theme.colorScheme.onPrimaryContainer, size: 18),
               const SizedBox(width: 6),
               Text(
                 t.profiles.pinSet,

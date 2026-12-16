@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 
 import '../../focus/dpad_navigator.dart';
@@ -628,7 +627,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                         _buildBottomControlsContent(context, hasFrame: true),
                         // Down arrow hint when strip content is available
                         if (widget.useDpadNavigation && _hasStripContent)
-                          const ContentStripHint(Symbols.keyboard_arrow_down_rounded),
+                          const ContentStripHint(Icons.keyboard_arrow_down),
                       ],
                     ),
                   ),
@@ -637,7 +636,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                   _absorbMissedClicks(
                     ContentStripPanel(
                       padding: const EdgeInsets.only(left: 8, right: 8, bottom: 8, top: 32),
-                      chevron: Symbols.keyboard_arrow_up_rounded,
+                      chevron: Icons.keyboard_arrow_up,
                       child: ContentStrip(
                         key: _contentStripKey,
                         player: widget.player,
@@ -771,7 +770,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                     child: _buildFocusableButton(
                       focusNode: _prevItemFocusNode,
                       index: 0,
-                      icon: Symbols.skip_previous_rounded,
+                      icon: Icons.skip_previous,
                       color: widget.onPrevious != null && _canControl ? Colors.white : Colors.white54,
                       onPressed: _canControl ? widget.onPrevious : null,
                       semanticLabel: t.videoControls.previousButton,
@@ -787,7 +786,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                         child: _buildFocusableButton(
                           focusNode: _prevChapterFocusNode,
                           index: 1,
-                          icon: Symbols.fast_rewind_rounded,
+                          icon: Icons.fast_rewind,
                           color: widget.chapters.isNotEmpty && _canControl ? Colors.white : Colors.white54,
                           onPressed: _canControl && widget.chapters.isNotEmpty ? widget.onSeekToPreviousChapter : null,
                           semanticLabel: t.videoControls.previousChapterButton,
@@ -819,7 +818,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                       return _buildFocusableButton(
                         focusNode: _playPauseFocusNode,
                         index: 3,
-                        icon: isPlaying ? Symbols.pause_rounded : Symbols.play_arrow_rounded,
+                        icon: isPlaying ? Icons.pause : Icons.play_arrow,
                         iconSize: 32,
                         onPressed: _canControl ? widget.onPlayPause : null,
                         semanticLabel: isPlaying ? t.videoControls.pauseButton : t.videoControls.playButton,
@@ -851,7 +850,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                         child: _buildFocusableButton(
                           focusNode: _nextChapterFocusNode,
                           index: 5,
-                          icon: Symbols.fast_forward_rounded,
+                          icon: Icons.fast_forward,
                           color: widget.chapters.isNotEmpty && _canControl ? Colors.white : Colors.white54,
                           onPressed: _canControl && widget.chapters.isNotEmpty ? widget.onSeekToNextChapter : null,
                           semanticLabel: t.videoControls.nextChapterButton,
@@ -866,7 +865,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                     child: _buildFocusableButton(
                       focusNode: _nextItemFocusNode,
                       index: 6,
-                      icon: Symbols.skip_next_rounded,
+                      icon: Icons.skip_next,
                       color: widget.onNext != null && _canControl ? Colors.white : Colors.white54,
                       onPressed: _canControl ? widget.onNext : null,
                       semanticLabel: t.videoControls.nextButton,
@@ -887,7 +886,7 @@ class DesktopVideoControlsState extends State<DesktopVideoControls> {
                             child: _buildFocusableButton(
                               focusNode: _goToLiveFocusNode,
                               index: 7,
-                              icon: Symbols.fiber_manual_record_rounded,
+                              icon: Icons.fiber_manual_record,
                               iconSize: 12,
                               label: t.liveTv.goToLive,
                               onPressed: _canControl ? widget.onJumpToLive : null,

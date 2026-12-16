@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/input_mode_tracker.dart';
@@ -106,10 +105,10 @@ class ThemeSettingsScreen extends StatelessWidget {
               option(settings.ThemeMode.custom),
               FocusableListTile(
                 key: const ValueKey('theme_edit_custom'),
-                leading: const AppIcon(Symbols.edit_rounded, fill: 1),
+                leading: const AppIcon(Icons.edit, fill: 1),
                 title: Text(t.themeEditor.editCustom),
                 subtitle: Text(t.themeEditor.editCustomDescription),
-                trailing: AppIcon(locked ? Symbols.lock_rounded : Symbols.chevron_right_rounded, fill: 1),
+                trailing: AppIcon(locked ? Icons.lock : Icons.chevron_right, fill: 1),
                 onTap: () => _editCustom(context),
               ),
             ],
@@ -201,11 +200,11 @@ class _ThemeOptionTile extends StatelessWidget {
               padding: const EdgeInsets.only(right: 8),
               child: Semantics(
                 label: t.themeEditor.locked,
-                child: const AppIcon(Symbols.lock_rounded, fill: 1, size: 20),
+                child: const AppIcon(Icons.lock, fill: 1, size: 20),
               ),
             ),
           AppIcon(
-            selected ? Symbols.radio_button_checked_rounded : Symbols.radio_button_unchecked_rounded,
+            selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
             fill: 1,
             color: selected ? primary : null,
           ),
@@ -229,7 +228,7 @@ class _EmptySwatch extends StatelessWidget {
         borderRadius: BorderRadius.circular(9),
         border: Border.all(color: tokens(context).outline),
       ),
-      child: const AppIcon(Symbols.add_rounded, fill: 1, size: 20),
+      child: const AppIcon(Icons.add, fill: 1, size: 20),
     );
   }
 }

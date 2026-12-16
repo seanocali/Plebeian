@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/dpad_navigator.dart';
@@ -247,30 +246,30 @@ mixin DownloadsTabOptionsMixin<T extends StatefulWidget> on State<T> implements 
     final controller = OverlaySheetController.of(sheetContext);
     return BottomSheetPageScaffold(
       title: t.downloads.options,
-      icon: Symbols.tune_rounded,
+      icon: Icons.tune,
       child: ListView(
         primary: false,
         shrinkWrap: true,
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
           FocusableListTile(
-            leading: const AppIcon(Symbols.category_rounded, fill: 1),
+            leading: const AppIcon(Icons.category, fill: 1),
             title: Text(t.libraries.groupings.title),
             subtitle: Text(_groupingLabel(_grouping)),
-            trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+            trailing: const AppIcon(Icons.chevron_right, fill: 1),
             onTap: () => _showGroupingOptionsPage(controller),
           ),
           FocusableListTile(
-            leading: const AppIcon(Symbols.filter_alt_rounded, fill: 1),
+            leading: const AppIcon(Icons.filter_alt, fill: 1),
             title: Text(_filters.isEmpty ? t.libraries.filters : t.libraries.filtersWithCount(count: _filters.length)),
-            trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+            trailing: const AppIcon(Icons.chevron_right, fill: 1),
             onTap: () => _showFiltersOptionsPage(controller),
           ),
           FocusableListTile(
-            leading: const AppIcon(Symbols.sort_rounded, fill: 1),
+            leading: const AppIcon(Icons.sort, fill: 1),
             title: Text(t.libraries.sort),
             subtitle: _sort == null ? null : Text(_sort!.title),
-            trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+            trailing: const AppIcon(Icons.chevron_right, fill: 1),
             onTap: () => _showSortOptionsPage(controller),
           ),
         ],
@@ -314,7 +313,7 @@ mixin DownloadsTabOptionsMixin<T extends StatefulWidget> on State<T> implements 
   Widget _buildGroupingSheet({required ValueChanged<String> onSelected, VoidCallback? onBack}) {
     return BottomSheetPageScaffold(
       title: t.libraries.groupings.title,
-      icon: Symbols.category_rounded,
+      icon: Icons.category,
       onBack: onBack,
       child: ListView(
         primary: false,
@@ -326,7 +325,7 @@ mixin DownloadsTabOptionsMixin<T extends StatefulWidget> on State<T> implements 
               key: ValueKey(grouping),
               dense: true,
               leading: AppIcon(
-                _grouping == grouping ? Symbols.radio_button_checked_rounded : Symbols.radio_button_unchecked_rounded,
+                _grouping == grouping ? Icons.radio_button_checked : Icons.radio_button_unchecked,
                 fill: 1,
               ),
               title: Text(_groupingLabel(grouping)),
@@ -528,21 +527,21 @@ mixin DownloadsTabOptionsMixin<T extends StatefulWidget> on State<T> implements 
         OptionsChipDescriptor(
           anchorKey: _groupingChipKey,
           focusNode: _groupingChipFocusNode,
-          icon: Symbols.category_rounded,
+          icon: Icons.category,
           label: _groupingLabel(_grouping),
           onPressed: _showGroupingOptions,
         ),
         OptionsChipDescriptor(
           anchorKey: _filtersChipKey,
           focusNode: _filtersChipFocusNode,
-          icon: Symbols.filter_alt_rounded,
+          icon: Icons.filter_alt,
           label: _filters.isEmpty ? t.libraries.filters : t.libraries.filtersWithCount(count: _filters.length),
           onPressed: _showFiltersOptions,
         ),
         OptionsChipDescriptor(
           anchorKey: _sortChipKey,
           focusNode: _sortChipFocusNode,
-          icon: Symbols.sort_rounded,
+          icon: Icons.sort,
           label: _sort?.title ?? t.libraries.sort,
           onPressed: _showSortOptions,
         ),
@@ -678,7 +677,7 @@ class DownloadsLibrarySectionHeader extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(color: tk.surface, borderRadius: BorderRadius.circular(tk.radiusSm)),
-            child: AppIcon(Symbols.video_library_rounded, fill: 1, size: 24, color: tk.textMuted),
+            child: AppIcon(Icons.video_library, fill: 1, size: 24, color: tk.textMuted),
           ),
           const SizedBox(width: 12),
           Expanded(

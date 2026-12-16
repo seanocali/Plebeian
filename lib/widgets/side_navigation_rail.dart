@@ -5,7 +5,6 @@ import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -1019,8 +1018,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                     ],
                                     if (!widget.isOfflineMode) ...[
                                       _buildNavItem(
-                                        icon: Symbols.home_rounded,
-                                        selectedIcon: Symbols.home_rounded,
+                                        icon: Icons.home,
+                                        selectedIcon: Icons.home,
                                         label: Translations.of(context).common.home,
                                         isSelected: widget.selectedTab == NavigationTabId.discover,
                                         onTap: () => widget.onDestinationSelected(NavigationTabId.discover),
@@ -1043,8 +1042,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                       const SizedBox(height: _itemGap),
                                       if (context.watch<MultiServerProvider>().hasLiveTv) ...[
                                         _buildNavItem(
-                                          icon: Symbols.live_tv_rounded,
-                                          selectedIcon: Symbols.live_tv_rounded,
+                                          icon: Icons.live_tv,
+                                          selectedIcon: Icons.live_tv,
                                           label: Translations.of(context).navigation.liveTv,
                                           isSelected: widget.selectedTab == NavigationTabId.liveTv,
                                           onTap: () => widget.onDestinationSelected(NavigationTabId.liveTv),
@@ -1055,8 +1054,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                       ],
                                       if (hasExplore) ...[
                                         _buildNavItem(
-                                          icon: Symbols.explore_rounded,
-                                          selectedIcon: Symbols.explore_rounded,
+                                          icon: Icons.explore,
+                                          selectedIcon: Icons.explore,
                                           label: Translations.of(context).navigation.explore,
                                           isSelected: widget.selectedTab == NavigationTabId.explore,
                                           onTap: () => widget.onDestinationSelected(NavigationTabId.explore),
@@ -1066,8 +1065,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                         const SizedBox(height: _itemGap),
                                       ],
                                       _buildNavItem(
-                                        icon: Symbols.search_rounded,
-                                        selectedIcon: Symbols.search_rounded,
+                                        icon: Icons.search,
+                                        selectedIcon: Icons.search,
                                         label: Translations.of(context).common.search,
                                         isSelected: widget.selectedTab == NavigationTabId.search,
                                         onTap: () => widget.onDestinationSelected(NavigationTabId.search),
@@ -1080,8 +1079,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                     // file storage)
                                     if (_showDownloads) ...[
                                       _buildNavItem(
-                                        icon: Symbols.download_rounded,
-                                        selectedIcon: Symbols.download_rounded,
+                                        icon: Icons.download,
+                                        selectedIcon: Icons.download,
                                         label: Translations.of(context).navigation.downloads,
                                         isSelected: widget.selectedTab == NavigationTabId.downloads,
                                         onTap: () => widget.onDestinationSelected(NavigationTabId.downloads),
@@ -1091,8 +1090,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                       const SizedBox(height: _itemGap),
                                     ],
                                     _buildNavItem(
-                                      icon: Symbols.settings_rounded,
-                                      selectedIcon: Symbols.settings_rounded,
+                                      icon: Icons.settings,
+                                      selectedIcon: Icons.settings,
                                       label: Translations.of(context).common.settings,
                                       isSelected: widget.selectedTab == NavigationTabId.settings,
                                       onTap: () => widget.onDestinationSelected(NavigationTabId.settings),
@@ -1191,7 +1190,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     }
 
     return NavigationRailItem(
-      icon: Symbols.music_note_rounded,
+      icon: Icons.music_note,
       iconWidget: SizedBox(
         width: 22,
         child: Center(
@@ -1213,7 +1212,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     final t = tokens(context);
 
     return NavigationRailItem(
-      icon: widget.isReconnecting ? Symbols.sync_rounded : Symbols.wifi_rounded,
+      icon: widget.isReconnecting ? Icons.sync : Icons.wifi,
       label: widget.isReconnecting
           ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: t.text))
           : Text(
@@ -1241,7 +1240,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
         : Translations.of(context).common.fullscreen;
 
     return NavigationRailItem(
-      icon: isFullscreen ? Symbols.fullscreen_exit_rounded : Symbols.fullscreen_rounded,
+      icon: isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
       label: Text(
         label,
         style: const TextStyle(fontSize: 14, fontWeight: .w400),
@@ -1273,7 +1272,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
 
     Widget buildChevron(double opacity) {
       return AppIcon(
-        _librariesExpanded ? Symbols.expand_less_rounded : Symbols.expand_more_rounded,
+        _librariesExpanded ? Icons.expand_less : Icons.expand_more,
         fill: 1,
         size: 18,
         color: t.textMuted.withValues(alpha: t.textMuted.a * opacity),
@@ -1287,7 +1286,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
         // label metrics — with the chevron as the expand affordance. The
         // smaller header type is reserved for the nested sub-headers.
         NavigationRailItem(
-          icon: Symbols.video_library_rounded,
+          icon: Icons.video_library,
           label: Text(
             Translations.of(context).navigation.libraries,
             style: TextStyle(fontSize: 14, fontWeight: isLibrariesTabSelected ? FontWeight.w600 : FontWeight.w400),
@@ -1399,7 +1398,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     final backend = context.read<MultiServerProvider>().serverManager.getClient(serverId)?.backend;
     return _buildCollapsibleHeader(
       focusKey: _serverHeaderFocusKey(section, serverId),
-      icon: Symbols.dns_rounded,
+      icon: Icons.dns,
       iconSize: 14,
       leading: backend == null ? null : BackendBadge(backend: backend, size: 14, color: t.textMuted),
       label: serverName,
@@ -1423,7 +1422,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   Widget _buildHiddenLibrariesHeader(int count, dynamic t) {
     return _buildCollapsibleHeader(
       focusKey: _kHiddenLibraries,
-      icon: Symbols.visibility_off_rounded,
+      icon: Icons.visibility_off,
       iconSize: 16,
       label: Translations.of(context).libraries.hiddenLibrariesCount(count: count),
       labelStyle: TextStyle(fontSize: 12, fontWeight: .w500, color: t.textMuted),
@@ -1486,7 +1485,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                           child: Text(label, style: labelStyle, overflow: .ellipsis),
                         ),
                         AppIcon(
-                          isExpanded ? Symbols.expand_less_rounded : Symbols.expand_more_rounded,
+                          isExpanded ? Icons.expand_less : Icons.expand_more,
                           fill: 1,
                           size: 16,
                           color: t.textMuted,

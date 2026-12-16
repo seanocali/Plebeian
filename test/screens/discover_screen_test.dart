@@ -1,3 +1,4 @@
+import 'package:plezy/widgets/home_feature.dart';
 import 'dart:async';
 import 'package:drift/native.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -42,6 +43,8 @@ import 'package:plezy/theme/mono_theme.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/watch_together/watch_together.dart';
 import 'package:plezy/widgets/side_navigation_rail.dart';
+import 'package:plezy/widgets/media_card.dart';
+import 'package:plezy/widgets/optimized_media_image.dart';
 import 'package:plezy/widgets/tv_browse_rail.dart';
 import 'package:plezy/widgets/system_clock.dart';
 import 'package:plezy/widgets/tv_spotlight_background.dart';
@@ -558,7 +561,7 @@ void main() {
     expect(tester.widget<TvBrowseRail>(find.byType(TvBrowseRail)).hubs.first.items.first.id, continueItem.id);
   });
 
-  testWidgets('non-TV Home shows rows without a featured carousel', (tester) async {
+  testWidgets('desktop Home shows Continue Watching posters and title logo artwork', (tester) async {
     TvDetectionService.debugSetAppleTVOverride(false);
     await SettingsService.getInstance();
     tester.view.devicePixelRatio = 1.0;
@@ -569,6 +572,15 @@ void main() {
     });
 
     final onDeck = [
+      testMediaItem(
+        id: 'episode',
+        kind: MediaKind.episode,
+        title: 'Episode',
+        grandparentTitle: 'Series',
+        grandparentThumbPath: '/series-poster',
+        clearLogoPath: '/series-logo',
+        serverId: 'server_1',
+      ),
       for (var i = 0; i < 3; i++)
         testMediaItem(
           id: 'movie_$i',
@@ -658,13 +670,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(PageView), findsNothing);
     expect(find.text(t.discover.continueWatching), findsOneWidget);
+    final episodeCard = find.byWidgetPredicate((w) => w is MediaCard && w.item == onDeck.first);
+    final poster = find.descendant(
+      of: episodeCard,
+      matching: find.byWidgetPredicate((w) => w is OptimizedMediaImage && w.imagePath == '/series-poster'),
+    );
+    expect(poster, findsOneWidget);
+    final size = tester.getSize(poster);
+    expect(size.height, greaterThan(size.width));
+    expect(
+      find.descendant(
+        of: find.byType(HomeFeature),
+        matching: find.byWidgetPredicate((w) => w is ClearLogoImage && w.logoPath == '/series-logo'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.pumpWidget(const SizedBox());
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
   testWidgets('the home clock is TV-only chrome', (tester) async {
     await _pumpDiscoverShell(tester, isTv: false);
     expect(find.text(t.discover.title), findsOneWidget);
+    expect(find.byType(HomeFeature), findsNothing);
     expect(
       find.byType(SystemClock),
       findsNothing,
@@ -1179,6 +1207,9 @@ class _FakeMediaServerClient implements MediaServerClient {
   List<MediaItem> continueWatching;
 
   _FakeMediaServerClient({required this.hubs, this.continueWatching = const []});
+
+  @override
+  String thumbnailUrl(String? path, {int? width, int? height, bool cover = true}) => '';
 
   @override
   ServerId get serverId => ServerId('server_1');

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 class ContentTypes {
   ContentTypes._();
@@ -29,17 +28,17 @@ class ContentTypeHelper {
   static IconData getLibraryIcon(String type) {
     switch (type.toLowerCase()) {
       case ContentTypes.movie:
-        return Symbols.movie_rounded;
+        return Icons.movie;
       case ContentTypes.show:
-        return Symbols.tv_rounded;
+        return Icons.tv;
       case ContentTypes.artist:
-        return Symbols.music_note_rounded;
+        return Icons.music_note;
       case 'photo':
-        return Symbols.photo_rounded;
+        return Icons.photo;
       case 'mixed':
-        return Symbols.share_rounded;
+        return Icons.share;
       default:
-        return Symbols.folder_rounded;
+        return Icons.folder;
     }
   }
 }

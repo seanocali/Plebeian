@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:provider/provider.dart';
 
@@ -129,7 +128,7 @@ class _JoinRoomDialogState extends State<JoinRoomDialog> {
                   hintText: 'K7M-Q2X',
                   errorText: _error,
                   errorMaxLines: 3,
-                  prefixIcon: const AppIcon(Symbols.tag_rounded),
+                  prefixIcon: const AppIcon(Icons.tag),
                   border: const OutlineInputBorder(),
                 ),
                 onChanged: (_) {
@@ -146,7 +145,7 @@ class _JoinRoomDialogState extends State<JoinRoomDialog> {
             focusNode: _pasteFocusNode,
             onPressed: _joining ? null : _paste,
             label: t.watchTogether.paste,
-            icon: const AppIcon(Symbols.content_paste_rounded),
+            icon: const AppIcon(Icons.content_paste),
             onNavigateUp: _fieldFocusNode.requestFocus,
             onNavigateRight: _cancelFocusNode.requestFocus,
           ),

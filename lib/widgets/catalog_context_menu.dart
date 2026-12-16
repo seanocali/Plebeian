@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../i18n/strings.g.dart';
@@ -56,12 +55,12 @@ Future<void> showCatalogItemMenu(BuildContext context, CatalogItem item, {Offset
     anchorRect: anchorRect,
     focusFirstItem: position == null,
     entries: [
-      AppMenuItem(value: _CatalogMenuAction.viewDetails, label: t.mediaMenu.viewDetails, icon: Symbols.info_rounded),
+      AppMenuItem(value: _CatalogMenuAction.viewDetails, label: t.mediaMenu.viewDetails, icon: Icons.info),
       if (trailerUri != null)
         AppMenuItem(
           value: _CatalogMenuAction(_CatalogMenuActionType.openTrailer, uri: trailerUri),
           label: t.explore.detail.watchTrailer,
-          icon: Symbols.play_circle_rounded,
+          icon: Icons.play_circle,
         ),
       // tvOS has no browser to open a provider's site in (#2877).
       if (!isTvosRunner)
@@ -70,13 +69,13 @@ Future<void> showCatalogItemMenu(BuildContext context, CatalogItem item, {Offset
             AppMenuItem(
               value: _CatalogMenuAction(_CatalogMenuActionType.openLink, uri: uri),
               label: t.explore.detail.openOn(site: link.label),
-              icon: Symbols.open_in_new_rounded,
+              icon: Icons.open_in_new,
             ),
       if (onWatchlist != null)
         AppMenuItem(
           value: _CatalogMenuAction.toggleWatchlist,
           label: onWatchlist ? t.explore.removeFromWatchlist : t.explore.addToWatchlist,
-          icon: onWatchlist ? Symbols.bookmark_remove_rounded : Symbols.bookmark_add_rounded,
+          icon: onWatchlist ? Icons.bookmark_remove : Icons.bookmark_add,
         ),
     ],
   );

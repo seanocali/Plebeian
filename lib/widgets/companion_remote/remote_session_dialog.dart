@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
@@ -151,7 +150,7 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
                   children: [
                     Row(
                       children: [
-                        const AppIcon(Symbols.phone_android_rounded, size: 32),
+                        const AppIcon(Icons.phone_android, size: 32),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(
@@ -169,7 +168,7 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
                           onBack: _close,
                           onNavigateDown: () => _toggleFocusNode.requestFocus(),
                           useBackgroundFocus: true,
-                          child: IconButton(icon: const AppIcon(Symbols.close_rounded), onPressed: _close),
+                          child: IconButton(icon: const AppIcon(Icons.close), onPressed: _close),
                         ),
                       ],
                     ),
@@ -197,7 +196,7 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
                           child: TextButton.icon(
                             onPressed: _toggleServer,
                             icon: AppIcon(
-                              provider.isHostServerRunning ? Symbols.stop_rounded : Symbols.play_arrow_rounded,
+                              provider.isHostServerRunning ? Icons.stop : Icons.play_arrow,
                             ),
                             label: Text(
                               provider.isHostServerRunning
@@ -304,7 +303,7 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            const AppIcon(Symbols.check_circle_rounded, color: Colors.green, size: 48),
+            const AppIcon(Icons.check_circle, color: Colors.green, size: 48),
             const SizedBox(height: 8),
             Text(t.companionRemote.session.connected, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),

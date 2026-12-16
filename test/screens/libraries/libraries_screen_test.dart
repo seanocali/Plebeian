@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/exceptions/media_server_exceptions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plezy/focus/focusable_action_bar.dart';
@@ -636,7 +635,7 @@ void main() {
     expect(badge, findsOneWidget);
     expect(
       tester.getRect(badge).right,
-      lessThan(tester.getRect(find.byIcon(Symbols.arrow_drop_down_rounded)).left),
+      lessThan(tester.getRect(find.byIcon(Icons.arrow_drop_down)).left),
       reason: 'the server badge stays visible',
     );
   });
@@ -810,7 +809,7 @@ void _expectActionOrder(WidgetTester tester, List<String> tooltips) {
 void _expectPickerClearsToolbar(WidgetTester tester, List<String> texts) {
   expect(tester.takeException(), isNull);
   final picker = find.byTooltip(t.libraries.selectLibrary);
-  final arrow = tester.getRect(find.descendant(of: picker, matching: find.byIcon(Symbols.arrow_drop_down_rounded)));
+  final arrow = tester.getRect(find.descendant(of: picker, matching: find.byIcon(Icons.arrow_drop_down)));
   final actions = tester.getRect(
     find.ancestor(of: find.byTooltip(t.libraries.shuffleLibrary), matching: find.byType(FocusableActionBar)),
   );

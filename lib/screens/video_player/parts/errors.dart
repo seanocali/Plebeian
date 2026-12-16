@@ -372,7 +372,7 @@ extension _VideoPlayerErrorMethods on VideoPlayerScreenState {
     _recordLifecycleState('backend_switched', action: 'mpv_fallback');
 
     _toastController.show(
-      Symbols.swap_horiz_rounded,
+      Icons.swap_horiz,
       t.messages.switchingToCompatiblePlayer,
       duration: const Duration(seconds: 2),
     );

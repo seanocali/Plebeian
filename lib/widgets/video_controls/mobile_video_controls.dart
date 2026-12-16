@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../media/media_item.dart';
 import '../../mpv/mpv.dart';
@@ -269,7 +268,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
                                   _buildBottomBar(context),
                                 ],
                               ),
-                              const ContentStripHint(Symbols.keyboard_arrow_up_rounded),
+                              const ContentStripHint(Icons.keyboard_arrow_up),
                             ],
                           ),
                         ),
@@ -286,7 +285,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
                             opacity: (t * 2).clamp(0.0, 1.0),
                             child: ContentStripPanel(
                               padding: const EdgeInsets.only(top: 32),
-                              chevron: Symbols.keyboard_arrow_down_rounded,
+                              chevron: Icons.keyboard_arrow_down,
                               child: ContentStrip(
                                 player: widget.player,
                                 chapters: widget.chapters,
@@ -359,7 +358,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
             if (!widget.isLive) ...[
               CircularControlButton(
                 semanticLabel: t.videoControls.previousButton,
-                icon: Symbols.skip_previous_rounded,
+                icon: Icons.skip_previous,
                 iconSize: 48,
                 onPressed: widget.onPrevious,
               ),
@@ -367,7 +366,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
             ],
             CircularControlButton(
               semanticLabel: isPlaying ? t.videoControls.pauseButton : t.videoControls.playButton,
-              icon: isPlaying ? Symbols.pause_rounded : Symbols.play_arrow_rounded,
+              icon: isPlaying ? Icons.pause : Icons.play_arrow,
               iconSize: 72,
               onPressed: () {
                 widget.onPlayPause();
@@ -382,7 +381,7 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
               const SizedBox(width: 24),
               CircularControlButton(
                 semanticLabel: t.videoControls.nextButton,
-                icon: Symbols.skip_next_rounded,
+                icon: Icons.skip_next,
                 iconSize: 48,
                 onPressed: widget.onNext,
               ),

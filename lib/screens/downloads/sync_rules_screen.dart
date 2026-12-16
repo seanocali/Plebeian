@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../media/ids.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../../connection/connection.dart';
 import '../../connection/connection_registry.dart';
@@ -52,7 +51,7 @@ class _SyncRulesScreenState extends State<SyncRulesScreen> {
               slivers: [
                 if (syncRules.isEmpty)
                   SliverFillRemaining(
-                    child: EmptyStateWidget(message: t.downloads.noSyncRules, icon: Symbols.sync_rounded, iconSize: 80),
+                    child: EmptyStateWidget(message: t.downloads.noSyncRules, icon: Icons.sync, iconSize: 80),
                   )
                 else
                   SliverList(
@@ -128,14 +127,14 @@ class _SyncRuleTileState extends State<_SyncRuleTile> {
   IconData _leadingIcon() {
     switch (rule.targetType) {
       case ContentTypes.playlist:
-        return Symbols.playlist_play_rounded;
+        return Icons.playlist_play;
       case ContentTypes.collection:
-        return Symbols.collections_bookmark_rounded;
+        return Icons.collections_bookmark;
       case ContentTypes.show:
       case ContentTypes.season:
-        return Symbols.tv_rounded;
+        return Icons.tv;
       default:
-        return Symbols.sync_rounded;
+        return Icons.sync;
     }
   }
 
@@ -293,7 +292,7 @@ class _SyncRuleTileState extends State<_SyncRuleTile> {
                     child: IconButton(
                       key: const ValueKey('sync_rule_remove'),
                       tooltip: t.downloads.removeSyncRule,
-                      icon: const AppIcon(Symbols.delete_rounded, fill: 1, size: 20),
+                      icon: const AppIcon(Icons.delete, fill: 1, size: 20),
                       onPressed: () => _removeRule(context),
                     ),
                   ),
@@ -363,7 +362,7 @@ class _SwipeRevealDeleteActionState extends State<_SwipeRevealDeleteAction> {
                             child: Column(
                               mainAxisAlignment: .center,
                               children: [
-                                AppIcon(Symbols.delete_rounded, color: colorScheme.onError, size: 20),
+                                AppIcon(Icons.delete, color: colorScheme.onError, size: 20),
                                 const SizedBox(height: 2),
                                 Text(
                                   t.common.delete,

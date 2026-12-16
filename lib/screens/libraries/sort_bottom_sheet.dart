@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../focus/dpad_navigator.dart';
 import '../../focus/focusable_button.dart';
 import '../../focus/input_mode_tracker.dart';
@@ -147,7 +146,7 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
                       ? _initialFocusNode
                       : null,
                   leading: AppIcon(
-                    isSelected ? Symbols.radio_button_checked_rounded : Symbols.radio_button_unchecked_rounded,
+                    isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
                     fill: 1,
                   ),
                   title: Text(sort.title),

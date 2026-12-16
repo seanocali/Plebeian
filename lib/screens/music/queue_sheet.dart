@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focusable_action_bar.dart';
@@ -49,7 +48,7 @@ class QueueSheet extends StatelessWidget {
           FocusableActionBar(
             actions: [
               FocusableAction(
-                icon: Symbols.shuffle_rounded,
+                icon: Icons.shuffle,
                 iconColor: service.shuffled ? colorScheme.primary : tk.textMuted,
                 iconSize: 20,
                 tooltip: t.common.shuffle,
@@ -63,7 +62,7 @@ class QueueSheet extends StatelessWidget {
                 onPressed: () => service.setRepeatMode(nextRepeatMode(service.repeatMode)),
               ),
               FocusableAction(
-                icon: Symbols.clear_all_rounded,
+                icon: Icons.clear_all,
                 iconColor: tk.textMuted,
                 iconSize: 20,
                 tooltip: t.music.clearQueue,
@@ -213,7 +212,7 @@ class _QueueListState extends State<QueueList> {
           dimmed: index < currentIndex,
           showTrackNumber: false,
           focusNode: isCurrent ? _currentRowFocusNode : null,
-          trailingIcon: Symbols.close_rounded,
+          trailingIcon: Icons.close,
           onTrailingTap: () => service.removeAt(index),
           onTap: () => unawaited(service.jumpTo(index)),
         );
@@ -227,7 +226,7 @@ class _QueueListState extends State<QueueList> {
               alignment: .centerRight,
               padding: const EdgeInsets.only(right: 20),
               color: Colors.red,
-              child: const AppIcon(Symbols.delete_rounded, fill: 1, color: Colors.white, size: 20),
+              child: const AppIcon(Icons.delete, fill: 1, color: Colors.white, size: 20),
             ),
             onDismissed: (_) => service.removeAt(index),
             child: row,

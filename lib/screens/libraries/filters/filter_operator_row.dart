@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../focus/dpad_navigator.dart';
 import '../../../i18n/strings.g.dart';
@@ -62,7 +61,7 @@ class FilterClearRow extends StatelessWidget {
 
 /// Radio glyph for the editor's mutually exclusive rows.
 IconData filterRadioIcon(bool selected) =>
-    selected ? Symbols.radio_button_checked_rounded : Symbols.radio_button_unchecked_rounded;
+    selected ? Icons.radio_button_checked : Icons.radio_button_unchecked;
 
 /// Include/exclude switch for one field.
 ///
@@ -119,7 +118,7 @@ class FilterIncludeExcludeRow extends StatelessWidget {
       child: FocusableListTile(
         focusNode: focusNode,
         autofocus: autofocus,
-        leading: AppIcon(excluded ? Symbols.block_rounded : Symbols.check_circle_rounded, fill: 1),
+        leading: AppIcon(excluded ? Icons.block : Icons.check_circle, fill: 1),
         title: Text(excluded ? t.libraries.advancedFilters.exclude : t.libraries.advancedFilters.include),
         trailing: ExcludeFocus(
           child: SegmentedButton<bool>(

@@ -24,7 +24,6 @@ import 'package:plezy/widgets/video_controls/desktop_video_controls.dart';
 import 'package:plezy/widgets/video_controls/video_controls.dart';
 import 'package:plezy/widgets/video_controls/widgets/double_tap_feedback.dart';
 import 'package:plezy/widgets/video_controls/widgets/player_toast_indicator.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/widgets/video_controls/widgets/transport_feedback_indicator.dart';
 
 import '../test_helpers/media_items.dart';
@@ -703,7 +702,7 @@ void main() {
     testWidgets('an accepted transport command shows a centred disc, not the top pill', (tester) async {
       await pumpControls(tester);
 
-      toast.showTransport(Symbols.pause_rounded, 'Paused');
+      toast.showTransport(Icons.pause, 'Paused');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 520));
 
@@ -743,14 +742,14 @@ void main() {
     testWidgets('a repeated identical transport command replays the pop', (tester) async {
       await pumpControls(tester);
 
-      toast.showTransport(Symbols.pause_rounded, 'Paused');
+      toast.showTransport(Icons.pause, 'Paused');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 520));
       final settled = discScale(tester);
 
       // Same icon and same label: without a per-command pulse this reuses the
       // State and the pop would never run again.
-      toast.showTransport(Symbols.pause_rounded, 'Paused');
+      toast.showTransport(Icons.pause, 'Paused');
       await tester.pump();
 
       expect(
@@ -772,7 +771,7 @@ void main() {
           .opacity
           .value;
 
-      toast.showTransport(Symbols.pause_rounded, 'Paused');
+      toast.showTransport(Icons.pause, 'Paused');
       await tester.pump();
 
       // Grows and fades in from 0.8/0.

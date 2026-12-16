@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import 'package:plezy/database/app_database.dart';
@@ -140,14 +139,14 @@ void main() {
   }
 
   void expectEnterFullscreenAffordance() {
-    expect(find.byIcon(Symbols.fullscreen_rounded), findsOneWidget);
-    expect(find.byIcon(Symbols.fullscreen_exit_rounded), findsNothing);
+    expect(find.byIcon(Icons.fullscreen), findsOneWidget);
+    expect(find.byIcon(Icons.fullscreen_exit), findsNothing);
     expect(find.byTooltip(t.videoControls.fullscreenButton), findsOneWidget);
   }
 
   void expectExitFullscreenAffordance() {
-    expect(find.byIcon(Symbols.fullscreen_exit_rounded), findsOneWidget);
-    expect(find.byIcon(Symbols.fullscreen_rounded), findsNothing);
+    expect(find.byIcon(Icons.fullscreen_exit), findsOneWidget);
+    expect(find.byIcon(Icons.fullscreen), findsNothing);
     expect(find.byTooltip(t.videoControls.exitFullscreenButton), findsOneWidget);
   }
 

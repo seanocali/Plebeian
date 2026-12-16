@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../media/ids.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../i18n/strings.g.dart';
@@ -46,7 +45,7 @@ class AuthErrorBanner extends StatelessWidget {
           children: [
             if (signInEntries.isNotEmpty)
               _BannerRow(
-                icon: Symbols.lock_rounded,
+                icon: Icons.lock,
                 label: signInEntries.length == 1
                     ? t.connections.sessionExpiredOne(name: signInEntries.first.displayName)
                     : t.connections.sessionExpiredMany(count: signInEntries.length),
@@ -64,7 +63,7 @@ class AuthErrorBanner extends StatelessWidget {
               ),
             if (deniedEntries.isNotEmpty)
               _BannerRow(
-                icon: Symbols.block_rounded,
+                icon: Icons.block,
                 label: deniedEntries.length == 1
                     ? t.connections.accessDeniedOne(name: deniedEntries.first.displayName)
                     : t.connections.accessDeniedMany(count: deniedEntries.length),

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../theme/mono_tokens.dart';
 import '../../../utils/track_label_builder.dart';
@@ -87,7 +86,7 @@ class TrackSelectionHelper {
     if (badge != null) {
       trailing = badge;
     } else if (isSelected) {
-      trailing = AppIcon(Symbols.check_rounded, fill: 1, color: primaryColor);
+      trailing = AppIcon(Icons.check, fill: 1, color: primaryColor);
     }
 
     Widget tile = FocusableListTile(

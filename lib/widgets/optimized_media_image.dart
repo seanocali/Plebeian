@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/widgets/app_icon.dart';
 
 import '../media/media_server_client.dart';
@@ -150,7 +149,7 @@ class OptimizedMediaImage extends StatefulWidget {
          errorWidget: errorWidget,
          fadeInDuration: fadeInDuration,
          alignment: alignment,
-         fallbackIcon: fallbackIcon ?? Symbols.movie_rounded,
+         fallbackIcon: fallbackIcon ?? Icons.movie,
          imageType: ImageType.poster,
          localFilePath: localFilePath,
          artworkDim: artworkDim,
@@ -184,7 +183,7 @@ class OptimizedMediaImage extends StatefulWidget {
          errorWidget: errorWidget,
          fadeInDuration: fadeInDuration,
          alignment: alignment,
-         fallbackIcon: fallbackIcon ?? Symbols.video_library_rounded,
+         fallbackIcon: fallbackIcon ?? Icons.video_library,
          imageType: ImageType.thumb,
          localFilePath: localFilePath,
          logoToneTarget: logoToneTarget,
@@ -599,12 +598,12 @@ class _OptimizedMediaImageState extends State<OptimizedMediaImage> {
 
   Widget _buildErrorWidget(BuildContext context, dynamic _) => _surfacePlaceholder(
     context,
-    icon: widget.fallbackIcon ?? Symbols.broken_image_rounded,
+    icon: widget.fallbackIcon ?? Icons.broken_image,
     fillParent: !_hasKnownDimensions,
   );
 
   Widget _buildFallback(BuildContext context) =>
-      _surfacePlaceholder(context, icon: widget.fallbackIcon ?? Symbols.image_not_supported_rounded);
+      _surfacePlaceholder(context, icon: widget.fallbackIcon ?? Icons.image_not_supported);
 }
 
 /// Clear-logo artwork for hero and detail headers.

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../media/media_item.dart';
 import '../media/media_rating.dart';
@@ -115,7 +114,7 @@ class InlineRatingBadges extends StatelessWidget {
           value: rating.value,
           // Plex's own critic/audience split is the only place the generic
           // icons still carry meaning; every branded source draws its logo.
-          fallbackIcon: rating.source == 'audience' ? Symbols.people_rounded : Symbols.star_rounded,
+          fallbackIcon: rating.source == 'audience' ? Icons.people : Icons.star,
           foreground: foreground,
           style: style,
           iconSize: iconSize,

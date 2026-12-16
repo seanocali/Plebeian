@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart' as material;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/providers/theme_provider.dart';
 import 'package:plezy/screens/settings/settings_utils.dart';
@@ -212,27 +211,27 @@ void main() {
 
       await p.setThemeMode(settings.ThemeMode.light);
       expect(themeModeLabel(p.themeMode), t.settings.lightTheme);
-      expect(p.themeModeIcon, Symbols.light_mode_rounded);
+      expect(p.themeModeIcon, material.Icons.light_mode);
 
       await p.setThemeMode(settings.ThemeMode.dark);
       expect(themeModeLabel(p.themeMode), t.settings.darkTheme);
-      expect(p.themeModeIcon, Symbols.dark_mode_rounded);
+      expect(p.themeModeIcon, material.Icons.dark_mode);
 
       await p.setThemeMode(settings.ThemeMode.glacier);
       expect(themeModeLabel(p.themeMode), t.settings.glacierTheme);
-      expect(p.themeModeIcon, Symbols.palette_rounded);
+      expect(p.themeModeIcon, material.Icons.palette);
 
       await _store(settings.ThemeMode.custom, custom: _custom);
       expect(themeModeLabel(p.themeMode), t.themeEditor.custom);
-      expect(p.themeModeIcon, Symbols.format_paint_rounded);
+      expect(p.themeModeIcon, material.Icons.format_paint);
 
       await p.setThemeMode(settings.ThemeMode.oled);
       expect(themeModeLabel(p.themeMode), t.settings.oledTheme);
-      expect(p.themeModeIcon, Symbols.contrast_rounded);
+      expect(p.themeModeIcon, material.Icons.contrast);
 
       await p.setThemeMode(settings.ThemeMode.system);
       expect(themeModeLabel(p.themeMode), t.settings.systemTheme);
-      expect(p.themeModeIcon, Symbols.brightness_auto_rounded);
+      expect(p.themeModeIcon, material.Icons.brightness_auto);
     });
 
     test('themeModeLabel follows a non-English locale for every mode', () async {

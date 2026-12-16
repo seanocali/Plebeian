@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import '../../media/ids.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../../focus/focusable_action_bar.dart';
 import '../../media/media_item.dart';
@@ -194,14 +193,14 @@ class DownloadsScreenState extends State<DownloadsScreen>
                     actions: [
                       if (hasFailedDownloads)
                         FocusableAction(
-                          icon: Symbols.refresh_rounded,
+                          icon: Icons.refresh,
                           tooltip: t.downloads.retryFailed,
                           debugLabel: 'downloads_retry_failed',
                           focusNode: _retryFailedFocusNode,
                           onPressed: () => _retryDownloads(context.read<DownloadProvider>().failedDownloadKeys),
                         ),
                       FocusableAction(
-                        icon: Symbols.rule_settings_rounded,
+                        icon: Icons.rule,
                         tooltip: t.downloads.activeSyncRules,
                         debugLabel: 'downloads_sync_rules',
                         onPressed: () =>
@@ -211,7 +210,7 @@ class DownloadsScreenState extends State<DownloadsScreen>
                       // and TV expose the same options as per-tab chips instead.
                       if (PlatformDetector.isMobile(context) && tabController.index > 0)
                         FocusableAction(
-                          icon: Symbols.tune_rounded,
+                          icon: Icons.tune,
                           tooltip: t.downloads.options,
                           debugLabel: 'downloads_options',
                           onPressed: () => _activeOptionsTab()?.showOptionsSheet(),
@@ -523,10 +522,10 @@ class _DownloadsGridContentState extends State<_DownloadsGridContent>
     if (hasActiveFilters) {
       return SliverEmptyState(
         message: t.libraries.noItemsMatchFilters,
-        icon: Symbols.filter_alt_off_rounded,
+        icon: Icons.filter_alt_off,
         onAction: resetDownloadsFilters,
         actionLabel: t.libraries.resetFilters,
-        actionIcon: Symbols.clear_all_rounded,
+        actionIcon: Icons.clear_all,
         actionFocusNode: firstItemFocusNode,
         onActionNavigateUp: navigateToChips,
         onActionNavigateLeft: navigateToSidebar,
@@ -537,7 +536,7 @@ class _DownloadsGridContentState extends State<_DownloadsGridContent>
       child: EmptyStateWidget(
         message: t.downloads.noDownloads,
         subtitle: t.downloads.noDownloadsDescription,
-        icon: Symbols.download_rounded,
+        icon: Icons.download,
         iconSize: 80,
       ),
     );
@@ -654,7 +653,7 @@ class _DownloadedMusicContentState extends State<_DownloadedMusicContent>
       width: 48,
       height: 48,
       color: tk.surface,
-      child: AppIcon(Symbols.album_rounded, fill: 1, size: 24, color: tk.textMuted),
+      child: AppIcon(Icons.album, fill: 1, size: 24, color: tk.textMuted),
     );
 
     return Padding(
@@ -897,10 +896,10 @@ class _DownloadedMusicContentState extends State<_DownloadedMusicContent>
     if (hasActiveFilters) {
       return SliverEmptyState(
         message: t.libraries.noItemsMatchFilters,
-        icon: Symbols.filter_alt_off_rounded,
+        icon: Icons.filter_alt_off,
         onAction: resetDownloadsFilters,
         actionLabel: t.libraries.resetFilters,
-        actionIcon: Symbols.clear_all_rounded,
+        actionIcon: Icons.clear_all,
         actionFocusNode: firstItemFocusNode,
         onActionNavigateUp: navigateToChips,
         onActionNavigateLeft: navigateToSidebar,
@@ -911,7 +910,7 @@ class _DownloadedMusicContentState extends State<_DownloadedMusicContent>
       child: EmptyStateWidget(
         message: t.downloads.noDownloads,
         subtitle: t.downloads.noDownloadsDescription,
-        icon: Symbols.music_note_rounded,
+        icon: Icons.music_note,
         iconSize: 80,
       ),
     );

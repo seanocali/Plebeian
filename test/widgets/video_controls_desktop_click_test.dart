@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import 'package:plezy/database/app_database.dart';
@@ -166,7 +165,7 @@ void main() {
     final elapsed = tester.getRect(
       find.descendant(of: find.byType(VideoTimelineBar), matching: find.byType(Text)).first,
     );
-    final playPause = buttonRect(tester, Symbols.pause_rounded);
+    final playPause = buttonRect(tester, Icons.pause);
     final volumeControl = tester.getRect(find.byType(VolumeControl));
     final header = tester.getRect(find.byType(VideoControlsHeader));
     return {
@@ -174,7 +173,7 @@ void main() {
       'just below the seek bar': Offset(slider.center.dx, slider.bottom + 3),
       'the elapsed timestamp': elapsed.center,
       // No chapters, so this button is disabled.
-      'the disabled next-chapter button': buttonRect(tester, Symbols.fast_forward_rounded).center,
+      'the disabled next-chapter button': buttonRect(tester, Icons.fast_forward).center,
       'the space beside the volume control': Offset(volumeControl.left - 10, playPause.center.dy),
       'the padding under the buttons': Offset(playPause.center.dx, surface.height - 4),
       'the top bar beside the title': Offset(header.center.dx + 200, header.center.dy),
@@ -216,7 +215,7 @@ void main() {
   testWidgets('the bar controls still take their own clicks', (tester) async {
     await pumpControls(tester, clickTogglesPlayback: true);
 
-    await click(tester, buttonRect(tester, Symbols.pause_rounded).center);
+    await click(tester, buttonRect(tester, Icons.pause).center);
     expect(playPauseRequests, 1);
 
     final slider = tester.getRect(find.byType(TimelineSlider));

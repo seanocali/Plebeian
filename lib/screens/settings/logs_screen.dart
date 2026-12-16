@@ -5,7 +5,6 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show SelectedContent;
 import 'package:plezy/utils/media_server_http_client.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
 import '../../focus/focusable_action_bar.dart';
@@ -295,7 +294,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
                     ),
                     const SizedBox(width: 8),
                     IconButton(
-                      icon: const AppIcon(Symbols.content_copy_rounded, size: 20),
+                      icon: const AppIcon(Icons.content_copy, size: 20),
                       onPressed: () {
                         Clipboard.setData(ClipboardData(text: id));
                         showSuccessSnackBar(context, t.messages.logsCopied);
@@ -404,7 +403,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
           children: [
             Row(
               children: [
-                AppIcon(Symbols.error_rounded, size: 18, color: theme.colorScheme.onErrorContainer),
+                AppIcon(Icons.error, size: 18, color: theme.colorScheme.onErrorContainer),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -481,22 +480,22 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
                           FocusableActionBar(
                             actions: [
                               FocusableAction(
-                                icon: Symbols.refresh_rounded,
+                                icon: Icons.refresh,
                                 tooltip: t.common.refresh,
                                 onPressed: _loadLogs,
                               ),
                               FocusableAction(
-                                icon: Symbols.upload_rounded,
+                                icon: Icons.upload,
                                 tooltip: t.logs.uploadLogs,
                                 onPressed: _hasDiagnostics ? _uploadLogs : null,
                               ),
                               FocusableAction(
-                                icon: Symbols.content_copy_rounded,
+                                icon: Icons.content_copy,
                                 tooltip: t.logs.copyLogs,
                                 onPressed: _hasDiagnostics ? _copyAllLogs : null,
                               ),
                               FocusableAction(
-                                icon: Symbols.delete_outline_rounded,
+                                icon: Icons.delete_outline,
                                 tooltip: t.logs.clearLogs,
                                 onPressed: _hasDiagnostics ? _clearLogs : null,
                               ),

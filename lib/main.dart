@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences_foundation/shared_preferences_foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:material_ui/material_ui.dart' as material show ThemeMode;
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
@@ -2484,11 +2483,11 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
         final (name, connected) = entry.value;
         final Widget statusIcon;
         if (connected == null) {
-          statusIcon = AppIcon(Symbols.circle_rounded, size: 10, color: dimColor);
+          statusIcon = AppIcon(Icons.circle, size: 10, color: dimColor);
         } else if (connected) {
-          statusIcon = const AppIcon(Symbols.check_circle_rounded, size: 14, color: successColor);
+          statusIcon = const AppIcon(Icons.check_circle, size: 14, color: successColor);
         } else {
-          statusIcon = const AppIcon(Symbols.cancel_rounded, size: 14, color: failColor);
+          statusIcon = const AppIcon(Icons.cancel, size: 14, color: failColor);
         }
         return Padding(
           key: ValueKey(entry.key),

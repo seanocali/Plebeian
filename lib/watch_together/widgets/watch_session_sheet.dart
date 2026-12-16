@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
@@ -45,56 +44,56 @@ class WatchSessionSheet extends StatelessWidget {
       nested: nested,
       children: [
         FocusableListTile(
-          leading: const AppIcon(Symbols.tag_rounded, fill: 1),
+          leading: const AppIcon(Icons.tag, fill: 1),
           title: Text(
             code,
             style: const TextStyle(fontFamily: 'monospace', fontWeight: FontWeight.bold),
           ),
           subtitle: Text([status, t.watchTogether.participantCount(n: provider.participantCount)].join(' · ')),
-          trailing: const AppIcon(Symbols.content_copy_rounded, fill: 1),
+          trailing: const AppIcon(Icons.content_copy, fill: 1),
           onTap: () => unawaited(copyRoomCode(context, code)),
         ),
         const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: WatchReconnectingBanner()),
         FocusableListTile(
-          leading: const AppIcon(Symbols.movie_rounded, fill: 1),
+          leading: const AppIcon(Icons.movie, fill: 1),
           title: Text(media == null ? t.watchTogether.nothingPlaying : watchMediaTitle(media)),
           subtitle: switch (watchMatchSummary(provider)) {
             final summary? => Text(summary),
             null => null,
           },
-          trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+          trailing: const AppIcon(Icons.chevron_right, fill: 1),
           onTap: () => unawaited(showWatchPage<void>(context, (nested) => WatchMediaPage(nested: nested))),
         ),
         if (provider.canJoinPlayback)
           FocusableListTile(
-            leading: const AppIcon(Symbols.play_arrow_rounded, fill: 1),
+            leading: const AppIcon(Icons.play_arrow, fill: 1),
             title: Text(t.watchTogether.joinCurrentPlayback),
             subtitle: Text(t.watchTogether.joinCurrentPlaybackDescription),
             onTap: () => unawaited(provider.openRoomCopy()),
           ),
         FocusableListTile(
-          leading: const AppIcon(Symbols.group_rounded, fill: 1),
+          leading: const AppIcon(Icons.group, fill: 1),
           title: Text(t.watchTogether.participants),
           subtitle: Text(t.watchTogether.participantCount(n: provider.participantCount)),
-          trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+          trailing: const AppIcon(Icons.chevron_right, fill: 1),
           onTap: () => unawaited(showWatchPage<void>(context, (nested) => WatchParticipantsPage(nested: nested))),
         ),
         FocusableListTile(
-          leading: const AppIcon(Symbols.av_timer_rounded, fill: 1),
+          leading: const AppIcon(Icons.av_timer, fill: 1),
           title: Text(t.watchTogether.syncOffset),
           subtitle: Text(watchOffsetText(provider.state.offsetMs)),
-          trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+          trailing: const AppIcon(Icons.chevron_right, fill: 1),
           onTap: () => unawaited(showWatchPage<void>(context, (nested) => WatchOffsetPage(nested: nested))),
         ),
         const WatchHostSettingsSection(),
         FocusableListTile(
-          leading: const AppIcon(Symbols.logout_rounded, fill: 1),
+          leading: const AppIcon(Icons.logout, fill: 1),
           title: Text(t.watchTogether.leaveRoom),
           onTap: () => unawaited(confirmLeaveRoom(context)),
         ),
         if (provider.isHost)
           FocusableListTile(
-            leading: const AppIcon(Symbols.cancel_rounded, fill: 1),
+            leading: const AppIcon(Icons.cancel, fill: 1),
             title: Text(t.watchTogether.endRoom),
             onTap: () => unawaited(confirmEndRoom(context)),
           ),

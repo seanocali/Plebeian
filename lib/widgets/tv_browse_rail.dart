@@ -3,7 +3,6 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../focus/card_focus_scope.dart';
 import '../focus/covered_route_focus_boundary.dart';
@@ -1596,7 +1595,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
               ),
               if (_trailingFor(hub) == TvRailTrailing.viewAll) ...[
                 SizedBox(width: 8 * scale),
-                AppIcon(Symbols.chevron_right_rounded, fill: 1, size: 20 * scale, color: iconColor),
+                AppIcon(Icons.chevron_right, fill: 1, size: 20 * scale, color: iconColor),
                 SizedBox(width: 30 * scale),
               ],
             ],
@@ -1954,7 +1953,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
                   height: imageSize,
                   fit: BoxFit.cover,
                   imageType: ImageType.square,
-                  fallbackIcon: Symbols.person_rounded,
+                  fallbackIcon: Icons.person,
                   artworkDim: artworkDim,
                 ),
                 RasterizedGradient(
@@ -2022,7 +2021,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
                   height: imageSize,
                   fit: BoxFit.cover,
                   imageType: ImageType.square,
-                  fallbackIcon: Symbols.person_rounded,
+                  fallbackIcon: Icons.person,
                   artworkDim: artworkDim,
                 ),
               ),
@@ -2099,7 +2098,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
             metrics: metrics,
             isFocused: isFocused,
             scale: scale,
-            icon: Symbols.more_horiz_rounded,
+            icon: Icons.more_horiz,
             label: t.common.options,
           ),
         ),
@@ -2131,7 +2130,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
               metrics: metrics,
               isFocused: isFocused,
               scale: scale,
-              icon: Symbols.refresh_rounded,
+              icon: Icons.refresh,
               label: t.common.retry,
             ),
           ),
@@ -2148,7 +2147,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
               metrics: metrics,
               isFocused: isFocused,
               scale: scale,
-              icon: Symbols.arrow_forward_rounded,
+              icon: Icons.arrow_forward,
               label: t.common.viewAll,
             ),
           ),

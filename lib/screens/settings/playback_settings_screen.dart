@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../i18n/strings.g.dart';
 import '../../models/audio_channel_limit.dart';
@@ -135,7 +134,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
               title: t.settings.subtitles,
               children: [
                 SettingNavigationTile(
-                  icon: Symbols.subtitles_rounded,
+                  icon: Icons.subtitles,
                   title: t.settings.subtitleStyling,
                   subtitle: t.settings.subtitleStylingDescription,
                   destinationBuilder: (_) => const SubtitleStylingScreen(),
@@ -160,7 +159,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
     children: [
       SettingNumberTile(
         pref: SettingsService.seekTimeSmall,
-        icon: Symbols.replay_10_rounded,
+        icon: Icons.replay_10,
         title: t.settings.smallSkipDuration,
         subtitleBuilder: (v) => t.settings.secondsUnit(seconds: v.toString()),
         labelText: t.settings.secondsLabel,
@@ -168,7 +167,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ),
       SettingNumberTile(
         pref: SettingsService.seekTimeLarge,
-        icon: Symbols.replay_30_rounded,
+        icon: Icons.replay_30,
         title: t.settings.largeSkipDuration,
         subtitleBuilder: (v) => t.settings.secondsUnit(seconds: v.toString()),
         labelText: t.settings.secondsLabel,
@@ -176,7 +175,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ),
       SettingNumberTile(
         pref: SettingsService.rewindOnResume,
-        icon: Symbols.replay_rounded,
+        icon: Icons.replay,
         title: t.settings.rewindOnResume,
         subtitleBuilder: (v) => t.settings.secondsUnit(seconds: v.toString()),
         labelText: t.settings.secondsLabel,
@@ -184,7 +183,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ),
       SettingNumberTile(
         pref: SettingsService.sleepTimerDuration,
-        icon: Symbols.bedtime_rounded,
+        icon: Icons.bedtime,
         title: t.settings.defaultSleepTimer,
         subtitleBuilder: (v) => t.settings.minutesUnit(minutes: v.toString()),
         labelText: t.settings.minutesLabel,
@@ -198,27 +197,27 @@ class PlaybackSettingsScreen extends StatelessWidget {
     children: [
       _playerScopeTile(
         pref: SettingsService.playbackSpeedScope,
-        icon: Symbols.speed_rounded,
+        icon: Icons.speed,
         title: t.settings.scopePlaybackSpeed,
       ),
       _playerScopeTile(
         pref: SettingsService.shaderPresetScope,
-        icon: Symbols.auto_fix_high_rounded,
+        icon: Icons.auto_fix_high,
         title: t.settings.scopeShaderPreset,
       ),
       _playerScopeTile(
         pref: SettingsService.boxFitScope,
-        icon: Symbols.aspect_ratio_rounded,
+        icon: Icons.aspect_ratio,
         title: t.settings.scopeAspectRatio,
       ),
       _playerScopeTile(
         pref: SettingsService.videoZoomScope,
-        icon: Symbols.zoom_in_rounded,
+        icon: Icons.zoom_in,
         title: t.settings.scopeZoom,
       ),
       _playerScopeTile(
         pref: SettingsService.syncOffsetScope,
-        icon: Symbols.sync_rounded,
+        icon: Icons.sync,
         title: t.settings.scopeSyncOffsets,
       ),
     ],
@@ -248,31 +247,31 @@ class PlaybackSettingsScreen extends StatelessWidget {
     children: [
       SettingSwitchTile(
         pref: SettingsService.rememberTrackSelections,
-        icon: Symbols.bookmark_rounded,
+        icon: Icons.bookmark,
         title: t.settings.rememberTrackSelections,
         subtitle: '${t.settings.rememberTrackSelectionsDescription} · ${t.settings.rememberTrackSelectionsBackendRule}',
       ),
       SettingSwitchTile(
         pref: SettingsService.followServerTrackSelections,
-        icon: Symbols.dns_rounded,
+        icon: Icons.dns,
         title: t.settings.followServerTrackSelections,
         subtitle: t.settings.followServerTrackSelectionsDescription,
       ),
       SettingSwitchTile(
         pref: SettingsService.resumeMusicOnLaunch,
-        icon: Symbols.music_history_rounded,
+        icon: Icons.history,
         title: t.settings.resumeMusicOnLaunch,
         subtitle: t.settings.resumeMusicOnLaunchDescription,
       ),
       SettingSwitchTile(
         pref: SettingsService.showChapterMarkersOnTimeline,
-        icon: Symbols.bookmarks_rounded,
+        icon: Icons.bookmarks,
         title: t.settings.showChapterMarkersOnTimeline,
         subtitle: t.settings.showChapterMarkersOnTimelineDescription,
       ),
       SettingSelectionTile<SpecialsOrdering>(
         pref: SettingsService.specialsOrdering,
-        icon: Symbols.low_priority_rounded,
+        icon: Icons.low_priority,
         title: t.settings.specialsOrdering,
         subtitleBuilder: (mode) => '${_specialsOrderingLabel(mode)} · ${t.settings.specialsOrderingDescription}',
         options: SpecialsOrdering.values.map((m) => DialogOption(value: m, title: _specialsOrderingLabel(m))).toList(),
@@ -280,14 +279,14 @@ class PlaybackSettingsScreen extends StatelessWidget {
       if (!isMobile)
         SettingSwitchTile(
           pref: SettingsService.clickVideoTogglesPlayback,
-          icon: Symbols.play_pause_rounded,
+          icon: Icons.play_circle_outline,
           title: t.settings.clickVideoTogglesPlayback,
           subtitle: t.settings.clickVideoTogglesPlaybackDescription,
         ),
       if (PlatformDetector.isDesktopOS())
         SettingSwitchTile(
           pref: SettingsService.exitFullscreenOnPlayerClose,
-          icon: Symbols.fullscreen_exit_rounded,
+          icon: Icons.fullscreen_exit,
           title: t.settings.exitFullscreenOnPlayerClose,
           subtitle: t.settings.exitFullscreenOnPlayerCloseDescription,
         ),
@@ -309,19 +308,19 @@ class PlaybackSettingsScreen extends StatelessWidget {
       // pref, and this pref gates the play-next prompt.
       SettingSwitchTile(
         pref: SettingsService.autoPlayNextEpisode,
-        icon: Symbols.skip_next_rounded,
+        icon: Icons.skip_next,
         title: t.settings.autoPlayNextEpisode,
         subtitle: t.settings.autoPlayNextEpisodeDescription,
       ),
       SettingSwitchTile(
         pref: SettingsService.shuffleStartsFromBeginning,
-        icon: Symbols.shuffle_rounded,
+        icon: Icons.shuffle,
         title: t.settings.shuffleStartsFromBeginning,
         subtitle: t.settings.shuffleStartsFromBeginningDescription,
       ),
       SettingNumberTile(
         pref: SettingsService.playNextCountdown,
-        icon: Symbols.timer_rounded,
+        icon: Icons.timer,
         title: t.settings.playNextCountdown,
         subtitleBuilder: (v) =>
             v == 0 ? t.settings.playNextCountdownImmediate : t.settings.secondsUnit(seconds: v.toString()),
@@ -330,27 +329,27 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ),
       SettingSelectionTile<SkipMarkerMode>(
         pref: SettingsService.skipIntroMode,
-        icon: Symbols.fast_forward_rounded,
+        icon: Icons.fast_forward,
         title: t.settings.skipIntroMode,
         subtitleBuilder: (mode) => '${_skipMarkerModeLabel(mode)} · ${_skipIntroModeDescription(mode)}',
         options: SkipMarkerMode.values.map((m) => DialogOption(value: m, title: _skipMarkerModeLabel(m))).toList(),
       ),
       SettingSelectionTile<SkipMarkerMode>(
         pref: SettingsService.skipCreditsMode,
-        icon: Symbols.skip_next_rounded,
+        icon: Icons.skip_next,
         title: t.settings.skipCreditsMode,
         subtitleBuilder: (mode) => '${_skipMarkerModeLabel(mode)} · ${_skipCreditsModeDescription(mode)}',
         options: SkipMarkerMode.values.map((m) => DialogOption(value: m, title: _skipMarkerModeLabel(m))).toList(),
       ),
       SettingSwitchTile(
         pref: SettingsService.forceSkipMarkerFallback,
-        icon: Symbols.tune_rounded,
+        icon: Icons.tune,
         title: t.settings.forceSkipMarkerFallback,
         subtitle: t.settings.forceSkipMarkerFallbackDescription,
       ),
       SettingNumberTile(
         pref: SettingsService.autoSkipDelay,
-        icon: Symbols.timer_rounded,
+        icon: Icons.timer,
         title: t.settings.autoSkipDelay,
         subtitleBuilder: (v) => t.settings.autoSkipDelayDescription(seconds: v.toString()),
         labelText: t.settings.secondsLabel,
@@ -358,14 +357,14 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ),
       SettingRegexTile(
         pref: SettingsService.introPattern,
-        icon: Symbols.match_case_rounded,
+        icon: Icons.text_fields,
         title: t.settings.introPattern,
         subtitle: t.settings.introPatternDescription,
         defaultValue: SettingsService.defaultIntroPattern,
       ),
       SettingRegexTile(
         pref: SettingsService.creditsPattern,
-        icon: Symbols.match_case_rounded,
+        icon: Icons.text_fields,
         title: t.settings.creditsPattern,
         subtitle: t.settings.creditsPatternDescription,
         defaultValue: SettingsService.defaultCreditsPattern,
@@ -398,26 +397,26 @@ class PlaybackSettingsScreen extends StatelessWidget {
     children: [
       SettingSwitchTile(
         pref: SettingsService.gestureBrightnessSwipe,
-        icon: Symbols.brightness_6_rounded,
+        icon: Icons.brightness_6,
         title: t.settings.gestureBrightnessSwipe,
         subtitle: t.settings.gestureBrightnessSwipeDescription,
       ),
       // Remember the last swiped level between playbacks (#2178).
       SettingSwitchTile(
         pref: SettingsService.rememberBrightnessLevel,
-        icon: Symbols.settings_brightness_rounded,
+        icon: Icons.settings_brightness,
         title: t.settings.rememberBrightnessLevel,
         subtitle: t.settings.rememberBrightnessLevelDescription,
       ),
       SettingSwitchTile(
         pref: SettingsService.gestureVolumeSwipe,
-        icon: Symbols.volume_up_rounded,
+        icon: Icons.volume_up,
         title: t.settings.gestureVolumeSwipe,
         subtitle: t.settings.gestureVolumeSwipeDescription,
       ),
       SettingSwitchTile(
         pref: SettingsService.gesturePinchToZoom,
-        icon: Symbols.pinch_rounded,
+        icon: Icons.pinch,
         title: t.settings.gesturePinchToZoom,
         subtitle: t.settings.gesturePinchToZoomDescription,
       ),
@@ -426,7 +425,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _playerBackendSelector() => SettingSegmentedTile<bool>(
     pref: SettingsService.useExoPlayer,
-    icon: Symbols.play_circle_rounded,
+    icon: Icons.play_circle,
     title: t.settings.playerBackend,
     segments: [
       ButtonSegment(value: true, label: Text(t.settings.exoPlayer)),
@@ -441,7 +440,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
       final useExt = svc.read(SettingsService.useExternalPlayer);
       final player = svc.read(SettingsService.selectedExternalPlayer);
       return SettingNavigationTile(
-        icon: Symbols.open_in_new_rounded,
+        icon: Icons.open_in_new,
         title: t.externalPlayer.title,
         subtitle: !useExt
             ? t.externalPlayer.off
@@ -455,21 +454,21 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _hardwareDecodingTile() => SettingSwitchTile(
     pref: SettingsService.enableHardwareDecoding,
-    icon: Symbols.hardware_rounded,
+    icon: Icons.hardware,
     title: t.settings.hardwareDecoding,
     subtitle: t.settings.hardwareDecodingDescription,
   );
 
   Widget _autoPipTile() => SettingSwitchTile(
     pref: SettingsService.autoPip,
-    icon: Symbols.picture_in_picture_alt_rounded,
+    icon: Icons.picture_in_picture_alt,
     title: t.settings.autoPip,
     subtitle: t.settings.autoPipDescription,
   );
 
   Widget _matchContentFrameRateTile() => SettingSwitchTile(
     pref: SettingsService.matchContentFrameRate,
-    icon: Symbols.display_settings_rounded,
+    icon: Icons.display_settings,
     title: t.settings.matchContentFrameRate,
     subtitle: t.settings.matchContentFrameRateDescription,
   );
@@ -479,28 +478,28 @@ class PlaybackSettingsScreen extends StatelessWidget {
   // surprising rather than useful. The native switch path itself is generic.
   Widget _matchContentResolutionTile() => SettingSwitchTile(
     pref: SettingsService.matchContentResolution,
-    icon: Symbols.aspect_ratio_rounded,
+    icon: Icons.aspect_ratio,
     title: t.settings.matchContentResolution,
     subtitle: t.settings.matchContentResolutionDescription,
   );
 
   Widget _matchRefreshRateTile() => SettingSwitchTile(
     pref: SettingsService.matchRefreshRate,
-    icon: Symbols.display_settings_rounded,
+    icon: Icons.display_settings,
     title: t.settings.matchRefreshRate,
     subtitle: t.settings.matchRefreshRateDescription,
   );
 
   Widget _matchDynamicRangeTile() => SettingSwitchTile(
     pref: SettingsService.matchDynamicRange,
-    icon: Symbols.hdr_on_rounded,
+    icon: Icons.hdr_on,
     title: t.settings.matchDynamicRange,
     subtitle: t.settings.matchDynamicRangeDescription,
   );
 
   Widget _deinterlaceTile() => SettingSelectionTile<DeinterlaceMode>(
     pref: SettingsService.deinterlaceMode,
-    icon: Symbols.deblur_rounded,
+    icon: Icons.deblur,
     title: t.settings.deinterlace,
     subtitleBuilder: (mode) => '${_deinterlaceModeLabel(mode)} · ${t.settings.deinterlaceDescription}',
     options: [
@@ -537,7 +536,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
       final normalizationOn = SettingsService.instance.read(SettingsService.audioNormalization);
       return SettingSwitchTile(
         pref: SettingsService.audioPassthrough,
-        icon: Symbols.surround_sound_rounded,
+        icon: Icons.surround_sound,
         title: t.settings.audioPassthrough,
         subtitle: normalizationOn
             ? t.settings.audioPassthroughOverriddenByNormalization
@@ -553,7 +552,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _audioChannelLimitTile({required bool exoActive}) => SettingSelectionTile<AudioChannelLimit>(
     pref: SettingsService.audioChannelLimit,
-    icon: Symbols.speaker_group_rounded,
+    icon: Icons.speaker_group,
     title: t.settings.audioChannelLimit,
     subtitleBuilder: (limit) =>
         '${audioChannelLimitLabel(exoActive ? limit.onExoPlayer : limit)} · ${t.settings.audioChannelLimitDescription}',
@@ -565,7 +564,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _downmixCenterBoostTile() => SettingNumberTile(
     pref: SettingsService.downmixCenterBoost,
-    icon: Symbols.record_voice_over_rounded,
+    icon: Icons.record_voice_over,
     title: t.settings.downmixCenterBoost,
     subtitleBuilder: (v) => t.settings.downmixCenterBoostValue(db: v.toString()),
     labelText: t.settings.downmixCenterBoostLabel,
@@ -574,14 +573,14 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _downmixNormalizeTile() => SettingSwitchTile(
     pref: SettingsService.audioDownmixNormalize,
-    icon: Symbols.graphic_eq_rounded,
+    icon: Icons.graphic_eq,
     title: t.settings.audioDownmixNormalize,
     subtitle: t.settings.audioDownmixNormalizeDescription,
   );
 
   Widget _maxVolumeTile() => SettingNumberTile(
     pref: SettingsService.maxVolume,
-    icon: Symbols.volume_up_rounded,
+    icon: Icons.volume_up,
     title: t.settings.maxVolume,
     subtitleBuilder: (v) => t.settings.maxVolumePercent(percent: v.toString()),
     labelText: t.settings.maxVolumeDescription,
@@ -592,7 +591,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
   // SettingsBuilder in build().
   Widget _displaySwitchDelayTile() => SettingNumberTile(
     pref: SettingsService.displaySwitchDelay,
-    icon: Symbols.timer_rounded,
+    icon: Icons.timer,
     title: t.settings.displaySwitchDelay,
     subtitleBuilder: (v) => t.settings.secondsUnit(seconds: v.toString()),
     labelText: t.settings.secondsLabel,
@@ -601,21 +600,21 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _tunneledPlaybackTile() => SettingSwitchTile(
     pref: SettingsService.tunneledPlayback,
-    icon: Symbols.tv_options_input_settings_rounded,
+    icon: Icons.settings_input_hdmi,
     title: t.settings.tunneledPlayback,
     subtitle: t.settings.tunneledPlaybackDescription,
   );
 
   Widget _disableDolbyVisionTile() => SettingSwitchTile(
     pref: SettingsService.disableDolbyVision,
-    icon: Symbols.hdr_off_rounded,
+    icon: Icons.hdr_off,
     title: t.settings.disableDolbyVision,
     subtitle: t.settings.disableDolbyVisionDescription,
   );
 
   Widget _dvConversionModeTile() => SettingSelectionTile<DvConversionModePreference>(
     pref: SettingsService.dvConversionMode,
-    icon: Symbols.hdr_strong_rounded,
+    icon: Icons.hdr_strong,
     title: t.settings.dvConversionMode,
     subtitleBuilder: (mode) => '${_dvConversionModeLabel(mode)} · ${t.settings.dvConversionModeDescription}',
     options: DvConversionModePreference.values
@@ -632,7 +631,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _hdrSdrConversionTile() => SettingSelectionTile<HdrSdrConversion>(
     pref: SettingsService.hdrSdrConversion,
-    icon: Symbols.tonality_rounded,
+    icon: Icons.tonality,
     title: t.settings.hdrSdrConversion,
     subtitleBuilder: (mode) => '${_hdrSdrConversionLabel(mode)} · ${t.settings.hdrSdrConversionDescription}',
     options: [
@@ -662,7 +661,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _playbackBufferTile() => SettingSelectionTile<PlaybackBufferTier>(
     pref: SettingsService.playbackBufferTier,
-    icon: Symbols.hourglass_top_rounded,
+    icon: Icons.hourglass_top,
     title: t.settings.playbackBuffer,
     subtitleBuilder: (tier) => '${_playbackBufferLabel(tier)} · ${t.settings.playbackBufferDescription}',
     options: PlaybackBufferTier.values
@@ -678,7 +677,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _defaultQualityTile() => SettingSelectionTile<TranscodeQualityPreset>(
     pref: SettingsService.defaultQualityPreset,
-    icon: Symbols.high_quality_rounded,
+    icon: Icons.high_quality,
     title: t.settings.defaultQualityTitle,
     subtitleBuilder: qualityPresetLabel,
     options: TranscodeQualityPreset.displayOrder
@@ -688,7 +687,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _cellularQualityTile() => SettingSelectionTile<TranscodeQualityPreset?>(
     pref: SettingsService.cellularQualityPreset,
-    icon: Symbols.signal_cellular_alt_rounded,
+    icon: Icons.signal_cellular_alt,
     title: t.settings.cellularQualityTitle,
     subtitleBuilder: (p) => p == null ? t.settings.cellularQualitySameAsDefault : qualityPresetLabel(p),
     options: [
@@ -703,14 +702,14 @@ class PlaybackSettingsScreen extends StatelessWidget {
   // direct-play-vs-transcode call server-side (#2152, #2193).
   Widget _directPlayCoveredQualityTile() => SettingSwitchTile(
     pref: SettingsService.directPlayCoveredQuality,
-    icon: Symbols.bolt_rounded,
+    icon: Icons.bolt,
     title: t.settings.directPlayCoveredQuality,
     subtitle: t.settings.directPlayCoveredQualityDescription,
   );
 
   Widget _videoCodecsTile() => SettingChecklistTile(
     uncheckedPref: SettingsService.refusedVideoCodecs,
-    icon: Symbols.video_settings_rounded,
+    icon: Icons.video_settings,
     title: t.settings.videoCodecs,
     description: t.settings.videoCodecsDescription,
     options: [
@@ -729,7 +728,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   Widget _musicQualityTile() => SettingSelectionTile<AudioQualityPreset>(
     pref: SettingsService.musicQualityPreset,
-    icon: Symbols.music_note_rounded,
+    icon: Icons.music_note,
     title: t.settings.musicQualityTitle,
     subtitleBuilder: _musicQualityLabel,
     options: AudioQualityPreset.values.map((p) => DialogOption(value: p, title: _musicQualityLabel(p))).toList(),
@@ -739,7 +738,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
       preset.isOriginal ? t.videoControls.qualityOriginal : '${preset.bitrateKbps} kbps';
 
   Widget _mpvConfigTile() => SettingNavigationTile(
-    icon: Symbols.tune_rounded,
+    icon: Icons.tune,
     title: t.mpvConfig.title,
     subtitle: t.mpvConfig.description,
     destinationBuilder: (_) => const MpvConfigScreen(),

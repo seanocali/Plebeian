@@ -2,7 +2,6 @@ import 'dart:async' show unawaited;
 import 'dart:io' show Platform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:window_manager/window_manager.dart' show windowManager;
 import '../mixins/disposable_change_notifier_mixin.dart';
 import '../services/native_window_service.dart';
@@ -250,15 +249,15 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
   }
 
   IconData get themeModeIcon => switch (_choice.mode) {
-    settings.ThemeMode.light => Symbols.light_mode_rounded,
-    settings.ThemeMode.dark => Symbols.dark_mode_rounded,
-    settings.ThemeMode.oled => Symbols.contrast_rounded,
-    settings.ThemeMode.system => Symbols.brightness_auto_rounded,
+    settings.ThemeMode.light => Icons.light_mode,
+    settings.ThemeMode.dark => Icons.dark_mode,
+    settings.ThemeMode.oled => Icons.contrast,
+    settings.ThemeMode.system => Icons.brightness_auto,
     settings.ThemeMode.ember ||
     settings.ThemeMode.glacier ||
     settings.ThemeMode.forest ||
     settings.ThemeMode.plum ||
-    settings.ThemeMode.paper => Symbols.palette_rounded,
-    settings.ThemeMode.custom => Symbols.format_paint_rounded,
+    settings.ThemeMode.paper => Icons.palette,
+    settings.ThemeMode.custom => Icons.format_paint,
   };
 }

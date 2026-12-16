@@ -188,7 +188,7 @@ extension _MediaDetailPlaybackTracksStatus on _MediaDetailScreenState {
       for (final label in videoLabels) MetadataLineText(label, dropPriority: 2),
       if (audioLabel != null)
         MetadataLineIconText(
-          Symbols.volume_up_rounded,
+          Icons.volume_up,
           audioLabel.primary,
           detail: audioLabel.secondary,
           dropPriority: 1,
@@ -196,7 +196,7 @@ extension _MediaDetailPlaybackTracksStatus on _MediaDetailScreenState {
         ),
       if (preview != null)
         MetadataLineIconText(
-          Symbols.subtitles_rounded,
+          Icons.subtitles,
           subtitleLabel?.primary ?? t.common.off,
           detail: subtitleLabel?.secondary,
           dropPriority: 0,

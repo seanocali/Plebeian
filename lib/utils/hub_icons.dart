@@ -1,5 +1,5 @@
+import 'package:material_ui/material_ui.dart' as mui;
 import 'package:flutter/widgets.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../media/media_hub.dart';
 
@@ -15,7 +15,7 @@ IconData hubIconFor(MediaHub hub) {
   final title = hub.title.toLowerCase();
 
   if (hub.isContinueWatchingHub || title.contains('continue watching') || title.contains('on deck')) {
-    return Symbols.play_circle_rounded;
+    return mui.Icons.play_circle;
   }
   for (final (keywords, icon) in _titleKeywordIcons) {
     if (keywords.any(title.contains)) return icon;
@@ -23,44 +23,44 @@ IconData hubIconFor(MediaHub hub) {
   return _defaultHubIcon;
 }
 
-const _defaultHubIcon = Symbols.auto_awesome_rounded;
+const _defaultHubIcon = mui.Icons.auto_awesome;
 
 /// Title keywords in match order — see [hubIconFor].
 const _titleKeywordIcons = <(List<String>, IconData)>[
   // Trending/Popular
-  (['trending'], Symbols.trending_up_rounded),
-  (['popular', 'imdb'], Symbols.whatshot_rounded),
+  (['trending'], mui.Icons.trending_up),
+  (['popular', 'imdb'], mui.Icons.whatshot),
   // Seasonal/Time-based
-  (['seasonal'], Symbols.calendar_month_rounded),
-  (['newly', 'new release'], Symbols.new_releases_rounded),
-  (['recently released', 'recent'], Symbols.schedule_rounded),
+  (['seasonal'], mui.Icons.calendar_month),
+  (['newly', 'new release'], mui.Icons.new_releases),
+  (['recently released', 'recent'], mui.Icons.schedule),
   // Top/Rated
-  (['top rated', 'highest rated'], Symbols.star_rounded),
-  (['top '], Symbols.military_tech_rounded),
+  (['top rated', 'highest rated'], mui.Icons.star),
+  (['top '], mui.Icons.military_tech),
   // Genre-specific
-  (['thriller'], Symbols.warning_amber_rounded),
-  (['comedy', 'comedier'], Symbols.mood_rounded),
-  (['action'], Symbols.flash_on_rounded),
-  (['drama'], Symbols.theater_comedy_rounded),
-  (['fantasy'], Symbols.auto_fix_high_rounded),
-  (['science', 'sci-fi'], Symbols.rocket_launch_rounded),
-  (['horror', 'skräck'], Symbols.nights_stay_rounded),
-  (['romance', 'romantic'], Symbols.favorite_border_rounded),
-  (['adventure', 'äventyr'], Symbols.explore_rounded),
+  (['thriller'], mui.Icons.warning_amber),
+  (['comedy', 'comedier'], mui.Icons.mood),
+  (['action'], mui.Icons.flash_on),
+  (['drama'], mui.Icons.theater_comedy),
+  (['fantasy'], mui.Icons.auto_fix_high),
+  (['science', 'sci-fi'], mui.Icons.rocket_launch),
+  (['horror', 'skräck'], mui.Icons.nights_stay),
+  (['romance', 'romantic'], mui.Icons.favorite_border),
+  (['adventure', 'äventyr'], mui.Icons.explore),
   // Watchlist/Playlists
-  (['playlist', 'watchlist'], Symbols.playlist_play_rounded),
-  (['unwatched', 'unplayed'], Symbols.visibility_off_rounded),
-  (['watched', 'played'], Symbols.visibility_rounded),
+  (['playlist', 'watchlist'], mui.Icons.playlist_play),
+  (['unwatched', 'unplayed'], mui.Icons.visibility_off),
+  (['watched', 'played'], mui.Icons.visibility),
   // Network/Studio
-  (['network', 'more from'], Symbols.tv_rounded),
+  (['network', 'more from'], mui.Icons.tv),
   // Actor/Director
-  (['actor', 'director'], Symbols.person_rounded),
+  (['actor', 'director'], mui.Icons.person),
   // Decades (80s, 90s, etc.)
-  (['80', '90', '00'], Symbols.history_rounded),
+  (['80', '90', '00'], mui.Icons.history),
   // Rediscover/Start Watching
-  (['rediscover', 'start watching'], Symbols.play_arrow_rounded),
+  (['rediscover', 'start watching'], mui.Icons.play_arrow),
   // Broad library-hub keywords, last so the specific rows above keep their icons.
-  (['rated'], Symbols.star_rounded),
-  (['recommended'], Symbols.thumb_up_rounded),
-  (['genre'], Symbols.category_rounded),
+  (['rated'], mui.Icons.star),
+  (['recommended'], mui.Icons.thumb_up),
+  (['genre'], mui.Icons.category),
 ];

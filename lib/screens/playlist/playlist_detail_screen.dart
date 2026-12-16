@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../focus/focusable_action_bar.dart';
 import '../../media/library_query.dart';
 import '../../media/media_item.dart';
@@ -59,7 +58,7 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
   String get emptyMessage => t.playlists.emptyPlaylist;
 
   @override
-  IconData get emptyIcon => Symbols.playlist_play_rounded;
+  IconData get emptyIcon => Icons.playlist_play;
 
   @override
   bool get hasItems => items.isNotEmpty;
@@ -111,8 +110,8 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
 
     return [
       if (items.isNotEmpty) ...[
-        FocusableAction(icon: Symbols.play_arrow_rounded, tooltip: t.common.play, onPressed: playItems),
-        FocusableAction(icon: Symbols.shuffle_rounded, tooltip: t.common.shuffle, onPressed: shufflePlayItems),
+        FocusableAction(icon: Icons.play_arrow, tooltip: t.common.play, onPressed: playItems),
+        FocusableAction(icon: Icons.shuffle, tooltip: t.common.shuffle, onPressed: shufflePlayItems),
       ],
       ...buildSyncRuleActions(
         context,
@@ -128,7 +127,7 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
       // managed server-side via filter rules, not via DELETE.
       if (!widget.playlist.smart)
         FocusableAction(
-          icon: Symbols.delete_rounded,
+          icon: Icons.delete,
           tooltip: t.playlists.delete,
           onPressed: _deletePlaylist,
           iconColor: Colors.red,
@@ -704,7 +703,7 @@ class _PlaylistDetailScreenState extends BaseMediaListDetailScreen<PlaylistDetai
                   mainAxisSize: .min,
                   children: [
                     AppIcon(
-                      Symbols.auto_awesome_rounded,
+                      Icons.auto_awesome,
                       fill: 1,
                       size: 12,
                       color: Theme.of(context).colorScheme.primary,

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
 import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/settings_section.dart';
@@ -58,10 +57,10 @@ class AboutScreen extends StatelessWidget {
                     margin: EdgeInsets.zero,
                     children: [
                       FocusableListTile(
-                        leading: const AppIcon(Symbols.description_rounded, fill: 1),
+                        leading: const AppIcon(Icons.description, fill: 1),
                         title: Text(t.about.openSourceLicenses),
                         subtitle: Text(t.about.viewLicensesDescription),
-                        trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+                        trailing: const AppIcon(Icons.chevron_right, fill: 1),
                         onTap: () {
                           Navigator.push(context, MaterialPageRoute(builder: (context) => const LicensesScreen()));
                         },

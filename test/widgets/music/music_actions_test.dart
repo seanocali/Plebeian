@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/focusable_action_bar.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/theme/mono_theme.dart';
@@ -16,7 +15,7 @@ void main() {
 
     await tester.pumpWidget(_wrap(buildMusicActions(onPlay: () {}, onShuffle: () {}, onInstantMix: () => mixes++)));
 
-    final instantMix = find.byIcon(Symbols.wand_stars_rounded);
+    final instantMix = find.byIcon(Icons.auto_fix_high);
     expect(instantMix, findsOneWidget);
     expect(
       find.ancestor(of: instantMix, matching: find.byTooltip(t.music.instantMix)),
@@ -26,10 +25,10 @@ void main() {
 
     // #1629: the fader glyph reads as an equalizer in a music context, and is
     // the vertical twin of the video player's settings icon.
-    expect(find.byIcon(Symbols.instant_mix_rounded), findsNothing);
-    expect(find.byIcon(Symbols.tune_rounded), findsNothing);
+    expect(find.byIcon(Icons.queue_music), findsNothing);
+    expect(find.byIcon(Icons.tune), findsNothing);
     // It must also stay distinguishable from the shuffle button beside it.
-    expect(find.byIcon(Symbols.shuffle_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.shuffle), findsOneWidget);
 
     await tester.tap(instantMix);
     await tester.pump();
@@ -40,9 +39,9 @@ void main() {
   testWidgets('Instant Mix is absent when the server lacks the capability', (tester) async {
     await tester.pumpWidget(_wrap(buildMusicActions(onPlay: () {}, onShuffle: () {})));
 
-    expect(find.byIcon(Symbols.wand_stars_rounded), findsNothing);
+    expect(find.byIcon(Icons.auto_fix_high), findsNothing);
     expect(find.byTooltip(t.music.instantMix), findsNothing);
-    expect(find.byIcon(Symbols.shuffle_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.shuffle), findsOneWidget);
     expect(find.text(t.common.play), findsOneWidget);
   });
 }

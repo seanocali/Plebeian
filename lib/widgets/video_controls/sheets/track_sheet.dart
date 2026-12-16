@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../media/media_source_info.dart';
 import '../../../mpv/mpv.dart';
@@ -52,13 +51,13 @@ class TrackSheet extends StatelessWidget {
         final IconData icon;
         if (showAudio && showSubtitles) {
           title = t.videoControls.tracksButton;
-          icon = Symbols.subtitles_rounded;
+          icon = Icons.subtitles;
         } else if (showAudio) {
           title = t.videoControls.audioLabel;
-          icon = Symbols.audiotrack_rounded;
+          icon = Icons.audiotrack;
         } else {
           title = t.videoControls.subtitlesLabel;
-          icon = Symbols.subtitles_rounded;
+          icon = Icons.subtitles;
         }
 
         return BaseVideoControlSheet(
@@ -496,7 +495,7 @@ List<Widget> _buildSubtitleSearchFooter(BuildContext context, TrackControlsState
   return [
     Divider(height: 1, color: Theme.of(context).dividerColor),
     FocusableListTile(
-      leading: const AppIcon(Symbols.search_rounded),
+      leading: const AppIcon(Icons.search),
       title: Text(t.videoControls.searchSubtitles),
       onTap: () {
         OverlaySheetController.of(context).push(

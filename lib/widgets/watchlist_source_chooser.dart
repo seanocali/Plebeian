@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../i18n/strings.g.dart';
 import '../media/media_kind.dart';
@@ -35,8 +34,8 @@ Future<WatchlistCandidate?> showWatchlistSourceChooser(
               ? t.explore.removeFromWatchlist
               : t.explore.addToWatchlist,
           trailing: (candidate.source.isOnWatchlist(kind, candidate.ids) ?? false)
-              ? const AppIcon(Symbols.bookmark_added_rounded, fill: 1)
-              : const AppIcon(Symbols.bookmark_add_rounded),
+              ? const AppIcon(Icons.bookmark_added, fill: 1)
+              : const AppIcon(Icons.bookmark_add),
         ),
     ],
   );

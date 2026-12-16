@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../media/ids.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../media/media_item.dart';
 import '../../media/media_kind.dart';
 import '../../mixins/context_menu_tap_mixin.dart';
@@ -116,7 +115,7 @@ class PlaylistItemCardState extends State<PlaylistItemCard> with ContextMenuTapM
                                 )
                               : null,
                           child: AppIcon(
-                            widget.isMoving ? Symbols.swap_vert_rounded : Symbols.drag_indicator_rounded,
+                            widget.isMoving ? Icons.swap_vert : Icons.drag_indicator,
                             fill: 1,
                             color: (widget.isMoving || isDragHandleFocused) ? colorScheme.primary : textMuted,
                           ),
@@ -168,7 +167,7 @@ class PlaylistItemCardState extends State<PlaylistItemCard> with ContextMenuTapM
                         )
                       : null,
                   child: IconButton(
-                    icon: const AppIcon(Symbols.close_rounded, fill: 1, size: 20),
+                    icon: const AppIcon(Icons.close, fill: 1, size: 20),
                     onPressed: widget.onRemove,
                     tooltip: t.playlists.removeItem,
                     color: isRemoveButtonFocused ? colorScheme.primary : textMuted,
@@ -228,11 +227,11 @@ class PlaylistItemCardState extends State<PlaylistItemCard> with ContextMenuTapM
   }
 
   IconData _fallbackIcon(MediaItem item) => switch (item.kind) {
-    MediaKind.artist => Symbols.artist_rounded,
-    MediaKind.album => Symbols.album_rounded,
-    MediaKind.track => Symbols.music_note_rounded,
-    MediaKind.show || MediaKind.season || MediaKind.episode => Symbols.tv_rounded,
-    _ => Symbols.movie_rounded,
+    MediaKind.artist => Icons.person,
+    MediaKind.album => Icons.album,
+    MediaKind.track => Icons.music_note,
+    MediaKind.show || MediaKind.season || MediaKind.episode => Icons.tv,
+    _ => Icons.movie,
   };
 
   String _buildSubtitle(MediaItem item) {

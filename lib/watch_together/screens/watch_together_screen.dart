@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:provider/provider.dart';
 
@@ -145,7 +144,7 @@ class _LobbyViewState extends State<_LobbyView> with MountedSetStateMixin {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppIcon(Symbols.group_rounded, size: 72, fill: 1, color: theme.colorScheme.primary),
+        AppIcon(Icons.group, size: 72, fill: 1, color: theme.colorScheme.primary),
         const SizedBox(height: 16),
         Text(t.watchTogether.title, style: theme.textTheme.headlineMedium, textAlign: TextAlign.center),
         const SizedBox(height: 8),
@@ -163,7 +162,7 @@ class _LobbyViewState extends State<_LobbyView> with MountedSetStateMixin {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  AppIcon(Symbols.error_rounded, color: theme.colorScheme.onErrorContainer),
+                  AppIcon(Icons.error, color: theme.colorScheme.onErrorContainer),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(error, style: TextStyle(color: theme.colorScheme.onErrorContainer)),
@@ -176,7 +175,7 @@ class _LobbyViewState extends State<_LobbyView> with MountedSetStateMixin {
         const SizedBox(height: 32),
         WatchButton(
           label: widget.busyCode == '' ? t.watchTogether.creatingRoom : t.watchTogether.createRoom,
-          icon: Symbols.add_rounded,
+          icon: Icons.add,
           style: WatchButtonStyle.filled,
           autofocus: true,
           busy: widget.busyCode == '',
@@ -185,7 +184,7 @@ class _LobbyViewState extends State<_LobbyView> with MountedSetStateMixin {
         const SizedBox(height: 12),
         WatchButton(
           label: t.watchTogether.joinRoom,
-          icon: Symbols.group_add_rounded,
+          icon: Icons.group_add,
           onPressed: busy ? null : widget.onJoin,
         ),
         const SizedBox(height: 16),
@@ -271,12 +270,12 @@ class _RecentRoomTile extends StatelessWidget {
           type: MaterialType.transparency,
           child: ListTile(
             shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
-            leading: joining ? const LoadingIndicatorBox(size: 24) : const AppIcon(Symbols.meeting_room_rounded),
+            leading: joining ? const LoadingIndicatorBox(size: 24) : const AppIcon(Icons.meeting_room),
             title: Text(name ?? code, maxLines: 1, overflow: TextOverflow.ellipsis),
             subtitle: name == null ? null : Text(code, style: const TextStyle(fontFamily: 'monospace')),
             trailing: IconButton(
               tooltip: t.watchTogether.roomActions,
-              icon: const AppIcon(Symbols.more_vert_rounded),
+              icon: const AppIcon(Icons.more_vert),
               onPressed: () => _showActions(context),
             ),
             onTap: busy ? null : onJoin,
@@ -295,10 +294,10 @@ class _RecentRoomTile extends StatelessWidget {
           title: room.name ?? owp.formatCode(room.code),
           focusFirstItem: true,
           entries: [
-            AppMenuItem(value: 'rename', icon: Symbols.edit_rounded, label: t.watchTogether.renameRoom),
+            AppMenuItem(value: 'rename', icon: Icons.edit, label: t.watchTogether.renameRoom),
             AppMenuItem(
               value: 'remove',
-              icon: Symbols.delete_rounded,
+              icon: Icons.delete,
               label: t.watchTogether.removeRoom,
               destructive: true,
             ),
@@ -396,7 +395,7 @@ class _ConnectingView extends StatelessWidget {
           const SizedBox(height: 24),
           WatchButton(
             label: t.common.cancel,
-            icon: Symbols.close_rounded,
+            icon: Icons.close,
             autofocus: true,
             onPressed: context.read<WatchTogetherProvider>().leave,
           ),
@@ -457,13 +456,13 @@ class _RoomView extends StatelessWidget {
           children: [
             WatchButton(
               label: t.watchTogether.leaveRoom,
-              icon: Symbols.logout_rounded,
+              icon: Icons.logout,
               onPressed: () => unawaited(confirmLeaveRoom(context)),
             ),
             if (isHost)
               WatchButton(
                 label: t.watchTogether.endRoom,
-                icon: Symbols.cancel_rounded,
+                icon: Icons.cancel,
                 style: WatchButtonStyle.tonal,
                 onPressed: () => unawaited(confirmEndRoom(context)),
               ),

@@ -435,8 +435,8 @@ extension _VideoPlayerLiveTvMethods on VideoPlayerScreenState {
       context,
       title: t.liveTv.joinSession,
       options: [
-        (icon: Symbols.replay_rounded, label: t.liveTv.watchFromStart(minutes: minutesAgo), value: true),
-        (icon: Symbols.live_tv_rounded, label: t.liveTv.watchLive, value: false),
+        (icon: Icons.replay, label: t.liveTv.watchFromStart(minutes: minutesAgo), value: true),
+        (icon: Icons.live_tv, label: t.liveTv.watchLive, value: false),
       ],
     );
   }

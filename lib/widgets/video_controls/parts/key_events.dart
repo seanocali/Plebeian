@@ -9,7 +9,7 @@ extension _PlexVideoControlsKeyEventMethods on _PlexVideoControlsState {
   // the player has closed.
   void _showScreenshotToast() {
     if (!mounted) return;
-    widget.toastController.show(Symbols.photo_camera_rounded, t.videoControls.screenshotSaved);
+    widget.toastController.show(Icons.photo_camera, t.videoControls.screenshotSaved);
   }
 
   void _showScreenshotFailed() {

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../focus/focusable_wrapper.dart';
 import '../i18n/strings.g.dart';
@@ -127,7 +126,7 @@ class _AppBarBackButtonState extends State<AppBarBackButton> {
               width: 40,
               height: 40,
               decoration: BoxDecoration(color: _hovered ? hover : base, shape: BoxShape.circle),
-              child: AppIcon(Symbols.arrow_back_rounded, fill: 1, color: icon, size: 20),
+              child: AppIcon(Icons.arrow_back, fill: 1, color: icon, size: 20),
             ),
           ),
         ),

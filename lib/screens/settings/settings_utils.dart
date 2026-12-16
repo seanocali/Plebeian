@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/focusable_text_field.dart';
 import '../../focus/input_mode_tracker.dart';
@@ -205,7 +204,7 @@ Future<DialogOption<T>?> showSelectionDialog<T>({
               return FocusableListTile(
                 key: ValueKey(option.value),
                 leading: AppIcon(
-                  selected ? Symbols.radio_button_checked_rounded : Symbols.radio_button_unchecked_rounded,
+                  selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
                   color: selected ? Theme.of(dialogContext).colorScheme.primary : null,
                 ),
                 title: Text(option.title),

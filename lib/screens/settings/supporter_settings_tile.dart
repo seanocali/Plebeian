@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
@@ -19,7 +18,7 @@ class SupporterSettingsTile extends StatelessWidget {
     final unlocked = context.select<SupporterService, bool>((s) => s.isUnlocked);
     return SettingNavigationTile(
       focusNode: focusNode,
-      icon: Symbols.palette_rounded,
+      icon: Icons.palette,
       title: t.supporter.title,
       subtitle: unlocked ? t.supporter.tileUnlocked : t.supporter.tileSubtitleThemesOnly,
       onTap: () => showSupporterSheet(context),

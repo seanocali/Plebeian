@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/widgets/focusable_filter_chip.dart';
 import 'package:plezy/widgets/options_chips_bar.dart';
 
@@ -9,7 +8,7 @@ import '../test_helpers/theme.dart';
 
 void main() {
   OptionsChipDescriptor chip(String label, FocusNode node, {GlobalKey? anchor}) => OptionsChipDescriptor(
-    icon: Symbols.category_rounded,
+    icon: Icons.category,
     label: label,
     onPressed: () {},
     focusNode: node,

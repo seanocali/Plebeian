@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../focus/focusable_button.dart';
@@ -190,7 +189,7 @@ class _SupporterSheetState extends State<SupporterSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppIcon(Symbols.favorite_rounded, fill: 1, size: 48, color: theme.colorScheme.primary),
+        AppIcon(Icons.favorite, fill: 1, size: 48, color: theme.colorScheme.primary),
         const SizedBox(height: 12),
         Text(t.supporter.thankYouTitle, style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
         const SizedBox(height: 4),
@@ -223,12 +222,12 @@ class _SupporterSheetState extends State<SupporterSheet> {
         Text(t.supporter.intro, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         const SizedBox(height: 12),
         _Perk(
-          icon: Symbols.palette_rounded,
+          icon: Icons.palette,
           title: t.supporter.presetThemes,
           description: t.supporter.presetThemesDescription,
         ),
         _Perk(
-          icon: Symbols.colorize_rounded,
+          icon: Icons.colorize,
           title: t.supporter.customTheme,
           description: t.supporter.customThemeDescription,
         ),
@@ -238,7 +237,7 @@ class _SupporterSheetState extends State<SupporterSheet> {
         if (state.error ?? productError case final error?)
           _Notice.error(error)
         else if (state.status == SupporterPurchaseStatus.pending)
-          _Notice(icon: Symbols.hourglass_top_rounded, message: t.supporter.pending, isFailure: false),
+          _Notice(icon: Icons.hourglass_top, message: t.supporter.pending, isFailure: false),
         const SizedBox(height: 4),
         if (productError != null) _buildRetryButton() else _buildBuyButton(state),
         const SizedBox(height: 8),
@@ -259,7 +258,7 @@ class _SupporterSheetState extends State<SupporterSheet> {
       onNavigateUp: _scrollToTop,
       child: FilledButton.icon(
         onPressed: onBuy,
-        icon: showSpinner ? const LoadingIndicatorBox() : const AppIcon(Symbols.favorite_rounded, fill: 1),
+        icon: showSpinner ? const LoadingIndicatorBox() : const AppIcon(Icons.favorite, fill: 1),
         label: Text(price != null ? t.supporter.buy(price: price) : t.supporter.loadingPrice),
       ),
     );
@@ -274,7 +273,7 @@ class _SupporterSheetState extends State<SupporterSheet> {
       onNavigateUp: _scrollToTop,
       child: FilledButton.tonalIcon(
         onPressed: _retryProduct,
-        icon: const AppIcon(Symbols.refresh_rounded, fill: 1),
+        icon: const AppIcon(Icons.refresh, fill: 1),
         label: Text(t.common.retry),
       ),
     );
@@ -290,7 +289,7 @@ class _SupporterSheetState extends State<SupporterSheet> {
         onPressed: onRestore,
         icon: state.status == SupporterPurchaseStatus.restoring
             ? const LoadingIndicatorBox()
-            : const AppIcon(Symbols.restore_rounded, fill: 1),
+            : const AppIcon(Icons.restore, fill: 1),
         label: Text(t.supporter.restore),
       ),
     );
@@ -338,7 +337,7 @@ class _Notice extends StatelessWidget {
   // Finding nothing to restore is an answer, not a failure.
   _Notice.error(SupporterError error)
     : this(
-        icon: error == SupporterError.nothingToRestore ? Symbols.info_rounded : Symbols.error_rounded,
+        icon: error == SupporterError.nothingToRestore ? Icons.info : Icons.error,
         message: switch (error) {
           SupporterError.storeUnavailable => t.supporter.errors.storeUnavailable,
           SupporterError.productNotFound => t.supporter.errors.productNotFound,

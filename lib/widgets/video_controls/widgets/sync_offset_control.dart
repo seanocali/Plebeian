@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../focus/focusable_slider.dart';
 import '../../../focus/focusable_wrapper.dart';
@@ -236,7 +235,7 @@ class _SyncOffsetControlState extends State<SyncOffsetControl> {
       child: Row(
         children: [
           _buildStepButton(
-            icon: Symbols.remove_rounded,
+            icon: Icons.remove,
             onTap: _decrementOffset,
             onLongPressStart: _startLongPressDecrement,
           ),
@@ -258,7 +257,7 @@ class _SyncOffsetControlState extends State<SyncOffsetControl> {
             ),
           ),
           _buildStepButton(
-            icon: Symbols.add_rounded,
+            icon: Icons.add,
             onTap: _incrementOffset,
             onLongPressStart: _startLongPressIncrement,
           ),
@@ -285,7 +284,7 @@ class _SyncOffsetControlState extends State<SyncOffsetControl> {
                 height: 36,
                 alignment: .center,
                 child: AppIcon(
-                  Symbols.restart_alt_rounded,
+                  Icons.restart_alt,
                   fill: 1,
                   color: _currentOffset != 0 ? tokens(context).text : tokens(context).textMuted,
                   size: 22,

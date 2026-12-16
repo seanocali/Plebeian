@@ -3,7 +3,6 @@ import '../../../media/ids.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../i18n/strings.g.dart';
 import '../../../media/media_server_client.dart';
@@ -141,7 +140,7 @@ class _ChapterSheetState extends State<ChapterSheet> {
                           height: 34,
                           fit: BoxFit.cover,
                           errorWidget: (context, url, error) =>
-                              const AppIcon(Symbols.image_rounded, fill: 1, color: Colors.white54, size: 34),
+                              const AppIcon(Icons.image, fill: 1, color: Colors.white54, size: 34),
                         ),
                         isCurrent: isCurrentChapter,
                         borderColor: Theme.of(context).colorScheme.primary,
@@ -164,7 +163,7 @@ class _ChapterSheetState extends State<ChapterSheet> {
                   ),
                 ),
                 trailing: isCurrentChapter
-                    ? AppIcon(Symbols.play_circle_rounded, fill: 1, color: Theme.of(context).colorScheme.primary)
+                    ? AppIcon(Icons.play_circle, fill: 1, color: Theme.of(context).colorScheme.primary)
                     : null,
                 onTap: widget.canControl ? () => unawaited(_handleChapterTap(chapter.startTime)) : null,
               );
@@ -172,7 +171,7 @@ class _ChapterSheetState extends State<ChapterSheet> {
           );
         }
 
-        return BaseVideoControlSheet(title: t.videoControls.chapters, icon: Symbols.bookmarks_rounded, child: content);
+        return BaseVideoControlSheet(title: t.videoControls.chapters, icon: Icons.bookmarks, child: content);
       },
     );
   }

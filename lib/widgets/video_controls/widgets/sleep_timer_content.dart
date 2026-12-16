@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../i18n/strings.g.dart';
 import '../../../services/sleep_timer_service.dart';
@@ -81,7 +80,7 @@ class _SleepTimerEventColumn extends StatelessWidget {
             children: [
               FocusableListTile(
                 leading: AppIcon(
-                  Symbols.hourglass_bottom_rounded,
+                  Icons.hourglass_bottom,
                   fill: 1,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
@@ -139,7 +138,7 @@ class _SleepTimerDurationColumn extends StatelessWidget {
               );
 
               return FocusableListTile(
-                leading: AppIcon(Symbols.timer_rounded, fill: 1, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                leading: AppIcon(Icons.timer, fill: 1, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 title: Text(label),
                 selected: minutes == activeMinutes,
                 onTap: () {

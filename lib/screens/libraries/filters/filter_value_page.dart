@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../focus/focusable_text_field.dart';
 import '../../../focus/input_mode_tracker.dart';
@@ -167,7 +166,7 @@ class _FilterValuePageState extends State<FilterValuePage> {
             controller: _searchController,
             decoration: InputDecoration(
               isDense: true,
-              prefixIcon: const AppIcon(Symbols.search_rounded, fill: 1, size: 20),
+              prefixIcon: const AppIcon(Icons.search, fill: 1, size: 20),
               hintText: t.libraries.advancedFilters.searchValues,
               border: const OutlineInputBorder(),
             ),

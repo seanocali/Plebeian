@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../../exceptions/media_server_exceptions.dart';
@@ -222,8 +221,8 @@ class RecordingsTabState extends State<RecordingsTab> with WidgetsBindingObserve
       context,
       title: entry.rule.title ?? '',
       options: [
-        (icon: Symbols.edit_rounded, label: t.liveTv.editRuleAction, value: _RuleAction.edit),
-        (icon: Symbols.delete_rounded, label: t.common.delete, value: _RuleAction.delete),
+        (icon: Icons.edit, label: t.liveTv.editRuleAction, value: _RuleAction.edit),
+        (icon: Icons.delete, label: t.common.delete, value: _RuleAction.delete),
       ],
     );
     if (!mounted) return;
@@ -309,7 +308,7 @@ class _EmptyMessage extends StatelessWidget {
       child: Column(
         mainAxisSize: .min,
         children: [
-          AppIcon(Symbols.fiber_manual_record_rounded, size: 40, color: theme.colorScheme.onSurfaceVariant),
+          AppIcon(Icons.fiber_manual_record, size: 40, color: theme.colorScheme.onSurfaceVariant),
           const SizedBox(height: 12),
           Text(text, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
         ],

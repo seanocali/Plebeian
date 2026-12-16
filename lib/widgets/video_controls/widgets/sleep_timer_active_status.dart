@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../../focus/focusable_button.dart';
 import '../../../services/sleep_timer_service.dart';
 import '../../../i18n/strings.g.dart';
@@ -57,7 +56,7 @@ class SleepTimerActiveStatus extends StatelessWidget {
                 FocusableButton(
                   onPressed: extend,
                   child: OutlinedButton.icon(
-                    icon: const AppIcon(Symbols.add_rounded, fill: 1),
+                    icon: const AppIcon(Icons.add, fill: 1),
                     label: Text(t.videoControls.addTime(amount: "15", unit: " min")),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Theme.of(context).colorScheme.onSurface,
@@ -72,7 +71,7 @@ class SleepTimerActiveStatus extends StatelessWidget {
                 onPressed: cancel,
                 useBackgroundFocus: true,
                 child: FilledButton.icon(
-                  icon: const AppIcon(Symbols.cancel_rounded, fill: 1),
+                  icon: const AppIcon(Icons.cancel, fill: 1),
                   label: Text(t.common.cancel),
                   style: FilledButton.styleFrom(backgroundColor: Colors.red),
                   onPressed: cancel,

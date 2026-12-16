@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/focusable_action_bar.dart';
 import 'package:plezy/focus/focusable_wrapper.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -262,7 +261,7 @@ void main() {
       expect(rect.left, 12 + 24);
       expect(rect.right, 900 - 12 - 48);
       final next = find.ancestor(
-        of: find.byWidgetPredicate((widget) => widget is AppIcon && widget.icon == Symbols.skip_next_rounded),
+        of: find.byWidgetPredicate((widget) => widget is AppIcon && widget.icon == Icons.skip_next),
         matching: find.byType(IconButton),
       );
       final target = tester.getRect(next);
@@ -400,8 +399,8 @@ void main() {
         .toList();
 
     expect(icons, hasLength(4));
-    expect(icons.singleWhere((icon) => icon.icon == Symbols.close_rounded).size, 20);
-    expect(icons.where((icon) => icon.icon != Symbols.close_rounded).map((icon) => icon.size), everyElement(24));
+    expect(icons.singleWhere((icon) => icon.icon == Icons.close).size, 20);
+    expect(icons.where((icon) => icon.icon != Icons.close).map((icon) => icon.size), everyElement(24));
   });
 
   testWidgets('keyboard long-press anchors the context menu to the focused card instead of a stale pointer', (
@@ -441,7 +440,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final playMenuIcon = find.byWidgetPredicate(
-      (widget) => widget is AppIcon && widget.icon == Symbols.play_arrow_rounded,
+      (widget) => widget is AppIcon && widget.icon == Icons.play_arrow,
     );
     expect(playMenuIcon, findsOneWidget);
     final menuSurface = find.ancestor(of: playMenuIcon, matching: find.byType(BottomSheet));

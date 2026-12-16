@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/focusable_button.dart';
 import '../../i18n/strings.g.dart';
@@ -108,7 +107,7 @@ class StateMessageWidget extends StatelessWidget {
                 useBackgroundFocus: actionUseBackgroundFocus,
                 child: FilledButton.icon(
                   onPressed: onAction,
-                  icon: AppIcon(actionIcon ?? Symbols.refresh_rounded, fill: 1),
+                  icon: AppIcon(actionIcon ?? Icons.refresh, fill: 1),
                   label: Text(actionLabel!),
                 ),
               ),
@@ -169,7 +168,7 @@ class EmptyStateWidget extends StatelessWidget {
       iconSize: iconSize,
       onAction: onAction,
       actionLabel: actionLabel,
-      actionIcon: actionIcon ?? Symbols.add_rounded,
+      actionIcon: actionIcon ?? Icons.add,
       actionFocusNode: actionFocusNode,
       onActionNavigateUp: onActionNavigateUp,
       onActionNavigateLeft: onActionNavigateLeft,
@@ -224,7 +223,7 @@ class ErrorStateWidget extends StatelessWidget {
       textColor: Theme.of(context).colorScheme.error,
       onAction: onRetry,
       actionLabel: retryLabel ?? t.common.retry,
-      actionIcon: Symbols.refresh_rounded,
+      actionIcon: Icons.refresh,
       actionFocusNode: actionFocusNode,
       onActionNavigateUp: onActionNavigateUp,
       onActionNavigateLeft: onActionNavigateLeft,

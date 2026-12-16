@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../screens/settings/settings_utils.dart';
 import 'app_icon.dart';
@@ -189,7 +188,7 @@ class _AccountSettingSelectionTileState<T extends Object> extends State<AccountS
       leading: AppIcon(widget.icon, fill: 1),
       title: Text(widget.title),
       subtitle: Text(widget.subtitleBuilder(shownValue)),
-      trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+      trailing: const AppIcon(Icons.chevron_right, fill: 1),
       onTap: _pick,
     );
   }

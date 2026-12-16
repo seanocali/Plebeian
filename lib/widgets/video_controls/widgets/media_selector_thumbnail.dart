@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app_icon.dart';
 
@@ -29,7 +28,7 @@ class MediaSelectorThumbnail extends StatelessWidget {
     this.fallbackBackgroundColor = Colors.white10,
     this.fallbackIconColor = Colors.white38,
     this.fallbackIconSize = 28,
-    this.fallbackIcon = Symbols.movie_rounded,
+    this.fallbackIcon = Icons.movie,
     this.blurThumbnail = false,
   });
 

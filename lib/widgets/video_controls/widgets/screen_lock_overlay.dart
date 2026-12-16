@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../i18n/strings.g.dart';
 import '../../app_icon.dart';
@@ -151,7 +150,7 @@ class _ScreenLockOverlayState extends State<ScreenLockOverlay> {
                                 mainAxisSize: .min,
                                 children: [
                                   AppIcon(
-                                    armed ? Symbols.lock_open_rounded : Symbols.lock_rounded,
+                                    armed ? Icons.lock_open : Icons.lock,
                                     fill: 1,
                                     color: foreground,
                                     size: 20,

@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../i18n/strings.g.dart';
 import '../utils/platform_detector.dart';
@@ -99,31 +98,31 @@ String _getSettingsLabel() => t.common.settings;
 
 /// All navigation tabs in display order
 const allNavigationTabs = [
-  NavigationTab(id: NavigationTabId.discover, onlineOnly: true, icon: Symbols.home_rounded, getLabel: _getHomeLabel),
+  NavigationTab(id: NavigationTabId.discover, onlineOnly: true, icon: Icons.home, getLabel: _getHomeLabel),
   NavigationTab(
     id: NavigationTabId.libraries,
     onlineOnly: true,
-    icon: Symbols.video_library_rounded,
+    icon: Icons.video_library,
     getLabel: _getLibrariesLabel,
   ),
-  NavigationTab(id: NavigationTabId.liveTv, onlineOnly: true, icon: Symbols.live_tv_rounded, getLabel: _getLiveTvLabel),
+  NavigationTab(id: NavigationTabId.liveTv, onlineOnly: true, icon: Icons.live_tv, getLabel: _getLiveTvLabel),
   NavigationTab(
     id: NavigationTabId.explore,
     onlineOnly: true,
-    icon: Symbols.explore_rounded,
+    icon: Icons.explore,
     getLabel: _getExploreLabel,
   ),
-  NavigationTab(id: NavigationTabId.search, onlineOnly: true, icon: Symbols.search_rounded, getLabel: _getSearchLabel),
+  NavigationTab(id: NavigationTabId.search, onlineOnly: true, icon: Icons.search, getLabel: _getSearchLabel),
   NavigationTab(
     id: NavigationTabId.downloads,
     onlineOnly: false,
-    icon: Symbols.download_rounded,
+    icon: Icons.download,
     getLabel: _getDownloadsLabel,
   ),
   NavigationTab(
     id: NavigationTabId.settings,
     onlineOnly: false,
-    icon: Symbols.settings_rounded,
+    icon: Icons.settings,
     getLabel: _getSettingsLabel,
   ),
 ];

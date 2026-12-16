@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../media/ids.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/dpad_reorder_mixin.dart';
@@ -103,7 +102,7 @@ class _ReorderFavoritesSheetState extends State<ReorderFavoritesSheet>
 
     return BottomSheetPageScaffold(
       title: t.liveTv.reorderFavorites,
-      icon: Symbols.swap_vert_rounded,
+      icon: Icons.swap_vert,
       child: Focus(
         focusNode: _listFocusNode,
         descendantsAreFocusable: false,
@@ -171,7 +170,7 @@ class _ReorderFavoritesSheetState extends State<ReorderFavoritesSheet>
           ReorderableDragStartListener(
             index: index,
             child: AppIcon(
-              isMoving ? Symbols.swap_vert_rounded : Symbols.drag_indicator_rounded,
+              isMoving ? Icons.swap_vert : Icons.drag_indicator,
               fill: 1,
               color: isMoving ? colorScheme.primary : IconTheme.of(context).color?.withValues(alpha: 0.5),
             ),
@@ -189,7 +188,7 @@ class _ReorderFavoritesSheetState extends State<ReorderFavoritesSheet>
                     fit: BoxFit.contain,
                     logoToneTarget: logoToneTargetFor(surface: colorScheme.surface, foreground: colorScheme.onSurface),
                   )
-                : Center(child: AppIcon(Symbols.live_tv_rounded, fill: 1, color: colorScheme.onSurfaceVariant)),
+                : Center(child: AppIcon(Icons.live_tv, fill: 1, color: colorScheme.onSurfaceVariant)),
           ),
         ],
       ),
@@ -206,7 +205,7 @@ class _ReorderFavoritesSheetState extends State<ReorderFavoritesSheet>
       trailing: Container(
         decoration: FocusTheme.focusBackgroundDecoration(context, isFocused: isRemoveButtonFocused, borderRadius: 20),
         child: IconButton(
-          icon: const AppIcon(Symbols.close_rounded, fill: 1, size: 20),
+          icon: const AppIcon(Icons.close, fill: 1, size: 20),
           onPressed: () => _removeItem(index),
         ),
       ),

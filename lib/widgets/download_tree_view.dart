@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../media/ids.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../focus/focusable_wrapper.dart';
 import '../i18n/strings.g.dart';
 import '../media/media_item.dart';
@@ -682,7 +681,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
     return Row(
       children: [
         if (canExpand)
-          AppIcon(widget.isExpanded ? Symbols.expand_more_rounded : Symbols.chevron_right_rounded, fill: 1, size: 20)
+          AppIcon(widget.isExpanded ? Icons.expand_more : Icons.chevron_right, fill: 1, size: 20)
         else
           const SizedBox(width: 20),
 
@@ -780,7 +779,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
       // Pause all button
       if ((status == DownloadStatus.downloading || status == DownloadStatus.queued) && widget.onPause != null) {
         actions.add((
-          icon: Symbols.pause_rounded,
+          icon: Icons.pause,
           tooltip: t.downloads.pauseAll,
           onPressed: () => widget.pauseAllChildren(widget.node),
         ));
@@ -789,7 +788,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
       // Resume all button
       if (status == DownloadStatus.paused && widget.onResume != null) {
         actions.add((
-          icon: Symbols.play_arrow_rounded,
+          icon: Icons.play_arrow,
           tooltip: t.downloads.resumeAll,
           onPressed: () => widget.resumeAllChildren(widget.node),
         ));
@@ -799,7 +798,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
       final retryAllChildren = widget.retryAllChildren;
       if (retryAllChildren != null && _hasFailedLeaf(widget.node)) {
         actions.add((
-          icon: Symbols.refresh_rounded,
+          icon: Icons.refresh,
           tooltip: t.downloads.retryAll,
           onPressed: () => retryAllChildren(widget.node),
         ));
@@ -808,7 +807,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
       // Delete all button
       if (widget.onDelete != null) {
         actions.add((
-          icon: Symbols.delete_sweep_rounded,
+          icon: Icons.delete_sweep,
           tooltip: t.downloads.deleteAll,
           onPressed: () async {
             if (await _confirmDelete()) widget.deleteAllChildren(widget.node);
@@ -823,13 +822,13 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
 
     // Pause button for downloading items
     if (status == DownloadStatus.downloading && widget.onPause != null) {
-      actions.add((icon: Symbols.pause_rounded, tooltip: t.common.pause, onPressed: () => widget.onPause!(globalKey)));
+      actions.add((icon: Icons.pause, tooltip: t.common.pause, onPressed: () => widget.onPause!(globalKey)));
     }
 
     // Resume button for paused items
     if (status == DownloadStatus.paused && widget.onResume != null) {
       actions.add((
-        icon: Symbols.play_arrow_rounded,
+        icon: Icons.play_arrow,
         tooltip: t.common.resume,
         onPressed: () => widget.onResume!(globalKey),
       ));
@@ -838,7 +837,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
     // Cancel button for downloading/queued items
     if ((status == DownloadStatus.downloading || status == DownloadStatus.queued) && widget.onCancel != null) {
       actions.add((
-        icon: Symbols.close_rounded,
+        icon: Icons.close,
         tooltip: t.common.cancel,
         onPressed: () => widget.onCancel!(globalKey),
       ));
@@ -847,7 +846,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
     // Retry button for failed items
     if (status == DownloadStatus.failed && widget.onRetry != null) {
       actions.add((
-        icon: Symbols.refresh_rounded,
+        icon: Icons.refresh,
         tooltip: t.downloads.retryDownload,
         onPressed: () => widget.onRetry!(globalKey),
       ));
@@ -857,7 +856,7 @@ class _DownloadTreeItemState extends State<_DownloadTreeItem> {
     if ((status == DownloadStatus.completed || status == DownloadStatus.failed || status == DownloadStatus.cancelled) &&
         widget.onDelete != null) {
       actions.add((
-        icon: Symbols.delete_rounded,
+        icon: Icons.delete,
         tooltip: t.common.delete,
         onPressed: () async {
           if (await _confirmDelete()) widget.onDelete!(globalKey);

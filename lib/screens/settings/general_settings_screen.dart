@@ -1,7 +1,6 @@
 import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/app_locale_utils.dart';
@@ -40,14 +39,14 @@ class GeneralSettingsScreen extends StatelessWidget {
             if (hasMultipleProfiles)
               SettingSwitchTile(
                 pref: SettingsService.requireProfileSelectionOnOpen,
-                icon: Symbols.person_rounded,
+                icon: Icons.person,
                 title: t.settings.requireProfileSelectionOnOpen,
                 subtitle: t.settings.requireProfileSelectionOnOpenDescription,
               ),
             if (Platform.isAndroid || PlatformDetector.isDesktopOS())
               SettingSwitchTile(
                 pref: SettingsService.forceTvMode,
-                icon: Symbols.tv_rounded,
+                icon: Icons.tv,
                 title: t.settings.forceTvMode,
                 subtitle: t.settings.forceTvModeDescription,
               ),
@@ -60,7 +59,7 @@ class GeneralSettingsScreen extends StatelessWidget {
             children: [
               SettingSwitchTile(
                 pref: SettingsService.startInFullscreen,
-                icon: Symbols.fullscreen_rounded,
+                icon: Icons.fullscreen,
                 title: t.settings.startInFullscreen,
                 subtitle: t.settings.startInFullscreenDescription,
               ),
@@ -73,10 +72,10 @@ class GeneralSettingsScreen extends StatelessWidget {
 
   Widget _languageSelector(BuildContext context) {
     return FocusableListTile(
-      leading: const AppIcon(Symbols.language_rounded, fill: 1),
+      leading: const AppIcon(Icons.language, fill: 1),
       title: Text(t.settings.language),
       subtitle: Text(_getLanguageDisplayName(LocaleSettings.currentLocale)),
-      trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+      trailing: const AppIcon(Icons.chevron_right, fill: 1),
       onTap: () async {
         final picked = await showSelectionDialog<AppLocale>(
           context: context,
@@ -100,7 +99,7 @@ class GeneralSettingsScreen extends StatelessWidget {
 
   Widget _startupSectionSelector() => SettingSelectionTile<NavigationTabId>(
     pref: SettingsService.startupSection,
-    icon: Symbols.start_rounded,
+    icon: Icons.start,
     title: t.settings.startupSection,
     subtitleBuilder: _startupSectionLabel,
     options: startupSectionTabs.map((id) => DialogOption(value: id, title: _startupSectionLabel(id))).toList(),

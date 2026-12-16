@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../i18n/strings.g.dart';
 
 import 'overlay_sheet.dart';
@@ -76,7 +75,7 @@ class BottomSheetHeader extends StatelessWidget {
         height: kMinInteractiveDimension,
         child: Align(
           alignment: Alignment.centerLeft,
-          child: ExcludeSemantics(child: AppIcon(Symbols.arrow_back_rounded, fill: 1, color: iconColor)),
+          child: ExcludeSemantics(child: AppIcon(Icons.arrow_back, fill: 1, color: iconColor)),
         ),
       );
     } else if (icon != null) {
@@ -105,7 +104,7 @@ class BottomSheetHeader extends StatelessWidget {
                   child: IconButton(
                     focusNode: closeFocusNode,
                     tooltip: t.common.close,
-                    icon: AppIcon(Symbols.close_rounded, fill: 1, color: iconColor),
+                    icon: AppIcon(Icons.close, fill: 1, color: iconColor),
                     onPressed: onClose ?? () => OverlaySheetController.closeAdaptive(context),
                   ),
                 ),

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../widgets/app_icon.dart';
 import '../widgets/clickable_cursor.dart';
@@ -39,7 +38,7 @@ class FocusableAction {
   final double? spacingBefore;
 
   const FocusableAction({
-    this.icon = Symbols.circle_rounded,
+    this.icon = Icons.circle,
     this.iconColor,
     this.iconFill = 1.0,
     this.iconSize = 24,

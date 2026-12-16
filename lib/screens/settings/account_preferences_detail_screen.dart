@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
@@ -182,7 +181,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
         hasScrollBody: false,
         child: ErrorStateWidget(
           message: unavailable ? t.accountPreferences.unavailable : t.accountPreferences.loadFailed,
-          icon: unavailable ? Symbols.cloud_off_rounded : Symbols.sync_problem_rounded,
+          icon: unavailable ? Icons.cloud_off : Icons.sync_problem,
           onRetry: _retry,
           actionUseBackgroundFocus: true,
         ),
@@ -231,7 +230,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
       if (capabilities.supports(AccountPreferenceKey.preferredAudioLanguage))
         _languageRow(
           preferenceKey: AccountPreferenceKey.preferredAudioLanguage,
-          icon: Symbols.audiotrack_rounded,
+          icon: Icons.audiotrack,
           title: t.accountPreferences.preferredAudioLanguage,
           code1: preferences.preferredAudioLanguageCode1,
           options: languageOptions,
@@ -239,7 +238,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
       if (capabilities.supports(AccountPreferenceKey.autoSelectAudio))
         AccountSettingSwitchTile(
           value: preferences.autoSelectAudio,
-          icon: Symbols.graphic_eq_rounded,
+          icon: Icons.graphic_eq,
           title: t.accountPreferences.autoSelectAudio,
           subtitle: t.accountPreferences.autoSelectAudioDescription,
           onChanged: (value) => _write(AccountPreferenceKey.autoSelectAudio, value),
@@ -247,7 +246,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
       if (capabilities.supports(AccountPreferenceKey.preferredSubtitleLanguage))
         _languageRow(
           preferenceKey: AccountPreferenceKey.preferredSubtitleLanguage,
-          icon: Symbols.subtitles_rounded,
+          icon: Icons.subtitles,
           title: t.accountPreferences.preferredSubtitleLanguage,
           code1: preferences.preferredSubtitleLanguageCode1,
           options: languageOptions,
@@ -255,7 +254,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
       if (capabilities.supports(AccountPreferenceKey.subtitleMode))
         AccountSettingSelectionTile<SubtitlePlaybackMode>(
           value: preferences.subtitlePlaybackMode,
-          icon: Symbols.closed_caption_rounded,
+          icon: Icons.closed_caption,
           title: t.accountPreferences.subtitleMode,
           subtitleBuilder: (mode) => mode == null ? t.accountPreferences.notSet : _subtitleModeLabel(mode),
           options: [
@@ -269,7 +268,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
       if (capabilities.supports(AccountPreferenceKey.subtitleAccessibility))
         AccountSettingSelectionTile<SubtitleAccessibilityPreference>(
           value: preferences.subtitleAccessibility,
-          icon: Symbols.hearing_rounded,
+          icon: Icons.hearing,
           title: t.accountPreferences.subtitleAccessibility,
           subtitleBuilder: (value) => value == null ? t.accountPreferences.notSet : _accessibilityLabel(value),
           options: [
@@ -281,7 +280,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
       if (capabilities.supports(AccountPreferenceKey.forcedSubtitles))
         AccountSettingSelectionTile<ForcedSubtitlePreference>(
           value: preferences.forcedSubtitles,
-          icon: Symbols.flag_rounded,
+          icon: Icons.flag,
           title: t.accountPreferences.forcedSubtitles,
           subtitleBuilder: (value) => value == null ? t.accountPreferences.notSet : _forcedLabel(value),
           options: [
@@ -296,7 +295,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
     if (capabilities.supports(AccountPreferenceKey.displayMissingEpisodes))
       AccountSettingSwitchTile(
         value: preferences.displayMissingEpisodes,
-        icon: Symbols.dvr_rounded,
+        icon: Icons.dvr,
         title: t.accountPreferences.displayMissingEpisodes,
         subtitle: t.accountPreferences.displayMissingEpisodesDescription,
         onChanged: (value) => _write(AccountPreferenceKey.displayMissingEpisodes, value),
@@ -304,7 +303,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
     if (capabilities.supports(AccountPreferenceKey.hidePlayedInLatest))
       AccountSettingSwitchTile(
         value: preferences.hidePlayedInLatest,
-        icon: Symbols.visibility_off_rounded,
+        icon: Icons.visibility_off,
         title: t.accountPreferences.hidePlayedInLatest,
         subtitle: t.accountPreferences.hidePlayedInLatestDescription,
         onChanged: (value) => _write(AccountPreferenceKey.hidePlayedInLatest, value),
@@ -312,7 +311,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
     if (capabilities.supports(AccountPreferenceKey.displayCollectionsView))
       AccountSettingSwitchTile(
         value: preferences.displayCollectionsView,
-        icon: Symbols.collections_rounded,
+        icon: Icons.collections,
         title: t.accountPreferences.displayCollectionsView,
         subtitle: t.accountPreferences.displayCollectionsViewDescription,
         onChanged: (value) => _write(AccountPreferenceKey.displayCollectionsView, value),
@@ -320,7 +319,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
     if (capabilities.supports(AccountPreferenceKey.rewatchingInNextUp))
       AccountSettingSwitchTile(
         value: preferences.rewatchingInNextUp ?? false,
-        icon: Symbols.replay_rounded,
+        icon: Icons.replay,
         title: t.accountPreferences.rewatchingInNextUp,
         subtitle: t.accountPreferences.rewatchingInNextUpDescription,
         onChanged: (value) => _write(AccountPreferenceKey.rewatchingInNextUp, value),
@@ -331,7 +330,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
     if (capabilities.supports(AccountPreferenceKey.watchedIndicator))
       AccountSettingSelectionTile<WatchedIndicatorScope>(
         value: preferences.watchedIndicator,
-        icon: Symbols.visibility_rounded,
+        icon: Icons.visibility,
         title: t.accountPreferences.watchedIndicator,
         subtitleBuilder: (value) => value == null ? t.accountPreferences.notSet : _watchedIndicatorLabel(value),
         options: [
@@ -343,7 +342,7 @@ class _AccountPreferencesBodyState extends State<AccountPreferencesBody> {
     if (capabilities.supports(AccountPreferenceKey.mediaReviewsVisibility))
       AccountSettingSelectionTile<MediaReviewsVisibility>(
         value: preferences.mediaReviewsVisibility,
-        icon: Symbols.reviews_rounded,
+        icon: Icons.reviews,
         title: t.accountPreferences.mediaReviewsVisibility,
         subtitleBuilder: (value) => value == null ? t.accountPreferences.notSet : _reviewsLabel(value),
         options: [

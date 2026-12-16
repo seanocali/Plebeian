@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/providers/theme_provider.dart';
@@ -97,7 +96,7 @@ Future<_Harness> _pumpPicker(
 Finder _tile(settings.ThemeMode mode) => find.byKey(ValueKey(mode));
 
 bool _isChecked(settings.ThemeMode mode) =>
-    find.descendant(of: _tile(mode), matching: find.byIcon(Symbols.radio_button_checked_rounded)).evaluate().isNotEmpty;
+    find.descendant(of: _tile(mode), matching: find.byIcon(Icons.radio_button_checked)).evaluate().isNotEmpty;
 
 Finder get _savedMarker => find.text(t.themeEditor.savedLocked);
 
@@ -130,7 +129,7 @@ void main() {
     for (final label in [..._presetLabels, t.themeEditor.custom, t.themeEditor.editCustom, t.themeEditor.presets]) {
       expect(find.text(label), findsNothing, reason: label);
     }
-    expect(find.byIcon(Symbols.lock_rounded), findsNothing);
+    expect(find.byIcon(Icons.lock), findsNothing);
   });
 
   testWidgets('a locked build shows every perk with a lock and the sheet decides', (tester) async {
@@ -144,10 +143,10 @@ void main() {
       settings.ThemeMode.paper,
       settings.ThemeMode.custom,
     ]) {
-      expect(find.descendant(of: _tile(mode), matching: find.byIcon(Symbols.lock_rounded)), findsOneWidget);
+      expect(find.descendant(of: _tile(mode), matching: find.byIcon(Icons.lock)), findsOneWidget);
     }
     for (final mode in [settings.ThemeMode.system, settings.ThemeMode.dark]) {
-      expect(find.descendant(of: _tile(mode), matching: find.byIcon(Symbols.lock_rounded)), findsNothing);
+      expect(find.descendant(of: _tile(mode), matching: find.byIcon(Icons.lock)), findsNothing);
     }
 
     await tester.tap(find.text('Ember'));
@@ -178,7 +177,7 @@ void main() {
     expect(harness.stored, settings.ThemeMode.glacier);
     expect(harness.theme.themeMode, settings.ThemeMode.glacier);
     expect(Theme.of(tester.element(find.byType(ThemeSettingsScreen))).colorScheme.primary, MonoPalette.glacier.accent);
-    expect(find.byIcon(Symbols.lock_rounded), findsNothing);
+    expect(find.byIcon(Icons.lock), findsNothing);
     expect(_isChecked(settings.ThemeMode.glacier), isTrue);
   });
 
@@ -255,7 +254,7 @@ void main() {
 
   testWidgets('a free build applies every pick without the sheet', (tester) async {
     final harness = await _pumpPicker(tester, SupporterAvailability.free);
-    expect(find.byIcon(Symbols.lock_rounded), findsNothing);
+    expect(find.byIcon(Icons.lock), findsNothing);
 
     for (final (label, mode, palette) in [
       ('Ember', settings.ThemeMode.ember, MonoPalette.ember),

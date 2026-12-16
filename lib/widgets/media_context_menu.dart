@@ -1,7 +1,6 @@
 import 'dart:async';
 import '../media/ids.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../exceptions/media_server_exceptions.dart';
@@ -165,14 +164,14 @@ List<_MenuAction> _syncDownloadMenuActions({
 }) {
   _MenuAction deleteDownload() => _MenuAction(
     value: 'delete_download',
-    icon: Symbols.delete_rounded,
+    icon: Icons.delete,
     label: t.downloads.deleteDownload,
     destructive: true,
   );
   if (hasSyncRule) {
     return [
-      _MenuAction(value: 'manage_sync', icon: Symbols.sync_rounded, label: t.downloads.manageSyncRule),
-      _MenuAction(value: 'remove_sync', icon: Symbols.sync_disabled_rounded, label: t.downloads.removeSyncRule),
+      _MenuAction(value: 'manage_sync', icon: Icons.sync, label: t.downloads.manageSyncRule),
+      _MenuAction(value: 'remove_sync', icon: Icons.sync_disabled, label: t.downloads.removeSyncRule),
       if (hasAnyDownload) deleteDownload(),
     ];
   }
@@ -180,7 +179,7 @@ List<_MenuAction> _syncDownloadMenuActions({
     if (hasAnyDownload)
       deleteDownload()
     else
-      _MenuAction(value: downloadValue, icon: Symbols.download_rounded, label: t.downloads.downloadNow),
+      _MenuAction(value: downloadValue, icon: Icons.download, label: t.downloads.downloadNow),
   ];
 }
 
@@ -584,12 +583,12 @@ class MediaContextMenuState extends State<MediaContextMenu> {
   List<_MenuAction> _buildDownloadsFolderMenuActions(MediaItem folder) {
     return [
       if (!folder.isWatched)
-        _MenuAction(value: 'watch', icon: Symbols.check_circle_outline_rounded, label: t.mediaMenu.markAsWatched),
+        _MenuAction(value: 'watch', icon: Icons.check_circle_outline, label: t.mediaMenu.markAsWatched),
       if (folder.isWatched || folder.isPartiallyWatched)
-        _MenuAction(value: 'unwatch', icon: Symbols.remove_circle_outline_rounded, label: t.mediaMenu.markAsUnwatched),
+        _MenuAction(value: 'unwatch', icon: Icons.remove_circle_outline, label: t.mediaMenu.markAsUnwatched),
       _MenuAction(
         value: 'delete_folder_downloads',
-        icon: Symbols.delete_rounded,
+        icon: Icons.delete,
         label: t.downloads.deleteCollectionDownloads,
         destructive: true,
       ),
@@ -605,15 +604,15 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     final isDownloadablePlaylist =
         playlist != null && (playlist.playlistType == 'video' || playlist.playlistType == 'audio');
     return [
-      _MenuAction(value: 'play', icon: Symbols.play_arrow_rounded, label: t.common.play),
-      _MenuAction(value: 'shuffle', icon: Symbols.shuffle_rounded, label: t.mediaMenu.shufflePlay),
+      _MenuAction(value: 'play', icon: Icons.play_arrow, label: t.common.play),
+      _MenuAction(value: 'shuffle', icon: Icons.shuffle, label: t.mediaMenu.shufflePlay),
       if ((isDownloadablePlaylist || menu.isCollection) && !PlatformDetector.isAppleTV())
         ..._syncDownloadMenuActions(
           hasSyncRule: Provider.of<DownloadProvider>(context, listen: false).hasSyncRule(_itemSyncRuleKey(context)),
           hasAnyDownload: false,
           downloadValue: menu.isPlaylist ? 'download_playlist' : 'download_collection',
         ),
-      _MenuAction(value: 'delete', icon: Symbols.delete_rounded, label: t.common.delete, destructive: true),
+      _MenuAction(value: 'delete', icon: Icons.delete, label: t.common.delete, destructive: true),
     ];
   }
 
@@ -639,57 +638,57 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     return [
       if (mediaKind.isMusic) ..._musicMenuActions(context, menu, mediaItem),
       if (hasActiveProgress)
-        _MenuAction(value: 'play_from_beginning', icon: Symbols.replay_rounded, label: t.mediaMenu.playFromBeginning),
+        _MenuAction(value: 'play_from_beginning', icon: Icons.replay, label: t.mediaMenu.playFromBeginning),
       // Trailer playback. The detail row may hide its trailer button on small
       // screens, so surface it here whenever the screen wires up onPlayTrailer.
       if (widget.onPlayTrailer != null)
-        _MenuAction(value: 'play_trailer', icon: Symbols.theaters_rounded, label: t.tooltips.playTrailer),
+        _MenuAction(value: 'play_trailer', icon: Icons.theaters, label: t.tooltips.playTrailer),
       if (!mediaItem.isWatched || isPartiallyWatched || hasActiveProgress)
-        _MenuAction(value: 'watch', icon: Symbols.check_circle_outline_rounded, label: t.mediaMenu.markAsWatched),
+        _MenuAction(value: 'watch', icon: Icons.check_circle_outline, label: t.mediaMenu.markAsWatched),
       if (mediaItem.isWatched || isPartiallyWatched || hasActiveProgress)
-        _MenuAction(value: 'unwatch', icon: Symbols.remove_circle_outline_rounded, label: t.mediaMenu.markAsUnwatched),
+        _MenuAction(value: 'unwatch', icon: Icons.remove_circle_outline, label: t.mediaMenu.markAsUnwatched),
       if (widget.isInContinueWatching && menu.canRemoveFromContinueWatching)
         _MenuAction(
           value: 'remove_from_continue_watching',
-          icon: Symbols.close_rounded,
+          icon: Icons.close,
           label: t.mediaMenu.removeFromContinueWatching,
         ),
       if (widget.isInContinueWatching && isVideoKind)
-        _MenuAction(value: 'details', icon: Symbols.info_rounded, label: t.mediaMenu.viewDetails),
-      if (isVideoKind) _MenuAction(value: 'rate', icon: Symbols.star_rounded, label: t.mediaMenu.rate),
+        _MenuAction(value: 'details', icon: Icons.info, label: t.mediaMenu.viewDetails),
+      if (isVideoKind) _MenuAction(value: 'rate', icon: Icons.star, label: t.mediaMenu.rate),
       // Edit Metadata — admin-only and backend-capability gated.
       if (menu.canEditMetadata)
-        _MenuAction(value: 'edit_metadata', icon: Symbols.edit_rounded, label: t.metadataEdit.editMetadata),
+        _MenuAction(value: 'edit_metadata', icon: Icons.edit, label: t.metadataEdit.editMetadata),
       // Quick Tag — same admin/capability gate as Edit Metadata, restricted to
       // the kinds whose schema carries a 'label' field on both backends.
       if (menu.canEditMetadata && isMovieOrShow)
-        _MenuAction(value: 'quick_tag', icon: Symbols.label_rounded, label: t.metadataEdit.quickTag),
+        _MenuAction(value: 'quick_tag', icon: Icons.label, label: t.metadataEdit.quickTag),
       // Match / Unmatch — Plex-only (MediaBrowser servers don't expose match agents).
       if (menu.isPlex && menu.isAdmin && isMovieOrShow) ...[
         _MenuAction(
           value: 'match',
-          icon: Symbols.search_rounded,
+          icon: Icons.search,
           label: isUnmatched ? t.matchScreen.match : t.matchScreen.fixMatch,
         ),
-        if (!isUnmatched) _MenuAction(value: 'unmatch', icon: Symbols.link_off_rounded, label: t.matchScreen.unmatch),
+        if (!isUnmatched) _MenuAction(value: 'unmatch', icon: Icons.link_off, label: t.matchScreen.unmatch),
       ],
       // Remove from Collection (only when viewing items within a collection).
       // Every backend implements `removeFromCollection`.
       if (widget.collectionId != null && menu.canManageCollections)
         _MenuAction(
           value: 'remove_from_collection',
-          icon: Symbols.delete_outline_rounded,
+          icon: Icons.delete_outline,
           label: t.collections.removeFromCollection,
         ),
       if ((mediaKind == MediaKind.episode || mediaKind == MediaKind.season) &&
           itemSeriesKey != null &&
           !widget.isInContinueWatching &&
           ancestorSeriesKey != itemSeriesKey)
-        _MenuAction(value: 'series', icon: Symbols.tv_rounded, label: t.mediaMenu.goToSeries),
+        _MenuAction(value: 'series', icon: Icons.tv, label: t.mediaMenu.goToSeries),
       if (mediaKind == MediaKind.show || mediaKind == MediaKind.season)
-        _MenuAction(value: 'shuffle_play', icon: Symbols.shuffle_rounded, label: t.mediaMenu.shufflePlay),
+        _MenuAction(value: 'shuffle_play', icon: Icons.shuffle, label: t.mediaMenu.shufflePlay),
       if (canLinkItem(mediaItem))
-        _MenuAction(value: 'show_link', icon: Symbols.link_rounded, label: t.deepLinks.showLink),
+        _MenuAction(value: 'show_link', icon: Icons.link, label: t.deepLinks.showLink),
       ..._mediaSourceMenuActions(menu, mediaItem),
       ..._libraryMenuActions(context, menu, mediaItem),
     ];
@@ -711,19 +710,19 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     };
     final ancestorArtistId = context.findAncestorWidgetOfExactType<ArtistDetailScreen>()?.artist.id;
     return [
-      _MenuAction(value: 'music_play', icon: Symbols.play_arrow_rounded, label: t.common.play),
+      _MenuAction(value: 'music_play', icon: Icons.play_arrow, label: t.common.play),
       if (context.read<MusicPlaybackService?>() != null) ...[
-        _MenuAction(value: 'music_play_next', icon: Symbols.playlist_play_rounded, label: t.music.playNext),
-        _MenuAction(value: 'music_add_queue', icon: Symbols.queue_music_rounded, label: t.music.addToQueue),
+        _MenuAction(value: 'music_play_next', icon: Icons.playlist_play, label: t.music.playNext),
+        _MenuAction(value: 'music_add_queue', icon: Icons.queue_music, label: t.music.addToQueue),
       ],
       // Instant Mix — capability-gated, and only while the server is
       // reachable (capabilities stay truthy for offline servers).
       if (menu.itemServerOnline && (menu.mediaClient?.capabilities.instantMix ?? false))
-        _MenuAction(value: 'music_instant_mix', icon: Symbols.wand_stars_rounded, label: t.music.instantMix),
+        _MenuAction(value: 'music_instant_mix', icon: Icons.auto_fix_high, label: t.music.instantMix),
       if (mediaKind == MediaKind.track && mediaItem.parentId != null && ancestorAlbumId != mediaItem.parentId)
-        _MenuAction(value: 'music_album', icon: Symbols.album_rounded, label: t.music.goToAlbum),
+        _MenuAction(value: 'music_album', icon: Icons.album, label: t.music.goToAlbum),
       if (musicArtistId != null && ancestorArtistId != musicArtistId)
-        _MenuAction(value: 'music_artist', icon: Symbols.artist_rounded, label: t.music.goToArtist),
+        _MenuAction(value: 'music_artist', icon: Icons.person, label: t.music.goToArtist),
     ];
   }
 
@@ -746,7 +745,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     final hasVersionChoice = (mediaItem.mediaVersions ?? const []).length > 1;
     return [
       if (isMovieOrEpisode && (hasVersionChoice || menu.canTranscode) && menu.itemServerOnline)
-        _MenuAction(value: 'play_version', icon: Symbols.video_file_rounded, label: t.mediaMenu.playVersion),
+        _MenuAction(value: 'play_version', icon: Icons.video_file, label: t.mediaMenu.playVersion),
       // File Info — every file-backed leaf kind (movies, episodes, tracks,
       // clips). Backend-neutral: both PlexClient and JellyfinClient implement
       // [MediaServerClient.getFileInfo], reading codec/stream metadata from
@@ -756,11 +755,11 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       // "not available" snackbar. Hidden when the item has no backend marker
       // so we don't fan out to an arbitrary client.
       if (menu.itemBackend != null && mediaKind.hasFileInfo)
-        _MenuAction(value: 'fileinfo', icon: Symbols.info_rounded, label: t.mediaMenu.fileInfo),
+        _MenuAction(value: 'fileinfo', icon: Icons.info, label: t.mediaMenu.fileInfo),
       if (PlatformDetector.supportsExternalPlayers() && isMovieOrEpisode)
         _MenuAction(
           value: 'play_external',
-          icon: Symbols.open_in_new_rounded,
+          icon: Icons.open_in_new,
           label: t.externalPlayer.playInExternalPlayer,
         ),
     ];
@@ -788,13 +787,13 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       if (menu.showWatchlistEntry)
         _MenuAction(
           value: 'toggle_watchlist',
-          icon: menu.watchlistRemoveOffered ? Symbols.bookmark_remove_rounded : Symbols.bookmark_add_rounded,
+          icon: menu.watchlistRemoveOffered ? Icons.bookmark_remove : Icons.bookmark_add,
           label: menu.watchlistRemoveOffered ? t.explore.removeFromWatchlist : t.explore.addToWatchlist,
         ),
       // Add to... (for episodes, movies, shows, and seasons). Every backend
       // implements the playlist and collection create/add calls; which
       // destinations are offered follows [_MenuContext.canManageCollections].
-      if (mediaItem.isVideoContent) _MenuAction(value: 'add_to', icon: Symbols.add_rounded, label: t.common.addTo),
+      if (mediaItem.isVideoContent) _MenuAction(value: 'add_to', icon: Icons.add, label: t.common.addTo),
       // Delete media item (for episodes, movies, shows, and seasons). Routed
       // through `MediaServerClient.deleteMediaItem`, which every backend
       // implements (DELETE /library/metadata/{id} for Plex and
@@ -808,7 +807,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       if (menu.canDeleteFromServer)
         _MenuAction(
           value: 'delete_media',
-          icon: Symbols.delete_forever_rounded,
+          icon: Icons.delete_forever,
           label: _deleteMenuLabel(mediaKind),
           destructive: true,
         ),
@@ -1447,8 +1446,8 @@ class MediaContextMenuState extends State<MediaContextMenu> {
       context,
       title: t.common.addTo,
       options: [
-        (icon: Symbols.playlist_play_rounded, label: t.playlists.playlist, value: 'playlist'),
-        (icon: Symbols.collections_rounded, label: t.collections.collection, value: 'collection'),
+        (icon: Icons.playlist_play, label: t.playlists.playlist, value: 'playlist'),
+        (icon: Icons.collections, label: t.collections.collection, value: 'collection'),
       ],
     );
 

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 
 import '../../../focus/dpad_navigator.dart';
@@ -160,7 +159,7 @@ class TrackChapterControls extends StatelessWidget {
                   isZoomActive;
               return _buildTrackButton(
                 buttonIndex: 0,
-                icon: Symbols.tune_rounded,
+                icon: Icons.tune,
                 isActive: isActive,
                 checked: isActive,
                 tooltip: t.videoControls.settingsButton,
@@ -194,8 +193,8 @@ class TrackChapterControls extends StatelessWidget {
                 final hasActiveSubtitle = selectedSub != null && selectedSub.id != SubtitleTrack.off.id;
                 final isHidden = hasSubtitleControls && hasActiveSubtitle && !state.subtitlesVisible;
                 final icon = hasSubtitleControls
-                    ? (isHidden ? Symbols.subtitles_off_rounded : Symbols.subtitles_rounded)
-                    : Symbols.audiotrack_rounded;
+                    ? (isHidden ? Icons.subtitles_off : Icons.subtitles)
+                    : Icons.audiotrack;
                 return _buildTrackButton(
                   buttonIndex: currentIndex,
                   icon: icon,
@@ -223,7 +222,7 @@ class TrackChapterControls extends StatelessWidget {
           buttons.add(
             _buildTrackButton(
               buttonIndex: currentIndex,
-              icon: Symbols.bookmarks_rounded,
+              icon: Icons.bookmarks,
               tooltip: t.videoControls.chaptersButton,
               semanticLabel: t.videoControls.chaptersButton,
               buttons: buttons,
@@ -253,7 +252,7 @@ class TrackChapterControls extends StatelessWidget {
           buttons.add(
             _buildTrackButton(
               buttonIndex: currentIndex,
-              icon: Symbols.queue_rounded,
+              icon: Icons.queue,
               tooltip: t.videoControls.queue,
               semanticLabel: t.videoControls.queue,
               buttons: buttons,
@@ -273,7 +272,7 @@ class TrackChapterControls extends StatelessWidget {
           buttons.add(
             _buildTrackButton(
               buttonIndex: currentIndex,
-              icon: Symbols.picture_in_picture_alt_rounded,
+              icon: Icons.picture_in_picture_alt,
               tooltip: t.videoControls.pipButton,
               semanticLabel: t.videoControls.pipButton,
               buttons: buttons,
@@ -306,7 +305,7 @@ class TrackChapterControls extends StatelessWidget {
           buttons.add(
             _buildTrackButton(
               buttonIndex: currentIndex,
-              icon: state.isRotationLocked ? Symbols.screen_lock_rotation_rounded : Symbols.screen_rotation_rounded,
+              icon: state.isRotationLocked ? Icons.screen_lock_rotation : Icons.screen_rotation,
               tooltip: state.isRotationLocked ? t.videoControls.unlockRotation : t.videoControls.lockRotation,
               semanticLabel: t.videoControls.rotationLockButton,
               checked: state.isRotationLocked,
@@ -323,7 +322,7 @@ class TrackChapterControls extends StatelessWidget {
           buttons.add(
             _buildTrackButton(
               buttonIndex: currentIndex,
-              icon: Symbols.lock_rounded,
+              icon: Icons.lock,
               tooltip: t.videoControls.lockScreen,
               semanticLabel: t.videoControls.screenLockButton,
               buttons: buttons,
@@ -339,7 +338,7 @@ class TrackChapterControls extends StatelessWidget {
           buttons.add(
             _buildTrackButton(
               buttonIndex: currentIndex,
-              icon: Symbols.layers_rounded,
+              icon: Icons.layers,
               tooltip: t.videoControls.alwaysOnTopButton,
               semanticLabel: t.videoControls.alwaysOnTopButton,
               isActive: state.isAlwaysOnTop,
@@ -357,7 +356,7 @@ class TrackChapterControls extends StatelessWidget {
           buttons.add(
             _buildTrackButton(
               buttonIndex: currentIndex,
-              icon: state.isFullscreen ? Symbols.fullscreen_exit_rounded : Symbols.fullscreen_rounded,
+              icon: state.isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
               tooltip: state.isFullscreen ? t.videoControls.exitFullscreenButton : t.videoControls.fullscreenButton,
               semanticLabel: state.isFullscreen
                   ? t.videoControls.exitFullscreenButton
@@ -428,13 +427,13 @@ class TrackChapterControls extends StatelessWidget {
   IconData _getBoxFitIcon(int mode) {
     switch (mode) {
       case 0:
-        return Symbols.fit_screen_rounded; // contain (letterbox)
+        return Icons.fit_screen; // contain (letterbox)
       case 1:
-        return Symbols.aspect_ratio_rounded; // cover (fill screen)
+        return Icons.aspect_ratio; // cover (fill screen)
       case 2:
-        return Symbols.settings_overscan_rounded; // fill (stretch)
+        return Icons.settings_overscan; // fill (stretch)
       default:
-        return Symbols.fit_screen_rounded;
+        return Icons.fit_screen;
     }
   }
 

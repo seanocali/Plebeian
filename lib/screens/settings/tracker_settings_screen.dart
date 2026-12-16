@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
@@ -139,7 +138,7 @@ class TrackerConfig {
     accountActions: (context, a) => [
       if (a.isSimklLegacy)
         FocusableListTile(
-          leading: const AppIcon(Symbols.sync_rounded, fill: 1),
+          leading: const AppIcon(Icons.sync, fill: 1),
           title: Text(t.services.simklReconnect.title),
           subtitle: Text(t.services.simklReconnect.subtitle),
           onTap: () => unawaited(startSimklReconnection(context)),
@@ -200,7 +199,7 @@ class TrackerSettingsScreen extends StatelessWidget {
           toggles: [
             TrackerSettingsToggle(
               pref: config.scrobblePref,
-              icon: Symbols.auto_timer_rounded,
+              icon: Icons.timer,
               title: t.services.scrobble,
               subtitle: t.services.scrobbleDescription,
             ),

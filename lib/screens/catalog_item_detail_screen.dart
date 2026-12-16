@@ -4,7 +4,6 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../focus/focusable_action_bar.dart';
@@ -732,7 +731,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       leading: BackendBadge(backend: match.backend, size: 24),
       title: Text(match.libraryTitle ?? match.serverName ?? match.backend.dialect?.productName ?? 'Plex'),
       subtitle: details.isEmpty ? null : Text(details.join(' • ')),
-      trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+      trailing: const AppIcon(Icons.chevron_right, fill: 1),
       onTap: () => unawaited(navigateToMediaItemDetails(context, match)),
     );
   }
@@ -770,8 +769,8 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
 
     if (matches.isEmpty) {
       return unchecked == 0
-          ? note(t.explore.notInLibrary, icon: Symbols.info_rounded)
-          : note(t.explore.libraryCheckFailed(n: unchecked), icon: Symbols.cloud_off_rounded);
+          ? note(t.explore.notInLibrary, icon: Icons.info)
+          : note(t.explore.libraryCheckFailed(n: unchecked), icon: Icons.cloud_off);
     }
 
     return Column(
@@ -789,7 +788,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
         ),
         if (unchecked > 0) ...[
           const SizedBox(height: 8),
-          note(t.explore.libraryCheckFailed(n: unchecked), icon: Symbols.cloud_off_rounded),
+          note(t.explore.libraryCheckFailed(n: unchecked), icon: Icons.cloud_off),
         ],
       ],
     );
@@ -836,7 +835,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       if (item.votes case final votes?) {
         score = '$score (${t.explore.stats.votes(n: compact.format(votes))})';
       }
-      add(score, icon: Symbols.star_rounded, iconColor: Colors.amber);
+      add(score, icon: Icons.star, iconColor: Colors.amber);
     }
     if (item.airStatus case final status?) add(statusLabel(status));
     if (item.episodeCount case final count?) add(t.explore.episodeCount(n: count));
@@ -915,7 +914,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       }
       chips.add(
         badge == null
-            ? StatChip(icon: Symbols.star_rounded, iconColor: Colors.amber, label: label)
+            ? StatChip(icon: Icons.star, iconColor: Colors.amber, label: label)
             : StatChip(
                 leading: SvgPicture.asset(
                   badge.assetPath,
@@ -1131,7 +1130,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
             onNavigateDown: _linkFocusNodes.isNotEmpty ? () => _requestLinkFocus(0) : _focusSectionBelowDetailActions,
             child: OutlinedButton.icon(
               onPressed: _revealSpoilerTags,
-              icon: const AppIcon(Symbols.visibility_rounded, fill: 1),
+              icon: const AppIcon(Icons.visibility, fill: 1),
               label: Text(t.explore.detail.revealSpoilerTags),
             ),
           ),
@@ -1182,7 +1181,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                 onNavigateDown: () => _focusBelowLinkGroup(endIndex),
                 child: OutlinedButton.icon(
                   onPressed: () => unawaited(_openExternalUrl(links[localIndex].url)),
-                  icon: const AppIcon(Symbols.open_in_new_rounded, fill: 1),
+                  icon: const AppIcon(Icons.open_in_new, fill: 1),
                   label: Text(t.explore.detail.openOn(site: links[localIndex].label)),
                 ),
               ),
@@ -1341,7 +1340,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                 ),
               ),
               AppIcon(
-                Symbols.chevron_right_rounded,
+                Icons.chevron_right,
                 fill: 1,
                 size: 18,
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
@@ -1366,7 +1365,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
         size: related.length,
       ),
       focusMemory: _hubFocusMemory,
-      icon: Symbols.recommend_rounded,
+      icon: Icons.recommend,
       inset: true,
       onNavigateUp: _focusSectionAboveRelated,
       cardSizing: HubCardSizing.grid,
@@ -1514,8 +1513,8 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                                   // sources and trailer URL arrive at different times).
                                                   debugLabel: 'catalog_watchlist',
                                                   icon: onWatchlist ?? false
-                                                      ? Symbols.bookmark_added_rounded
-                                                      : Symbols.bookmark_add_rounded,
+                                                      ? Icons.bookmark_added
+                                                      : Icons.bookmark_add,
                                                   tooltip: onWatchlist ?? false
                                                       ? t.explore.removeFromWatchlist
                                                       : t.explore.addToWatchlist,
@@ -1525,7 +1524,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                                   when tmdbId != null)
                                                 FocusableAction(
                                                   debugLabel: 'catalog_request',
-                                                  icon: Symbols.download_rounded,
+                                                  icon: Icons.download,
                                                   tooltip: t.seerr.request,
                                                   onPressed: () => unawaited(
                                                     showSeerrRequestSheet(
@@ -1540,7 +1539,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                               if (_hasTrailer)
                                                 FocusableAction(
                                                   debugLabel: 'catalog_trailer',
-                                                  icon: Symbols.play_circle_rounded,
+                                                  icon: Icons.play_circle,
                                                   tooltip: t.explore.detail.watchTrailer,
                                                   onPressed: () => unawaited(_playTrailer()),
                                                 ),

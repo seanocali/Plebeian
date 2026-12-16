@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../../focus/hub_vertical_navigation.dart';
@@ -165,7 +164,7 @@ class WhatsOnTabState extends State<WhatsOnTab>
           key: _hubKeys[index],
           hub: hub.mediaHub,
           focusMemory: _hubFocusMemory,
-          icon: Symbols.live_tv_rounded,
+          icon: Icons.live_tv,
           cardSizing: HubCardSizing.grid,
           episodePosterModeOverride: EpisodePosterMode.seriesPoster,
           onItemTap: (item) => _onItemTap(hub.entryFor(item)),

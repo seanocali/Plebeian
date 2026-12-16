@@ -2,7 +2,6 @@ import 'dart:async';
 import '../media/ids.dart';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../exceptions/media_server_exceptions.dart';
@@ -262,7 +261,7 @@ class ServerActivitiesButtonState extends State<ServerActivitiesButton> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          AppIcon(Symbols.monitor_heart_rounded, size: 18, color: theme.colorScheme.onSurface),
+          AppIcon(Icons.monitor_heart, size: 18, color: theme.colorScheme.onSurface),
           const SizedBox(width: 8),
           Text(t.serverTasks.title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: .bold)),
         ],
@@ -291,7 +290,7 @@ class ServerActivitiesButtonState extends State<ServerActivitiesButton> {
         child: Column(
           mainAxisSize: .min,
           children: [
-            AppIcon(Symbols.error_outline_rounded, color: theme.colorScheme.error),
+            AppIcon(Icons.error_outline, color: theme.colorScheme.error),
             const SizedBox(height: 8),
             Text(t.serverTasks.failedToLoad, style: theme.textTheme.bodyMedium),
           ],
@@ -394,7 +393,7 @@ class ServerActivitiesButtonState extends State<ServerActivitiesButton> {
             FocusableButton(
               onPressed: () => _cancelActivity(serverId, activity.uuid),
               child: IconButton(
-                icon: AppIcon(Symbols.close_rounded, size: 16, color: theme.colorScheme.onSurface),
+                icon: AppIcon(Icons.close, size: 16, color: theme.colorScheme.onSurface),
                 onPressed: () => _cancelActivity(serverId, activity.uuid),
                 visualDensity: VisualDensity.compact,
                 tooltip: t.common.cancel,
@@ -409,7 +408,7 @@ class ServerActivitiesButtonState extends State<ServerActivitiesButton> {
   Widget build(BuildContext context) {
     return IconButton(
       key: _buttonKey,
-      icon: const AppIcon(Symbols.monitor_heart_rounded, color: Colors.white),
+      icon: const AppIcon(Icons.monitor_heart, color: Colors.white),
       onPressed: togglePanel,
       tooltip: t.serverTasks.title,
     );

@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../../focus/dpad_navigator.dart';
@@ -1392,7 +1391,7 @@ class GuideTabState extends State<GuideTab>
       entries: [
         AppMenuItem<int>(
           value: -1,
-          icon: Symbols.chevron_left_rounded,
+          icon: Icons.chevron_left,
           child: Text(label, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: .bold)),
         ),
         const AppMenuDivider<int>(),
@@ -1444,7 +1443,7 @@ class GuideTabState extends State<GuideTab>
           _timeNavFocusWrap(
             index: 0,
             child: IconButton(
-              icon: const AppIcon(Symbols.chevron_left_rounded),
+              icon: const AppIcon(Icons.chevron_left),
               onPressed: () => _shiftTimeRange(-2),
               iconSize: 20,
               visualDensity: VisualDensity.compact,
@@ -1471,7 +1470,7 @@ class GuideTabState extends State<GuideTab>
                           children: [
                             Text(dayLabel, style: theme.textTheme.labelLarge),
                             const SizedBox(width: 2),
-                            AppIcon(Symbols.arrow_drop_down_rounded, size: 18, color: theme.colorScheme.onSurface),
+                            AppIcon(Icons.arrow_drop_down, size: 18, color: theme.colorScheme.onSurface),
                           ],
                         ),
                       ),
@@ -1486,7 +1485,7 @@ class GuideTabState extends State<GuideTab>
           _timeNavFocusWrap(
             index: 2,
             child: IconButton(
-              icon: const AppIcon(Symbols.chevron_right_rounded),
+              icon: const AppIcon(Icons.chevron_right),
               onPressed: () => _shiftTimeRange(2),
               iconSize: 20,
               visualDensity: VisualDensity.compact,
@@ -1969,13 +1968,13 @@ class _ChannelCellState extends State<_ChannelCell> {
                               )
                             : widget.fallbackBuilder(),
                       ),
-                      if (showAction) AppIcon(Symbols.play_arrow_rounded, size: 32, color: contentColor),
+                      if (showAction) AppIcon(Icons.play_arrow, size: 32, color: contentColor),
                       if (widget.isFavorite)
                         Positioned(
                           top: 2,
                           right: 0,
                           child: AppIcon(
-                            Symbols.star_rounded,
+                            Icons.star,
                             size: 14,
                             color: widget.isFocused ? theme.colorScheme.onPrimary : theme.colorScheme.primary,
                           ),

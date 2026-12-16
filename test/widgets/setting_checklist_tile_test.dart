@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/screens/settings/settings_utils.dart';
@@ -24,7 +23,7 @@ void main() {
       home: Scaffold(
         body: SettingChecklistTile(
           uncheckedPref: SettingsService.refusedVideoCodecs,
-          icon: Symbols.video_settings_rounded,
+          icon: Icons.video_settings,
           title: t.settings.videoCodecs,
           description: t.settings.videoCodecsDescription,
           options: [

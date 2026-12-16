@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:flutter/services.dart';
 
 import '../../../focus/dpad_navigator.dart';
@@ -127,7 +126,7 @@ class _VolumeControlState extends State<VolumeControl> {
           valueListenable: widget.volumeController,
           builder: (context, volume, _) {
             final isMuted = volume == 0;
-            final muteIcon = isMuted ? Symbols.volume_off_rounded : Symbols.volume_up_rounded;
+            final muteIcon = isMuted ? Icons.volume_off : Icons.volume_up;
             final muteLabel = isMuted ? t.videoControls.unmuteButton : t.videoControls.muteButton;
             Widget muteButton(Color iconColor) => Semantics(
               label: muteLabel,

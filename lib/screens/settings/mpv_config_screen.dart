@@ -4,7 +4,6 @@ import 'dart:io' show Platform;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../focus/dpad_navigator.dart';
 import '../../focus/focusable_text_field.dart';
 import '../../focus/input_mode_tracker.dart';
@@ -369,7 +368,7 @@ class _MpvConfigScreenState extends State<MpvConfigScreen> with ListenableBindin
         children: [
           FocusableListTile(
             focusNode: _savePresetFocusNode,
-            leading: const AppIcon(Symbols.save_rounded, fill: 1),
+            leading: const AppIcon(Icons.save, fill: 1),
             title: Text(t.mpvConfig.saveAsPreset),
             enabled: _textController.text.trim().isNotEmpty,
             onTap: _textController.text.trim().isNotEmpty ? _showSavePresetDialog : null,
@@ -377,10 +376,10 @@ class _MpvConfigScreenState extends State<MpvConfigScreen> with ListenableBindin
           if (presets.isNotEmpty)
             ...presets.map(
               (preset) => FocusableListTile(
-                leading: const AppIcon(Symbols.folder_rounded, fill: 1),
+                leading: const AppIcon(Icons.folder, fill: 1),
                 title: Text(preset.name),
                 trailing: FocusablePopupMenuButton<String>(
-                  icon: const AppIcon(Symbols.more_vert_rounded, fill: 1),
+                  icon: const AppIcon(Icons.more_vert, fill: 1),
                   onSelected: (value) {
                     if (value == 'load') {
                       _loadPreset(preset);

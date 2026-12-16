@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/dpad_navigator.dart';
 import 'package:plezy/focus/focusable_text_field.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
@@ -1961,7 +1960,7 @@ void main() {
     rebuild(() => onNavigateDown = () => navigateDownCalls++);
     await tester.pump();
 
-    await tester.tap(_tvKeyboardDoneKey(Symbols.search_rounded));
+    await tester.tap(_tvKeyboardDoneKey(Icons.search));
     await tester.pumpAndSettle();
 
     expect(navigateDownCalls, 1);
@@ -2014,7 +2013,7 @@ void main() {
     });
     await tester.pump();
 
-    await tester.tap(_tvKeyboardDoneKey(Symbols.search_rounded));
+    await tester.tap(_tvKeyboardDoneKey(Icons.search));
     await tester.pumpAndSettle();
 
     expect(submitted, 'query');
@@ -2049,7 +2048,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('tv_virtual_keyboard_panel')), findsOneWidget);
 
-    await tester.tap(_tvKeyboardDoneKey(Symbols.search_rounded));
+    await tester.tap(_tvKeyboardDoneKey(Icons.search));
     await tester.pumpAndSettle();
     await tester.pump();
 

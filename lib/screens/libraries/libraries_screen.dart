@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../../focus/focusable_action_bar.dart';
 import '../../focus/dpad_navigator.dart';
@@ -677,7 +676,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       onPressed: () => _toolbarMenuKey.currentState?.showButtonMenu(focusFirstItem: true),
       child: AppMenuButton<_LibrariesToolbarAction>(
         key: _toolbarMenuKey,
-        icon: const AppIcon(Symbols.more_vert_rounded, fill: 1),
+        icon: const AppIcon(Icons.more_vert, fill: 1),
         tooltip: t.common.options,
         adaptiveSheet: true,
         anchorAlignment: AppMenuAnchorAlignment.end,
@@ -692,10 +691,10 @@ class _LibrariesScreenState extends State<LibrariesScreen>
         entriesBuilder: (_) => [
           AppMenuItem(
             value: _LibrariesToolbarAction.manageLibraries,
-            icon: Symbols.edit_rounded,
+            icon: Icons.edit,
             label: t.libraries.manageLibraries,
           ),
-          AppMenuItem(value: _LibrariesToolbarAction.refresh, icon: Symbols.refresh_rounded, label: t.common.refresh),
+          AppMenuItem(value: _LibrariesToolbarAction.refresh, icon: Icons.refresh, label: t.common.refresh),
         ],
       ),
     );
@@ -839,7 +838,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
                 ),
               ),
             const SizedBox(width: 4),
-            const AppIcon(Symbols.arrow_drop_down_rounded, fill: 1, size: 24),
+            const AppIcon(Icons.arrow_drop_down, fill: 1, size: 24),
           ],
         ),
       ),
@@ -900,14 +899,14 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       if (allLibraries.isNotEmpty && !collapseSecondaryActions)
         FocusableAction(
           debugLabel: 'libraries_manage',
-          icon: Symbols.edit_rounded,
+          icon: Icons.edit,
           tooltip: t.libraries.manageLibraries,
           onPressed: _showLibraryManagementSheet,
         ),
       if (showBrowseOptionsAction)
         FocusableAction(
           debugLabel: 'libraries_browse_options',
-          icon: Symbols.tune_rounded,
+          icon: Icons.tune,
           tooltip: t.libraries.libraryOptions,
           onPressed: _showBrowseOptionsForCurrentTab,
           // Badge the icon with a dot while the browse tab has active filters
@@ -919,7 +918,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
                   icon: Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      const AppIcon(Symbols.tune_rounded, fill: 1),
+                      const AppIcon(Icons.tune, fill: 1),
                       Positioned(
                         top: -2,
                         right: -2,
@@ -940,7 +939,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       if (selectedLibrary != null && MediaListPlaybackLauncher.canShuffleLibrary(selectedLibrary))
         FocusableAction(
           debugLabel: 'libraries_shuffle',
-          icon: Symbols.shuffle_rounded,
+          icon: Icons.shuffle,
           tooltip: t.libraries.shuffleLibrary,
           onPressed: () => unawaited(MediaListPlaybackLauncher.shuffleLibrary(context, selectedLibrary)),
         ),
@@ -949,7 +948,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       else
         FocusableAction(
           debugLabel: 'libraries_refresh',
-          icon: Symbols.refresh_rounded,
+          icon: Icons.refresh,
           tooltip: t.common.refresh,
           onPressed: manualRefresh,
         ),
@@ -1017,20 +1016,20 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       body = buildSimpleScroll(
         body: ErrorStateWidget(
           message: librariesErrorMessage,
-          icon: Symbols.error_outline_rounded,
+          icon: Icons.error_outline,
           onRetry: manualRefresh,
         ),
       );
     } else if (visibleLibraries.isEmpty && selectedLibrary == null) {
       body = buildSimpleScroll(
         body: allLibraries.isEmpty
-            ? EmptyStateWidget(message: t.libraries.noLibrariesFound, icon: Symbols.video_library_rounded)
+            ? EmptyStateWidget(message: t.libraries.noLibrariesFound, icon: Icons.video_library)
             : EmptyStateWidget(
                 message: t.libraries.allLibrariesHidden,
-                icon: Symbols.visibility_off_rounded,
+                icon: Icons.visibility_off,
                 onAction: _showLibraryManagementSheet,
                 actionLabel: t.libraries.manageLibraries,
-                actionIcon: Symbols.edit_rounded,
+                actionIcon: Icons.edit,
               ),
       );
     } else if (selectedLibrary != null) {

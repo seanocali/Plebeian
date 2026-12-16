@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
@@ -70,13 +69,13 @@ class TraktSettingsScreen extends StatelessWidget {
           toggles: [
             TrackerSettingsToggle(
               pref: SettingsService.scrobblePref(TrackerService.trakt),
-              icon: Symbols.auto_timer_rounded,
+              icon: Icons.timer,
               title: t.trakt.scrobble,
               subtitle: t.trakt.scrobbleDescription,
             ),
             TrackerSettingsToggle(
               pref: SettingsService.enableTraktWatchedSync,
-              icon: Symbols.check_circle_rounded,
+              icon: Icons.check_circle,
               title: t.trakt.watchedSync,
               subtitle: t.trakt.watchedSyncDescription,
             ),

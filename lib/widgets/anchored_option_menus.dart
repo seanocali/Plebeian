@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../focus/input_mode_tracker.dart';
 import '../media/library_query.dart';
@@ -74,7 +73,7 @@ Future<AnchoredSortResult?> showAnchoredSortMenu(
   required String clearLabel,
 }) async {
   final selectedKey = selectedSort?.key;
-  final directionIcon = isSortDescending ? Symbols.arrow_downward_rounded : Symbols.arrow_upward_rounded;
+  final directionIcon = isSortDescending ? Icons.arrow_downward : Icons.arrow_upward;
   final choice = await showAppMenu<Object>(
     context,
     anchorRect: anchorRect,

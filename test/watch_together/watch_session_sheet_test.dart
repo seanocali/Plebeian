@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:plezy/focus/key_event_utils.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -63,7 +62,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
   await settleWatchFrames(tester);
 }
 
-Future<void> _back(WidgetTester tester) => _tap(tester, find.byIcon(Symbols.arrow_back_rounded).last);
+Future<void> _back(WidgetTester tester) => _tap(tester, find.byIcon(Icons.arrow_back).last);
 
 Finder _row(String name) => find.widgetWithText(WatchParticipantTile, name);
 

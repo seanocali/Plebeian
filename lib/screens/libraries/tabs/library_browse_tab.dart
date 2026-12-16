@@ -3,7 +3,6 @@ import '../../../media/ids.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../../../media/library_first_character.dart';
 import '../../../media/library_genre.dart';
@@ -498,7 +497,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
   // Required abstract implementations from base class
   @override
-  IconData get emptyIcon => Symbols.folder_open_rounded;
+  IconData get emptyIcon => Icons.folder_open;
 
   @override
   String get emptyMessage => t.libraries.thisLibraryIsEmpty;
@@ -1037,36 +1036,36 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     final controller = OverlaySheetController.of(sheetContext);
     return BottomSheetPageScaffold(
       title: t.libraries.libraryOptions,
-      icon: Symbols.tune_rounded,
+      icon: Icons.tune,
       child: ListView(
         primary: false,
         shrinkWrap: true,
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
           FocusableListTile(
-            leading: const AppIcon(Symbols.category_rounded, fill: 1),
+            leading: const AppIcon(Icons.category, fill: 1),
             title: Text(t.libraries.groupings.title),
             subtitle: Text(_getGroupingLabel(_selectedGrouping)),
-            trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+            trailing: const AppIcon(Icons.chevron_right, fill: 1),
             onTap: () => _showGroupingOptionsPage(controller),
           ),
           if (_isFiltersChipVisible)
             FocusableListTile(
-              leading: const AppIcon(Symbols.filter_alt_rounded, fill: 1),
+              leading: const AppIcon(Icons.filter_alt, fill: 1),
               title: Text(
                 _selectedFilters.isEmpty
                     ? t.libraries.filters
                     : t.libraries.filtersWithCount(count: _activeFilterFieldCount),
               ),
-              trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+              trailing: const AppIcon(Icons.chevron_right, fill: 1),
               onTap: () => _showFiltersOptionsPage(controller),
             ),
           if (_isSortChipVisible)
             FocusableListTile(
-              leading: const AppIcon(Symbols.sort_rounded, fill: 1),
+              leading: const AppIcon(Icons.sort, fill: 1),
               title: Text(t.libraries.sort),
               subtitle: _selectedSort == null ? null : Text(_selectedSort!.title),
-              trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+              trailing: const AppIcon(Icons.chevron_right, fill: 1),
               onTap: () => _showSortOptionsPage(controller),
             ),
         ],
@@ -1106,7 +1105,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
   Widget _buildGroupingBottomSheet({required ValueChanged<String> onSelected, VoidCallback? onBack}) {
     return BottomSheetPageScaffold(
       title: t.libraries.groupings.title,
-      icon: Symbols.category_rounded,
+      icon: Icons.category,
       onBack: onBack,
       child: ListView(
         primary: false,
@@ -1125,7 +1124,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
         key: ValueKey(grouping),
         dense: true,
         leading: AppIcon(
-          isSelected ? Symbols.radio_button_checked_rounded : Symbols.radio_button_unchecked_rounded,
+          isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
           fill: 1,
         ),
         title: Text(_getGroupingLabel(grouping)),
@@ -1949,7 +1948,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
         OptionsChipDescriptor(
           anchorKey: _groupingChipKey,
           focusNode: _groupingChipFocusNode,
-          icon: Symbols.category_rounded,
+          icon: Icons.category,
           label: _getGroupingLabel(_selectedGrouping),
           onPressed: _showGroupingBottomSheet,
         ),
@@ -1957,7 +1956,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
           OptionsChipDescriptor(
             anchorKey: _filtersChipKey,
             focusNode: _filtersChipFocusNode,
-            icon: Symbols.filter_alt_rounded,
+            icon: Icons.filter_alt,
             label: _selectedFilters.isEmpty
                 ? t.libraries.filters
                 : t.libraries.filtersWithCount(count: _activeFilterFieldCount),
@@ -1967,7 +1966,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
           OptionsChipDescriptor(
             anchorKey: _sortChipKey,
             focusNode: _sortChipFocusNode,
-            icon: Symbols.sort_rounded,
+            icon: Icons.sort,
             label: _selectedSort?.title ?? t.libraries.sort,
             onPressed: _showSortBottomSheet,
           ),
@@ -2021,10 +2020,10 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
         return [
           SliverEmptyState(
             message: t.libraries.noItemsMatchFilters,
-            icon: Symbols.filter_alt_off_rounded,
+            icon: Icons.filter_alt_off,
             onAction: _resetFilters,
             actionLabel: t.libraries.resetFilters,
-            actionIcon: Symbols.clear_all_rounded,
+            actionIcon: Icons.clear_all,
             actionFocusNode: firstItemFocusNode,
             onActionNavigateUp: _navigateToChips,
             onActionNavigateLeft: _navigateToSidebar,
@@ -2032,7 +2031,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
           ),
         ];
       }
-      return [SliverEmptyState(message: t.libraries.thisLibraryIsEmpty, icon: Symbols.folder_open_rounded)];
+      return [SliverEmptyState(message: t.libraries.thisLibraryIsEmpty, icon: Icons.folder_open)];
     }
 
     return [

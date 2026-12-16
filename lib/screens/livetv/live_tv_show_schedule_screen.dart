@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import '../../media/ids.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focusable_action_bar.dart';
@@ -127,7 +126,7 @@ class _LiveTvShowScheduleScreenState extends State<LiveTvShowScheduleScreen>
                   FocusableActionBar(
                     actions: [
                       FocusableAction(
-                        icon: Symbols.fiber_manual_record_rounded,
+                        icon: Icons.fiber_manual_record,
                         tooltip: t.liveTv.recordShow,
                         onPressed: () => _onRecordShow(hostContext),
                       ),
@@ -262,7 +261,7 @@ class _ScheduleListTile extends StatelessWidget {
                 ],
                 if (isLive) ...[
                   const SizedBox(width: 8),
-                  AppIcon(Symbols.play_circle_rounded, size: 20, color: theme.colorScheme.primary),
+                  AppIcon(Icons.play_circle, size: 20, color: theme.colorScheme.primary),
                 ],
               ],
             ),

@@ -3,7 +3,6 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../../focus/focusable_button.dart';
@@ -42,7 +41,7 @@ class VideoPlayerMacPipPlaceholder extends StatelessWidget {
               child: Column(
                 mainAxisSize: .min,
                 children: [
-                  AppIcon(Symbols.picture_in_picture_alt_rounded, size: 48, color: Colors.white.withValues(alpha: 0.5)),
+                  AppIcon(Icons.picture_in_picture_alt, size: 48, color: Colors.white.withValues(alpha: 0.5)),
                   const SizedBox(height: 12),
                   Text(
                     t.videoControls.pipActive,
@@ -155,7 +154,7 @@ class VideoPlayerWatchTogetherOverlays extends StatelessWidget {
                       mainAxisSize: .min,
                       children: [
                         if (PlatformDetector.isTV())
-                          const AppIcon(Symbols.sync_rounded, size: 14, color: Colors.white)
+                          const AppIcon(Icons.sync, size: 14, color: Colors.white)
                         else
                           const SizedBox(
                             width: 14,
@@ -270,7 +269,7 @@ class _WatchPlayBlockedPromptState extends State<_WatchPlayBlockedPrompt> {
                       foregroundColor: Colors.black,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
-                    icon: const AppIcon(Symbols.play_arrow_rounded, fill: 1),
+                    icon: const AppIcon(Icons.play_arrow, fill: 1),
                     label: Text(t.common.play),
                   ),
                 ),
@@ -356,7 +355,7 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
                   children: [
                     Text('$countdown'),
                     const SizedBox(width: 4),
-                    const AppIcon(Symbols.play_arrow_rounded, fill: 1, size: 18),
+                    const AppIcon(Icons.play_arrow, fill: 1, size: 18),
                   ],
                 );
               },
@@ -429,7 +428,7 @@ class _PlayNextEpisodeHeader extends StatelessWidget {
                       ),
                       if (isShuffleActive) ...[
                         const SizedBox(width: 4),
-                        AppIcon(Symbols.shuffle_rounded, fill: 1, size: 12, color: Colors.white.withValues(alpha: 0.7)),
+                        AppIcon(Icons.shuffle, fill: 1, size: 12, color: Colors.white.withValues(alpha: 0.7)),
                       ],
                     ],
                   );

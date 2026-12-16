@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../focus/dpad_navigator.dart';
@@ -107,7 +106,7 @@ class _RatingBottomSheetState extends State<RatingBottomSheet> {
         // rather than removing its row.
         return BottomSheetPageScaffold(
           title: t.rateSheet.title,
-          icon: Symbols.star_rounded,
+          icon: Icons.star,
           child: ListView(
             shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(10, 4, 10, 12),
@@ -698,7 +697,7 @@ class _TrailingStatus extends StatelessWidget {
     return Tooltip(
       message: status.text,
       child: AppIcon(
-        status.isError ? Symbols.error_rounded : Symbols.check_circle_rounded,
+        status.isError ? Icons.error : Icons.check_circle,
         fill: 1,
         color: color,
         size: 18,
@@ -756,7 +755,7 @@ class _StarRatingControlState extends State<_StarRatingControl> {
                     width: starWidth,
                     child: Center(
                       child: AppIcon(
-                        half ? Symbols.star_half_rounded : Symbols.star_rounded,
+                        half ? Icons.star_half : Icons.star,
                         fill: filled || half ? 1 : 0,
                         color: filled || half
                             ? Colors.amber
@@ -808,7 +807,7 @@ class _FavoriteControl extends StatelessWidget {
             mainAxisAlignment: .center,
             children: [
               AppIcon(
-                Symbols.favorite_rounded,
+                Icons.favorite,
                 fill: value ? 1 : 0,
                 color: value ? Colors.redAccent : (enabled ? scheme.onSurfaceVariant : theme.disabledColor),
                 size: 18,

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../../../media/library_query.dart';
 import '../../../media/media_item.dart';
 import '../../../utils/library_refresh_notifier.dart';
@@ -34,7 +33,7 @@ class _LibraryCollectionsTabState extends PaginatedCardGridTabState<MediaItem, L
   String get focusNodeDebugLabel => 'collections_first_item';
 
   @override
-  IconData get emptyIcon => Symbols.collections_rounded;
+  IconData get emptyIcon => Icons.collections;
 
   @override
   String get emptyMessage => t.libraries.noCollections;

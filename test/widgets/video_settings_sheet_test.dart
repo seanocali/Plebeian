@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/i18n/strings.g.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:plezy/media/media_backend.dart';
@@ -520,7 +519,7 @@ void main() {
       expect(find.text('Inception'), findsOneWidget);
       expect(find.text('MKV'), findsWidgets);
 
-      await tester.tapAt(tester.getCenter(find.byIcon(Symbols.arrow_back_rounded)));
+      await tester.tapAt(tester.getCenter(find.byIcon(Icons.arrow_back)));
       await tester.pumpAndSettle();
       expect(find.text('MKV'), findsNothing);
       expect(find.text(t.videoSettings.performanceOverlay), findsOneWidget);
@@ -557,7 +556,7 @@ void main() {
 /// The tick marking the selected option in one of the sheet's picker views.
 Finder _tickOn(String label) => find.descendant(
   of: find.ancestor(of: find.text(label), matching: find.byType(ListTile)).first,
-  matching: find.byIcon(Symbols.check_rounded),
+  matching: find.byIcon(Icons.check),
 );
 
 /// Opens the settings sheet through a real host, as the player does, with

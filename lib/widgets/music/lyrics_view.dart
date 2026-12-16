@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focus_theme.dart';
@@ -247,7 +246,7 @@ class _LyricsViewState extends State<LyricsView> {
     }
     final lyrics = _lyrics;
     if (lyrics == null || lyrics.isEmpty) {
-      return StateMessageWidget(icon: Symbols.lyrics_rounded, message: t.music.noLyrics, iconSize: 48);
+      return StateMessageWidget(icon: Icons.lyrics, message: t.music.noLyrics, iconSize: 48);
     }
 
     final showFocus = _paneFocused && InputModeTracker.isKeyboardMode(context);

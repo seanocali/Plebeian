@@ -5,7 +5,6 @@ import '../media/ids.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../focus/card_focus_scope.dart';
 import '../focus/focus_theme.dart';
@@ -1058,11 +1057,11 @@ Widget _buildPosterLoadingPlaceholder(BuildContext context, String _) {
 }
 
 IconData _mediaPosterFallbackIcon(MediaItem item) {
-  if (item.kind == MediaKind.artist) return Symbols.artist_rounded;
-  if (item.kind == MediaKind.album) return Symbols.album_rounded;
-  if (item.kind == MediaKind.track) return Symbols.music_note_rounded;
-  if (item.isShow || item.isSeason || item.isEpisode) return Symbols.tv_rounded;
-  return Symbols.movie_rounded;
+  if (item.kind == MediaKind.artist) return Icons.person;
+  if (item.kind == MediaKind.album) return Icons.album;
+  if (item.kind == MediaKind.track) return Icons.music_note;
+  if (item.isShow || item.isSeason || item.isEpisode) return Icons.tv;
+  return Icons.movie;
 }
 
 /// Oversized radius for circular focus borders: [CardFocusBorder] paints a
@@ -1110,7 +1109,7 @@ Widget _buildPosterImage(
       height: knownHeight ?? double.infinity,
       fit: BoxFit.cover,
       placeholder: _buildPosterLoadingPlaceholder,
-      fallbackIcon: Symbols.playlist_play_rounded,
+      fallbackIcon: Icons.playlist_play,
       imageType: cardShapeOverride == CardShape.square ? ImageType.square : ImageType.poster,
       localFilePath: localPosterPath,
       artworkDim: artworkDim,
@@ -1201,7 +1200,7 @@ Widget _buildPosterImage(
   }
 
   return SkeletonLoader(
-    child: const Center(child: AppIcon(Symbols.movie_rounded, fill: 1, size: 40, color: Colors.white54)),
+    child: const Center(child: AppIcon(Icons.movie, fill: 1, size: 40, color: Colors.white54)),
   );
 }
 

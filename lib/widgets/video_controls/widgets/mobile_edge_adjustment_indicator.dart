@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/widgets/app_icon.dart';
 
 import '../helpers/mobile_edge_adjustment_tracker.dart';
@@ -14,7 +13,7 @@ class MobileEdgeAdjustmentIndicator extends StatelessWidget {
   Widget build(BuildContext context) {
     final clampedValue = value.clamp(0.0, 1.0);
     final isLeft = side == MobileEdgeAdjustmentSide.left;
-    final icon = side == MobileEdgeAdjustmentSide.left ? Symbols.brightness_6_rounded : Symbols.volume_up_rounded;
+    final icon = side == MobileEdgeAdjustmentSide.left ? Icons.brightness_6 : Icons.volume_up;
     final alignment = isLeft ? Alignment.centerLeft : Alignment.centerRight;
     final margin = isLeft ? const EdgeInsets.only(left: 20) : const EdgeInsets.only(right: 20);
 

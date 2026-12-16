@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../focus/dpad_navigator.dart';
 import '../../focus/focus_theme.dart';
@@ -344,10 +343,10 @@ class _CustomThemeEditorScreenState extends State<CustomThemeEditorScreen>
         children: [
           FocusableListTile(
             key: const ValueKey('custom_theme_start_from'),
-            leading: const AppIcon(Symbols.palette_rounded, fill: 1),
+            leading: const AppIcon(Icons.palette, fill: 1),
             title: Text(t.themeEditor.startFrom),
             subtitle: Text(t.themeEditor.startFromDescription),
-            trailing: const AppIcon(Symbols.chevron_right_rounded, fill: 1),
+            trailing: const AppIcon(Icons.chevron_right, fill: 1),
             onTap: _startFrom,
           ),
         ],
@@ -491,7 +490,7 @@ class _CustomThemeEditorScreenState extends State<CustomThemeEditorScreen>
                     onPressed: reset,
                     child: TextButton.icon(
                       onPressed: reset,
-                      icon: const AppIcon(Symbols.restart_alt_rounded, fill: 1),
+                      icon: const AppIcon(Icons.restart_alt, fill: 1),
                       label: Text(t.common.reset, maxLines: 1, overflow: TextOverflow.ellipsis),
                     ),
                   ),
@@ -569,10 +568,10 @@ class _SlotTile extends StatelessWidget {
           if (warning)
             Padding(
               padding: const EdgeInsets.only(right: 8),
-              child: AppIcon(Symbols.warning_rounded, fill: 1, size: 20, color: scheme.error),
+              child: AppIcon(Icons.warning, fill: 1, size: 20, color: scheme.error),
             ),
           AppIcon(
-            selected ? Symbols.radio_button_checked_rounded : Symbols.radio_button_unchecked_rounded,
+            selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
             fill: 1,
             color: selected ? scheme.primary : null,
           ),
@@ -704,7 +703,7 @@ class _ContrastWarning extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AppIcon(Symbols.warning_rounded, fill: 1, size: 18, color: theme.colorScheme.error),
+          AppIcon(Icons.warning, fill: 1, size: 18, color: theme.colorScheme.error),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -769,10 +768,10 @@ class _ThemePreview extends StatelessWidget {
               height: 36,
               child: Row(
                 children: [
-                  const AppIcon(Symbols.arrow_back_rounded, size: 20),
+                  const AppIcon(Icons.arrow_back, size: 20),
                   const SizedBox(width: 12),
                   Expanded(child: Text(t.app.title, style: textTheme.titleMedium)),
-                  const AppIcon(Symbols.search_rounded, size: 20),
+                  const AppIcon(Icons.search, size: 20),
                 ],
               ),
             ),
@@ -794,7 +793,7 @@ class _ThemePreview extends StatelessWidget {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   ),
-                  icon: const AppIcon(Symbols.play_arrow_rounded, fill: 1, size: 20),
+                  icon: const AppIcon(Icons.play_arrow, fill: 1, size: 20),
                   label: Text(t.common.play),
                 ),
                 const Spacer(),
@@ -847,7 +846,7 @@ class _PreviewCard extends StatelessWidget {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(color: tokens.outline, borderRadius: BorderRadius.circular(tokens.radiusSm)),
-                child: AppIcon(Symbols.movie_rounded, size: 18, color: tokens.textMuted),
+                child: AppIcon(Icons.movie, size: 18, color: tokens.textMuted),
               ),
               const SizedBox(width: 8),
               Expanded(

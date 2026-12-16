@@ -4,7 +4,6 @@ import 'dart:io' show Platform;
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import '../widgets/server_activities_button.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/focusable_action_bar.dart';
@@ -12,6 +11,7 @@ import '../focus/hub_vertical_navigation.dart';
 import '../focus/locked_hub_controller.dart';
 
 import '../media/media_item.dart';
+import '../media/ids.dart';
 import '../media/media_hub.dart';
 import '../widgets/toolbar_scrim.dart';
 import '../widgets/system_clock.dart';
@@ -31,6 +31,7 @@ import '../services/settings_service.dart';
 import '../widgets/settings_builder.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_scaffold.dart';
+import '../widgets/home_feature.dart';
 import '../mixins/refreshable.dart';
 import '../mixins/tab_visibility_aware.dart';
 import '../i18n/strings.g.dart';
@@ -38,8 +39,9 @@ import '../utils/app_logger.dart';
 import '../utils/dialogs.dart';
 import '../utils/hub_icons.dart';
 import '../utils/snackbar_helper.dart';
-import '../utils/layout_constants.dart';
 import '../utils/platform_detector.dart';
+import '../utils/layout_constants.dart';
+import '../utils/provider_extensions.dart';
 import '../theme/mono_tokens.dart';
 import 'libraries/content_state_builder.dart';
 import 'libraries/state_messages.dart';
@@ -70,7 +72,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   bool get _hasMoreContinueWatching => _discover.hasMoreContinueWatching;
   bool get _isLoading => _discover.isLoading;
   bool get _areHubsLoading => _discover.areHubsLoading;
-  String? get _errorMessage => _discover.errorMessage == null ? null : t.errors.unableToLoad(context: t.discover.title);
+  String? get _errorMessage => _discover.errorMessage == null ? null : t.errors.unableToLoad(context: t.common.home);
 
   bool _switchingProfile = false;
   final ScrollController _scrollController = ScrollController();
@@ -92,6 +94,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   final Map<String, GlobalKey<HubSectionState>> _hubKeysByIdentity = {};
   List<GlobalKey<HubSectionState>> _orderedHubKeys = const [];
   final _tvBrowseRailKey = GlobalKey<TvBrowseRailState>();
+  final _spotlight = TvSpotlightController();
   final _hubFocusMemory = HubFocusMemory();
 
   final _actionBarKey = GlobalKey<FocusableActionBarState>();
@@ -209,8 +212,17 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     }
 
     final keys = _allHubKeys;
-    if (keys.isNotEmpty) {
-      keys.first.currentState?.requestFocusFromMemory();
+    if (keys.isEmpty) return;
+    final firstRow = keys.first.currentState;
+    if (firstRow != null) {
+      firstRow.requestFocusFromMemory();
+    } else if (_scrollController.hasClients) {
+      _scrollController.jumpTo(0);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _isTabVisible && (ModalRoute.of(context)?.isCurrent ?? false)) {
+          keys.first.currentState?.requestFocusFromMemory();
+        }
+      });
     }
   }
 
@@ -391,6 +403,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     WidgetsBinding.instance.removeObserver(this);
     _scrollController.dispose();
     _tvRetryFocusNode.dispose();
+    _spotlight.dispose();
     super.dispose();
   }
 
@@ -422,7 +435,15 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       _focusTvBrowseRailWhenReady();
       return;
     }
-    _focusTopBoundary();
+    if (PlatformDetector.isMobile(context)) {
+      _focusTopBoundary();
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _isTabVisible && (ModalRoute.of(context)?.isCurrent ?? false)) {
+        _focusContentFromAppBar();
+      }
+    });
   }
 
   @override
@@ -433,7 +454,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     if (!mounted) return;
     switch (outcome) {
       case DiscoverRefreshOutcome.failed:
-        showErrorSnackBar(context, t.errors.unableToLoad(context: t.discover.title));
+        showErrorSnackBar(context, t.errors.unableToLoad(context: t.common.home));
       case DiscoverRefreshOutcome.degraded:
         appLogger.w('Discover refresh completed with partial server failures');
       case DiscoverRefreshOutcome.cancelled:
@@ -523,7 +544,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
         enabled: !_switchingProfile,
         icon: active != null
             ? ProfileAvatar(profile: active, size: 32, avatarUrl: activeProvider.avatarUrlFor(active.id))
-            : const AppIcon(Symbols.account_circle_rounded, fill: 1, size: 32, color: Colors.white),
+            : const AppIcon(Icons.account_circle, fill: 1, size: 32, color: Colors.white),
         tooltip: t.profiles.sectionTitle,
         adaptiveSheet: true,
         anchorAlignment: AppMenuAnchorAlignment.end,
@@ -550,13 +571,13 @@ class _DiscoverScreenState extends State<DiscoverScreen>
           leading: ProfileAvatar(profile: p, size: 24, avatarUrl: activeProvider.avatarUrlFor(p.id)),
           label: p.displayName,
           trailing: p.isPinProtected
-              ? AppIcon(Symbols.lock_rounded, fill: 1, size: 14, color: theme.colorScheme.onSurfaceVariant)
+              ? AppIcon(Icons.lock, fill: 1, size: 14, color: theme.colorScheme.onSurfaceVariant)
               : null,
         ),
       if (switchable.isNotEmpty) const AppMenuDivider(),
-      AppMenuItem<String>(value: 'manage_profiles', icon: Symbols.group_rounded, label: t.profiles.sectionTitle),
-      AppMenuItem<String>(value: 'settings', icon: Symbols.settings_rounded, label: t.common.settings),
-      AppMenuItem<String>(value: 'logout', icon: Symbols.logout_rounded, label: t.common.logout),
+      AppMenuItem<String>(value: 'manage_profiles', icon: Icons.group, label: t.profiles.sectionTitle),
+      AppMenuItem<String>(value: 'settings', icon: Icons.settings, label: t.common.settings),
+      AppMenuItem<String>(value: 'logout', icon: Icons.logout, label: t.common.logout),
     ];
   }
 
@@ -601,7 +622,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return ToolbarScrim(
       child: Row(
         children: [
-          if (!PlatformDetector.isTV())
+          if (PlatformDetector.isMobile(context))
             Text(
               t.discover.title,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(color: foregroundColor, fontWeight: .bold),
@@ -633,7 +654,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                 onNavigateLeft: _navigateToSidebar,
                 onNavigateDown: _focusContentFromAppBar,
                 actions: [
-                  FocusableAction(icon: Symbols.refresh_rounded, iconColor: foregroundColor, onPressed: manualRefresh),
+                  FocusableAction(icon: Icons.refresh, iconColor: foregroundColor, onPressed: manualRefresh),
                   // Watch Together
                   FocusableAction(
                     onPressed: openWatchTogether,
@@ -641,7 +662,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       children: [
                         IconButton(
                           icon: AppIcon(
-                            Symbols.group_rounded,
+                            Icons.group,
                             fill: watchTogether.isInSession ? 1 : 0,
                             color: watchTogether.isInSession ? colorScheme.primary : foregroundColor,
                           ),
@@ -678,7 +699,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       children: [
                         IconButton(
                           icon: AppIcon(
-                            Symbols.phone_android_rounded,
+                            Icons.phone_android,
                             fill: companionRemote.isConnected ? 1 : 0,
                             color: companionRemote.isConnected ? colorScheme.primary : foregroundColor,
                           ),
@@ -748,6 +769,8 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final showServerNameOnHubs = svc.read(SettingsService.showServerNameOnHubs);
     final hubsSpanMultipleServers = _hubsSpanMultipleServers();
 
+    final desktop = PlatformDetector.isDesktop(context);
+    final toolbarSpace = kToolbarHeight + MediaQuery.paddingOf(context).top + 16;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final theme = Theme.of(context);
     final continueWatchingHub = _onDeck.isEmpty ? null : _continueWatchingHub;
@@ -755,96 +778,120 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       color: theme.scaffoldBackgroundColor,
       child: Stack(
         children: [
-          CustomScrollView(
-            controller: _scrollController,
-            slivers: [
-              SliverToBoxAdapter(child: SizedBox(height: kToolbarHeight + MediaQuery.paddingOf(context).top + 16)),
-              if (_isLoading) LoadingIndicatorBox.sliver,
-              if (_errorMessage != null) SliverErrorState(message: _errorMessage!, onRetry: _discover.load),
-              if (!_isLoading && _errorMessage == null) ...[
-                if (continueWatchingHub != null)
-                  SliverToBoxAdapter(
-                    child: HubSection(
-                      key: _continueWatchingHubKey,
-                      hub: continueWatchingHub,
-                      focusMemory: _hubFocusMemory,
-                      icon: hubIconFor(continueWatchingHub),
-                      onRefresh: _discover.updateItem,
-                      onRemoveFromContinueWatching: _discover.refreshContinueWatching,
-                      isInContinueWatching: true,
-                      loadMoreItems: _discover.loadAllContinueWatching,
-                      onVerticalNavigation: (isUp) => _handleVerticalNavigation(0, isUp),
-                      onNavigateUp: _focusTopBoundary,
-                      onNavigateToSidebar: _navigateToSidebar,
-                    ),
-                  ),
-
-                // Recommendation Hubs (Trending, Top in Genre, etc.)
-                for (int i = 0; i < _hubs.length; i++)
-                  SliverToBoxAdapter(
-                    child: HubSection(
-                      key: i < _orderedHubKeys.length ? _orderedHubKeys[i] : null,
-                      hub: _hubs[i],
-                      focusMemory: _hubFocusMemory,
-                      icon: hubIconFor(_hubs[i]),
-                      showServerName: showServerNameOnHubs || hubsSpanMultipleServers,
-                      onRefresh: _discover.updateItem,
-                      // Hub index is i + 1 if continue watching exists, otherwise i
-                      onVerticalNavigation: (isUp) => _handleVerticalNavigation(_onDeck.isNotEmpty ? i + 1 : i, isUp),
-                      onNavigateUp: (i == 0 && _onDeck.isEmpty) ? _focusTopBoundary : null,
-                      onNavigateToSidebar: _navigateToSidebar,
-                    ),
-                  ),
-
-                // Show loading skeleton for hubs while they're loading
-                if (_areHubsLoading && _hubs.isEmpty)
-                  for (int i = 0; i < 3; i++)
-                    SliverToBoxAdapter(
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: .start,
-                          children: [
-                            Container(
-                              width: 200,
-                              height: 24,
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHighest,
-                                borderRadius: const BorderRadius.all(Radius.circular(4)),
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            SizedBox(
-                              height: 200,
-                              child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: 5,
-                                itemBuilder: (context, index) {
-                                  return Container(
-                                    margin: const EdgeInsets.only(right: 12),
-                                    width: 140,
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                                      borderRadius: BorderRadius.circular(tokens(context).radiusSm),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
+          Column(
+            children: [
+              if (desktop && _tvBrowseHubs.isNotEmpty)
+                ValueListenableBuilder<MediaItem?>(
+                  valueListenable: _spotlight,
+                  builder: (context, _, _) {
+                    final item = _spotlight.resolve(_tvBrowseHubs);
+                    return HomeFeature(
+                      item: item,
+                      client: context.tryGetMediaClientForServer(serverIdOrNull(item?.serverId)),
+                      hideSpoilers: svc.read(SettingsService.hideSpoilers),
+                    );
+                  },
+                )
+              else if (desktop)
+                SizedBox(height: toolbarSpace),
+              Expanded(
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
+                    if (!desktop) SliverToBoxAdapter(child: SizedBox(height: toolbarSpace)),
+                    if (_isLoading) LoadingIndicatorBox.sliver,
+                    if (_errorMessage != null) SliverErrorState(message: _errorMessage!, onRetry: _discover.load),
+                    if (!_isLoading && _errorMessage == null) ...[
+                      if (continueWatchingHub != null)
+                        SliverToBoxAdapter(
+                          child: HubSection(
+                            key: _continueWatchingHubKey,
+                            hub: continueWatchingHub,
+                            focusMemory: _hubFocusMemory,
+                            onFocusedItemChanged: desktop ? _spotlight.select : null,
+                            icon: hubIconFor(continueWatchingHub),
+                            onRefresh: _discover.updateItem,
+                            onRemoveFromContinueWatching: _discover.refreshContinueWatching,
+                            isInContinueWatching: true,
+                            episodePosterModeOverride: desktop ? EpisodePosterMode.seriesPoster : null,
+                            loadMoreItems: _discover.loadAllContinueWatching,
+                            onVerticalNavigation: (isUp) => _handleVerticalNavigation(0, isUp),
+                            onNavigateUp: _focusTopBoundary,
+                            onNavigateToSidebar: _navigateToSidebar,
+                          ),
                         ),
-                      ),
-                    ),
 
-                if (_onDeck.isEmpty && _hubs.isEmpty && !_areHubsLoading)
-                  SliverEmptyState(
-                    message: t.discover.noContentAvailable,
-                    subtitle: t.discover.addMediaToLibraries,
-                    icon: Symbols.movie_rounded,
-                  ),
+                      // Recommendation Hubs (Trending, Top in Genre, etc.)
+                      for (int i = 0; i < _hubs.length; i++)
+                        SliverToBoxAdapter(
+                          child: HubSection(
+                            key: i < _orderedHubKeys.length ? _orderedHubKeys[i] : null,
+                            hub: _hubs[i],
+                            focusMemory: _hubFocusMemory,
+                            onFocusedItemChanged: desktop ? _spotlight.select : null,
+                            icon: hubIconFor(_hubs[i]),
+                            showServerName: showServerNameOnHubs || hubsSpanMultipleServers,
+                            onRefresh: _discover.updateItem,
+                            // Hub index is i + 1 if continue watching exists, otherwise i
+                            onVerticalNavigation: (isUp) =>
+                                _handleVerticalNavigation(_onDeck.isNotEmpty ? i + 1 : i, isUp),
+                            onNavigateUp: (i == 0 && _onDeck.isEmpty) ? _focusTopBoundary : null,
+                            onNavigateToSidebar: _navigateToSidebar,
+                          ),
+                        ),
 
-                SliverToBoxAdapter(child: SizedBox(height: 24 + bottomPadding)),
-              ],
+                      // Show loading skeleton for hubs while they're loading
+                      if (_areHubsLoading && _hubs.isEmpty)
+                        for (int i = 0; i < 3; i++)
+                          SliverToBoxAdapter(
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment: .start,
+                                children: [
+                                  Container(
+                                    width: 200,
+                                    height: 24,
+                                    decoration: BoxDecoration(
+                                      color: theme.colorScheme.surfaceContainerHighest,
+                                      borderRadius: const BorderRadius.all(Radius.circular(4)),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  SizedBox(
+                                    height: 200,
+                                    child: ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: 5,
+                                      itemBuilder: (context, index) {
+                                        return Container(
+                                          margin: const EdgeInsets.only(right: 12),
+                                          width: 140,
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                            borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                      if (_onDeck.isEmpty && _hubs.isEmpty && !_areHubsLoading)
+                        SliverEmptyState(
+                          message: t.discover.noContentAvailable,
+                          subtitle: t.discover.addMediaToLibraries,
+                          icon: Icons.movie,
+                        ),
+
+                      SliverToBoxAdapter(child: SizedBox(height: 24 + bottomPadding)),
+                    ],
+                  ],
+                ),
+              ),
             ],
           ),
           // Overlaid app bar — excluded from default focus traversal so that
@@ -920,7 +967,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
           if (_errorMessage != null)
             ErrorStateWidget(
               message: _errorMessage!,
-              icon: Symbols.error_outline_rounded,
+              icon: Icons.error_outline,
               onRetry: _retryTvLoad,
               actionFocusNode: _tvRetryFocusNode,
               onActionNavigateUp: _focusTopActions,
@@ -931,7 +978,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
             EmptyStateWidget(
               message: t.discover.noContentAvailable,
               subtitle: t.discover.addMediaToLibraries,
-              icon: Symbols.movie_rounded,
+              icon: Icons.movie,
             ),
           if (browseHubs.isNotEmpty)
             Positioned(

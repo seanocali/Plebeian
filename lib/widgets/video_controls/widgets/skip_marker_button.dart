@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../focus/focus_theme.dart';
 import '../../../focus/focusable_wrapper.dart';
@@ -58,7 +57,7 @@ class SkipMarkerButton extends StatelessWidget {
     final buttonText = showAutoSkipCountdown && remainingSeconds > 0
         ? '$baseButtonText ($remainingSeconds)'
         : baseButtonText;
-    final buttonIcon = showNextEpisode ? Symbols.skip_next_rounded : Symbols.fast_forward_rounded;
+    final buttonIcon = showNextEpisode ? Icons.skip_next : Icons.fast_forward;
 
     return FocusableWrapper(
       focusNode: focusNode,

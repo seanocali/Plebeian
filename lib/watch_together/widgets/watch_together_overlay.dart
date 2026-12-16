@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focus_theme.dart';
@@ -65,11 +64,11 @@ class WatchTogetherSessionIndicator extends StatelessWidget {
                     width: 16,
                     height: 16,
                     child: PlatformDetector.isTV()
-                        ? const AppIcon(Symbols.sync_rounded, size: 16, color: Colors.white)
+                        ? const AppIcon(Icons.sync, size: 16, color: Colors.white)
                         : const CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                   )
                 else
-                  AppIcon(Symbols.group_rounded, size: 18, fill: 1, color: isHost ? Colors.amber : Colors.white),
+                  AppIcon(Icons.group, size: 18, fill: 1, color: isHost ? Colors.amber : Colors.white),
                 const SizedBox(width: 6),
                 Text(
                   '$count',

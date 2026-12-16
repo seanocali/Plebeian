@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../exceptions/media_server_exceptions.dart';
@@ -575,20 +574,20 @@ class _SearchScreenState extends State<SearchScreen>
                 child: StateMessageWidget(
                   message: t.search.searchYourMedia,
                   subtitle: t.search.enterTitleActorOrKeyword,
-                  icon: Symbols.search_rounded,
+                  icon: Icons.search,
                   iconSize: 80,
                 ),
               )
             else if (lastSearchFailed)
               SliverFillRemaining(
-                child: StateMessageWidget(message: t.explore.searchFailed, icon: Symbols.error_rounded, iconSize: 80),
+                child: StateMessageWidget(message: t.explore.searchFailed, icon: Icons.error, iconSize: 80),
               )
             else if (searchResults.isEmpty)
               SliverFillRemaining(
                 child: StateMessageWidget(
                   message: t.messages.noResultsFound,
                   subtitle: t.search.tryDifferentTerm,
-                  icon: Symbols.search_off_rounded,
+                  icon: Icons.search_off,
                   iconSize: 80,
                 ),
               )

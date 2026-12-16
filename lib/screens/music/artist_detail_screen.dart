@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focusable_action_bar.dart';
@@ -127,7 +126,7 @@ class _ArtistDetailScreenState extends BaseMediaListDetailScreen<ArtistDetailScr
         imageType: ImageType.square,
         width: size,
         height: size,
-        fallbackIcon: Symbols.artist_rounded,
+        fallbackIcon: Icons.person,
       ),
     );
 

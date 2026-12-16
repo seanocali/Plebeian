@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../i18n/strings.g.dart';
 import '../../../utils/formatters.dart';
@@ -131,7 +130,7 @@ class _DoubleTapFeedbackState extends State<DoubleTapFeedback> with SingleTicker
         );
       },
       child: AppIcon(
-        widget.isForward ? Symbols.chevron_right_rounded : Symbols.chevron_left_rounded,
+        widget.isForward ? Icons.chevron_right : Icons.chevron_left,
         fill: 1,
         color: Colors.white,
         size: DoubleTapFeedback._chevronSize(context),

@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/exceptions/media_server_exceptions.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -46,7 +45,7 @@ void main() {
       harness.dispose();
     });
 
-    expect(find.byIcon(Symbols.star_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.star), findsOneWidget);
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
 
     harness.liveTv.favorites.complete(const []);
@@ -60,7 +59,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(t.liveTv.noFavoriteChannels), findsNothing);
-    expect(find.byIcon(Symbols.star_outline_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.star_outline), findsOneWidget);
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
   });
 
@@ -92,7 +91,7 @@ void main() {
 
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
 
-    await tester.tap(find.byIcon(Symbols.refresh_rounded));
+    await tester.tap(find.byIcon(Icons.refresh));
     await tester.pumpAndSettle();
 
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
@@ -116,7 +115,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
 
-    await tester.tap(find.byIcon(Symbols.search_rounded));
+    await tester.tap(find.byIcon(Icons.search));
     await tester.pumpAndSettle();
 
     // The sheet searches the full lineup, not the favorites-filtered one.
@@ -144,7 +143,7 @@ void main() {
     harness.liveTv.favorites.completeError(StateError('favorite read failed'));
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Symbols.star_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.star), findsOneWidget);
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a']);
   });
   testWidgets('favorite failure keeps favorites loaded from healthy stores', (tester) async {
@@ -247,7 +246,7 @@ void main() {
     expect(_guideChannels(tester).map((channel) => channel.key), ['channel-a', 'channel-b']);
 
     harness.liveTv.channelsFailure = StateError('offline');
-    await tester.tap(find.byIcon(Symbols.refresh_rounded));
+    await tester.tap(find.byIcon(Icons.refresh));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -277,7 +276,7 @@ void main() {
     harness.liveTv.favorites.complete(const []);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Symbols.refresh_rounded));
+    await tester.tap(find.byIcon(Icons.refresh));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -298,7 +297,7 @@ void main() {
     harness.liveTv.favorites.complete(const []);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Symbols.refresh_rounded));
+    await tester.tap(find.byIcon(Icons.refresh));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 

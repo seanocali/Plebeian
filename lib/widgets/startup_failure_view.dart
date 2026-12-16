@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../focus/focusable_button.dart';
 import '../i18n/strings.g.dart';
@@ -155,7 +154,7 @@ class _StartupFailureViewState extends State<StartupFailureView> {
             key: startupBootstrapFailureKey,
             mainAxisSize: MainAxisSize.min,
             children: [
-              AppIcon(restartRequired ? Symbols.restart_alt_rounded : Symbols.error_rounded, size: 48),
+              AppIcon(restartRequired ? Icons.restart_alt : Icons.error, size: 48),
               const SizedBox(height: 16),
               Text(
                 restartRequired ? t.startup.repairNeedsRestart : t.startup.failedTitle,

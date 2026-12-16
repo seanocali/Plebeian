@@ -3,7 +3,6 @@ import '../media/catalog_item_ref.dart';
 import '../media/ids.dart';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../media/library_query.dart';
 import '../media/media_hub.dart';
 import '../media/media_item.dart';
@@ -88,7 +87,7 @@ class _HubDetailScreenState extends State<HubDetailScreen>
   @override
   List<FocusableAction> getAppBarActions() {
     return [
-      FocusableAction(icon: Symbols.swap_vert_rounded, tooltip: t.libraries.sort, onPressed: _showSortBottomSheet),
+      FocusableAction(icon: Icons.swap_vert, tooltip: t.libraries.sort, onPressed: _showSortBottomSheet),
     ];
   }
 

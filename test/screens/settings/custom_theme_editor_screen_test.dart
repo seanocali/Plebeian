@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/focus/focusable_button.dart';
 import 'package:plezy/focus/input_mode_tracker.dart';
 import 'package:plezy/i18n/strings.g.dart';
@@ -158,7 +157,7 @@ void main() {
     expect(find.text(onCard), findsOneWidget);
     // The colours the failing pairs are drawn from carry a marker.
     for (final slot in [MonoPaletteSlot.text, MonoPaletteSlot.bg, MonoPaletteSlot.surface]) {
-      expect(find.descendant(of: _slot(slot), matching: find.byIcon(Symbols.warning_rounded)), findsOneWidget);
+      expect(find.descendant(of: _slot(slot), matching: find.byIcon(Icons.warning)), findsOneWidget);
     }
 
     await _enterHex(tester, '#767676');

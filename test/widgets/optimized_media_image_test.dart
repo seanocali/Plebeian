@@ -5,7 +5,6 @@ import 'dart:io';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/services/device_performance.dart';
 import 'package:plezy/utils/media_image_helper.dart';
 import 'package:plezy/widgets/optimized_media_image.dart';
@@ -164,7 +163,7 @@ void main() {
                   width: 96,
                   height: 96,
                   imageType: ImageType.avatar,
-                  fallbackIcon: Symbols.person_rounded,
+                  fallbackIcon: Icons.person,
                 ),
                 const SizedBox(height: 8),
                 const Text('Actor Name'),
@@ -177,7 +176,7 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.byIcon(Symbols.person_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.person), findsOneWidget);
 
     final placeholder = find.descendant(of: find.byType(OptimizedMediaImage), matching: find.byType(Container));
     expect(placeholder, findsOneWidget);
@@ -300,19 +299,19 @@ void main() {
               localFilePath: file.path,
               width: 80,
               height: 120,
-              fallbackIcon: Symbols.image_not_supported_rounded,
+              fallbackIcon: Icons.image_not_supported,
             );
           },
         ),
       ),
     );
 
-    expect(find.byIcon(Symbols.image_not_supported_rounded), findsNothing);
+    expect(find.byIcon(Icons.image_not_supported), findsNothing);
     await pumpUntilLocalFileResolved(
       tester,
-      () => find.byIcon(Symbols.image_not_supported_rounded).evaluate().isNotEmpty,
+      () => find.byIcon(Icons.image_not_supported).evaluate().isNotEmpty,
     );
-    expect(find.byIcon(Symbols.image_not_supported_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.image_not_supported), findsOneWidget);
 
     file.writeAsBytesSync(
       base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII='),
@@ -321,10 +320,10 @@ void main() {
     rebuild(() {});
     await tester.pump();
 
-    expect(find.byIcon(Symbols.image_not_supported_rounded), findsNothing);
+    expect(find.byIcon(Icons.image_not_supported), findsNothing);
     await pumpUntilLocalFileResolved(tester, () => find.byType(Image).evaluate().isNotEmpty);
     expect(file.existsSync(), isTrue);
-    expect(find.byIcon(Symbols.image_not_supported_rounded), findsNothing);
+    expect(find.byIcon(Icons.image_not_supported), findsNothing);
     expect(find.byType(Image), findsOneWidget);
     final localImage = tester.widget<Image>(find.byType(Image));
     final localResize = localImage.image as ResizeImage;

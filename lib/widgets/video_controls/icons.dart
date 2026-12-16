@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 /// Get the replay icon based on the duration
 /// Returns numbered icons (replay_5, replay_10, replay_30) when available,
@@ -7,13 +6,13 @@ import 'package:material_symbols_icons/symbols.dart';
 IconData getReplayIcon(int seconds) {
   switch (seconds) {
     case 5:
-      return Symbols.replay_5_rounded;
+      return Icons.replay_5;
     case 10:
-      return Symbols.replay_10_rounded;
+      return Icons.replay_10;
     case 30:
-      return Symbols.replay_30_rounded;
+      return Icons.replay_30;
     default:
-      return Symbols.replay_rounded;
+      return Icons.replay;
   }
 }
 
@@ -23,12 +22,12 @@ IconData getReplayIcon(int seconds) {
 IconData getForwardIcon(int seconds) {
   switch (seconds) {
     case 5:
-      return Symbols.forward_5_rounded;
+      return Icons.forward_5;
     case 10:
-      return Symbols.forward_10_rounded;
+      return Icons.forward_10;
     case 30:
-      return Symbols.forward_30_rounded;
+      return Icons.forward_30;
     default:
-      return Symbols.forward_media_rounded;
+      return Icons.fast_forward;
   }
 }

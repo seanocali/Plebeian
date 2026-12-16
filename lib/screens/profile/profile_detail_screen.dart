@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../connection/connection.dart';
@@ -319,7 +318,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> with Controll
                   onPressed: _setPin,
                   child: OutlinedButton.icon(
                     onPressed: _setPin,
-                    icon: const AppIcon(Symbols.lock_outline_rounded, fill: 1),
+                    icon: const AppIcon(Icons.lock_outline, fill: 1),
                     label: Text(t.profiles.setPin),
                   ),
                 )
@@ -335,7 +334,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> with Controll
                     onPressed: _addConnection,
                     child: TextButton.icon(
                       onPressed: _addConnection,
-                      icon: const AppIcon(Symbols.add_rounded, fill: 1),
+                      icon: const AppIcon(Icons.add, fill: 1),
                       label: Text(t.profiles.add),
                     ),
                   ),
@@ -356,7 +355,7 @@ class _ProfileDetailScreenState extends State<ProfileDetailScreen> with Controll
                   onPressed: _deleteProfile,
                   child: OutlinedButton.icon(
                     onPressed: _deleteProfile,
-                    icon: AppIcon(Symbols.delete_outline_rounded, fill: 1, color: theme.colorScheme.error),
+                    icon: AppIcon(Icons.delete_outline, fill: 1, color: theme.colorScheme.error),
                     label: Text(t.profiles.deleteProfileButton, style: TextStyle(color: theme.colorScheme.error)),
                   ),
                 ),
@@ -457,7 +456,7 @@ class _ConnectionsListState extends State<_ConnectionsList> {
                         title: Text(parentConn.displayLabel),
                         subtitle: Text(t.profiles.plexHomeAccount),
                         trailing: FocusablePopupMenuButton<String>(
-                          icon: const AppIcon(Symbols.more_vert_rounded, fill: 1),
+                          icon: const AppIcon(Icons.more_vert, fill: 1),
                           tooltip: t.profiles.manage,
                           onSelected: (value) {
                             if (value == 'sign_out') {
@@ -474,7 +473,7 @@ class _ConnectionsListState extends State<_ConnectionsList> {
                           title: Text(conn.displayLabel),
                           subtitle: _ConnectionSubtitle.build(conn: conn, pc: pc, homeCache: homeCache, theme: theme),
                           trailing: FocusablePopupMenuButton<String>(
-                            icon: const AppIcon(Symbols.more_vert_rounded, fill: 1),
+                            icon: const AppIcon(Icons.more_vert, fill: 1),
                             tooltip: t.profiles.manage,
                             onSelected: (value) {
                               if (value == 'default') {

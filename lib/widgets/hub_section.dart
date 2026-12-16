@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:plezy/widgets/app_icon.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/dpad_select_long_press_controller.dart';
 import '../focus/focus_theme.dart';
@@ -560,7 +559,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                       ],
                       if (widget.hub.more && !isKeyboardMode) ...[
                         const SizedBox(width: 4),
-                        AppIcon(Symbols.chevron_right_rounded, fill: 1, size: isTv ? 26 : 20),
+                        AppIcon(Icons.chevron_right, fill: 1, size: isTv ? 26 : 20),
                       ],
                     ],
                   ),
@@ -706,7 +705,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                                         mainAxisSize: .min,
                                         children: [
                                           AppIcon(
-                                            Symbols.arrow_forward_rounded,
+                                            Icons.arrow_forward,
                                             size: isTv ? 42 : 32,
                                             color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
                                           ),

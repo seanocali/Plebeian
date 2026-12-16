@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focus_theme.dart';
@@ -149,7 +148,7 @@ class _AlbumDetailScreenState extends BaseMediaListDetailScreen<AlbumDetailScree
               borderRadius: 20,
             ),
             child: IconButton(
-              icon: const AppIcon(Symbols.more_vert_rounded, fill: 1),
+              icon: const AppIcon(Icons.more_vert, fill: 1),
               onPressed: () => _showOverflowMenuAt(buttonContext),
             ),
           ),
@@ -223,7 +222,7 @@ class _AlbumDetailScreenState extends BaseMediaListDetailScreen<AlbumDetailScree
             icon = const DownloadQueueingSpinner(size: 20);
             tooltip = t.downloads.downloadingTooltip;
           } else if (status == DownloadStatus.queued) {
-            icon = const AppIcon(Symbols.schedule_rounded, fill: 1);
+            icon = const AppIcon(Icons.schedule, fill: 1);
             tooltip = t.downloads.queuedTooltip;
           } else if (status == DownloadStatus.downloading) {
             icon = DownloadStatusIcon(
@@ -233,13 +232,13 @@ class _AlbumDetailScreenState extends BaseMediaListDetailScreen<AlbumDetailScree
             );
             tooltip = t.downloads.downloadingTooltip;
           } else if (status == DownloadStatus.completed) {
-            icon = const AppIcon(Symbols.download_done_rounded, fill: 1);
+            icon = const AppIcon(Icons.download_done, fill: 1);
             tooltip = t.downloads.deleteDownload;
           } else if (status == DownloadStatus.partial) {
-            icon = const AppIcon(Symbols.downloading_rounded, fill: 1);
+            icon = const AppIcon(Icons.downloading, fill: 1);
             tooltip = t.downloads.partialDownloadClickToComplete;
           } else {
-            icon = const AppIcon(Symbols.download_rounded, fill: 1);
+            icon = const AppIcon(Icons.download, fill: 1);
             tooltip = t.downloads.downloadNow;
           }
 
@@ -288,7 +287,7 @@ class _AlbumDetailScreenState extends BaseMediaListDetailScreen<AlbumDetailScree
         imageType: ImageType.square,
         width: size,
         height: size,
-        fallbackIcon: Symbols.album_rounded,
+        fallbackIcon: Icons.album,
       ),
     );
 

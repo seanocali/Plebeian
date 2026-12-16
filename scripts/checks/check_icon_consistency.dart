@@ -60,7 +60,6 @@ void main(List<String> arguments) {
           'package:flutter/material.dart',
           'package:flutter/widgets.dart',
         }),
-        materialPrefixes: _importPrefixes(unit, const {'package:flutter/material.dart'}),
         symbolsPrefixes: _importPrefixes(unit, const {
           'package:material_symbols_icons/material_symbols_icons.dart',
           'package:material_symbols_icons/symbols.dart',
@@ -124,7 +123,6 @@ class _IconConsistencyVisitor extends RecursiveAstVisitor<void> {
     required this.lineInfo,
     required this.allowFlutterIcon,
     required this.flutterIconPrefixes,
-    required this.materialPrefixes,
     required this.symbolsPrefixes,
     required this.failures,
   });
@@ -133,7 +131,6 @@ class _IconConsistencyVisitor extends RecursiveAstVisitor<void> {
   final LineInfo lineInfo;
   final bool allowFlutterIcon;
   final Set<String> flutterIconPrefixes;
-  final Set<String> materialPrefixes;
   final Set<String> symbolsPrefixes;
   final List<_Failure> failures;
 
@@ -157,10 +154,8 @@ class _IconConsistencyVisitor extends RecursiveAstVisitor<void> {
   void visitPrefixedIdentifier(PrefixedIdentifier node) {
     final prefix = node.prefix.name;
     final member = node.identifier.name;
-    if (prefix == 'Icons') {
-      _report(node, 'Icons.$member is forbidden; use a rounded Symbols member');
-    } else if (prefix == 'Symbols' && !member.endsWith('_rounded')) {
-      _report(node, 'Symbols.$member must use its _rounded counterpart');
+    if (prefix == 'Symbols') {
+      _report(node, 'Symbols.$member is forbidden; use Material Icons');
     } else if (!allowFlutterIcon && prefix == 'Icon' && member == 'new') {
       _report(node, 'Flutter Icon constructor tear-offs are forbidden; use AppIcon instead');
     }
@@ -174,10 +169,8 @@ class _IconConsistencyVisitor extends RecursiveAstVisitor<void> {
       final importPrefix = target.prefix.name;
       final typeName = target.identifier.name;
       final member = node.propertyName.name;
-      if (typeName == 'Icons' && materialPrefixes.contains(importPrefix)) {
-        _report(node, '$importPrefix.Icons.$member is forbidden; use a rounded Symbols member');
-      } else if (typeName == 'Symbols' && symbolsPrefixes.contains(importPrefix) && !member.endsWith('_rounded')) {
-        _report(node, '$importPrefix.Symbols.$member must use its _rounded counterpart');
+      if (typeName == 'Symbols' && symbolsPrefixes.contains(importPrefix)) {
+        _report(node, '$importPrefix.Symbols.$member is forbidden; use Material Icons');
       } else if (!allowFlutterIcon &&
           typeName == 'Icon' &&
           member == 'new' &&

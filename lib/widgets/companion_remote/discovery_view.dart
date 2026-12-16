@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 
 import '../../focus/focusable_button.dart';
@@ -198,13 +197,13 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
   IconData _platformIcon(String platform) {
     switch (platform.toLowerCase()) {
       case 'macos':
-        return Symbols.desktop_mac_rounded;
+        return Icons.desktop_mac;
       case 'windows':
-        return Symbols.desktop_windows_rounded;
+        return Icons.desktop_windows;
       case 'linux':
-        return Symbols.computer_rounded;
+        return Icons.computer;
       default:
-        return Symbols.devices_rounded;
+        return Icons.devices;
     }
   }
 
@@ -229,7 +228,7 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
                 padding: const EdgeInsets.all(16.0),
                 child: Row(
                   children: [
-                    AppIcon(Symbols.error_outline_rounded, color: Theme.of(context).colorScheme.onErrorContainer),
+                    AppIcon(Icons.error_outline, color: Theme.of(context).colorScheme.onErrorContainer),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
@@ -278,7 +277,7 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
           padding: const EdgeInsets.all(24.0),
           child: Column(
             children: [
-              const AppIcon(Symbols.warning_amber_rounded, size: 48, color: Colors.orange),
+              const AppIcon(Icons.warning_amber, size: 48, color: Colors.orange),
               const SizedBox(height: 12),
               Text(t.companionRemote.pairing.cryptoInitFailed, textAlign: TextAlign.center),
             ],
@@ -308,7 +307,7 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
           padding: const EdgeInsets.all(24.0),
           child: Column(
             children: [
-              AppIcon(Symbols.devices_other_rounded, size: 48, color: tokens(context).textMuted),
+              AppIcon(Icons.devices_other, size: 48, color: tokens(context).textMuted),
               const SizedBox(height: 12),
               Text(
                 t.companionRemote.pairing.noDevicesFound,
@@ -340,7 +339,7 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
               subtitle: Text(host.platform),
               trailing: _isConnecting
                   ? const LoadingIndicatorBox(size: 24)
-                  : const AppIcon(Symbols.arrow_forward_rounded),
+                  : const AppIcon(Icons.arrow_forward),
               onTap: _isConnecting ? null : () => _connect(() => _provider.connectToDiscoveredHost(host)),
             ),
           ),
@@ -368,7 +367,7 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
               child: Row(
                 children: [
                   AppIcon(
-                    _showManualEntry ? Symbols.expand_less_rounded : Symbols.expand_more_rounded,
+                    _showManualEntry ? Icons.expand_less : Icons.expand_more,
                     color: Theme.of(context).colorScheme.primary,
                   ),
                   const SizedBox(width: 8),
@@ -397,7 +396,7 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
                     labelText: t.companionRemote.session.hostAddress,
                     hintText: t.companionRemote.pairing.hostAddressHint,
                     border: const OutlineInputBorder(),
-                    prefixIcon: const AppIcon(Symbols.computer_rounded),
+                    prefixIcon: const AppIcon(Icons.computer),
                   ),
                   validator: (value) {
                     final hostAddress = value?.trim() ?? '';
@@ -417,7 +416,7 @@ class _DiscoveryViewState extends State<DiscoveryView> with ControllerDisposerMi
                   onPressed: _isConnecting ? null : _submitManualHost,
                   child: FilledButton.icon(
                     onPressed: _isConnecting ? null : _submitManualHost,
-                    icon: _isConnecting ? const LoadingIndicatorBox(size: 16) : const AppIcon(Symbols.link_rounded),
+                    icon: _isConnecting ? const LoadingIndicatorBox(size: 16) : const AppIcon(Icons.link),
                     label: Text(_isConnecting ? t.companionRemote.pairing.connecting : t.common.connect),
                   ),
                 ),

@@ -1,6 +1,6 @@
+import 'package:material_ui/material_ui.dart' as mui;
 import 'dart:async';
 
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../i18n/strings.g.dart';
 import '../../media/media_item.dart';
@@ -192,7 +192,7 @@ class VisualEffectsController {
   }
 
   void _showZoomToast(double zoomScale) {
-    _toast.show(Symbols.zoom_in_rounded, t.videoControls.zoomPercent(percent: (zoomScale * 100).round()));
+    _toast.show(mui.Icons.zoom_in, t.videoControls.zoomPercent(percent: (zoomScale * 100).round()));
   }
 
   /// Reads the item at call time so a change after an in-place episode swap

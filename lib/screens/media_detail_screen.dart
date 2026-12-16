@@ -11,7 +11,6 @@ import 'package:flutter/services.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/widgets/app_icon.dart';
 import 'package:plezy/widgets/background_download_warning_banner.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../widgets/collapsible_text.dart';
 import '../widgets/rating_bottom_sheet.dart';
@@ -1438,7 +1437,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     final hasRating = metadata.userRating != null && metadata.userRating! > 0;
     final active = isNumeric ? hasRating : metadata.isFavorite == true;
 
-    final iconData = isNumeric ? Symbols.star_rounded : Symbols.favorite_rounded;
+    final iconData = isNumeric ? Icons.star : Icons.favorite;
     final activeIconColor = isNumeric ? Colors.amber : Colors.redAccent;
     final label = _userRatingChipLabel(metadata);
 
@@ -1631,9 +1630,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       context,
       title: t.downloads.manageSyncRule,
       options: [
-        (icon: Symbols.edit_rounded, label: t.downloads.editSyncRule, value: _SyncRuleAction.edit),
-        (icon: Symbols.sync_disabled_rounded, label: t.downloads.removeSyncRule, value: _SyncRuleAction.remove),
-        (icon: Symbols.delete_rounded, label: t.downloads.deleteDownload, value: _SyncRuleAction.delete),
+        (icon: Icons.edit, label: t.downloads.editSyncRule, value: _SyncRuleAction.edit),
+        (icon: Icons.sync_disabled, label: t.downloads.removeSyncRule, value: _SyncRuleAction.remove),
+        (icon: Icons.delete, label: t.downloads.deleteDownload, value: _SyncRuleAction.delete),
       ],
     );
 
@@ -2887,11 +2886,11 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
   IconData _getRelatedHubIcon(MediaHub hub) {
     final lower = hub.title.toLowerCase();
-    if (lower.contains('collection')) return Symbols.video_library_rounded;
-    if (lower.contains('similar')) return Symbols.auto_awesome_rounded;
-    if (lower.contains('more from') || lower.contains('more with')) return Symbols.person_rounded;
-    if (lower.contains('genre') || lower.contains('director')) return Symbols.movie_rounded;
-    return Symbols.recommend_rounded;
+    if (lower.contains('collection')) return Icons.video_library;
+    if (lower.contains('similar')) return Icons.auto_awesome;
+    if (lower.contains('more from') || lower.contains('more with')) return Icons.person;
+    if (lower.contains('genre') || lower.contains('director')) return Icons.movie;
+    return Icons.recommend;
   }
 
   static const Widget _sectionLoading = Center(
@@ -2915,7 +2914,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       padding: const EdgeInsets.all(16),
       child: ErrorStateWidget(
         message: message,
-        icon: Symbols.error_outline_rounded,
+        icon: Icons.error_outline,
         onRetry: onRetry,
         retryLabel: t.common.retry,
       ),
@@ -3032,7 +3031,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         padding: const EdgeInsets.all(16),
         child: ErrorStateWidget(
           message: t.messages.episodesLoadFailed,
-          icon: Symbols.error_outline_rounded,
+          icon: Icons.error_outline,
           onRetry: () => unawaited(_loadMoreEpisodeList()),
           retryLabel: t.common.retry,
         ),
@@ -3433,7 +3432,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     if (_isDeleted) {
       return Scaffold(
         body: SafeArea(
-          child: EmptyStateWidget(message: t.messages.mediaUnavailable, icon: Symbols.block_rounded),
+          child: EmptyStateWidget(message: t.messages.mediaUnavailable, icon: Icons.block),
         ),
       );
     }
@@ -4662,11 +4661,11 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   }
 
   IconData _getTvDetailHubIcon(MediaHub hub, int index) {
-    if (hub.id == _tvDetailSeasonsErrorHubId) return Symbols.error_outline_rounded;
-    if (hub.id.startsWith(_tvDetailSeasonHubIdPrefix)) return Symbols.tv_rounded;
-    if (hub.id == 'detail_episodes') return Symbols.tv_rounded;
-    if (hub.id == _tvDetailExtrasHubId) return Symbols.theaters_rounded;
-    if (hub.id == _tvDetailActorsHubId) return Symbols.group_rounded;
+    if (hub.id == _tvDetailSeasonsErrorHubId) return Icons.error_outline;
+    if (hub.id.startsWith(_tvDetailSeasonHubIdPrefix)) return Icons.tv;
+    if (hub.id == 'detail_episodes') return Icons.tv;
+    if (hub.id == _tvDetailExtrasHubId) return Icons.theaters;
+    if (hub.id == _tvDetailActorsHubId) return Icons.group;
     return _getRelatedHubIcon(hub);
   }
 
@@ -5074,16 +5073,16 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         final fresh = _fresh(episode);
         // Check if episode has been partially watched
         if (fresh.viewOffsetMs != null && fresh.viewOffsetMs! > 0) {
-          return Symbols.resume_rounded; // Resume icon
+          return Icons.play_circle_outline; // Resume icon
         }
       }
     } else {
       // For movies or episodes
       if (metadata.viewOffsetMs != null && metadata.viewOffsetMs! > 0) {
-        return Symbols.resume_rounded; // Resume icon
+        return Icons.play_circle_outline; // Resume icon
       }
     }
 
-    return Symbols.play_arrow_rounded; // Default play icon
+    return Icons.play_arrow; // Default play icon
   }
 }

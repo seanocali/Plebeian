@@ -2,7 +2,6 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:provider/provider.dart';
 import '../media/ids.dart';
 import '../focus/focusable_action_bar.dart';
@@ -151,8 +150,8 @@ class _CollectionDetailScreenState extends BaseMediaListDetailScreen<CollectionD
 
     return [
       if (hasItems) ...[
-        FocusableAction(icon: Symbols.play_arrow_rounded, tooltip: t.common.play, onPressed: playItems),
-        FocusableAction(icon: Symbols.shuffle_rounded, tooltip: t.common.shuffle, onPressed: shufflePlayItems),
+        FocusableAction(icon: Icons.play_arrow, tooltip: t.common.play, onPressed: playItems),
+        FocusableAction(icon: Icons.shuffle, tooltip: t.common.shuffle, onPressed: shufflePlayItems),
       ],
       // Emptiness is handled inside [_downloadCollection], so the download
       // entry stays visible for empty collections.
@@ -165,7 +164,7 @@ class _CollectionDetailScreenState extends BaseMediaListDetailScreen<CollectionD
         onDownload: _downloadCollection,
       ),
       FocusableAction(
-        icon: Symbols.delete_rounded,
+        icon: Icons.delete,
         tooltip: t.common.delete,
         onPressed: _deleteCollection,
         iconColor: Colors.red,
@@ -183,12 +182,12 @@ class _CollectionDetailScreenState extends BaseMediaListDetailScreen<CollectionD
     return [
       if (hasItems)
         FocusableAction(
-          icon: allWatched ? Symbols.remove_circle_outline_rounded : Symbols.check_circle_outline_rounded,
+          icon: allWatched ? Icons.remove_circle_outline : Icons.check_circle_outline,
           tooltip: allWatched ? t.mediaMenu.markAsUnwatched : t.mediaMenu.markAsWatched,
           onPressed: () => setDownloadsFolderWatched(context, widget.collection, watched: !allWatched),
         ),
       FocusableAction(
-        icon: Symbols.delete_rounded,
+        icon: Icons.delete,
         tooltip: t.downloads.deleteCollectionDownloads,
         onPressed: _deleteDownloads,
         iconColor: Colors.red,
@@ -290,7 +289,7 @@ class _CollectionDetailScreenState extends BaseMediaListDetailScreen<CollectionD
         imageType: square ? ImageType.square : ImageType.poster,
         width: square ? height : height * 2 / 3,
         height: height,
-        fallbackIcon: Symbols.collections_bookmark_rounded,
+        fallbackIcon: Icons.collections_bookmark,
       ),
     );
   }

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../media/media_item.dart';
 import '../media/media_kind.dart';
 import '../media/media_server_client.dart';
@@ -87,7 +86,7 @@ Future<int?> showVersionPickerDialog(BuildContext context, List<MediaVersion> ve
     title: title,
     options: List.generate(
       versions.length,
-      (index) => (icon: Symbols.video_file_rounded, label: versions[index].displayLabel, value: index),
+      (index) => (icon: Icons.video_file, label: versions[index].displayLabel, value: index),
     ),
   );
 }

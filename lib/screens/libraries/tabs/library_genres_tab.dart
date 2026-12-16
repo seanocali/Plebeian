@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../focus/focusable_wrapper.dart';
 import '../../../i18n/strings.g.dart';
@@ -64,7 +63,7 @@ class _LibraryGenresTabState extends BaseLibraryTabState<LibraryGenre, LibraryGe
   int get itemCount => items.length;
 
   @override
-  IconData get emptyIcon => Symbols.theater_comedy_rounded;
+  IconData get emptyIcon => Icons.theater_comedy;
 
   @override
   String get emptyMessage => t.libraries.noGenres;

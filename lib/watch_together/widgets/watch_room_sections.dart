@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:provider/provider.dart';
 
@@ -218,14 +217,14 @@ class WatchRoomHeader extends StatelessWidget {
           children: [
             WatchButton(
               label: t.watchTogether.copyCode,
-              icon: Symbols.content_copy_rounded,
+              icon: Icons.content_copy,
               style: WatchButtonStyle.tonal,
               autofocus: autofocus,
               onPressed: () => unawaited(copyRoomCode(context, code)),
             ),
             WatchButton(
               label: t.watchTogether.shareInvite,
-              icon: Symbols.share_rounded,
+              icon: Icons.share,
               onPressed: () => unawaited(shareRoomInvite(context, code)),
             ),
           ],
@@ -251,7 +250,7 @@ class WatchRoomHeader extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                AppIcon(Symbols.lock_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant),
+                AppIcon(Icons.lock, size: 16, color: theme.colorScheme.onSurfaceVariant),
                 const SizedBox(width: 4),
                 Text(t.watchTogether.roomLocked, style: _muted(context, theme.textTheme.bodySmall)),
               ],
@@ -278,7 +277,7 @@ class WatchReconnectingBanner extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Row(
           children: [
-            AppIcon(Symbols.sync_problem_rounded, color: scheme.onTertiaryContainer),
+            AppIcon(Icons.sync_problem, color: scheme.onTertiaryContainer),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -330,7 +329,7 @@ class WatchMediaSection extends StatelessWidget {
           Text(watchMediaTitle(media), style: theme.textTheme.titleMedium),
           if (media.kind == owp.MediaKind.video) ...[
             const SizedBox(height: 8),
-            _InfoNote(icon: Symbols.info_rounded, text: t.watchTogether.notShareable),
+            _InfoNote(icon: Icons.info, text: t.watchTogether.notShareable),
           ],
           const SizedBox(height: 12),
           const WatchMatchSection(),
@@ -342,7 +341,7 @@ class WatchMediaSection extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: WatchButton(
                 label: t.watchTogether.joinCurrentPlayback,
-                icon: Symbols.play_arrow_rounded,
+                icon: Icons.play_arrow,
                 style: WatchButtonStyle.filled,
                 onPressed: () => unawaited(provider.openRoomCopy()),
               ),
@@ -354,7 +353,7 @@ class WatchMediaSection extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: WatchButton(
                 label: t.watchTogether.stopMedia,
-                icon: Symbols.stop_rounded,
+                icon: Icons.stop,
                 onPressed: provider.stopMedia,
               ),
             ),
@@ -422,7 +421,7 @@ class WatchMatchSection extends StatelessWidget {
     final chooseAnother = state.candidates.length > 1
         ? WatchButton(
             label: t.watchTogether.chooseAnotherCopy,
-            icon: Symbols.swap_horiz_rounded,
+            icon: Icons.swap_horiz,
             onPressed: () => unawaited(showWatchCandidates(context)),
           )
         : null;
@@ -464,12 +463,12 @@ class WatchMatchSection extends StatelessWidget {
               children: [
                 WatchButton(
                   label: t.watchTogether.chooseCopy,
-                  icon: Symbols.video_library_rounded,
+                  icon: Icons.video_library,
                   onPressed: () => unawaited(showWatchCandidates(context)),
                 ),
                 WatchButton(
                   label: t.watchTogether.searchAgain,
-                  icon: Symbols.refresh_rounded,
+                  icon: Icons.refresh,
                   onPressed: provider.searchAgain,
                 ),
               ],
@@ -509,18 +508,18 @@ class WatchMismatchBlock extends StatelessWidget {
           children: [
             WatchButton(
               label: t.watchTogether.playAnyway,
-              icon: Symbols.play_arrow_rounded,
+              icon: Icons.play_arrow,
               style: WatchButtonStyle.filled,
               onPressed: provider.acceptMismatch,
             ),
             WatchButton(
               label: t.watchTogether.chooseAnotherCopy,
-              icon: Symbols.swap_horiz_rounded,
+              icon: Icons.swap_horiz,
               onPressed: () => unawaited(showWatchCandidates(context)),
             ),
             WatchButton(
               label: t.watchTogether.dontPlay,
-              icon: Symbols.block_rounded,
+              icon: Icons.block,
               onPressed: provider.declineMismatch,
             ),
           ],
@@ -576,7 +575,7 @@ class WatchCandidatesPage extends StatelessWidget {
         for (final ranked in state.candidates)
           FocusableListTile(
             leading: AppIcon(
-              ranked.candidate.ref == current ? Symbols.check_circle_rounded : Symbols.movie_rounded,
+              ranked.candidate.ref == current ? Icons.check_circle : Icons.movie,
               fill: 1,
             ),
             title: Text(watchCopyTitle(ranked.candidate.ref)),
@@ -605,7 +604,7 @@ class WatchCandidatesPage extends StatelessWidget {
             ),
           ),
         FocusableListTile(
-          leading: const AppIcon(Symbols.refresh_rounded, fill: 1),
+          leading: const AppIcon(Icons.refresh, fill: 1),
           title: Text(t.watchTogether.searchAgain),
           onTap: searching ? null : provider.searchAgain,
         ),
@@ -660,7 +659,7 @@ class WatchOffsetSection extends StatelessWidget {
             step(t.watchTogether.offsetPlusSecond, 1000),
             WatchButton(
               label: t.common.reset,
-              icon: Symbols.restart_alt_rounded,
+              icon: Icons.restart_alt,
               onPressed: offset == 0 ? null : () => provider.setOffset(0),
             ),
           ],
@@ -676,7 +675,7 @@ class WatchOffsetSection extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: WatchButton(
               label: t.watchTogether.applyDifference(offset: watchOffsetText(hint)),
-              icon: Symbols.tune_rounded,
+              icon: Icons.tune,
               onPressed: offset == hint ? null : () => provider.setOffset(hint),
             ),
           ),
@@ -724,7 +723,7 @@ class WatchParticipantTile extends StatelessWidget {
       if (participant.offsetMs != 0) t.watchTogether.participantOffset(offset: watchOffsetText(participant.offsetMs)),
     ].join(' · ');
     return FocusableListTile(
-      leading: AppIcon(participant.connected ? Symbols.person_rounded : Symbols.person_off_rounded, fill: 1),
+      leading: AppIcon(participant.connected ? Icons.person : Icons.person_off, fill: 1),
       title: Row(
         children: [
           Flexible(
@@ -738,7 +737,7 @@ class WatchParticipantTile extends StatelessWidget {
         ],
       ),
       subtitle: Text(details),
-      trailing: canManage ? const AppIcon(Symbols.chevron_right_rounded, fill: 1) : null,
+      trailing: canManage ? const AppIcon(Icons.chevron_right, fill: 1) : null,
       onTap: canManage ? () => unawaited(showWatchParticipantActions(context, participant.peerId)) : null,
     );
   }
@@ -782,12 +781,12 @@ class WatchParticipantActionsPage extends StatelessWidget {
       children: [
         if (canManage) ...[
           FocusableListTile(
-            leading: const AppIcon(Symbols.star_rounded, fill: 1),
+            leading: const AppIcon(Icons.star, fill: 1),
             title: Text(t.watchTogether.makeHost),
             onTap: () => unawaited(_makeHost(context, provider, participant)),
           ),
           FocusableListTile(
-            leading: const AppIcon(Symbols.person_remove_rounded, fill: 1),
+            leading: const AppIcon(Icons.person_remove, fill: 1),
             title: Text(t.watchTogether.removeParticipant),
             onTap: () => unawaited(_remove(context, provider, participant)),
           ),
@@ -838,14 +837,14 @@ class WatchHostSettingsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FocusableSwitchListTile(
-          secondary: const AppIcon(Symbols.sports_esports_rounded, fill: 1),
+          secondary: const AppIcon(Icons.sports_esports, fill: 1),
           title: Text(t.watchTogether.letEveryoneControl),
           subtitle: Text(everyone ? t.watchTogether.anyoneCanControl : t.watchTogether.hostControlsPlayback),
           value: everyone,
           onChanged: (value) => provider.setControl(value ? owp.Control.everyone : owp.Control.host),
         ),
         FocusableSwitchListTile(
-          secondary: const AppIcon(Symbols.lock_rounded, fill: 1),
+          secondary: const AppIcon(Icons.lock, fill: 1),
           title: Text(t.watchTogether.lockRoom),
           subtitle: Text(t.watchTogether.lockRoomDescription),
           value: provider.isLocked,

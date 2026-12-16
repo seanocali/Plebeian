@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/utils/dialogs.dart';
 
 void main() {
@@ -26,13 +25,13 @@ void main() {
                     title: 'Download',
                     toggle: (
                       label: 'Include Specials',
-                      icon: Symbols.star_rounded,
+                      icon: Icons.star,
                       value: includeSpecials,
                       onChanged: (value) => includeSpecials = value,
                     ),
                     options: [
-                      (icon: Symbols.download_rounded, label: 'All Episodes', value: 'all'),
-                      (icon: Symbols.visibility_off_rounded, label: 'Unwatched Only', value: 'unwatched'),
+                      (icon: Icons.download, label: 'All Episodes', value: 'all'),
+                      (icon: Icons.visibility_off, label: 'Unwatched Only', value: 'unwatched'),
                     ],
                   );
                 },

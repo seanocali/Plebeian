@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/focusable_button.dart';
 import '../focus/focusable_text_field.dart';
@@ -129,7 +128,7 @@ class _TagEditDialogState extends State<TagEditDialog> with ControllerDisposerMi
                 labelText: t.metadataEdit.addTag,
                 suffixIcon: FocusableButton(
                   onPressed: _addTag,
-                  child: IconButton(icon: const AppIcon(Symbols.add_rounded), onPressed: _addTag),
+                  child: IconButton(icon: const AppIcon(Icons.add), onPressed: _addTag),
                 ),
               ),
               textInputAction: TextInputAction.done,
@@ -148,7 +147,7 @@ class _TagEditDialogState extends State<TagEditDialog> with ControllerDisposerMi
                       children: [
                         for (var i = 0; i < visibleSuggestions.length; i++)
                           FocusableFilterChip(
-                            icon: Symbols.add_rounded,
+                            icon: Icons.add,
                             label: visibleSuggestions[i],
                             focusNode: i == 0 ? _firstChipFocusNode : null,
                             // The chip mixin always consumes RIGHT and DOWN;
@@ -176,7 +175,7 @@ class _TagEditDialogState extends State<TagEditDialog> with ControllerDisposerMi
                     itemCount: _tags.length,
                     itemBuilder: (context, index) => FocusableListTile(
                       title: Text(_tags[index]),
-                      trailing: const AppIcon(Symbols.close_rounded),
+                      trailing: const AppIcon(Icons.close),
                       onTap: () => _removeTag(index),
                     ),
                   ),
