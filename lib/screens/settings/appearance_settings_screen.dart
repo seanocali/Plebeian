@@ -98,13 +98,6 @@ class AppearanceSettingsScreen extends StatelessWidget {
         SettingsGroup(
           title: t.settings.homeScreen,
           children: [
-            if (!PlatformDetector.isTV())
-              SettingSwitchTile(
-                pref: SettingsService.showHeroSection,
-                icon: Symbols.featured_play_list_rounded,
-                title: t.settings.showHeroSection,
-                subtitle: t.settings.showHeroSectionDescription,
-              ),
             _continueWatchingActionSelector(),
             _episodeActionSelector(),
             SettingSwitchTile(

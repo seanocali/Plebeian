@@ -389,6 +389,7 @@ class TvBrowseRail extends StatefulWidget {
   final String? initialHubId;
   final String? initialItemId;
   final bool autofocus;
+  final bool fillAvailableHeight;
   final EpisodePosterMode Function(MediaHub hub)? episodePosterModeForHub;
   final double Function(MediaHub hub)? widePosterScaleForHub;
 
@@ -422,6 +423,7 @@ class TvBrowseRail extends StatefulWidget {
     this.onNavigateUp,
     this.onNavigateToSidebar,
     this.onBack,
+    this.fillAvailableHeight = false,
     this.onActivateItem,
     this.tallPosterScale = 1.0,
     this.widePosterScale = 1.0,
@@ -1291,12 +1293,21 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
           for (final height in sectionHeights) {
             if (height > viewportSectionHeight) viewportSectionHeight = height;
           }
-          final viewportHeight = TvBrowseRailLayout.viewportHeightFor(
+          final minimumViewportHeight = TvBrowseRailLayout.viewportHeightFor(
             hubCount: widget.hubs.length,
             scale: scale,
             sectionHeight: viewportSectionHeight,
           );
-          final bottomPadding = (viewportHeight - sectionHeights.last).clamp(0.0, double.infinity).toDouble();
+          final availableHeight =
+              constraints.maxHeight -
+              TvBrowseRailLayout.railTopPaddingForScale(scale) -
+              TvBrowseRailLayout.railBottomPaddingForScale(scale);
+          final viewportHeight = widget.fillAvailableHeight && availableHeight.isFinite
+              ? availableHeight.clamp(minimumViewportHeight, double.infinity).toDouble()
+              : minimumViewportHeight;
+          final bottomPadding = widget.fillAvailableHeight
+              ? 0.0
+              : (viewportHeight - sectionHeights.last).clamp(0.0, double.infinity).toDouble();
           _sectionMaxScrollExtent = (nextOffset + bottomPadding - viewportHeight)
               .clamp(0.0, double.infinity)
               .toDouble();

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:drift/native.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:plezy/media/ids.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -40,14 +39,11 @@ import 'package:plezy/services/multi_server_manager.dart';
 import 'package:plezy/services/settings_service.dart';
 import 'package:plezy/services/storage_service.dart';
 import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/utils/layout_constants.dart';
 import 'package:plezy/utils/platform_detector.dart';
 import 'package:plezy/watch_together/watch_together.dart';
-import 'package:plezy/widgets/rasterized_gradient.dart';
 import 'package:plezy/widgets/side_navigation_rail.dart';
 import 'package:plezy/widgets/tv_browse_rail.dart';
 import 'package:plezy/widgets/system_clock.dart';
-import 'package:plezy/widgets/toolbar_scrim.dart';
 import 'package:plezy/widgets/tv_spotlight_background.dart';
 import 'package:provider/provider.dart';
 
@@ -178,48 +174,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(TvBrowseRail), findsOneWidget);
 
-    final scale = TvLayoutConstants.scaleForSize(const Size(1280, 720));
-    final spotlightLeft = (24 * scale).clamp(18.0, 40.0).toDouble();
-    final spotlightBackground = tester.widget<TvSpotlightBackground>(find.byType(TvSpotlightBackground));
-    expect(spotlightBackground.contentLeft, closeTo(spotlightLeft + currentForegroundLeft, 0.001));
-
-    final railHeight = TvBrowseRailLayout.estimateHeight(
-      size: const Size(foregroundWidth, 720),
-      hubs: [hub],
-      density: LibraryDensity.max,
-      episodePosterMode: settings.read(SettingsService.episodePosterMode),
-      fullCardLayout: settings.read(SettingsService.tvFullCardLayout),
-      tallPosterScale: TvBrowseRailLayout.compactTallPosterScale,
-      widePosterScale: TvBrowseRailLayout.compactEpisodeThumbnailScale,
-    );
-    final minimumSpotlightBottom = railHeight + (8 * scale);
-    final baseSpotlightBottom = (720 * 0.48).clamp(160.0, 820.0).toDouble();
-    final desiredSpotlightBottom = minimumSpotlightBottom > baseSpotlightBottom
-        ? minimumSpotlightBottom
-        : baseSpotlightBottom;
-    final maxSpotlightBottom = (720 - ((720 * 0.075).clamp(64.0 * scale, 120.0 * scale)) - (96 * scale))
-        .clamp(0.0, double.infinity)
-        .toDouble();
-    final expectedSpotlightBottom = desiredSpotlightBottom > maxSpotlightBottom
-        ? maxSpotlightBottom
-        : desiredSpotlightBottom;
-    expect(spotlightBackground.contentBottom, closeTo(expectedSpotlightBottom, 0.001));
-
-    // The rail no longer receives the bleed via constructor (a per-flip param
-    // would rebuild the whole rail); its bleed layer reads the scope's
-    // sideNavigationWidth itself. Assert the rendered bleed position instead.
-    final browseRail = tester.widget<TvBrowseRail>(find.byType(TvBrowseRail));
-    expect(browseRail.backgroundBleedLeft, isNull);
-    final railBleedPositions = tester
-        .widgetList<Positioned>(find.descendant(of: find.byType(TvBrowseRail), matching: find.byType(Positioned)))
-        .where((p) => p.left == -targetSidebarOffset);
-    expect(railBleedPositions, isNotEmpty, reason: 'rail bleed layer positions at -sideNavigationWidth');
-
-    final backgroundPosition = tester.widget<Positioned>(
-      find.ancestor(of: find.byType(TvSpotlightBackground), matching: find.byType(Positioned)).first,
-    );
-    expect(backgroundPosition.left, -currentForegroundLeft);
-    expect(backgroundPosition.width, 1280);
+    expect(find.byType(TvSpotlightBackground), findsNothing);
+    expect(tester.widget<TvBrowseRail>(find.byType(TvBrowseRail)).fillAvailableHeight, isTrue);
 
     tester.state<FocusableActionBarState>(find.byType(FocusableActionBar)).requestFocusOnFirst();
     await tester.pump();
@@ -584,7 +540,13 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
-    expect(tester.widget<TvSpotlightBackground>(find.byType(TvSpotlightBackground)).item?.id, recommendedItem.id);
+    expect(
+      tester
+          .widget<TvBrowseRail>(find.byType(TvBrowseRail))
+          .hubs
+          .any((hub) => hub.items.any((item) => item.id == recommendedItem.id)),
+      isTrue,
+    );
 
     client.continueWatching = [continueItem];
     await discoverProvider.load();
@@ -593,10 +555,10 @@ void main() {
     await tester.pump();
 
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
-    expect(tester.widget<TvSpotlightBackground>(find.byType(TvSpotlightBackground)).item?.id, continueItem.id);
+    expect(tester.widget<TvBrowseRail>(find.byType(TvBrowseRail)).hubs.first.items.first.id, continueItem.id);
   });
 
-  testWidgets('non-TV hero keeps indicators visible in keyboard mode and fades to solid bg', (tester) async {
+  testWidgets('non-TV Home shows rows without a featured carousel', (tester) async {
     TvDetectionService.debugSetAppleTVOverride(false);
     await SettingsService.getInstance();
     tester.view.devicePixelRatio = 1.0;
@@ -693,50 +655,10 @@ void main() {
       ),
     );
 
-    // Bounded pumps only: the hero runs periodic auto-scroll/indicator timers,
-    // so pumpAndSettle would never settle.
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pumpAndSettle();
+    expect(find.byType(PageView), findsNothing);
+    expect(find.text(t.discover.continueWatching), findsOneWidget);
 
-    expect(find.byType(PageView), findsOneWidget);
-    expect(find.byIcon(Symbols.pause_rounded), findsOneWidget, reason: 'hero indicators render in pointer mode');
-
-    // Entering keyboard mode must not hide the indicators on non-TV devices
-    // (regression: back-key/BT-keyboard events left them permanently hidden).
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowDown);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-    expect(
-      find.byIcon(Symbols.pause_rounded),
-      findsOneWidget,
-      reason: 'hero indicators stay visible in keyboard mode on non-TV',
-    );
-
-    // The bottom fade must end in solid scaffold background before the hero
-    // edge so the artwork cannot ghost through at the hero/content boundary.
-    final scaffoldBg = Theme.of(tester.element(find.byType(DiscoverScreen))).scaffoldBackgroundColor;
-    final heroFades = tester
-        .widgetList<RasterizedGradient>(
-          // The overlaid toolbar paints its own rasterised scrim; skip it.
-          find.byWidgetPredicate(
-            (w) =>
-                w is RasterizedGradient &&
-                find.ancestor(of: find.byWidget(w), matching: find.byType(ToolbarScrim)).evaluate().isEmpty,
-          ),
-        )
-        .map((r) => r.gradient)
-        .where((g) => g.begin == Alignment.topCenter && g.end == Alignment.bottomCenter && g.colors.length == 4)
-        .toList();
-    expect(heroFades, isNotEmpty, reason: 'hero bottom fade overlay renders');
-    for (final fade in heroFades) {
-      expect(fade.stops, const [0.5, 0.85, 0.94, 1.0]);
-      expect(fade.colors[2], scaffoldBg, reason: 'fade reaches full bg at 94%');
-      expect(fade.colors[3], scaffoldBg);
-    }
-
-    // Dispose the screen so the hero's periodic timers are cancelled before
-    // the binding's pending-timer check.
     await tester.pumpWidget(const SizedBox());
   });
 
