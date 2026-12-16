@@ -11,8 +11,8 @@ from workflow_yaml import iter_uses_references, job_block
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_WORKFLOW = ROOT / ".github/workflows/build.yml"
 FLUTTER_VERSION = "3.50.3"
-PATCHED_ENGINE_FLUTTER_VERSION = "3.47.1"
-PATCHED_ENGINE_FLUTTER_COMMIT = "6655482ec06e547f90abf8ae7590466f4415978d"
+BOOTSTRAP_FLUTTER_VERSION = "3.50.3"
+BOOTSTRAP_FLUTTER_COMMIT = "493b58a7f990b9f69491a0116208c713946ece77"
 if len(sys.argv) > 2:
     raise SystemExit(f"Usage: {Path(sys.argv[0]).name} [workflow-path]")
 WORKFLOW = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else DEFAULT_WORKFLOW
@@ -185,8 +185,8 @@ setup_flutter_git = (
 )
 require(bool(setup_flutter_git), "missing .github/actions/setup-flutter-git/action.yml")
 for expected in (
-    f'$version = "{PATCHED_ENGINE_FLUTTER_VERSION}"',
-    f'$expectedCommit = "{PATCHED_ENGINE_FLUTTER_COMMIT}"',
+    f'$version = "{BOOTSTRAP_FLUTTER_VERSION}"',
+    f'$expectedCommit = "{BOOTSTRAP_FLUTTER_COMMIT}"',
     # Fetch and verify the release tag so moved tags cannot change the SDK.
     'git -C $root fetch --depth 1 origin "refs/tags/${version}:refs/tags/${version}"',
     'git -C $root checkout --detach "refs/tags/$version"',

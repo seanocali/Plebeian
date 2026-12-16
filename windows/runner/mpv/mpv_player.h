@@ -74,6 +74,7 @@ class MpvPlayer {
 
   // Returns the mpv video window handle.
   HWND GetHwnd() const { return hwnd_; }
+  mpv_handle* GetHandle() const { return mpv_; }
 
   // Updates the video window position.
   void SetRect(RECT rect, double device_pixel_ratio);

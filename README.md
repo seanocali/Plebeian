@@ -232,7 +232,10 @@ On iOS, use the Open URLs action in Shortcuts.
 ## Building from Source
 
 ### Prerequisites
-- Flutter SDK 3.50.3 for development. Patched Windows release builds use Flutter 3.47.1 with `scripts/flutter-3.47.1.lock`.
+- Flutter SDK 3.50.3 for development and release builds.
+  Windows uses the stock Flutter engine and the `media_kit_hdr` surface.
+  The surface attaches to Plebeian's existing libmpv session and bundled DLL,
+  so the separate media_kit Windows libmpv bundle is not installed.
 - Apple TV uses the published [FlutterTV engine](https://github.com/fluttertv/flutter-tvos/releases/tag/v3.50.2-tvos.1.13.2). On a Mac with Xcode, use Flutter 3.50.2 from `tvos/engine.version`, then run `flutter pub get --enforce-lockfile --no-example`, `tvos/scripts/fetch_engine.sh`, and `tvos/scripts/pod_install.sh` before opening `tvos/Runner.xcworkspace`.
 - A Plex account, or a Jellyfin or Emby server with user credentials
 

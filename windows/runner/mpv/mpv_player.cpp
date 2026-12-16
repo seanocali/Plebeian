@@ -569,7 +569,7 @@ bool MpvPlayer::Initialize(HWND view) {
 
   plezy::mpv_common::ApplyCommonStartupOptions(mpv_, audio_only_);
 
-  if (!audio_only_) {
+  if (!audio_only_ && view) {
     // Create a child window for mpv to render into, parented to the Flutter
     // |view|. The video child then sits in the view's own per-window layer
     // stack, above the view's (never-painted) layer-1 content and below the

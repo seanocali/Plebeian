@@ -1,14 +1,7 @@
 name: Set up Flutter from git
 description: >-
-  Clone the pinned Flutter SDK from its release tag and put it on PATH, for
-  runners without a published archive. Flutter ships no windows-arm64 SDK, so
-  subosito/flutter-action cannot resolve the release for arm64 (no arm64 entry
-  in the stable manifest) and `channel: master` would clone master HEAD, whose
-  engine is not the patched revision install-patched-engine.ps1 asserts
-  (5d531788). This file is the only place that pin lives: the tag is fetched so
-  the SDK reports its own version, then verified against the immutable commit
-  and against the version Flutter itself reports, so a moved tag fails the job
-  instead of quietly changing SDKs.
+  Bootstrap the pinned Flutter release from its verified tag on Windows ARM64
+  runners, where the stable SDK archive is unavailable.
 
 runs:
   using: composite
@@ -16,8 +9,8 @@ runs:
     - name: Clone Flutter from its immutable commit
       shell: pwsh
       run: |
-        $version = "3.47.1"
-        $expectedCommit = "6655482ec06e547f90abf8ae7590466f4415978d"
+        $version = "3.50.3"
+        $expectedCommit = "493b58a7f990b9f69491a0116208c713946ece77"
         $root = "$env:RUNNER_TEMP\flutter"
         git init $root
         git -C $root remote add origin https://github.com/flutter/flutter.git

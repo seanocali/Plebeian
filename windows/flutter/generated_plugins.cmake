@@ -10,6 +10,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   sentry_flutter
   universal_gamepad
   url_launcher_windows
+  media_kit_hdr
   window_manager
 )
 

@@ -62,7 +62,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
     def test_windows_arm_flutter_without_release_tag_is_rejected(self) -> None:
         action = self._action().replace(
             'git -C $root fetch --depth 1 origin "refs/tags/${version}:refs/tags/${version}"',
-            "git -C $root fetch --depth 1 origin 6655482ec06e547f90abf8ae7590466f4415978d",
+            "git -C $root fetch --depth 1 origin 493b58a7f990b9f69491a0116208c713946ece77",
             1,
         )
         self.assertNotEqual(action, self._action(), "fixture mutation no longer matches the action")

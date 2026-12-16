@@ -31,8 +31,6 @@ on:
 
 env:
   FLUTTER_VERSION: "3.50.3"
-  # The published Windows DComp binaries must match the host Flutter SDK.
-  PATCHED_ENGINE_FLUTTER_VERSION: "3.47.1"
   # Shared by every release build command; SENTRY_DIST stays per-platform.
   RELEASE_DART_DEFINES: --dart-define=ENABLE_UPDATE_CHECK=true ${{ github.repository == 'edde746/plezy' && '--dart-define=ENABLE_SENTRY=true' || '' }} --dart-define=GIT_COMMIT=${{ github.sha }} --dart-define=SENTRY_ENVIRONMENT=github --dart-define=ENABLE_DONATIONS=true
   TRUSTED_BUILD_CACHE_VERSION: trusted-build-v1
@@ -434,7 +432,7 @@ jobs:
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           channel: "stable"
-          flutter-version: ${{ env.PATCHED_ENGINE_FLUTTER_VERSION }}
+          flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
           cache-key: "${{ env.TRUSTED_BUILD_CACHE_VERSION }}-flutter-:os:-:channel:-:version:-:arch:-:hash:"
           pub-cache: false
@@ -448,19 +446,12 @@ jobs:
         with:
           path: |
             ~\AppData\Local\Pub\Cache
-          key: ${{ env.TRUSTED_BUILD_CACHE_VERSION }}-${{ runner.os }}-${{ runner.arch }}-pub-${{ hashFiles('pubspec.yaml', 'scripts/flutter-3.47.1.lock') }}
+          key: ${{ env.TRUSTED_BUILD_CACHE_VERSION }}-${{ runner.os }}-${{ runner.arch }}-pub-${{ hashFiles('pubspec.yaml', 'pubspec.lock') }}
 
       - name: Install dependencies
         shell: pwsh
         run: |
-          Copy-Item -LiteralPath scripts/flutter-3.47.1.lock -Destination pubspec.lock
           flutter pub get --enforce-lockfile --no-example
-
-      - name: Install patched Flutter engine (DComp)
-        shell: pwsh
-        run: |
-          flutter precache --windows
-          .\windows\tool\install-patched-engine.ps1
 
       - name: Build Windows ${{ matrix.arch }}
         shell: pwsh

@@ -399,7 +399,7 @@ abstract class Player {
   /// Returns a platform-specific implementation:
   /// - macOS/iOS: [PlayerNative] using MPVKit/libmpv with the AVFoundation video output
   /// - Android: [PlayerNative] using MPV (default) or [PlayerAndroid] using ExoPlayer (opt-in)
-  /// - Windows: [PlayerWindows] using libmpv with native window embedding
+  /// - Windows: [PlayerWindows] using libmpv with media_kit_hdr
   /// - Linux: [PlayerLinux] using libmpv on a native Wayland video plane
   ///
   /// On Android, pass [useExoPlayer] to override the default:

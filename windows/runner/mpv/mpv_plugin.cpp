@@ -145,11 +145,7 @@ void MpvPlayerPlugin::HandleMethodCall(
 
     flutter_window_ = GetWindow();
 
-    // Top-level messages handled here: the platform-task wakeup, power
-    // broadcasts, and display changes. Mouse-over-video input is forwarded by
-    // the mpv inner-window subclass (see MpvPlayer), and compositing/z-order is
-    // handled by the engine's topmost DComp visual — there is no separate
-    // container window to manage.
+    // Handle platform-task wakeups, power broadcasts and display changes.
     proc_id_ =
         registrar_->RegisterTopLevelWindowProcDelegate([this](HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) {
           if (message == platform_task_message_) {
@@ -173,14 +169,15 @@ void MpvPlayerPlugin::HandleMethodCall(
           return std::optional<HRESULT>(std::nullopt);
         });
 
-    // The video window is a child of the FLUTTER VIEW itself, so DWM's
-    // per-window layer model puts it above the view's own (layer 1) content
-    // and below the view's topmost DComp visual carrying the UI (layer 4). As
-    // a *sibling* of the view, either the view's never-painted white content
-    // covers the video or the video covers the UI — the in-subtree placement
-    // is the only ordering that yields white < video < UI. The audio-only
-    // core is windowless, so it gets no view at all.
-    HWND view = audio_only_ ? nullptr : GetChildWindow();
+    // Dart can attach the media_kit_hdr surface to a windowless core.
+    const auto* init_args = method_call.arguments();
+    bool external_surface = false;
+    if (init_args && std::holds_alternative<flutter::EncodableMap>(*init_args)) {
+      const auto& init_map = std::get<flutter::EncodableMap>(*init_args);
+      auto it = init_map.find(flutter::EncodableValue("externalSurface"));
+      external_surface = it != init_map.end() && std::holds_alternative<bool>(it->second) && std::get<bool>(it->second);
+    }
+    HWND view = audio_only_ || external_surface ? nullptr : GetChildWindow();
 
     const uint64_t generation = player_generation_.fetch_add(1, std::memory_order_acq_rel) + 1;
     player_ = std::make_unique<MpvPlayer>(audio_only_);
@@ -200,6 +197,12 @@ void MpvPlayerPlugin::HandleMethodCall(
       player_.reset();  // Clear the player so we don't have a half-initialized state
       result->Error("INIT_FAILED", "Failed to initialize MPV player");
     }
+  } else if (method == "getMpvHandle") {
+    if (!player_ || !player_->IsInitialized()) {
+      result->Error("NOT_INITIALIZED", "Player not initialized");
+      return;
+    }
+    result->Success(flutter::EncodableValue(static_cast<int64_t>(reinterpret_cast<intptr_t>(player_->GetHandle()))));
   } else if (method == "dispose") {
     player_generation_.fetch_add(1, std::memory_order_acq_rel);
     if (player_) {
