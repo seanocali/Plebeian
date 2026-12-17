@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/widgets/video_controls/video_control_button.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/widgets/video_controls/video_control_button.dart';
 
 import '../test_helpers/theme.dart';
 

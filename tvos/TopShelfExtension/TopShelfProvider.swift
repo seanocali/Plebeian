@@ -4,8 +4,8 @@ import TVServices
 
 private enum TopShelfShared {
   static let schemaVersion = 3
-  static let appGroupIdentifier = "group.com.edde746.plezy"
-  static let cacheDataKey = "PlezySystemShelfCacheData"
+  static let appGroupIdentifier = "group.io.github.seanocali.plebeian"
+  static let cacheDataKey = "PlebeianSystemShelfCacheData"
   static let artworkDirectoryName = "SystemShelfArtwork"
   /// English fallback for sources persisted before the localized title existed.
   static let fallbackSectionTitle = "Continue Watching"

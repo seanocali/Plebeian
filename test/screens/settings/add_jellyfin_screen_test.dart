@@ -6,28 +6,28 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:plezy/connection/connection.dart';
-import 'package:plezy/connection/connection_registry.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
-import 'package:plezy/profiles/active_profile_binder.dart';
-import 'package:plezy/profiles/active_profile_provider.dart';
-import 'package:plezy/profiles/plex_home_service.dart';
-import 'package:plezy/profiles/profile.dart';
-import 'package:plezy/profiles/profile_connection.dart';
-import 'package:plezy/profiles/profile_connection_registry.dart';
-import 'package:plezy/profiles/profile_registry.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/screens/settings/add_jellyfin_screen.dart';
-import 'package:plezy/services/jellyfin_auth_service.dart';
-import 'package:plezy/services/credential_vault.dart';
-import 'package:plezy/services/jellyfin_lan_discovery_service.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/storage_service.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/utils/platform_detector.dart';
+import 'package:plebeian/connection/connection.dart';
+import 'package:plebeian/connection/connection_registry.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_browser_dialect.dart';
+import 'package:plebeian/profiles/active_profile_binder.dart';
+import 'package:plebeian/profiles/active_profile_provider.dart';
+import 'package:plebeian/profiles/plex_home_service.dart';
+import 'package:plebeian/profiles/profile.dart';
+import 'package:plebeian/profiles/profile_connection.dart';
+import 'package:plebeian/profiles/profile_connection_registry.dart';
+import 'package:plebeian/profiles/profile_registry.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/screens/settings/add_jellyfin_screen.dart';
+import 'package:plebeian/services/jellyfin_auth_service.dart';
+import 'package:plebeian/services/credential_vault.dart';
+import 'package:plebeian/services/jellyfin_lan_discovery_service.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/storage_service.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/utils/platform_detector.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/multi_server_fixtures.dart';
@@ -40,7 +40,7 @@ Widget _testApp(Widget home) => MaterialApp(theme: monoTheme(MonoPalette.dark), 
 
 JellyfinConnectionAuthService _jellyfinAuthService({bool quickConnectEnabled = false, Duration? initiateDelay}) {
   return JellyfinConnectionAuthService(
-    clientName: 'Plezy',
+    clientName: 'Plebeian',
     clientVersion: 'test',
     deviceName: 'TestDevice',
     testHttpClientFactory: () => MockClient((request) async {
@@ -75,7 +75,7 @@ JellyfinConnectionAuthService _jellyfinAuthService({bool quickConnectEnabled = f
 
 JellyfinConnectionAuthService _jellyfinAuthServiceForBareHost() {
   return JellyfinConnectionAuthService(
-    clientName: 'Plezy',
+    clientName: 'Plebeian',
     clientVersion: 'test',
     deviceName: 'TestDevice',
     testHttpClientFactory: () => MockClient((request) async {
@@ -108,7 +108,7 @@ JellyfinConnectionAuthService _successfulAuthService({required bool quickConnect
   };
 
   return JellyfinConnectionAuthService(
-    clientName: 'Plezy',
+    clientName: 'Plebeian',
     clientVersion: 'test',
     deviceName: 'Opaque Device',
     testHttpClientFactory: () => MockClient((request) async {

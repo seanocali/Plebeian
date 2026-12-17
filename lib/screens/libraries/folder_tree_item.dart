@@ -2,7 +2,7 @@ import 'dart:ui';
 import '../../media/ids.dart';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:plezy/widgets/app_icon.dart';
+import 'package:plebeian/widgets/app_icon.dart';
 import '../../focus/focusable_button.dart';
 import '../../providers/watch_state_store.dart';
 import '../../focus/focusable_wrapper.dart';

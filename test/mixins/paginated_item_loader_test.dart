@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/library_query.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/mixins/paginated_item_loader.dart';
-import 'package:plezy/mixins/standard_paginated_view.dart';
-import 'package:plezy/utils/media_server_http_client.dart';
-import 'package:plezy/exceptions/media_server_exceptions.dart';
+import 'package:plebeian/media/library_query.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/mixins/paginated_item_loader.dart';
+import 'package:plebeian/mixins/standard_paginated_view.dart';
+import 'package:plebeian/utils/media_server_http_client.dart';
+import 'package:plebeian/exceptions/media_server_exceptions.dart';
 import '../test_helpers/media_items.dart';
 
 /// Test probe wired with a controllable `fetchPage` so individual tests can

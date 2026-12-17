@@ -1,10 +1,10 @@
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/providers/download_provider.dart';
-import 'package:plezy/utils/global_key_utils.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/providers/download_provider.dart';
+import 'package:plebeian/utils/global_key_utils.dart';
 
 /// Seeds `downloaded_media` rows at an arbitrary [status] so tests can start
 /// from completed, downloading, or paused state.

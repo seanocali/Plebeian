@@ -1,15 +1,15 @@
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_library.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/utils/provider_extensions.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_library.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/utils/provider_extensions.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';

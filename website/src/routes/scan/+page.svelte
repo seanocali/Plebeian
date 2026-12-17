@@ -22,16 +22,16 @@
   });
 </script>
 
-<PageMetadata title="Open in Plezy" description="Open this QR code with the Plezy app." url="https://plezy.app/scan" noindex />
+<PageMetadata title="Open in Plebeian" description="Open this QR code with the Plebeian app." url="https://github.com/seanocali/Plebeian/scan" noindex />
 
 <div class="centered-page">
   <div class="centered-card">
     <span class="card-logo"><Logo /></span>
 
-    <h1 class="scan-heading">Scan in Plezy</h1>
-    <p class="scan-description">To use this feature, scan this QR code with the Plezy app.</p>
+    <h1 class="scan-heading">Scan in Plebeian</h1>
+    <p class="scan-description">To use this feature, scan this QR code with the Plebeian app.</p>
 
-    <div class="store-buttons" role="group" aria-label="Download Plezy">
+    <div class="store-buttons" role="group" aria-label="Download Plebeian">
       {#each availableStores as store}
         <a
           href={store.url}

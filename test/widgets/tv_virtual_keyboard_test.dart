@@ -3,9 +3,9 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/dpad_navigator.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/tv_virtual_keyboard.dart';
+import 'package:plebeian/focus/dpad_navigator.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/tv_virtual_keyboard.dart';
 
 void main() {
   tearDown(() {

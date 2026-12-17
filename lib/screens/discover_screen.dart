@@ -1,8 +1,9 @@
 import 'dart:async';
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:plezy/widgets/app_icon.dart';
+import 'package:plebeian/widgets/app_icon.dart';
 import '../widgets/server_activities_button.dart';
 import 'package:provider/provider.dart';
 import '../focus/covered_route_focus_boundary.dart';
@@ -32,6 +33,7 @@ import '../widgets/settings_builder.dart';
 import '../widgets/tv_browse_rail.dart';
 import '../widgets/tv_spotlight_scaffold.dart';
 import '../widgets/home_feature.dart';
+import '../widgets/media_grid_delegate.dart';
 import '../mixins/refreshable.dart';
 import '../mixins/tab_visibility_aware.dart';
 import '../i18n/strings.g.dart';
@@ -777,134 +779,191 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final continueWatchingHub = _onDeck.isEmpty ? null : _continueWatchingHub;
     return Material(
       color: theme.scaffoldBackgroundColor,
-      child: Stack(
-        children: [
-          Column(
-            children: [
-              if (desktop && _tvBrowseHubs.isNotEmpty)
-                ValueListenableBuilder<MediaItem?>(
-                  valueListenable: _spotlight,
-                  builder: (context, _, _) {
-                    final item = _spotlight.resolve(_tvBrowseHubs);
-                    return HomeFeature(
-                      item: item,
-                      client: context.tryGetMediaClientForServer(serverIdOrNull(item?.serverId)),
-                      hideSpoilers: svc.read(SettingsService.hideSpoilers),
-                      leadingInset: homeLeadingInset,
-                    );
-                  },
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final layout = desktop
+              ? _desktopHomeLayout(
+                  context,
+                  constraints,
+                  leadingInset: homeLeadingInset,
+                  hasFeature: _tvBrowseHubs.isNotEmpty,
+                  toolbarSpace: toolbarSpace,
                 )
-              else if (desktop)
-                SizedBox(height: toolbarSpace),
-              Expanded(
-                child: CustomScrollView(
-                  controller: _scrollController,
-                  slivers: [
-                    if (!desktop) SliverToBoxAdapter(child: SizedBox(height: toolbarSpace)),
-                    if (_isLoading) LoadingIndicatorBox.sliver,
-                    if (_errorMessage != null) SliverErrorState(message: _errorMessage!, onRetry: _discover.load),
-                    if (!_isLoading && _errorMessage == null) ...[
-                      if (continueWatchingHub != null)
-                        SliverToBoxAdapter(
-                          child: HubSection(
-                            key: _continueWatchingHubKey,
-                            hub: continueWatchingHub,
-                            leadingInset: homeLeadingInset,
-                            focusMemory: _hubFocusMemory,
-                            onFocusedItemChanged: desktop ? _spotlight.select : null,
-                            icon: hubIconFor(continueWatchingHub),
-                            onRefresh: _discover.updateItem,
-                            onRemoveFromContinueWatching: _discover.refreshContinueWatching,
-                            isInContinueWatching: true,
-                            episodePosterModeOverride: desktop ? EpisodePosterMode.seriesPoster : null,
-                            loadMoreItems: _discover.loadAllContinueWatching,
-                            onVerticalNavigation: (isUp) => _handleVerticalNavigation(0, isUp),
-                            onNavigateUp: _focusTopBoundary,
-                            onNavigateToSidebar: _navigateToSidebar,
-                          ),
-                        ),
-
-                      // Recommendation Hubs (Trending, Top in Genre, etc.)
-                      for (int i = 0; i < _hubs.length; i++)
-                        SliverToBoxAdapter(
-                          child: HubSection(
-                            key: i < _orderedHubKeys.length ? _orderedHubKeys[i] : null,
-                            hub: _hubs[i],
-                            leadingInset: homeLeadingInset,
-                            focusMemory: _hubFocusMemory,
-                            onFocusedItemChanged: desktop ? _spotlight.select : null,
-                            icon: hubIconFor(_hubs[i]),
-                            showServerName: showServerNameOnHubs || hubsSpanMultipleServers,
-                            onRefresh: _discover.updateItem,
-                            // Hub index is i + 1 if continue watching exists, otherwise i
-                            onVerticalNavigation: (isUp) =>
-                                _handleVerticalNavigation(_onDeck.isNotEmpty ? i + 1 : i, isUp),
-                            onNavigateUp: (i == 0 && _onDeck.isEmpty) ? _focusTopBoundary : null,
-                            onNavigateToSidebar: _navigateToSidebar,
-                          ),
-                        ),
-
-                      // Show loading skeleton for hubs while they're loading
-                      if (_areHubsLoading && _hubs.isEmpty)
-                        for (int i = 0; i < 3; i++)
-                          SliverToBoxAdapter(
-                            child: Container(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: .start,
-                                children: [
-                                  Container(
-                                    width: 200,
-                                    height: 24,
-                                    decoration: BoxDecoration(
-                                      color: theme.colorScheme.surfaceContainerHighest,
-                                      borderRadius: const BorderRadius.all(Radius.circular(4)),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 16),
-                                  SizedBox(
-                                    height: 200,
-                                    child: ListView.builder(
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount: 5,
-                                      itemBuilder: (context, index) {
-                                        return Container(
-                                          margin: const EdgeInsets.only(right: 12),
-                                          width: 140,
-                                          decoration: BoxDecoration(
-                                            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                                            borderRadius: BorderRadius.circular(tokens(context).radiusSm),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                ],
+              : null;
+          return Stack(
+            children: [
+              Column(
+                children: [
+                  if (desktop && _tvBrowseHubs.isNotEmpty)
+                    ValueListenableBuilder<MediaItem?>(
+                      valueListenable: _spotlight,
+                      builder: (context, _, _) {
+                        final item = _spotlight.resolve(_tvBrowseHubs);
+                        return HomeFeature(
+                          item: item,
+                          client: context.tryGetMediaClientForServer(serverIdOrNull(item?.serverId)),
+                          hideSpoilers: svc.read(SettingsService.hideSpoilers),
+                          height: layout!.heroHeight,
+                          backdropHeight: layout.backdropHeight,
+                          leadingInset: homeLeadingInset,
+                        );
+                      },
+                    )
+                  else if (desktop)
+                    SizedBox(height: layout!.heroHeight),
+                  Expanded(
+                    child: CustomScrollView(
+                      controller: _scrollController,
+                      slivers: [
+                        if (!desktop) SliverToBoxAdapter(child: SizedBox(height: toolbarSpace)),
+                        if (_isLoading) LoadingIndicatorBox.sliver,
+                        if (_errorMessage != null) SliverErrorState(message: _errorMessage!, onRetry: _discover.load),
+                        if (!_isLoading && _errorMessage == null) ...[
+                          if (continueWatchingHub != null)
+                            SliverToBoxAdapter(
+                              child: HubSection(
+                                key: _continueWatchingHubKey,
+                                hub: continueWatchingHub,
+                                leadingInset: homeLeadingInset,
+                                focusMemory: _hubFocusMemory,
+                                onFocusedItemChanged: desktop ? _spotlight.select : null,
+                                icon: hubIconFor(continueWatchingHub),
+                                onRefresh: _discover.updateItem,
+                                onRemoveFromContinueWatching: _discover.refreshContinueWatching,
+                                isInContinueWatching: true,
+                                episodePosterModeOverride: desktop ? EpisodePosterMode.seriesPoster : null,
+                                maxPosterHeight: layout?.maxPosterHeight,
+                                loadMoreItems: _discover.loadAllContinueWatching,
+                                onVerticalNavigation: (isUp) => _handleVerticalNavigation(0, isUp),
+                                onNavigateUp: _focusTopBoundary,
+                                onNavigateToSidebar: _navigateToSidebar,
                               ),
                             ),
-                          ),
 
-                      if (_onDeck.isEmpty && _hubs.isEmpty && !_areHubsLoading)
-                        SliverEmptyState(
-                          message: t.discover.noContentAvailable,
-                          subtitle: t.discover.addMediaToLibraries,
-                          icon: Icons.movie,
-                        ),
+                          // Recommendation Hubs (Trending, Top in Genre, etc.)
+                          for (int i = 0; i < _hubs.length; i++)
+                            SliverToBoxAdapter(
+                              child: HubSection(
+                                key: i < _orderedHubKeys.length ? _orderedHubKeys[i] : null,
+                                hub: _hubs[i],
+                                leadingInset: homeLeadingInset,
+                                focusMemory: _hubFocusMemory,
+                                onFocusedItemChanged: desktop ? _spotlight.select : null,
+                                icon: hubIconFor(_hubs[i]),
+                                showServerName: showServerNameOnHubs || hubsSpanMultipleServers,
+                                maxPosterHeight: layout?.maxPosterHeight,
+                                onRefresh: _discover.updateItem,
+                                // Hub index is i + 1 if continue watching exists, otherwise i
+                                onVerticalNavigation: (isUp) =>
+                                    _handleVerticalNavigation(_onDeck.isNotEmpty ? i + 1 : i, isUp),
+                                onNavigateUp: (i == 0 && _onDeck.isEmpty) ? _focusTopBoundary : null,
+                                onNavigateToSidebar: _navigateToSidebar,
+                              ),
+                            ),
 
-                      SliverToBoxAdapter(child: SizedBox(height: 24 + bottomPadding)),
-                    ],
-                  ],
-                ),
+                          // Show loading skeleton for hubs while they're loading
+                          if (_areHubsLoading && _hubs.isEmpty)
+                            for (int i = 0; i < 3; i++)
+                              SliverToBoxAdapter(
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Column(
+                                    crossAxisAlignment: .start,
+                                    children: [
+                                      Container(
+                                        width: 200,
+                                        height: 24,
+                                        decoration: BoxDecoration(
+                                          color: theme.colorScheme.surfaceContainerHighest,
+                                          borderRadius: const BorderRadius.all(Radius.circular(4)),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      SizedBox(
+                                        height: 200,
+                                        child: ListView.builder(
+                                          scrollDirection: Axis.horizontal,
+                                          itemCount: 5,
+                                          itemBuilder: (context, index) {
+                                            return Container(
+                                              margin: const EdgeInsets.only(right: 12),
+                                              width: 140,
+                                              decoration: BoxDecoration(
+                                                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                                borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+                                              ),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                          if (_onDeck.isEmpty && _hubs.isEmpty && !_areHubsLoading)
+                            SliverEmptyState(
+                              message: t.discover.noContentAvailable,
+                              subtitle: t.discover.addMediaToLibraries,
+                              icon: Icons.movie,
+                            ),
+
+                          SliverToBoxAdapter(child: SizedBox(height: 24 + bottomPadding)),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
               ),
+              // Overlaid app bar — excluded from default focus traversal so that
+              // initial/tab-switch focus lands on content (hero/hubs), not the toolbar.
+              // Toolbar buttons are still reachable via explicit UP from hero section.
+              Positioned(top: 0, left: 0, right: 0, child: ExcludeFocusTraversal(child: _buildOverlaidAppBar())),
+              if (_switchingProfile) const ProfileSwitchingOverlay(),
             ],
-          ),
-          // Overlaid app bar — excluded from default focus traversal so that
-          // initial/tab-switch focus lands on content (hero/hubs), not the toolbar.
-          // Toolbar buttons are still reachable via explicit UP from hero section.
-          Positioned(top: 0, left: 0, right: 0, child: ExcludeFocusTraversal(child: _buildOverlaidAppBar())),
-          if (_switchingProfile) const ProfileSwitchingOverlay(),
-        ],
+          );
+        },
       ),
+    );
+  }
+
+  /// Splits the desktop Home height between the feature hero and the rows so
+  /// one whole row always fits: the hero gives up height first (its text
+  /// scales down), then posters shrink.
+  ({double heroHeight, double backdropHeight, double maxPosterHeight}) _desktopHomeLayout(
+    BuildContext context,
+    BoxConstraints constraints, {
+    required double leadingInset,
+    required bool hasFeature,
+    required double toolbarSpace,
+  }) {
+    final viewportHeight = constraints.maxHeight;
+    final rowChrome = HubSection.desktopRowChromeHeight(context);
+    // Room left under the first row, so it never sits flush on the window edge.
+    const bottomGap = 16.0;
+    if (!hasFeature) {
+      return (
+        heroHeight: toolbarSpace,
+        backdropHeight: toolbarSpace,
+        maxPosterHeight: math.max(80.0, viewportHeight - toolbarSpace - rowChrome - bottomGap),
+      );
+    }
+    final safeTop = MediaQuery.paddingOf(context).top;
+    final heroMax = (viewportHeight * 0.54).clamp(250.0, 670.0) + safeTop;
+    // Toolbar clearance plus enough for the scaled-down title and details.
+    final heroMin = math.min(heroMax, (viewportHeight * 0.15).clamp(68.0, 156.0) + safeTop + 180);
+    final density = SettingsService.instance.read(SettingsService.libraryDensity);
+    final cellWidth = MediaGridDelegate.cellWidth(
+      context: context,
+      availableWidth: math.max(0.0, constraints.maxWidth - leadingInset),
+      density: density,
+    );
+    final naturalRowHeight = (cellWidth - 6) * 1.5 + rowChrome;
+    final heroHeight = (viewportHeight - naturalRowHeight - bottomGap).clamp(heroMin, heroMax).toDouble();
+    return (
+      heroHeight: heroHeight,
+      backdropHeight: heroHeight + (viewportHeight - heroHeight) * 0.7,
+      maxPosterHeight: math.max(80.0, viewportHeight - heroHeight - rowChrome - bottomGap),
     );
   }
 

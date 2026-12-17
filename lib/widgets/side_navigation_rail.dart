@@ -4,7 +4,7 @@ import '../media/ids.dart';
 import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:plezy/widgets/app_icon.dart';
+import 'package:plebeian/widgets/app_icon.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
@@ -867,17 +867,24 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     return basePadding;
   }
 
-  Widget _buildDrawerHandle(BuildContext context, Color color) {
-    return Center(
+  /// Collapsed desktop rail: a small tab attached to the window's left edge.
+  Widget _buildDrawerHandle(BuildContext context) {
+    final t = tokens(context);
+    const tabShape = BorderRadius.horizontal(right: Radius.circular(12));
+    return Align(
+      alignment: Alignment.centerLeft,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         onEnter: (_) => _onHoverEnter(),
         child: Tooltip(
           message: MaterialLocalizations.of(context).openAppDrawerTooltip,
           child: Material(
-            color: Colors.transparent,
+            color: t.surface.withValues(alpha: 0.92),
+            elevation: 2,
+            shadowColor: Colors.black,
+            borderRadius: tabShape,
+            clipBehavior: Clip.antiAlias,
             child: InkWell(
-              borderRadius: BorderRadius.circular(12),
               onTap: () {
                 if (InputModeTracker.currentMode == InputMode.keyboard) {
                   focusActiveItem();
@@ -886,14 +893,9 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                 }
               },
               child: SizedBox(
-                width: collapsedWidth,
-                height: 64,
-                child: Center(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(3)),
-                    child: const SizedBox(width: 5, height: 44),
-                  ),
-                ),
+                width: collapsedWidth - 4,
+                height: 56,
+                child: Center(child: AppIcon(Icons.chevron_right, fill: 1, size: 18, color: t.textMuted)),
               ),
             ),
           ),
@@ -949,7 +951,10 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
         SettingsService.instance.listenable(SettingsService.librariesSectionExpanded),
       ]),
       builder: (context, _) {
-        final hasExplore = hasExploreSource && SettingsService.instance.read(SettingsService.showExploreTab);
+        final hasExplore =
+            NavigationTab.exploreEnabled &&
+            hasExploreSource &&
+            SettingsService.instance.read(SettingsService.showExploreTab);
         // Server grouping: only when multi-server AND the user-facing toggle is on.
         final groupByServerSetting = SettingsService.instance.read(SettingsService.groupLibrariesByServer);
         final showServerHeaders = serverIds.length > 1 && groupByServerSetting;
@@ -1042,7 +1047,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                         ),
                       ),
                     ),
-                    if (showHandle) _buildDrawerHandle(context, t.textMuted),
+                    if (showHandle) _buildDrawerHandle(context),
                     if (!showHandle)
                       IgnorePointer(
                         ignoring: isCollapsed,

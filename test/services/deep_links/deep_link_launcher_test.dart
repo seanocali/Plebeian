@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/services/data_aggregation_service.dart';
-import 'package:plezy/services/deep_links/deep_link.dart';
-import 'package:plezy/services/deep_links/deep_link_launcher.dart';
-import 'package:plezy/utils/external_ids.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/services/data_aggregation_service.dart';
+import 'package:plebeian/services/deep_links/deep_link.dart';
+import 'package:plebeian/services/deep_links/deep_link_launcher.dart';
+import 'package:plebeian/utils/external_ids.dart';
 
 import '../../test_helpers/media_items.dart';
 

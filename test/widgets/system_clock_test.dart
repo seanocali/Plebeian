@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/widgets/system_clock.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/widgets/system_clock.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

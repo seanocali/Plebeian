@@ -1,54 +1,54 @@
-import 'package:plezy/widgets/home_feature.dart';
+import 'package:plebeian/widgets/home_feature.dart';
 import 'dart:async';
 import 'package:drift/native.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/connection/connection.dart';
-import 'package:plezy/focus/covered_route_focus_boundary.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/connection/connection_registry.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/focus/focusable_action_bar.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_hub.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_library.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/media/server_capabilities.dart';
-import 'package:plezy/mixins/refreshable.dart';
-import 'package:plezy/mixins/tab_visibility_aware.dart';
-import 'package:plezy/profiles/active_profile_provider.dart';
-import 'package:plezy/profiles/plex_home_service.dart';
-import 'package:plezy/profiles/profile.dart';
-import 'package:plezy/profiles/profile_connection.dart';
-import 'package:plezy/profiles/profile_connection_registry.dart';
-import 'package:plezy/profiles/profile_registry.dart';
-import 'package:plezy/providers/companion_remote_provider.dart';
-import 'package:plezy/providers/discover_provider.dart';
-import 'package:plezy/providers/hidden_libraries_provider.dart';
-import 'package:plezy/providers/libraries_provider.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/screens/discover_screen.dart';
-import 'package:plezy/screens/main_screen.dart';
-import 'package:plezy/services/data_aggregation_service.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/services/storage_service.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/watch_together/watch_together.dart';
-import 'package:plezy/widgets/side_navigation_rail.dart';
-import 'package:plezy/widgets/media_card.dart';
-import 'package:plezy/widgets/optimized_media_image.dart';
-import 'package:plezy/widgets/tv_browse_rail.dart';
-import 'package:plezy/widgets/system_clock.dart';
-import 'package:plezy/widgets/tv_spotlight_background.dart';
+import 'package:plebeian/connection/connection.dart';
+import 'package:plebeian/focus/covered_route_focus_boundary.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/connection/connection_registry.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/focus/focusable_action_bar.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_hub.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_library.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/media/server_capabilities.dart';
+import 'package:plebeian/mixins/refreshable.dart';
+import 'package:plebeian/mixins/tab_visibility_aware.dart';
+import 'package:plebeian/profiles/active_profile_provider.dart';
+import 'package:plebeian/profiles/plex_home_service.dart';
+import 'package:plebeian/profiles/profile.dart';
+import 'package:plebeian/profiles/profile_connection.dart';
+import 'package:plebeian/profiles/profile_connection_registry.dart';
+import 'package:plebeian/profiles/profile_registry.dart';
+import 'package:plebeian/providers/companion_remote_provider.dart';
+import 'package:plebeian/providers/discover_provider.dart';
+import 'package:plebeian/providers/hidden_libraries_provider.dart';
+import 'package:plebeian/providers/libraries_provider.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/screens/discover_screen.dart';
+import 'package:plebeian/screens/main_screen.dart';
+import 'package:plebeian/services/data_aggregation_service.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/services/storage_service.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/watch_together/watch_together.dart';
+import 'package:plebeian/widgets/side_navigation_rail.dart';
+import 'package:plebeian/widgets/media_card.dart';
+import 'package:plebeian/widgets/optimized_media_image.dart';
+import 'package:plebeian/widgets/tv_browse_rail.dart';
+import 'package:plebeian/widgets/system_clock.dart';
+import 'package:plebeian/widgets/tv_spotlight_background.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/prefs.dart';
@@ -667,14 +667,14 @@ void main() {
                 foregroundLeft: 80,
                 foregroundWidth: 1200,
                 viewportWidth: 1280,
-                homeLeadingInset: 56,
+                homeLeadingInset: 80,
                 child: const RepaintBoundary(
                   key: windowKey,
                   child: ColoredBox(
                     color: Colors.white,
                     child: Align(
                       alignment: Alignment.centerRight,
-                      child: SizedBox(width: 1256, child: DiscoverScreen()),
+                      child: SizedBox(width: 1280, child: DiscoverScreen()),
                     ),
                   ),
                 ),
@@ -703,7 +703,8 @@ void main() {
     );
     expect(logo, findsOneWidget);
     expect(tester.getTopLeft(logo).dx, 100);
-    expect(tester.getSize(banner).height / 720, closeTo(0.54, 0.01));
+    // The hero gives up height so the whole first row fits the window.
+    expect(tester.getSize(banner).height / 720, lessThanOrEqualTo(0.55));
     expect(tester.getSize(logo).width, greaterThan(600));
     expect(find.descendant(of: banner, matching: find.textContaining('S2 E3')), findsOneWidget);
     final synopsis = find.descendant(of: banner, matching: find.text('The episode synopsis.'));
@@ -713,11 +714,12 @@ void main() {
         tester.getTopLeft(find.text(t.discover.continueWatching)).dy - tester.getBottomLeft(synopsis).dy;
     expect(gapAboveLogo, closeTo(gapBelowSynopsis, 16));
     expect(tester.getTopLeft(poster).dy, greaterThan(tester.getBottomLeft(banner).dy));
+    expect(tester.getBottomLeft(poster).dy, lessThanOrEqualTo(720));
 
     final restingPosterLeft = tester.getTopLeft(poster).dx;
     expect(restingPosterLeft, greaterThan(80));
     final carousel = find.byType(ListView);
-    expect(tester.getTopLeft(carousel).dx, SideNavigationRailState.collapsedWidth);
+    expect(tester.getTopLeft(carousel).dx, 0);
     tester.widget<ListView>(carousel).controller!.jumpTo(50);
     await tester.pumpAndSettle();
     expect(tester.getTopLeft(poster).dx, closeTo(restingPosterLeft - 50, 1));
@@ -729,7 +731,8 @@ void main() {
       try {
         final pixels = (await image.toByteData())!;
         int redAtX(int x) => pixels.getUint8((160 * image.width + x) * 4);
-        expect(redAtX(12), 255);
+        // Home fills the window's left edge; no strip of window shows.
+        expect(redAtX(2), lessThan(100));
         expect(redAtX(40), lessThan(100));
       } finally {
         image.dispose();

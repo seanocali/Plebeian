@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/mpv/mpv.dart';
-import 'package:plezy/providers/playback_state_provider.dart';
-import 'package:plezy/screens/video_player_screen.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/utils/platform_detector.dart';
+import 'package:plebeian/mpv/mpv.dart';
+import 'package:plebeian/providers/playback_state_provider.dart';
+import 'package:plebeian/screens/video_player_screen.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/utils/platform_detector.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/media_items.dart';
@@ -53,8 +53,8 @@ void main() {
     final player = _SeekRecordingPlayer(position: const Duration(minutes: 4));
 
     await withMockPlayerChannels(
-      methodChannelName: 'com.plezy/mpv_player',
-      eventChannelName: 'com.plezy/mpv_player/events',
+      methodChannelName: 'com.plebeian/mpv_player',
+      eventChannelName: 'com.plebeian/mpv_player/events',
       testBody: () async {
         await tester.pumpWidget(
           ChangeNotifierProvider(
@@ -94,8 +94,8 @@ Future<bool> _selfHealFocusesPlayPauseFor(WidgetTester tester, LogicalKeyboardKe
   var focusedPlayPause = false;
 
   await withMockPlayerChannels(
-    methodChannelName: 'com.plezy/mpv_player',
-    eventChannelName: 'com.plezy/mpv_player/events',
+    methodChannelName: 'com.plebeian/mpv_player',
+    eventChannelName: 'com.plebeian/mpv_player/events',
     testBody: () async {
       await tester.pumpWidget(
         ChangeNotifierProvider(

@@ -3,27 +3,27 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/dpad_navigator.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/focus/locked_hub_controller.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_hub.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/profiles/active_profile_provider.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/services/device_performance.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/animated_dim_scrim.dart';
-import 'package:plezy/widgets/media_card.dart';
-import 'package:plezy/widgets/rasterized_gradient.dart';
-import 'package:plezy/widgets/side_navigation_rail.dart';
-import 'package:plezy/widgets/tv_browse_rail.dart';
+import 'package:plebeian/focus/dpad_navigator.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/focus/locked_hub_controller.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_hub.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/profiles/active_profile_provider.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/services/device_performance.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/animated_dim_scrim.dart';
+import 'package:plebeian/widgets/media_card.dart';
+import 'package:plebeian/widgets/rasterized_gradient.dart';
+import 'package:plebeian/widgets/side_navigation_rail.dart';
+import 'package:plebeian/widgets/tv_browse_rail.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/prefs.dart';
@@ -36,7 +36,7 @@ void main() {
 
   group('TvBrowseRailLayout', () {
     test('every density step changes card width on the 960x540 TV canvas', () {
-      // Every mainstream TV lays Plezy out at 960x540 logical, so the rail
+      // Every mainstream TV lays Plebeian out at 960x540 logical, so the rail
       // gets the 0.85 scale floor and the width left beside the collapsed
       // sidebar. A card-width floor above the fitted width collapses several
       // densities onto one size, which made densities 1-3 look identical.

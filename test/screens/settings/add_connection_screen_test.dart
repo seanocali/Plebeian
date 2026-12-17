@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/focusable_wrapper.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
-import 'package:plezy/profiles/profile.dart';
-import 'package:plezy/screens/settings/add_connection_screen.dart';
-import 'package:plezy/screens/settings/add_jellyfin_screen.dart';
-import 'package:plezy/screens/settings/add_plex_account_screen.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/widgets/backend_badge.dart';
+import 'package:plebeian/focus/focusable_wrapper.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_browser_dialect.dart';
+import 'package:plebeian/profiles/profile.dart';
+import 'package:plebeian/screens/settings/add_connection_screen.dart';
+import 'package:plebeian/screens/settings/add_jellyfin_screen.dart';
+import 'package:plebeian/screens/settings/add_plex_account_screen.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/widgets/backend_badge.dart';
 
 /// The "Add connection" picker is the only route to a new server, so a backend
 /// missing from this list is unreachable no matter how complete its client is.

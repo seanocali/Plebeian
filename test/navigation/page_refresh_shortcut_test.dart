@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/mixins/refreshable.dart';
-import 'package:plezy/navigation/page_refresh_shortcut.dart';
-import 'package:plezy/utils/platform_detector.dart';
+import 'package:plebeian/mixins/refreshable.dart';
+import 'package:plebeian/navigation/page_refresh_shortcut.dart';
+import 'package:plebeian/utils/platform_detector.dart';
 
 class _ManualRefreshTarget with ManualRefreshable {
   int refreshes = 0;

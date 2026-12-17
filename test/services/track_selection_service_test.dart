@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/account_preferences.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_server_user_profile.dart';
-import 'package:plezy/media/media_source_info.dart';
-import 'package:plezy/mpv/mpv.dart';
-import 'package:plezy/services/subtitle_preference.dart';
-import 'package:plezy/services/track_selection_service.dart';
+import 'package:plebeian/media/account_preferences.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_server_user_profile.dart';
+import 'package:plebeian/media/media_source_info.dart';
+import 'package:plebeian/mpv/mpv.dart';
+import 'package:plebeian/services/subtitle_preference.dart';
+import 'package:plebeian/services/track_selection_service.dart';
 import '../test_helpers/media_items.dart';
 
 // Covers the pure language, track-matching, and audio/subtitle priority helpers,

@@ -1,20 +1,20 @@
 import 'dart:async';
 import 'dart:convert';
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/native.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/exceptions/media_server_exceptions.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/models/media_subscription.dart';
-import 'package:plezy/models/livetv_channel.dart';
-import 'package:plezy/models/plex/plex_config.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/plex_client.dart';
-import 'package:plezy/utils/active_client_scope.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/exceptions/media_server_exceptions.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/models/media_subscription.dart';
+import 'package:plebeian/models/livetv_channel.dart';
+import 'package:plebeian/models/plex/plex_config.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/services/plex_client.dart';
+import 'package:plebeian/utils/active_client_scope.dart';
 
 import '../test_helpers/http_fixtures.dart';
 
@@ -41,7 +41,7 @@ void main() {
         baseUrl: 'https://plex.example.com',
         token: token,
         clientIdentifier: clientIdentifier,
-        product: 'Plezy',
+        product: 'Plebeian',
         version: '1',
         machineIdentifier: 'machine-1',
       ),
@@ -101,7 +101,7 @@ void main() {
         baseUrl: 'https://plex.example.com',
         token: 'tok',
         clientIdentifier: 'client',
-        product: 'Plezy',
+        product: 'Plebeian',
         version: '1',
         machineIdentifier: 'machine-1',
       ),

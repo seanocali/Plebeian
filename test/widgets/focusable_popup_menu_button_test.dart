@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart' show SemanticsNode;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/widgets/app_menu.dart';
-import 'package:plezy/widgets/focusable_popup_menu_button.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/widgets/app_menu.dart';
+import 'package:plebeian/widgets/focusable_popup_menu_button.dart';
 
 void main() {
   testWidgets('D-pad select opens the popup menu', (tester) async {

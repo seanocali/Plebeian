@@ -1,10 +1,10 @@
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/mixins/event_aware.dart';
-import 'package:plezy/utils/base_notifier.dart';
-import 'package:plezy/utils/global_key_utils.dart';
-import 'package:plezy/utils/hierarchical_event_mixin.dart';
+import 'package:plebeian/mixins/event_aware.dart';
+import 'package:plebeian/utils/base_notifier.dart';
+import 'package:plebeian/utils/global_key_utils.dart';
+import 'package:plebeian/utils/hierarchical_event_mixin.dart';
 
 class _FakeEvent with HierarchicalEventMixin {
   _FakeEvent({required this.serverId, required this.itemId, this.parentChain = const []});

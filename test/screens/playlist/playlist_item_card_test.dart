@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/providers/watch_state_store.dart';
-import 'package:plezy/screens/playlist/playlist_item_card.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/utils/watch_state_notifier.dart';
-import 'package:plezy/widgets/media_progress_bar.dart';
-import 'package:plezy/widgets/unwatched_count_badge.dart';
-import 'package:plezy/widgets/watched_indicator.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/providers/watch_state_store.dart';
+import 'package:plebeian/screens/playlist/playlist_item_card.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/utils/watch_state_notifier.dart';
+import 'package:plebeian/widgets/media_progress_bar.dart';
+import 'package:plebeian/widgets/unwatched_count_badge.dart';
+import 'package:plebeian/widgets/watched_indicator.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/media_items.dart';

@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/metadata_edit/plex_metadata_edit_adapter.dart';
-import 'package:plezy/services/plex_api_cache.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/metadata_edit/plex_metadata_edit_adapter.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/media_items.dart';

@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/utils/logo_tone.dart';
+import 'package:plebeian/utils/logo_tone.dart';
 
 /// Contract tests for the channel-logo tone pipeline behind issue #2197.
 ///

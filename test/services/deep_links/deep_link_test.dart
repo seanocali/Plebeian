@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/models/livetv_channel.dart';
-import 'package:plezy/profiles/profile.dart';
-import 'package:plezy/screens/video_player/live_tv_session_args.dart';
-import 'package:plezy/services/deep_links/deep_link.dart';
-import 'package:plezy/utils/external_ids.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/models/livetv_channel.dart';
+import 'package:plebeian/profiles/profile.dart';
+import 'package:plebeian/screens/video_player/live_tv_session_args.dart';
+import 'package:plebeian/services/deep_links/deep_link.dart';
+import 'package:plebeian/utils/external_ids.dart';
 
 LiveTvChannel _channel(String key, {String? identifier, String? number, String? callSign}) =>
     LiveTvChannel(key: key, identifier: identifier, number: number, callSign: callSign, hd: false);
@@ -25,7 +25,7 @@ void main() {
     });
 
     test('reads the launcher shelf content id', () {
-      final link = DeepLink.tryParse('plebeian://play?content_id=plezy_abc123_42') as PlayLink;
+      final link = DeepLink.tryParse('plebeian://play?content_id=plebeian_abc123_42') as PlayLink;
       expect(link.target, ItemPlayTarget(serverId: ServerId('abc123'), itemId: '42'));
       expect(link.mode, PlayMode.next);
     });
@@ -72,7 +72,7 @@ void main() {
     test('rejects links that do not say what to play', () {
       for (final url in [
         'https://example.com/play?server=a&id=1',
-        'plezy://play?server=a&id=1',
+        'otherapp://play?server=a&id=1',
         'plebeian://unknown',
         'plebeian://play',
         'plebeian://play?id=42',

@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/models/companion_remote/remote_session.dart';
-import 'package:plezy/providers/companion_remote_provider.dart';
-import 'package:plezy/screens/companion_remote/mobile_remote_screen.dart';
-import 'package:plezy/theme/mono_theme.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/models/companion_remote/remote_session.dart';
+import 'package:plebeian/providers/companion_remote_provider.dart';
+import 'package:plebeian/screens/companion_remote/mobile_remote_screen.dart';
+import 'package:plebeian/theme/mono_theme.dart';
 import 'package:provider/provider.dart';
 
 /// Drives the screen through session states without a peer connection.

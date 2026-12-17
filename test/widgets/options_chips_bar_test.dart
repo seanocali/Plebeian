@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/widgets/focusable_filter_chip.dart';
-import 'package:plezy/widgets/options_chips_bar.dart';
+import 'package:plebeian/widgets/focusable_filter_chip.dart';
+import 'package:plebeian/widgets/options_chips_bar.dart';
 
 import '../test_helpers/theme.dart';
 

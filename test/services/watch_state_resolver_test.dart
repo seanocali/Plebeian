@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/media_backend.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/media_backend.dart';
 
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/services/watch_state_resolver.dart';
-import 'package:plezy/utils/watch_state_notifier.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/services/watch_state_resolver.dart';
+import 'package:plebeian/utils/watch_state_notifier.dart';
 import '../test_helpers/media_items.dart';
 
 OfflineWatchProgressItem _action({required String actionType, required int updatedAt, int? viewOffset, int? duration}) {

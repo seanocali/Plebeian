@@ -2,19 +2,19 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:openwatchparty/openwatchparty.dart' as owp;
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_part.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/media/media_version.dart';
-import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/utils/external_ids.dart';
-import 'package:plezy/watch_together/models/watch_copy.dart';
-import 'package:plezy/watch_together/services/media_descriptor.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_part.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/media/media_version.dart';
+import 'package:plebeian/services/jellyfin_api_cache.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/utils/external_ids.dart';
+import 'package:plebeian/watch_together/models/watch_copy.dart';
+import 'package:plebeian/watch_together/services/media_descriptor.dart';
 
 import '../test_helpers/backend_client_fixtures.dart';
 import '../test_helpers/http_fixtures.dart';
@@ -185,7 +185,7 @@ void main() {
       expect(media.file?.sizeBytes, 4200000000);
       expect(media.file?.name, 'The Matrix (1999).mkv');
       expect(media.ext, {
-        plezyExtName: {'server': 'plex-1', 'item': 'movie-1', 'version': '11'},
+        plebeianExtName: {'server': 'plex-1', 'item': 'movie-1', 'version': '11'},
       });
     });
 
@@ -221,7 +221,7 @@ void main() {
       expect(media.durationMs, 7380000);
       expect(media.file?.sizeBytes, 200);
       expect(media.file?.name, 'Final Cut.mkv');
-      expect((media.ext![plezyExtName]! as Map)['version'], '12');
+      expect((media.ext![plebeianExtName]! as Map)['version'], '12');
     });
 
     test('an episode carries its numbers and its show as series', () async {
@@ -342,7 +342,7 @@ void main() {
         expect(media.durationMs, 8160000);
         expect(media.file?.name, 'The Matrix.mkv');
         expect(media.ext, {
-          plezyExtName: {'server': item.serverId, 'item': 'movie-1', 'version': 'src-1'},
+          plebeianExtName: {'server': item.serverId, 'item': 'movie-1', 'version': 'src-1'},
         });
       });
 
@@ -475,7 +475,7 @@ void main() {
       expect(media.durationMs, 7020000);
       expect(media.file, isNull);
       expect(media.ext, {
-        plezyExtName: {'server': 'fake-1', 'item': 'movie-1'},
+        plebeianExtName: {'server': 'fake-1', 'item': 'movie-1'},
       }, reason: 'an item without versions names no version');
     });
 
@@ -646,7 +646,7 @@ void main() {
     });
   });
 
-  group('plezyExt', () {
+  group('plebeianExt', () {
     owp.Media media(Map<String, Object?>? ext) =>
         owp.Media(kind: owp.MediaKind.movie, title: 'Alien', durationMs: 1, ext: ext);
 
@@ -659,7 +659,7 @@ void main() {
       );
       final described = await _describe(WatchCopy.of(item, item.mediaVersions!.single), _FakeClient());
       final received = owp.parseMedia(described.toJson());
-      expect(plezyExt(received), (server: 'fake-1', item: 'movie-1', version: 'v1'));
+      expect(plebeianExt(received), (server: 'fake-1', item: 'movie-1', version: 'v1'));
     });
 
     test('ignores hostile or foreign shapes', () {
@@ -669,33 +669,33 @@ void main() {
         {
           'com.example': {'server': 's', 'item': 'i'},
         },
-        {plezyExtName: 'server:item'},
+        {plebeianExtName: 'server:item'},
         {
-          plezyExtName: ['s', 'i'],
+          plebeianExtName: ['s', 'i'],
         },
         {
-          plezyExtName: {'server': 's'},
+          plebeianExtName: {'server': 's'},
         },
         {
-          plezyExtName: {'item': 'i'},
+          plebeianExtName: {'item': 'i'},
         },
         {
-          plezyExtName: {'server': '', 'item': 'i'},
+          plebeianExtName: {'server': '', 'item': 'i'},
         },
         {
-          plezyExtName: {'server': 's', 'item': ''},
+          plebeianExtName: {'server': 's', 'item': ''},
         },
         {
-          plezyExtName: {'server': 1, 'item': 'i'},
+          plebeianExtName: {'server': 1, 'item': 'i'},
         },
         {
-          plezyExtName: {
+          plebeianExtName: {
             'server': 's',
             'item': {'id': 'i'},
           },
         },
       ]) {
-        expect(plezyExt(media(ext)), isNull, reason: '$ext');
+        expect(plebeianExt(media(ext)), isNull, reason: '$ext');
       }
     });
 
@@ -708,9 +708,9 @@ void main() {
         {'id': 'v'},
       ]) {
         expect(
-          plezyExt(
+          plebeianExt(
             media({
-              plezyExtName: {'server': 's', 'item': 'i', 'version': version},
+              plebeianExtName: {'server': 's', 'item': 'i', 'version': version},
             }),
           ),
           (server: 's', item: 'i', version: null),

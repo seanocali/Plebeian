@@ -1260,7 +1260,9 @@ class _MainScreenState extends State<MainScreen>
 
     return switch (tab) {
       NavigationTabId.discover => DiscoverScreen(key: _screenKeys[tab]),
-      NavigationTabId.explore => ExploreScreen(key: _screenKeys[tab]),
+      // Behind the compile-time switch so release builds strip ExploreScreen.
+      NavigationTabId.explore =>
+        NavigationTab.exploreEnabled ? ExploreScreen(key: _screenKeys[tab]) : const SizedBox.shrink(),
       NavigationTabId.libraries => LibrariesScreen(
         key: _screenKeys[tab],
         onLibraryOrderChanged: _onLibraryOrderChanged,
@@ -2128,9 +2130,13 @@ class _MainScreenState extends State<MainScreen>
                     sidebarFocused: _isSidebarFocused,
                   );
                   final targetContentOffset = contentLayout.left;
-                  final homeLeadingInset = !isTv && !alwaysExpanded && _currentTab == NavigationTabId.discover
-                      ? contentLayout.reservedWidth - SideNavigationRailState.collapsedWidth
+                  // Home runs edge to edge: its artwork fills the window and
+                  // the collapsed rail's tab sits over it. Its text and rows
+                  // keep a gutter 80% as wide as the other tabs'.
+                  final homeBleed = !isTv && !alwaysExpanded && _currentTab == NavigationTabId.discover
+                      ? contentLayout.reservedWidth
                       : 0.0;
+                  final homeLeadingInset = homeBleed * 0.8;
                   return MainScreenFocusScope(
                     focusSidebar: _focusSidebar,
                     sideNavigationWidth: targetContentOffset,
@@ -2149,8 +2155,8 @@ class _MainScreenState extends State<MainScreen>
                           Positioned(
                             top: 0,
                             bottom: 0,
-                            left: contentLayout.left - homeLeadingInset,
-                            width: contentLayout.width + homeLeadingInset,
+                            left: contentLayout.left - homeBleed,
+                            width: contentLayout.width + homeBleed,
                             child: TweenAnimationBuilder<double>(
                               duration: SideNavigationRailState.expandDuration,
                               curve: SideNavigationRailState.expandCurve,

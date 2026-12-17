@@ -6,29 +6,29 @@ import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/media/server_capabilities.dart';
-import 'package:plezy/models/download_models.dart';
-import 'package:plezy/models/transcode_quality_preset.dart';
-import 'package:plezy/mpv/mpv.dart';
-import 'package:plezy/providers/account_preferences_controller.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/providers/offline_mode_provider.dart';
-import 'package:plezy/providers/playback_state_provider.dart';
-import 'package:plezy/screens/video_player_screen.dart';
-import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/music/music_playback_service.dart';
-import 'package:plezy/services/offline_watch_sync_service.dart';
-import 'package:plezy/services/playback_coordinator.dart';
-import 'package:plezy/services/playback_initialization_types.dart';
-import 'package:plezy/services/saf_storage_service.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/utils/video_player_navigation.dart';
-import 'package:plezy/widgets/video_controls/video_controls.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/media/server_capabilities.dart';
+import 'package:plebeian/models/download_models.dart';
+import 'package:plebeian/models/transcode_quality_preset.dart';
+import 'package:plebeian/mpv/mpv.dart';
+import 'package:plebeian/providers/account_preferences_controller.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/providers/offline_mode_provider.dart';
+import 'package:plebeian/providers/playback_state_provider.dart';
+import 'package:plebeian/screens/video_player_screen.dart';
+import 'package:plebeian/services/download_storage_service.dart';
+import 'package:plebeian/services/music/music_playback_service.dart';
+import 'package:plebeian/services/offline_watch_sync_service.dart';
+import 'package:plebeian/services/playback_coordinator.dart';
+import 'package:plebeian/services/playback_initialization_types.dart';
+import 'package:plebeian/services/saf_storage_service.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/utils/video_player_navigation.dart';
+import 'package:plebeian/widgets/video_controls/video_controls.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/io_fakes.dart';
@@ -102,8 +102,8 @@ void main() {
   ) async {
     final fakePlayer = _SwitchPlayer();
     await withMockPlayerChannels(
-      methodChannelName: 'com.plezy/mpv_player',
-      eventChannelName: 'com.plezy/mpv_player/events',
+      methodChannelName: 'com.plebeian/mpv_player',
+      eventChannelName: 'com.plebeian/mpv_player/events',
       testBody: () async {
         final key = await _pushScreen(tester, db: db, fakePlayer: fakePlayer);
 
@@ -167,8 +167,8 @@ void main() {
       await SettingsService.instance.write(SettingsService.defaultQualityPreset, TranscodeQualityPreset.p720_2mbps);
       final fakePlayer = _SwitchPlayer();
       await withMockPlayerChannels(
-        methodChannelName: 'com.plezy/mpv_player',
-        eventChannelName: 'com.plezy/mpv_player/events',
+        methodChannelName: 'com.plebeian/mpv_player',
+        eventChannelName: 'com.plebeian/mpv_player/events',
         testBody: () async {
           final key = await _pushScreen(tester, db: db, fakePlayer: fakePlayer, selectedQualityPreset: null);
 
@@ -184,8 +184,8 @@ void main() {
     testWidgets('yields to a quality picked in the player for the rest of the session', (tester) async {
       final fakePlayer = _SwitchPlayer();
       await withMockPlayerChannels(
-        methodChannelName: 'com.plezy/mpv_player',
-        eventChannelName: 'com.plezy/mpv_player/events',
+        methodChannelName: 'com.plebeian/mpv_player',
+        eventChannelName: 'com.plebeian/mpv_player/events',
         testBody: () async {
           final key = await _pushScreen(tester, db: db, fakePlayer: fakePlayer, selectedQualityPreset: null);
 

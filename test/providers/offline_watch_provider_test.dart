@@ -1,14 +1,14 @@
 import 'package:drift/native.dart';
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/providers/download_provider.dart';
-import 'package:plezy/providers/offline_watch_provider.dart';
-import 'package:plezy/services/download_manager_service.dart';
-import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/offline_watch_sync_service.dart';
-import 'package:plezy/services/plex_api_cache.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/providers/download_provider.dart';
+import 'package:plebeian/providers/offline_watch_provider.dart';
+import 'package:plebeian/services/download_manager_service.dart';
+import 'package:plebeian/services/download_storage_service.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/offline_watch_sync_service.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

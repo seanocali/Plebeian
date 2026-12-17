@@ -1,21 +1,21 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/database/download_collection_operations.dart';
-import 'package:plezy/media/download_resolution.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/models/download_models.dart';
-import 'package:plezy/providers/download_provider.dart';
-import 'package:plezy/services/download_manager_service.dart';
-import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/utils/media_server_http_client.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/database/download_collection_operations.dart';
+import 'package:plebeian/media/download_resolution.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/models/download_models.dart';
+import 'package:plebeian/providers/download_provider.dart';
+import 'package:plebeian/services/download_manager_service.dart';
+import 'package:plebeian/services/download_storage_service.dart';
+import 'package:plebeian/services/jellyfin_api_cache.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/utils/media_server_http_client.dart';
 
 import '../test_helpers/media_items.dart';
 

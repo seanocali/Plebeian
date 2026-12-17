@@ -1,6 +1,6 @@
-# Plezy Website
+# Plebeian Website
 
-Source for [plezy.app](https://plezy.app), built with SvelteKit and exported as a static site.
+Source for [plebeian.app](https://github.com/seanocali/Plebeian), built with SvelteKit and exported as a static site.
 
 ## Development
 

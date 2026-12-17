@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:plezy/widgets/app_icon.dart';
+import 'package:plebeian/widgets/app_icon.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/platform_detector.dart';
 

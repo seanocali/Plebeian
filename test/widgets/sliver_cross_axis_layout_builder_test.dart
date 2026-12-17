@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/widgets/sliver_cross_axis_layout_builder.dart';
+import 'package:plebeian/widgets/sliver_cross_axis_layout_builder.dart';
 
 void main() {
   testWidgets('builder runs on width change and widget update, never from scrolling', (tester) async {

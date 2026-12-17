@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:plezy/widgets/app_icon.dart';
+import 'package:plebeian/widgets/app_icon.dart';
 
 import '../i18n/strings.g.dart';
 import '../utils/platform_detector.dart';
@@ -39,6 +39,12 @@ class NavigationTab {
     );
   }
 
+  /// Off switch for the Explore tab. Its code stays in place; while false the
+  /// tab, its sidebar entry and its Appearance toggle never appear, so
+  /// [ExploreScreen] is never built and loads nothing. Set to true to bring
+  /// it back.
+  static const bool exploreEnabled = false;
+
   /// Get tabs filtered by offline mode and feature availability
   static List<NavigationTab> getVisibleTabs({
     required bool isOffline,
@@ -48,7 +54,7 @@ class NavigationTab {
     return allNavigationTabs.where((tab) {
       if (isOffline && tab.onlineOnly) return false;
       if (tab.id == NavigationTabId.liveTv && !hasLiveTv) return false;
-      if (tab.id == NavigationTabId.explore && !hasExplore) return false;
+      if (tab.id == NavigationTabId.explore && (!exploreEnabled || !hasExplore)) return false;
       if (tab.id == NavigationTabId.downloads && PlatformDetector.isAppleTV()) return false;
       return true;
     }).toList();
@@ -106,23 +112,8 @@ const allNavigationTabs = [
     getLabel: _getLibrariesLabel,
   ),
   NavigationTab(id: NavigationTabId.liveTv, onlineOnly: true, icon: Icons.live_tv, getLabel: _getLiveTvLabel),
-  NavigationTab(
-    id: NavigationTabId.explore,
-    onlineOnly: true,
-    icon: Icons.explore,
-    getLabel: _getExploreLabel,
-  ),
+  NavigationTab(id: NavigationTabId.explore, onlineOnly: true, icon: Icons.explore, getLabel: _getExploreLabel),
   NavigationTab(id: NavigationTabId.search, onlineOnly: true, icon: Icons.search, getLabel: _getSearchLabel),
-  NavigationTab(
-    id: NavigationTabId.downloads,
-    onlineOnly: false,
-    icon: Icons.download,
-    getLabel: _getDownloadsLabel,
-  ),
-  NavigationTab(
-    id: NavigationTabId.settings,
-    onlineOnly: false,
-    icon: Icons.settings,
-    getLabel: _getSettingsLabel,
-  ),
+  NavigationTab(id: NavigationTabId.downloads, onlineOnly: false, icon: Icons.download, getLabel: _getDownloadsLabel),
+  NavigationTab(id: NavigationTabId.settings, onlineOnly: false, icon: Icons.settings, getLabel: _getSettingsLabel),
 ];

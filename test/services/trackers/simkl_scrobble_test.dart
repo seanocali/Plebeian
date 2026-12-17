@@ -4,17 +4,17 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/services/trackers/anilist/anilist_tracker.dart';
-import 'package:plezy/services/trackers/mal/mal_tracker.dart';
-import 'package:plezy/services/trackers/simkl/simkl_tracker.dart';
-import 'package:plezy/services/trackers/tracker_coordinator.dart';
-import 'package:plezy/services/trackers/tracker_session.dart';
-import 'package:plezy/utils/external_ids.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/services/trackers/anilist/anilist_tracker.dart';
+import 'package:plebeian/services/trackers/mal/mal_tracker.dart';
+import 'package:plebeian/services/trackers/simkl/simkl_tracker.dart';
+import 'package:plebeian/services/trackers/tracker_coordinator.dart';
+import 'package:plebeian/services/trackers/tracker_session.dart';
+import 'package:plebeian/utils/external_ids.dart';
 import '../../test_helpers/media_items.dart';
 
 class _FakeMediaServerClient implements MediaServerClient {

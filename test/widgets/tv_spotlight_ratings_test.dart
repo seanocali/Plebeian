@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_rating.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/tv_spotlight_background.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_rating.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/tv_spotlight_background.dart';
 
 import '../test_helpers/prefs.dart';
 

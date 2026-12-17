@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/models/player_setting_scope.dart';
-import 'package:plezy/mpv/mpv.dart';
-import 'package:plezy/services/player_sync_offsets.dart';
-import 'package:plezy/services/scoped_player_prefs.dart';
-import 'package:plezy/services/settings_service.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/models/player_setting_scope.dart';
+import 'package:plebeian/mpv/mpv.dart';
+import 'package:plebeian/services/player_sync_offsets.dart';
+import 'package:plebeian/services/scoped_player_prefs.dart';
+import 'package:plebeian/services/settings_service.dart';
 
 import '../test_helpers/media_items.dart';
 import '../test_helpers/prefs.dart';

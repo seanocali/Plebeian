@@ -1,6 +1,6 @@
 part of '../../video_player_screen.dart';
 
-/// The player's side of Watch Together: one [PlezyPlayerAdapter] per file the
+/// The player's side of Watch Together: one [PlebeianPlayerAdapter] per file the
 /// player opened, handed to the room, and the user's presses routed to the
 /// room while it drives this player.
 extension _VideoPlayerWatchTogetherMethods on VideoPlayerScreenState {
@@ -121,7 +121,7 @@ extension _VideoPlayerWatchTogetherMethods on VideoPlayerScreenState {
       watchTogether.playerChanged(previous);
       return;
     }
-    final adapter = PlezyPlayerAdapter(
+    final adapter = PlebeianPlayerAdapter(
       player: currentPlayer,
       copy: copy,
       commands: _watchTogetherCommands(currentPlayer),
@@ -288,7 +288,7 @@ extension _VideoPlayerWatchTogetherMethods on VideoPlayerScreenState {
   /// The room's media reached its end while it drives this player: the item
   /// is over wherever this player's own file stands. The host's completion
   /// decides what plays next; a guest's waits for the host to share it.
-  void _onRoomMediaEnded(PlezyPlayerAdapter adapter) {
+  void _onRoomMediaEnded(PlebeianPlayerAdapter adapter) {
     if (!mounted || _shuttingDown || !identical(_wtAdapter, adapter)) return;
     appLogger.d('WatchTogether: the room\'s media ended');
     _onVideoCompleted(true);

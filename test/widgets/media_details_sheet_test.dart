@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_rating.dart';
-import 'package:plezy/media/media_part.dart';
-import 'package:plezy/media/media_stream.dart';
-import 'package:plezy/media/media_version.dart';
-import 'package:plezy/utils/formatters.dart';
-import 'package:plezy/widgets/media_details_sheet.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_rating.dart';
+import 'package:plebeian/media/media_part.dart';
+import 'package:plebeian/media/media_stream.dart';
+import 'package:plebeian/media/media_version.dart';
+import 'package:plebeian/utils/formatters.dart';
+import 'package:plebeian/widgets/media_details_sheet.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -1,29 +1,29 @@
 # Plebeian
 
-Plebeian is a fork of [Plezy](https://github.com/edde746/plezy), a client for Plex, Jellyfin, and Emby on desktop, mobile, and TV. Built with Flutter for native performance and a clean interface.
+Plebeian is a client for Plex, Jellyfin, and Emby on desktop, mobile, and TV. Built with Flutter for native performance and a clean interface.
+
+Plebeian is a modified version of [Plezy](https://github.com/edde746/plezy) by edde746, used under the GPL-3.0.
 
 <p>
-  <a href="https://plezy.app">Upstream website</a> ·
-  <a href="https://plezy.app/#screenshots">Upstream screenshots</a> ·
-  <a href="#download">Upstream downloads</a> ·
+  <a href="#download">Downloads</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="LICENSE">License</a>
 </p>
 
 ## Download
 
-The downloads below are for the upstream Plezy app.
+The downloads below are for the upstream Plebeian app.
 
 <a href='https://apps.apple.com/app/apple-store/id6754315964?pt=128238902&ct=GitHub&mt=8'><img height='60' alt='Download on the App Store' src='./assets/app-store-badge.png'/></a>
-<a href='https://play.google.com/store/apps/details?id=com.edde746.plezy&referrer=utm_source%3Dgithub%26utm_campaign%3Dreadme_badge'><img height='60' alt='Get it on Google Play' src='./assets/play-store-badge.png'/></a>
+<a href='https://play.google.com/store/apps/details?id=io.github.seanocali.plebeian&referrer=utm_source%3Dgithub%26utm_campaign%3Dreadme_badge'><img height='60' alt='Get it on Google Play' src='./assets/play-store-badge.png'/></a>
 <a href='https://www.amazon.com/gp/product/B0GK65CVS1'><img height='60' alt='Available at the Amazon App Store' src='./assets/amazon-badge.png'/></a>
 <a href='https://get.microsoft.com/installer/download/9n5r1s1t68h7?referrer=appbadge&cid=github'><img height='60' alt='Get it from Microsoft' src='./assets/microsoft-badge.png'/></a>
 
 | Platform | Download |
 | --- | --- |
-| macOS | [DMG (x64, arm64)](https://github.com/edde746/plezy/releases/latest/download/plezy-macos.dmg) |
-| Linux x64 | [.deb](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-x64.deb) · [.rpm](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-x64.rpm) · [.pkg.tar.zst](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-x64.pkg.tar.zst) · [.flatpak](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-x64.flatpak) · [.AppImage](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-x64.AppImage) · [portable tar.gz](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-x64.tar.gz) |
-| Linux arm64 | [.deb](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-arm64.deb) · [.rpm](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-arm64.rpm) · [.pkg.tar.zst](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-arm64.pkg.tar.zst) · [.flatpak](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-arm64.flatpak) · [.AppImage](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-arm64.AppImage) · [portable tar.gz](https://github.com/edde746/plezy/releases/latest/download/plezy-linux-arm64.tar.gz) |
+| macOS | [DMG (x64, arm64)](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-macos.dmg) |
+| Linux x64 | [.deb](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.deb) · [.rpm](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.rpm) · [.pkg.tar.zst](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.pkg.tar.zst) · [.flatpak](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.flatpak) · [.AppImage](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.AppImage) · [portable tar.gz](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.tar.gz) |
+| Linux arm64 | [.deb](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.deb) · [.rpm](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.rpm) · [.pkg.tar.zst](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.pkg.tar.zst) · [.flatpak](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.flatpak) · [.AppImage](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.AppImage) · [portable tar.gz](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.tar.gz) |
 
 <details>
 <summary>Install with a package manager</summary>
@@ -31,15 +31,15 @@ The downloads below are for the upstream Plezy app.
 ### macOS — Homebrew
 
 ```bash
-brew install --cask plezy
+brew install --cask plebeian
 ```
 
-Installed from the old `edde746/plezy` tap? After `brew update` moves Plezy to the official cask, run `brew untap edde746/plezy`.
+Installed from the old `seanocali/Plebeian` tap? After `brew update` moves Plebeian to the official cask, run `brew untap seanocali/Plebeian`.
 
 ### Windows — WinGet
 
 ```bash
-winget install edde746.Plezy
+winget install edde746.Plebeian
 ```
 
 ### Linux — Flatpak
@@ -49,18 +49,18 @@ Install Flatpak with your distribution's package manager, download the bundle fo
 ```bash
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user flathub org.freedesktop.Platform//25.08
-flatpak install --user ./plezy-linux-x64.flatpak
-flatpak run com.edde746.plezy
+flatpak install --user ./plebeian-linux-x64.flatpak
+flatpak run io.github.seanocali.plebeian
 ```
 
-On arm64, install `plezy-linux-arm64.flatpak`.
+On arm64, install `plebeian-linux-arm64.flatpak`.
 
 <details>
 <summary>Sandbox, playback, and folder access</summary>
 
 - Not on Flathub — the remote supplies the Freedesktop runtime only.
 - Video playback needs a Wayland session; a pure X11 session shows the interface but cannot create the video plane.
-- No host or home filesystem access; app data lives in `~/.var/app/com.edde746.plezy/`. Add host folders through the desktop file chooser portal, and keep download folders writable.
+- No host or home filesystem access; app data lives in `~/.var/app/io.github.seanocali.plebeian/`. Add host folders through the desktop file chooser portal, and keep download folders writable.
 - Network, display, audio, and device access are enabled. `--device=all` (Flatpak 1.14 compatibility) exposes more than GPUs and controllers; session-bus access stays filtered.
 
 </details>
@@ -70,34 +70,34 @@ On arm64, install `plezy-linux-arm64.flatpak`.
 Download the AppImage for your architecture above, then run:
 
 ```bash
-chmod +x plezy-linux-x64.AppImage
-./plezy-linux-x64.AppImage
+chmod +x plebeian-linux-x64.AppImage
+./plebeian-linux-x64.AppImage
 ```
 
 [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) and AppImageUpdate update it from the latest release. Without FUSE, add `--appimage-extract-and-run`.
 
 ### Arch Linux — Pacman
 
-[Distribution package](https://archlinux.org/packages/extra/x86_64/plezy/).
+[Distribution package](https://archlinux.org/packages/extra/x86_64/plebeian/).
 
 ```bash
-sudo pacman -S plezy
+sudo pacman -S plebeian
 ```
 
 ### Fedora / Red Hat — DNF
 
-[Installation instructions](https://github.com/aldobarr/plezy-rpm) · Community repository by [@aldobarr](https://github.com/aldobarr).
+[Installation instructions](https://github.com/aldobarr/plebeian-rpm) · Community repository by [@aldobarr](https://github.com/aldobarr).
 
 ### Nix
 
-[Community package](https://search.nixos.org/packages?channel=unstable&query=plezy) maintained by [@mio-19](https://github.com/mio-19) and [@MiniHarinn](https://github.com/MiniHarinn).
+[Community package](https://search.nixos.org/packages?channel=unstable&query=plebeian) maintained by [@mio-19](https://github.com/mio-19) and [@MiniHarinn](https://github.com/MiniHarinn).
 
 ### aerynOS — Moss
 
-[Distribution package](https://github.com/aerynOS/recipes/tree/main/p/plezy).
+[Distribution package](https://github.com/aerynOS/recipes/tree/main/p/plebeian).
 
 ```bash
-sudo moss pad plezy
+sudo moss pad plebeian
 ```
 
 </details>
@@ -165,16 +165,16 @@ sudo moss pad plezy
 - Offline browsing with watch state sync-back on reconnect
 
 ### <img src="assets/readme_icons/watch-together.svg" height="20" alt="" align="center" /> Watch Together
-- Rooms on [Open Watch Party](https://openwatch.party) — share a six-character code; friends join from Plezy or another Open Watch Party app
+- Rooms on [Open Watch Party](https://openwatch.party) — share a six-character code; friends join from Plebeian or another Open Watch Party app
 - Everyone plays their own copy from their own server — Plex, Jellyfin, or Emby — matched by catalogue IDs, with a picker when several copies fit
 - Synchronized play / pause / seek, host or shared control, room lock, and host handoff
-- Public relays by default, or point Plezy at your own self-hosted relay
+- Public relays by default, or point Plebeian at your own self-hosted relay
 
 ### <img src="assets/readme_icons/integrations.svg" height="20" alt="" align="center" /> Integrations
 - Discord Rich Presence[^desktop]
 - Trakt, MyAnimeList, AniList, and Simkl — ratings, watched sync, and real-time scrobbling[^rt]
 - Scores from connected trackers on detail pages — Trakt, Simkl, MyAnimeList, and AniList, plus Rotten Tomatoes, Metacritic, Letterboxd, IMDb, and TMDB through MDBList
-- Plezy Remote — control desktop and TV from mobile
+- Plebeian Remote — control desktop and TV from mobile
 - Watch Next row and tvOS Top Shelf[^shelf]
 - [`plebeian://` links](#plebeian-links) to open a profile, play a title, or tune a channel from Home Assistant, launchers, or an NFC tag; any movie, show, or episode menu shows its link[^links]
 
@@ -242,8 +242,8 @@ On iOS, use the Open URLs action in Shortcuts.
 ### Setup
 
 ```bash
-git clone https://github.com/edde746/plezy.git
-cd plezy
+git clone https://github.com/seanocali/Plebeian.git
+cd plebeian
 flutter pub get
 scripts/codegen.sh
 flutter run
@@ -283,7 +283,7 @@ BUNDLE_DIR=build/linux/x64/release/bundle
 python3 linux/packaging/build-flatpak.py --bundle "$BUNDLE_DIR" --arch x64 --output "$PWD"
 ```
 
-That writes `plezy-linux-x64.flatpak`, installable with the Flatpak commands above; on arm64, use the prepared arm64 bundle directory and `--arch arm64`. Package from the checkout matching the bundle, since the version comes from `pubspec.yaml`.
+That writes `plebeian-linux-x64.flatpak`, installable with the Flatpak commands above; on arm64, use the prepared arm64 bundle directory and `--arch arm64`. Package from the checkout matching the bundle, since the version comes from `pubspec.yaml`.
 
 Cross-architecture packaging needs native Flatpak tools, a registered binfmt interpreter, and the target SDK/runtime installed with `flatpak install --user --arch=x86_64` (or `aarch64`) — never run Flatpak's namespace tools under emulation. Pass `--arch x64` or `--arch arm64` to the checker and the matching Flatpak architecture to `flatpak run --arch=...`.
 
@@ -293,7 +293,7 @@ Check the installed package against the runtime (not just the SDK), then launch 
 python3 linux/packaging/check-flatpak.py
 ```
 
-The check fails on a non-executable entry point or an unresolved bundled ELF dependency. A container without a GPU can use `flatpak run --env=GALLIUM_DRIVER=softpipe com.edde746.plezy` for software-rendered verification; this is not a hardware-decoding or HDR test.
+The check fails on a non-executable entry point or an unresolved bundled ELF dependency. A container without a GPU can use `flatpak run --env=GALLIUM_DRIVER=softpipe io.github.seanocali.plebeian` for software-rendered verification; this is not a hardware-decoding or HDR test.
 
 </details>
 
@@ -324,7 +324,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development workflow, formatting, tes
 
 ## License
 
-Plezy is licensed under [GPL-3.0](LICENSE). The license covers the code, not the Plezy name or logo; forks distributed beyond personal use must follow [TRADEMARKS.md](TRADEMARKS.md).
+Plebeian is licensed under [GPL-3.0](LICENSE).
 
 ## Acknowledgments
 

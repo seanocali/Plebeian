@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/models/livetv_channel.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/media/server_capabilities.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/screens/video_player_screen.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/utils/live_tv_player_navigation.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/models/livetv_channel.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/media/server_capabilities.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/screens/video_player_screen.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/utils/live_tv_player_navigation.dart';
 
 import '../test_helpers/multi_server_fixtures.dart';
 

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/navigation/navigation_tabs.dart';
-import 'package:plezy/utils/text_measure_cache.dart';
-import 'package:plezy/widgets/app_icon.dart';
-import 'package:plezy/widgets/navigation_label_fit.dart';
+import 'package:plebeian/navigation/navigation_tabs.dart';
+import 'package:plebeian/utils/text_measure_cache.dart';
+import 'package:plebeian/widgets/app_icon.dart';
+import 'package:plebeian/widgets/navigation_label_fit.dart';
 
 void main() {
   const style = TextStyle(fontSize: 11);

@@ -14,7 +14,7 @@ import '../system_shelf_service.dart';
 /// plebeian://open
 /// plebeian://play?server=<serverId>&id=<itemId>[&mode=next|shuffle]
 /// plebeian://play?type=movie|show&tmdb=<n>|tvdb=<n>|imdb=tt<n>|plex=<hash>[&mode=next|shuffle]
-/// plebeian://play?content_id=plezy_<serverId>_<itemId>      (launcher shelf rows)
+/// plebeian://play?content_id=plebeian_<serverId>_<itemId>      (launcher shelf rows)
 /// plebeian://live?channel=<channel>[&server=<serverId>][&start=beginning|live]
 /// plebeian://external-player/<result>/<session>?...           (external player return links)
 /// ```
@@ -284,7 +284,7 @@ final class LiveLink extends DeepLink {
 }
 
 /// `plebeian://external-player/<result>/<session>`: an external player handing
-/// control back to Plezy (x-callback-url). The player appends its own query
+/// control back to Plebeian (x-callback-url). The player appends its own query
 /// parameters, so the whole [uri] is kept for `ExternalPlayerService`.
 final class ExternalPlayerReturnLink extends DeepLink {
   const ExternalPlayerReturnLink(this.uri);

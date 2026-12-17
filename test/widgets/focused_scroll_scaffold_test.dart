@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/focused_scroll_scaffold.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/focused_scroll_scaffold.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/services/assistive_technology_service.dart';
-import 'package:plezy/utils/semantics_tree_gate.dart';
+import 'package:plebeian/services/assistive_technology_service.dart';
+import 'package:plebeian/utils/semantics_tree_gate.dart';
 
 class _GateTestBinding extends AutomatedTestWidgetsFlutterBinding with SemanticsTreeGate {}
 

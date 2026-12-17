@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/models/transcode_quality_preset.dart';
-import 'package:plezy/screens/settings/settings_utils.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/utils/quality_preset_labels.dart';
-import 'package:plezy/widgets/setting_tile.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/models/transcode_quality_preset.dart';
+import 'package:plebeian/screens/settings/settings_utils.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/utils/quality_preset_labels.dart';
+import 'package:plebeian/widgets/setting_tile.dart';
 
 import '../test_helpers/prefs.dart';
 

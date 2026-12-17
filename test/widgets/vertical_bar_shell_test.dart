@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/navigation/navigation_tabs.dart';
-import 'package:plezy/utils/iphone_duo.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/mobile_navigation_rail.dart';
-import 'package:plezy/widgets/vertical_bar_shell.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/navigation/navigation_tabs.dart';
+import 'package:plebeian/utils/iphone_duo.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/mobile_navigation_rail.dart';
+import 'package:plebeian/widgets/vertical_bar_shell.dart';
 
 // Geometry measured on the iPhone Duo simulator (iOS 27.1).
 const _closedSize = Size(466, 678);

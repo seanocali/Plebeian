@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/screens/settings/settings_utils.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/widgets/setting_tile.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/screens/settings/settings_utils.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/widgets/setting_tile.dart';
 
 import '../test_helpers/prefs.dart';
 

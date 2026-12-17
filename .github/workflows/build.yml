@@ -32,7 +32,7 @@ on:
 env:
   FLUTTER_VERSION: "3.50.3"
   # Shared by every release build command; SENTRY_DIST stays per-platform.
-  RELEASE_DART_DEFINES: --dart-define=ENABLE_UPDATE_CHECK=true ${{ github.repository == 'edde746/plezy' && '--dart-define=ENABLE_SENTRY=true' || '' }} --dart-define=GIT_COMMIT=${{ github.sha }} --dart-define=SENTRY_ENVIRONMENT=github --dart-define=ENABLE_DONATIONS=true
+  RELEASE_DART_DEFINES: --dart-define=ENABLE_UPDATE_CHECK=true ${{ github.repository == 'seanocali/Plebeian' && '--dart-define=ENABLE_SENTRY=true' || '' }} --dart-define=GIT_COMMIT=${{ github.sha }} --dart-define=SENTRY_ENVIRONMENT=github --dart-define=ENABLE_DONATIONS=true
   TRUSTED_BUILD_CACHE_VERSION: trusted-build-v1
   LINUX_APT_PACKAGES: >
     clang cmake meson ninja-build pkg-config nasm libgtk-3-dev libevdev-dev liblzma-dev
@@ -117,8 +117,8 @@ jobs:
       - name: Build APKs
         run: flutter build apk --release --split-per-abi ${{ env.RELEASE_DART_DEFINES }} --dart-define=SENTRY_DIST=github-android-apk --obfuscate --split-debug-info=debug-info/android-apk --extra-gen-snapshot-options=--save-obfuscation-map=debug-info/android-apk/obfuscation.map.json
 
-      - name: Upload symbols to bugs.plezy.app
-        if: github.repository == 'edde746/plezy'
+      - name: Upload symbols to bugs.example.com
+        if: github.repository == 'seanocali/Plebeian'
         env:
           BUGS_ADMIN_TOKEN: ${{ secrets.BUGS_ADMIN_TOKEN }}
           SENTRY_DIST: github-android-apk
@@ -130,26 +130,26 @@ jobs:
 
       - name: Package APKs
         run: |
-          tar -czf plezy-android-arm64-v8a.tar.gz -C build/app/outputs/flutter-apk app-arm64-v8a-release.apk --transform 's/app-arm64-v8a-release.apk/plezy.apk/'
-          tar -czf plezy-android-armeabi-v7a.tar.gz -C build/app/outputs/flutter-apk app-armeabi-v7a-release.apk --transform 's/app-armeabi-v7a-release.apk/plezy.apk/'
-          tar -czf plezy-android-x86_64.tar.gz -C build/app/outputs/flutter-apk app-x86_64-release.apk --transform 's/app-x86_64-release.apk/plezy.apk/'
+          tar -czf plebeian-android-arm64-v8a.tar.gz -C build/app/outputs/flutter-apk app-arm64-v8a-release.apk --transform 's/app-arm64-v8a-release.apk/plebeian.apk/'
+          tar -czf plebeian-android-armeabi-v7a.tar.gz -C build/app/outputs/flutter-apk app-armeabi-v7a-release.apk --transform 's/app-armeabi-v7a-release.apk/plebeian.apk/'
+          tar -czf plebeian-android-x86_64.tar.gz -C build/app/outputs/flutter-apk app-x86_64-release.apk --transform 's/app-x86_64-release.apk/plebeian.apk/'
 
       - name: Attest APKs
         uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4
         with:
           subject-path: |
-            plezy-android-arm64-v8a.tar.gz
-            plezy-android-armeabi-v7a.tar.gz
-            plezy-android-x86_64.tar.gz
+            plebeian-android-arm64-v8a.tar.gz
+            plebeian-android-armeabi-v7a.tar.gz
+            plebeian-android-x86_64.tar.gz
 
       - name: Upload APKs
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: android-apk
           path: |
-            plezy-android-arm64-v8a.tar.gz
-            plezy-android-armeabi-v7a.tar.gz
-            plezy-android-x86_64.tar.gz
+            plebeian-android-arm64-v8a.tar.gz
+            plebeian-android-armeabi-v7a.tar.gz
+            plebeian-android-x86_64.tar.gz
 
   build-ios:
     needs: validate-trusted-ref
@@ -195,8 +195,8 @@ jobs:
       - name: Build iOS (no codesign)
         run: flutter build ios --release --no-codesign ${{ env.RELEASE_DART_DEFINES }} --dart-define=SENTRY_DIST=github-ios --split-debug-info=debug-info/ios
 
-      - name: Upload symbols to bugs.plezy.app
-        if: github.repository == 'edde746/plezy'
+      - name: Upload symbols to bugs.example.com
+        if: github.repository == 'seanocali/Plebeian'
         env:
           BUGS_ADMIN_TOKEN: ${{ secrets.BUGS_ADMIN_TOKEN }}
           SENTRY_DIST: github-ios
@@ -205,19 +205,19 @@ jobs:
       - name: Create IPA
         run: |
           mkdir -p Payload
-          cp -r build/ios/iphoneos/Plezy.app Payload/
-          zip -r plezy-ios.ipa Payload
+          cp -r build/ios/iphoneos/Plebeian.app Payload/
+          zip -r plebeian-ios.ipa Payload
 
       - name: Attest IPA
         uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4
         with:
-          subject-path: plezy-ios.ipa
+          subject-path: plebeian-ios.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: ios-ipa
-          path: plezy-ios.ipa
+          path: plebeian-ios.ipa
 
   build-macos:
     needs: validate-trusted-ref
@@ -263,8 +263,8 @@ jobs:
       - name: Build macOS
         run: flutter build macos --release ${{ env.RELEASE_DART_DEFINES }} --dart-define=SENTRY_DIST=github-macos --dart-define=SUPPORTER_MODE=unlocked --split-debug-info=debug-info/macos
 
-      - name: Upload symbols to bugs.plezy.app
-        if: github.repository == 'edde746/plezy'
+      - name: Upload symbols to bugs.example.com
+        if: github.repository == 'seanocali/Plebeian'
         env:
           BUGS_ADMIN_TOKEN: ${{ secrets.BUGS_ADMIN_TOKEN }}
           SENTRY_DIST: github-macos
@@ -297,7 +297,7 @@ jobs:
           IDENTITY=$(security find-identity -v -p codesigning | grep "Developer ID Application" | head -1 | grep -o '".*"' | tr -d '"')
           echo "Signing with identity: $IDENTITY"
 
-          APP_PATH="build/macos/Build/Products/Release/Plezy.app"
+          APP_PATH="build/macos/Build/Products/Release/Plebeian.app"
 
           # Deep sign everything inside-out: executables, dylibs, XPC services, app bundles, frameworks
           find "$APP_PATH/Contents/Frameworks" \( -name "*.xpc" -o -name "*.app" -o -name "*.framework" -o -name "*.dylib" \) -print0 \
@@ -319,7 +319,7 @@ jobs:
 
       - name: Verify Signature
         run: |
-          APP_PATH="build/macos/Build/Products/Release/Plezy.app"
+          APP_PATH="build/macos/Build/Products/Release/Plebeian.app"
           echo "Verifying signature..."
           codesign -dvvv "$APP_PATH"
           echo "Verifying signed entitlements..."
@@ -335,7 +335,7 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          APP_PATH="build/macos/Build/Products/Release/Plezy.app"
+          APP_PATH="build/macos/Build/Products/Release/Plebeian.app"
 
           # Create a temporary ZIP for notarization submission
           echo "Creating ZIP for notarization..."
@@ -360,9 +360,9 @@ jobs:
       - name: Create DMG
         run: |
           mkdir -p dmg-staging
-          cp -R build/macos/Build/Products/Release/Plezy.app dmg-staging/
+          cp -R build/macos/Build/Products/Release/Plebeian.app dmg-staging/
           ln -s /Applications dmg-staging/Applications
-          hdiutil create -format ULMO -srcfolder dmg-staging -volname "Plezy" plezy-macos.dmg
+          hdiutil create -format ULMO -srcfolder dmg-staging -volname "Plebeian" plebeian-macos.dmg
 
       - name: Sign DMG for Sparkle (EdDSA)
         if: env.SPARKLE_PRIVATE_KEY != ''
@@ -370,17 +370,17 @@ jobs:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
           printf -- "-----BEGIN ED25519 PRIVATE KEY-----\n%s\n-----END ED25519 PRIVATE KEY-----\n" "$SPARKLE_PRIVATE_KEY" > ed25519_key.pem
-          OUTPUT=$(dart run auto_updater:sign_update plezy-macos.dmg ed25519_key.pem)
+          OUTPUT=$(dart run auto_updater:sign_update plebeian-macos.dmg ed25519_key.pem)
           rm ed25519_key.pem
           # Extract edSignature value from output like: sparkle:edSignature="..." length="..."
           SIGNATURE=$(echo "$OUTPUT" | grep -o 'edSignature="[^"]*"' | sed 's/edSignature="//;s/"//')
           echo "MACOS_ED_SIGNATURE=$SIGNATURE" >> $GITHUB_ENV
-          echo "MACOS_DMG_SIZE=$(stat -f%z plezy-macos.dmg)" >> $GITHUB_ENV
+          echo "MACOS_DMG_SIZE=$(stat -f%z plebeian-macos.dmg)" >> $GITHUB_ENV
 
       - name: Attest macOS DMG
         uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4
         with:
-          subject-path: plezy-macos.dmg
+          subject-path: plebeian-macos.dmg
 
       - name: Write macOS signature metadata
         run: |
@@ -392,7 +392,7 @@ jobs:
         with:
           name: macos-dmg
           path: |
-            plezy-macos.dmg
+            plebeian-macos.dmg
             macos-ed-signature.txt
             macos-dmg-size.txt
 
@@ -478,7 +478,7 @@ jobs:
           $foundFiles | ForEach-Object { Write-Host "  $_" }
 
           $requiredFiles = @(
-            "plezy.exe"
+            "plebeian.exe"
             "flutter_windows.dll"
             "sqlite3.dll"
             "libmpv-2.dll"
@@ -492,8 +492,8 @@ jobs:
             "vcruntime140.dll"
           )
           $forbiddenFiles = @(
-            "plezy.lib"
-            "plezy.exp"
+            "plebeian.lib"
+            "plebeian.exp"
             "simdutf.lib"
           )
 
@@ -526,8 +526,8 @@ jobs:
             throw "Windows bundle verification failed: $($bundleErrors -join '; ')"
           }
 
-      - name: Upload symbols to bugs.plezy.app
-        if: github.repository == 'edde746/plezy'
+      - name: Upload symbols to bugs.example.com
+        if: github.repository == 'seanocali/Plebeian'
         shell: pwsh
         env:
           BUGS_ADMIN_TOKEN: ${{ secrets.BUGS_ADMIN_TOKEN }}
@@ -599,10 +599,10 @@ jobs:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         shell: pwsh
         run: |
-          $keyPath = Join-Path $env:RUNNER_TEMP "plezy-winsparkle-ed25519.pem"
+          $keyPath = Join-Path $env:RUNNER_TEMP "plebeian-winsparkle-ed25519.pem"
           try {
             Set-Content -Path $keyPath -Value $env:SPARKLE_PRIVATE_KEY -Encoding ascii -NoNewline
-            $output = & dart run auto_updater:sign_update plezy-windows-installer.exe $keyPath
+            $output = & dart run auto_updater:sign_update plebeian-windows-installer.exe $keyPath
             if ($LASTEXITCODE -ne 0) {
               throw "WinSparkle signer failed with exit code $LASTEXITCODE"
             }
@@ -611,7 +611,7 @@ jobs:
               throw "WinSparkle signer returned no EdDSA signature"
             }
             Set-Content -Path win-ed-signature.txt -Value $match.Groups[1].Value -Encoding ascii -NoNewline
-            Set-Content -Path win-installer-size.txt -Value (Get-Item plezy-windows-installer.exe).Length.ToString() -Encoding ascii -NoNewline
+            Set-Content -Path win-installer-size.txt -Value (Get-Item plebeian-windows-installer.exe).Length.ToString() -Encoding ascii -NoNewline
           } finally {
             Remove-Item -Path $keyPath -Force -ErrorAction SilentlyContinue
           }
@@ -620,29 +620,29 @@ jobs:
         uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4
         with:
           subject-path: |
-            plezy-windows-x64-portable.7z
-            plezy-windows-arm64-portable.7z
-            plezy-windows-installer.exe
-            plezy-windows.msixbundle
+            plebeian-windows-x64-portable.7z
+            plebeian-windows-arm64-portable.7z
+            plebeian-windows-installer.exe
+            plebeian-windows.msixbundle
 
       - name: Upload x64 portable
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: windows-x64-portable
-          path: plezy-windows-x64-portable.7z
+          path: plebeian-windows-x64-portable.7z
 
       - name: Upload arm64 portable
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: windows-arm64-portable
-          path: plezy-windows-arm64-portable.7z
+          path: plebeian-windows-arm64-portable.7z
 
       - name: Upload installer
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: windows-installer
           path: |
-            plezy-windows-installer.exe
+            plebeian-windows-installer.exe
             win-ed-signature.txt
             win-installer-size.txt
 
@@ -653,7 +653,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: windows-msix
-          path: plezy-windows.msixbundle
+          path: plebeian-windows.msixbundle
 
   build-linux:
     needs: validate-trusted-ref
@@ -755,8 +755,8 @@ jobs:
         env:
           PKG_CONFIG_PATH: ${{ github.workspace }}/libmpv-prefix/lib/pkgconfig:${{ github.workspace }}/libmpv-prefix/lib/${{ matrix.pkg_config_arch }}/pkgconfig
 
-      - name: Upload symbols to bugs.plezy.app
-        if: github.repository == 'edde746/plezy'
+      - name: Upload symbols to bugs.example.com
+        if: github.repository == 'seanocali/Plebeian'
         shell: bash
         env:
           BUGS_ADMIN_TOKEN: ${{ secrets.BUGS_ADMIN_TOKEN }}
@@ -802,13 +802,13 @@ jobs:
 
       - name: Copy wrapper script into bundle
         shell: bash
-        run: cp linux/packaging/plezy.sh "$BUNDLE_DIR/plezy.sh"
+        run: cp linux/packaging/plebeian.sh "$BUNDLE_DIR/plebeian.sh"
 
       # Same check the package smoke build runs, against the artifact that
       # actually ships: a library nobody declares is a broken install, and it is
       # invisible until a user on a clean machine tries to launch.
       #
-      # This also stands in for the `ldd ./plezy | grep "not found"` step that
+      # This also stands in for the `ldd ./plebeian | grep "not found"` step that
       # used to run after packaging. That one folded ldd's stderr into grep's
       # input and dropped its exit status, so ldd failing outright - a missing
       # loader, an exec-format mismatch, no ldd at all - left the match empty and
@@ -831,7 +831,7 @@ jobs:
           BUILD_DIR="$BUNDLE_DIR" \
           ARCH_SUFFIX=${{ matrix.arch }} \
           OUTPUT_DIR="$GITHUB_WORKSPACE" \
-          PLEZY_SKIP_HOST_DEP_CHECK=1 \
+          PLEBEIAN_SKIP_HOST_DEP_CHECK=1 \
           python3 linux/packaging/build-packages.py
 
       # The depends lists reached fpm above; only the packages it wrote can show
@@ -857,10 +857,10 @@ jobs:
       - name: Verify installed Flatpak runtime dependencies
         shell: bash
         run: |
-          flatpak install --user --noninteractive "plezy-linux-${{ matrix.arch }}.flatpak"
+          flatpak install --user --noninteractive "plebeian-linux-${{ matrix.arch }}.flatpak"
           dbus-run-session -- python3 linux/packaging/check-flatpak.py --arch ${{ matrix.arch }}
 
-      # The same resolved bundle, launched through plezy.sh as AppRun. The
+      # The same resolved bundle, launched through plebeian.sh as AppRun. The
       # embedded update information names this repository's latest release,
       # which is what Gear Lever and AppImageUpdate follow, so they see a
       # release only once it is published and not marked as a pre-release.
@@ -883,32 +883,32 @@ jobs:
         shell: bash
         run: |
           cd "$BUNDLE_DIR"
-          tar -czf "$GITHUB_WORKSPACE/plezy-linux-${{ matrix.arch }}.tar.gz" *
+          tar -czf "$GITHUB_WORKSPACE/plebeian-linux-${{ matrix.arch }}.tar.gz" *
 
       - name: Attest Linux ${{ matrix.arch }} artifacts
         uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4
         with:
           subject-path: |
-            plezy-linux-${{ matrix.arch }}.tar.gz
-            plezy-linux-${{ matrix.arch }}.deb
-            plezy-linux-${{ matrix.arch }}.rpm
-            plezy-linux-${{ matrix.arch }}.pkg.tar.zst
-            plezy-linux-${{ matrix.arch }}.flatpak
-            plezy-linux-${{ matrix.arch }}.AppImage
-            plezy-linux-${{ matrix.arch }}.AppImage.zsync
+            plebeian-linux-${{ matrix.arch }}.tar.gz
+            plebeian-linux-${{ matrix.arch }}.deb
+            plebeian-linux-${{ matrix.arch }}.rpm
+            plebeian-linux-${{ matrix.arch }}.pkg.tar.zst
+            plebeian-linux-${{ matrix.arch }}.flatpak
+            plebeian-linux-${{ matrix.arch }}.AppImage
+            plebeian-linux-${{ matrix.arch }}.AppImage.zsync
 
       - name: Upload Linux ${{ matrix.arch }} artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: linux-${{ matrix.arch }}
           path: |
-            plezy-linux-${{ matrix.arch }}.tar.gz
-            plezy-linux-${{ matrix.arch }}.deb
-            plezy-linux-${{ matrix.arch }}.rpm
-            plezy-linux-${{ matrix.arch }}.pkg.tar.zst
-            plezy-linux-${{ matrix.arch }}.flatpak
-            plezy-linux-${{ matrix.arch }}.AppImage
-            plezy-linux-${{ matrix.arch }}.AppImage.zsync
+            plebeian-linux-${{ matrix.arch }}.tar.gz
+            plebeian-linux-${{ matrix.arch }}.deb
+            plebeian-linux-${{ matrix.arch }}.rpm
+            plebeian-linux-${{ matrix.arch }}.pkg.tar.zst
+            plebeian-linux-${{ matrix.arch }}.flatpak
+            plebeian-linux-${{ matrix.arch }}.AppImage
+            plebeian-linux-${{ matrix.arch }}.AppImage.zsync
 
   create-release:
     needs: [validate-trusted-ref, build-android, build-ios, build-macos, build-windows, package-windows, build-linux]
@@ -1037,18 +1037,18 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
             <channel>
-              <title>Plezy Updates</title>
+              <title>Plebeian Updates</title>
               <item>
                 <title>Version ${VERSION}</title>
                 <sparkle:version>${BUILD_NUMBER}</sparkle:version>
                 <sparkle:shortVersionString>${VERSION}</sparkle:shortVersionString>
-                <sparkle:releaseNotesLink>https://gh-html.edde746.dev/edde746/plezy/${VERSION}</sparkle:releaseNotesLink>
+                <sparkle:releaseNotesLink>https://gh-html.edde746.dev/seanocali/Plebeian/${VERSION}</sparkle:releaseNotesLink>
           XMLEOF
 
           # macOS enclosure
           if [ -n "$MACOS_ED_SIG" ]; then
             cat >> appcast.xml << XMLEOF
-                <enclosure url="https://github.com/edde746/plezy/releases/download/${VERSION}/plezy-macos.dmg"
+                <enclosure url="https://github.com/seanocali/Plebeian/releases/download/${VERSION}/plebeian-macos.dmg"
                            length="${MACOS_DMG_SIZE}" type="application/octet-stream"
                            sparkle:edSignature="${MACOS_ED_SIG}"
                            sparkle:os="macos" />
@@ -1058,7 +1058,7 @@ jobs:
           # Windows enclosure
           if [ -n "$WIN_ED_SIG" ]; then
             cat >> appcast.xml << XMLEOF
-                <enclosure url="https://github.com/edde746/plezy/releases/download/${VERSION}/plezy-windows-installer.exe"
+                <enclosure url="https://github.com/seanocali/Plebeian/releases/download/${VERSION}/plebeian-windows-installer.exe"
                            length="${WIN_INSTALLER_SIZE}" type="application/octet-stream"
                            sparkle:edSignature="${WIN_ED_SIG}"
                            sparkle:installerArguments="/SILENT /SP-"
@@ -1084,20 +1084,20 @@ jobs:
           {
             echo 'files<<EOF'
             if [ "${{ inputs.build_android }}" = "true" ]; then
-              echo artifacts/android-apk/plezy-android-arm64-v8a.tar.gz
-              echo artifacts/android-apk/plezy-android-armeabi-v7a.tar.gz
-              echo artifacts/android-apk/plezy-android-x86_64.tar.gz
+              echo artifacts/android-apk/plebeian-android-arm64-v8a.tar.gz
+              echo artifacts/android-apk/plebeian-android-armeabi-v7a.tar.gz
+              echo artifacts/android-apk/plebeian-android-x86_64.tar.gz
             fi
             if [ "${{ inputs.build_ios }}" = "true" ]; then
-              echo artifacts/ios-ipa/plezy-ios.ipa
+              echo artifacts/ios-ipa/plebeian-ios.ipa
             fi
             if [ "${{ inputs.build_macos }}" = "true" ]; then
-              echo artifacts/macos-dmg/plezy-macos.dmg
+              echo artifacts/macos-dmg/plebeian-macos.dmg
             fi
             if [ "${{ inputs.build_windows }}" = "true" ]; then
-              echo artifacts/windows-x64-portable/plezy-windows-x64-portable.7z
-              echo artifacts/windows-arm64-portable/plezy-windows-arm64-portable.7z
-              echo artifacts/windows-installer/plezy-windows-installer.exe
+              echo artifacts/windows-x64-portable/plebeian-windows-x64-portable.7z
+              echo artifacts/windows-arm64-portable/plebeian-windows-arm64-portable.7z
+              echo artifacts/windows-installer/plebeian-windows-installer.exe
             fi
             if [ "${{ inputs.build_linux }}" = "true" ]; then
               echo 'artifacts/linux-x64/*'

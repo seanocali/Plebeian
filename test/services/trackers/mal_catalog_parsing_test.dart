@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/models/mal/mal_anime.dart';
-import 'package:plezy/services/trackers/mal/mal_page.dart';
+import 'package:plebeian/models/mal/mal_anime.dart';
+import 'package:plebeian/services/trackers/mal/mal_page.dart';
 
 void main() {
   group('MalPage.fromJson', () {

@@ -1,28 +1,28 @@
 import 'dart:async';
 import 'dart:ui' show PointerDeviceKind;
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_library.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/media/server_capabilities.dart';
-import 'package:plezy/navigation/navigation_tabs.dart';
-import 'package:plezy/providers/catalog_sources_provider.dart';
-import 'package:plezy/providers/hidden_libraries_provider.dart';
-import 'package:plezy/providers/libraries_provider.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/theme/mono_tokens.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/app_icon.dart';
-import 'package:plezy/widgets/side_navigation_rail.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_library.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/media/server_capabilities.dart';
+import 'package:plebeian/navigation/navigation_tabs.dart';
+import 'package:plebeian/providers/catalog_sources_provider.dart';
+import 'package:plebeian/providers/hidden_libraries_provider.dart';
+import 'package:plebeian/providers/libraries_provider.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/theme/mono_tokens.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/app_icon.dart';
+import 'package:plebeian/widgets/side_navigation_rail.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/multi_server_fixtures.dart';
@@ -454,7 +454,7 @@ void main() {
     await SettingsService.instance.write(SettingsService.showExploreTab, true);
     await tester.pumpAndSettle();
     expect(find.widgetWithText(NavigationRailItem, 'Explore'), findsOneWidget);
-  });
+  }, skip: !NavigationTab.exploreEnabled);
 
   testWidgets('collapsing the Libraries section survives a fresh rail', (tester) async {
     final movies = _library(id: '1', title: 'Movies', serverId: ServerId('server-a'), serverName: 'Server A');

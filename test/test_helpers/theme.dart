@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:plezy/theme/mono_tokens.dart';
+import 'package:plebeian/theme/mono_tokens.dart';
 
 /// Default [MonoTokens] for widget tests: production-shaped metrics with
 /// 1ms animations, so a single `pump` settles the tree.

@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/utils/media_image_helper.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/cast_member_strip.dart';
-import 'package:plezy/widgets/optimized_media_image.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/utils/media_image_helper.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/cast_member_strip.dart';
+import 'package:plebeian/widgets/optimized_media_image.dart';
 
 import '../test_helpers/prefs.dart';
 

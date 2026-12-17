@@ -4,16 +4,16 @@ import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/connection/connection_registry.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/profiles/active_profile_provider.dart';
-import 'package:plezy/profiles/plex_home_service.dart';
-import 'package:plezy/profiles/profile.dart';
-import 'package:plezy/profiles/profile_connection_registry.dart';
-import 'package:plezy/profiles/profile_registry.dart';
-import 'package:plezy/screens/main_screen.dart';
-import 'package:plezy/services/storage_service.dart';
-import 'package:plezy/widgets/side_navigation_rail.dart';
+import 'package:plebeian/connection/connection_registry.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/profiles/active_profile_provider.dart';
+import 'package:plebeian/profiles/plex_home_service.dart';
+import 'package:plebeian/profiles/profile.dart';
+import 'package:plebeian/profiles/profile_connection_registry.dart';
+import 'package:plebeian/profiles/profile_registry.dart';
+import 'package:plebeian/screens/main_screen.dart';
+import 'package:plebeian/services/storage_service.dart';
+import 'package:plebeian/widgets/side_navigation_rail.dart';
 
 import '../test_helpers/prefs.dart';
 

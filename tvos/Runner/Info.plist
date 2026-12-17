@@ -26,14 +26,14 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.edde746.plezy.play</string>
+			<string>io.github.seanocali.plebeian.play</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>plebeian</string>
 			</array>
 		</dict>
 	</array>
-	<!-- plebeian:// links reach Dart through DeepLinkPlugin (com.plezy/deep_link);
+	<!-- plebeian:// links reach Dart through DeepLinkPlugin (com.plebeian/deep_link);
 	     Flutter's router must not also push them as named routes. -->
 	<key>FlutterDeepLinkingEnabled</key>
 	<false/>

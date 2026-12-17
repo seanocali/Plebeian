@@ -45,7 +45,7 @@ class SafStorageService implements SafStorageOperations {
   }
 
   final SafUtil _safUtil = SafUtil();
-  static const _folderChannel = MethodChannel('com.plezy/saf_download_folder');
+  static const _folderChannel = MethodChannel('com.plebeian/saf_download_folder');
 
   /// Check if SAF is available (Android only)
   bool get isAvailable => Platform.isAndroid;

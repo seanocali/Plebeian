@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/navigation/navigation_tabs.dart';
+import 'package:plebeian/navigation/navigation_tabs.dart';
 
 void main() {
   group('NavigationTab.resolveDefaultTab', () {
@@ -56,7 +56,7 @@ void main() {
         ),
         NavigationTabId.explore,
       );
-    });
+    }, skip: NavigationTab.exploreEnabled ? false : 'Explore is switched off');
   });
 
   group('NavigationTab.getVisibleTabs', () {
@@ -70,7 +70,12 @@ void main() {
       // Explore sits after Live TV, directly before Search.
       expect(ids.indexOf(NavigationTabId.explore), ids.indexOf(NavigationTabId.liveTv) + 1);
       expect(ids.indexOf(NavigationTabId.explore), ids.indexOf(NavigationTabId.search) - 1);
-    });
+    }, skip: NavigationTab.exploreEnabled ? false : 'Explore is switched off');
+
+    test('the Explore off switch hides it even with a catalog source', () {
+      final tabs = NavigationTab.getVisibleTabs(isOffline: false, hasExplore: true, hasLiveTv: true);
+      expect(tabs.map((tab) => tab.id), isNot(contains(NavigationTabId.explore)));
+    }, skip: NavigationTab.exploreEnabled ? 'Explore is switched on' : false);
 
     test('Explore is online-only', () {
       final offline = NavigationTab.getVisibleTabs(isOffline: true, hasExplore: true);

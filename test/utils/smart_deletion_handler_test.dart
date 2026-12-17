@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/providers/download_provider.dart';
-import 'package:plezy/services/download_manager_service.dart';
-import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/utils/smart_deletion_handler.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/providers/download_provider.dart';
+import 'package:plebeian/services/download_manager_service.dart';
+import 'package:plebeian/services/download_storage_service.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/utils/smart_deletion_handler.dart';
 import 'package:provider/provider.dart';
 
 void main() {

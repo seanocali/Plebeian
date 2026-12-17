@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/database/tvos_database_recovery_store.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/main.dart';
-import 'package:plezy/screens/auth_screen.dart';
-import 'package:plezy/services/base_shared_preferences_service.dart';
+import 'package:plebeian/database/tvos_database_recovery_store.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/main.dart';
+import 'package:plebeian/screens/auth_screen.dart';
+import 'package:plebeian/services/base_shared_preferences_service.dart';
 
 import '../test_helpers/prefs.dart';
 

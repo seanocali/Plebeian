@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/main.dart' as app;
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/utils/snackbar_helper.dart';
-import 'package:plezy/widgets/focusable_list_tile.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/main.dart' as app;
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/utils/snackbar_helper.dart';
+import 'package:plebeian/widgets/focusable_list_tile.dart';
 
 import '../test_helpers/prefs.dart';
 import '../test_helpers/theme.dart';

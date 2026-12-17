@@ -167,7 +167,7 @@ val prepareMpvFfmpegDevelopment = tasks.register("prepareMpvFfmpegDevelopment") 
       }
       File(includeDir, "libavutil/avconfig.h").writeText(
         """
-        |/* Generated for Plezy's little-endian Android ABIs. */
+        |/* Generated for Plebeian's little-endian Android ABIs. */
         |#ifndef AVUTIL_AVCONFIG_H
         |#define AVUTIL_AVCONFIG_H
         |#define AV_HAVE_BIGENDIAN 0
@@ -287,7 +287,7 @@ val downloadLibdovi = tasks.register("downloadLibdovi") {
 }
 
 android {
-  namespace = "com.edde746.plezy"
+  namespace = "io.github.seanocali.plebeian"
   compileSdk = flutter.compileSdkVersion
   buildToolsVersion = "36.1.0"
   ndkVersion = "29.0.14206865"
@@ -303,7 +303,7 @@ android {
   }
 
   defaultConfig {
-    applicationId = "com.edde746.plezy"
+    applicationId = "io.github.seanocali.plebeian"
     minSdk = 25 // Fire OS 6.x (API 25); the mpv-android AAR shares the same floor
     targetSdk = flutter.targetSdkVersion
     versionCode = flutter.versionCode
@@ -395,10 +395,10 @@ android {
   }
 
   // Instrumentation normally runs against `debug`; the R8 reachability gate opts into the
-  // minified variant with -Pplezy.testBuildType=minified. Only one build type can host
+  // minified variant with -Pplebeian.testBuildType=minified. Only one build type can host
   // androidTest, and the existing playback suites need media3 builder APIs the app itself
   // never calls — which R8 legitimately shrinks — so they stay on debug.
-  testBuildType = (findProperty("plezy.testBuildType") as String?) ?: "debug"
+  testBuildType = (findProperty("plebeian.testBuildType") as String?) ?: "debug"
 
   packaging {
     jniLibs {

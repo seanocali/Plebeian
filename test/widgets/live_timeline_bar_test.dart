@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/models/livetv_capture_buffer.dart';
-import 'package:plezy/utils/formatters.dart';
-import 'package:plezy/widgets/video_controls/widgets/live_timeline_bar.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/models/livetv_capture_buffer.dart';
+import 'package:plebeian/utils/formatters.dart';
+import 'package:plebeian/widgets/video_controls/widgets/live_timeline_bar.dart';
 
 import '../test_helpers/watch_together_fakes.dart';
 

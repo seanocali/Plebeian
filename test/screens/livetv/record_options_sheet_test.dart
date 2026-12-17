@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:plezy/exceptions/media_server_exceptions.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/live_tv_support.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_library.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/media/server_capabilities.dart';
-import 'package:plezy/models/livetv_program.dart';
-import 'package:plezy/models/media_subscription.dart';
-import 'package:plezy/screens/livetv/livetv_recording_actions.dart';
-import 'package:plezy/screens/livetv/record_options_sheet.dart';
+import 'package:plebeian/exceptions/media_server_exceptions.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/live_tv_support.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_library.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/media/server_capabilities.dart';
+import 'package:plebeian/models/livetv_program.dart';
+import 'package:plebeian/models/media_subscription.dart';
+import 'package:plebeian/screens/livetv/livetv_recording_actions.dart';
+import 'package:plebeian/screens/livetv/record_options_sheet.dart';
 
 class _FakeDvr implements LiveTvDvrSupport {
   final List<MediaSubscriptionCreateRequest> created = [];

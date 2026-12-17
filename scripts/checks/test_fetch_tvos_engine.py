@@ -28,7 +28,7 @@ VARIANTS = (
 
 class FetchTvosEngineTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.temporary = tempfile.TemporaryDirectory(prefix="plezy-tvos-engine-test-")
+        self.temporary = tempfile.TemporaryDirectory(prefix="plebeian-tvos-engine-test-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.tvos = self.root / "tvos"

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/mpv/mpv.dart';
-import 'package:plezy/services/video_filter_manager.dart';
+import 'package:plebeian/mpv/mpv.dart';
+import 'package:plebeian/services/video_filter_manager.dart';
 
 void main() {
   test('zoom scale snaps to whole percentages', () {

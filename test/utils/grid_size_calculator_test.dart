@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/services/settings_service.dart' show LibraryDensity;
-import 'package:plezy/utils/grid_size_calculator.dart';
+import 'package:plebeian/services/settings_service.dart' show LibraryDensity;
+import 'package:plebeian/utils/grid_size_calculator.dart';
 
 /// Column count the stock [SliverGridDelegateWithMaxCrossAxisExtent] renders for
 /// [crossAxisExtent]. This is the source of truth that the navigation column

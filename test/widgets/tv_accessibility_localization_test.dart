@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/widgets/tv_color_picker.dart';
-import 'package:plezy/widgets/tv_number_spinner.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/widgets/tv_color_picker.dart';
+import 'package:plebeian/widgets/tv_number_spinner.dart';
 
 void main() {
   setUp(() async {

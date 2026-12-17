@@ -1,5 +1,5 @@
 export const watchTogetherFaqAnswer =
-  "Watch Together rooms run on Open Watch Party. Share a room’s six-character code, and friends join from Plezy or another Open Watch Party app. Everyone plays their own copy of the title from their own server, which Plezy finds by catalogue IDs, so you don’t need to share a server. The relay exchanges display names, app names and versions, playback state, and a description of the title (title, year, catalogue IDs, season and episode, duration, file hints, and server and item IDs for matching on the same server). It never carries the media stream or your media-server credentials. Rooms expire after 24 hours at most. Plezy uses the public relays at openwatch.party by default, covered by the privacy notice at openwatch.party/privacy; if you set your own relay, its operator controls its security, logging, retention, and location.";
+  "Watch Together rooms run on Open Watch Party. Share a room’s six-character code, and friends join from Plebeian or another Open Watch Party app. Everyone plays their own copy of the title from their own server, which Plebeian finds by catalogue IDs, so you don’t need to share a server. The relay exchanges display names, app names and versions, playback state, and a description of the title (title, year, catalogue IDs, season and episode, duration, file hints, and server and item IDs for matching on the same server). It never carries the media stream or your media-server credentials. Rooms expire after 24 hours at most. Plebeian uses the public relays at openwatch.party by default, covered by the privacy notice at openwatch.party/privacy; if you set your own relay, its operator controls its security, logging, retention, and location.";
 
 export type Faq = {
   id: string;
@@ -13,28 +13,28 @@ export const faqs: Faq[] = [
     id: "plex-pass",
     question: "Do I need Plex Pass to stream remotely?",
     answer:
-      "No. The remote viewing checks are done client-side in the official Plex apps, not on your server. Plezy connects directly to your server's API, so there are no such checks.",
+      "No. The remote viewing checks are done client-side in the official Plex apps, not on your server. Plebeian connects directly to your server's API, so there are no such checks.",
   },
   {
     id: "jellyfin",
-    question: "Does Plezy support Jellyfin?",
+    question: "Does Plebeian support Jellyfin?",
     answer:
-      "Yes! Plezy works with Jellyfin servers alongside Plex. You can sign in with either your Jellyfin username and password or use Quick Connect for a one-tap login from another device. Most of Plezy's features — direct play, HDR, subtitles, offline downloads — work the same way on both.",
+      "Yes! Plebeian works with Jellyfin servers alongside Plex. You can sign in with either your Jellyfin username and password or use Quick Connect for a one-tap login from another device. Most of Plebeian's features — direct play, HDR, subtitles, offline downloads — work the same way on both.",
   },
   {
     id: "free",
-    question: "Is Plezy free?",
+    question: "Is Plebeian free?",
     answer:
-      "Plezy is open-source and free to download from GitHub. The App Store and Play Store versions are a paid, one-time purchase (price varies by region), which helps cover developer account fees, test devices, and the time spent developing and maintaining the app.<br><br>On the App Store and Play Store, the optional one-time Theme Pack adds preset themes and a custom theme. It doesn't unlock any features. The Microsoft Store, Amazon Appstore, macOS, and Linux versions include the themes at no extra charge.<br><br>There's no free trial because the app stores don't natively support trials for paid apps. If you'd like to try before you buy, you can sideload the binaries from GitHub or try it on desktop first.",
+      "Plebeian is open-source and free to download from GitHub. The App Store and Play Store versions are a paid, one-time purchase (price varies by region), which helps cover developer account fees, test devices, and the time spent developing and maintaining the app.<br><br>On the App Store and Play Store, the optional one-time Theme Pack adds preset themes and a custom theme. It doesn't unlock any features. The Microsoft Store, Amazon Appstore, macOS, and Linux versions include the themes at no extra charge.<br><br>There's no free trial because the app stores don't natively support trials for paid apps. If you'd like to try before you buy, you can sideload the binaries from GitHub or try it on desktop first.",
   },
   {
     id: "apple-tv",
-    question: "Does Plezy work on Apple TV?",
-    answer: "Yes, Plezy is available for tvOS on the App Store.",
+    question: "Does Plebeian work on Apple TV?",
+    answer: "Yes, Plebeian is available for tvOS on the App Store.",
   },
   {
     id: "android-tv",
-    question: "Does Plezy work on Android TV / Shield?",
+    question: "Does Plebeian work on Android TV / Shield?",
     answer: "Yes! The app is available for Android TV including the Shield.",
   },
   {
@@ -44,7 +44,7 @@ export const faqs: Faq[] = [
   },
   {
     id: "video-player",
-    question: "What video player does Plezy use?",
+    question: "What video player does Plebeian use?",
     answer:
       'mpv on most platforms, with ExoPlayer available on Android for HDR support and better performance. ExoPlayer also has libass support via <a href="https://github.com/peerless2012/libass-android" target="_blank" rel="noopener">libass-android</a>.',
     schemaAnswer:

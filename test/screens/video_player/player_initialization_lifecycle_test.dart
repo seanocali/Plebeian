@@ -3,15 +3,15 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/focusable_button.dart';
-import 'package:plezy/providers/playback_state_provider.dart';
-import 'package:plezy/mpv/mpv.dart';
-import 'package:plezy/media/media_source_info.dart';
-import 'package:plezy/services/playback_coordinator.dart';
-import 'package:plezy/services/playback_subtitle_resolver.dart';
-import 'package:plezy/screens/video_player_screen.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/services/subtitle_preference.dart';
+import 'package:plebeian/focus/focusable_button.dart';
+import 'package:plebeian/providers/playback_state_provider.dart';
+import 'package:plebeian/mpv/mpv.dart';
+import 'package:plebeian/media/media_source_info.dart';
+import 'package:plebeian/services/playback_coordinator.dart';
+import 'package:plebeian/services/playback_subtitle_resolver.dart';
+import 'package:plebeian/screens/video_player_screen.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/services/subtitle_preference.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/media_items.dart';
@@ -358,8 +358,8 @@ void main() {
     var initializeCount = 0;
 
     await withMockPlayerChannels(
-      methodChannelName: 'com.plezy/mpv_player',
-      eventChannelName: 'com.plezy/mpv_player/events',
+      methodChannelName: 'com.plebeian/mpv_player',
+      eventChannelName: 'com.plebeian/mpv_player/events',
       methodHandler: (call) {
         calls.add(call);
         switch (call.method) {

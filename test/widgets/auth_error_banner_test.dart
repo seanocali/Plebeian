@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/widgets/auth_error_banner.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/widgets/auth_error_banner.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/multi_server_fixtures.dart';

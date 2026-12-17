@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/media_file_info.dart';
-import 'package:plezy/services/jellyfin_client.dart';
-import 'package:plezy/services/plex_playback_mapper.dart';
+import 'package:plebeian/media/media_file_info.dart';
+import 'package:plebeian/services/jellyfin_client.dart';
+import 'package:plebeian/services/plex_playback_mapper.dart';
 
 void main() {
   group('parsePlexFileInfoFromJson', () {

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/navigation/main_screen_scope.dart';
+import 'package:plebeian/navigation/main_screen_scope.dart';
 
 void main() {
   testWidgets('setting the Home inset replaces an unset inset on an already-mounted scope', (tester) async {

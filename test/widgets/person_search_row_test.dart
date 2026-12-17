@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart' show CardShape;
-import 'package:plezy/media/media_person.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/widgets/media_card_list_layout.dart';
-import 'package:plezy/widgets/person_search_row.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart' show CardShape;
+import 'package:plebeian/media/media_person.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/widgets/media_card_list_layout.dart';
+import 'package:plebeian/widgets/person_search_row.dart';
 
 import '../test_helpers/prefs.dart';
 

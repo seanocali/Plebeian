@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/utils/scroll_utils.dart';
+import 'package:plebeian/utils/scroll_utils.dart';
 
 void main() {
   group('scrollContextToCenter', () {

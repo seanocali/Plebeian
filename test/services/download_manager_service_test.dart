@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'dart:convert';
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 import 'dart:io';
 
 import 'package:background_downloader/background_downloader.dart';
@@ -11,28 +11,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:http/http.dart' as http;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/database/download_operations.dart';
-import 'package:plezy/exceptions/media_server_exceptions.dart';
-import 'package:plezy/media/download_resolution.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_source_info.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/models/download_models.dart';
-import 'package:plezy/services/download_artwork_helpers.dart';
-import 'package:plezy/services/download_artwork_service.dart';
-import 'package:plezy/services/download_manager_service.dart';
-import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/downloaded_video_source.dart';
-import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/saf_storage_service.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/utils/media_server_http_client.dart';
-import 'package:plezy/utils/active_client_scope.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/database/download_operations.dart';
+import 'package:plebeian/exceptions/media_server_exceptions.dart';
+import 'package:plebeian/media/download_resolution.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_source_info.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/models/download_models.dart';
+import 'package:plebeian/services/download_artwork_helpers.dart';
+import 'package:plebeian/services/download_artwork_service.dart';
+import 'package:plebeian/services/download_manager_service.dart';
+import 'package:plebeian/services/download_storage_service.dart';
+import 'package:plebeian/services/downloaded_video_source.dart';
+import 'package:plebeian/services/jellyfin_api_cache.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/services/saf_storage_service.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/utils/media_server_http_client.dart';
+import 'package:plebeian/utils/active_client_scope.dart';
 import 'package:saf_util/saf_util_platform_interface.dart';
 
 import '../test_helpers/download_fixtures.dart';
@@ -81,15 +81,15 @@ void main() {
   });
 
   group('isRelocatedRootTaskDirectory', () {
-    const baseAppDir = '/mnt/expand/9f2a/user/0/com.edde746.plezy/app_flutter';
+    const baseAppDir = '/mnt/expand/9f2a/user/0/io.github.seanocali.plebeian/app_flutter';
     // Task strips one leading separator from `directory`, so a root-anchored task is
     // rejoined against the downloader's own root base before it can be compared.
     const rootBase = '/';
 
     test('flags an absolute directory left behind by the previous app location', () {
-      final task = _rootTask('t', 'srv:item-1', '/data/user/0/com.edde746.plezy/app_flutter/downloads/srv/item-1');
+      final task = _rootTask('t', 'srv:item-1', '/data/user/0/io.github.seanocali.plebeian/app_flutter/downloads/srv/item-1');
 
-      expect(task.directory, 'data/user/0/com.edde746.plezy/app_flutter/downloads/srv/item-1');
+      expect(task.directory, 'data/user/0/io.github.seanocali.plebeian/app_flutter/downloads/srv/item-1');
       expect(isRelocatedRootTaskDirectory(task: task, rootBasePath: rootBase, baseAppDirPath: baseAppDir), isTrue);
     });
 
@@ -100,14 +100,14 @@ void main() {
     });
 
     test('accepts a directory inside the configured custom download root', () {
-      final task = _rootTask('t', 'srv:item-1', '/Volumes/External/Plezy/Movies/Arrival (2016)');
+      final task = _rootTask('t', 'srv:item-1', '/Volumes/External/Plebeian/Movies/Arrival (2016)');
 
       expect(
         isRelocatedRootTaskDirectory(
           task: task,
           rootBasePath: rootBase,
           baseAppDirPath: baseAppDir,
-          customRootPath: '/Volumes/External/Plezy',
+          customRootPath: '/Volumes/External/Plebeian',
         ),
         isFalse,
       );
@@ -118,7 +118,7 @@ void main() {
         taskId: 't',
         url: 'https://example.test/video.mp4',
         filename: 'video.mp4',
-        directoryUri: Uri.parse('content://com.android.externalstorage.documents/tree/usb%3APlezy'),
+        directoryUri: Uri.parse('content://com.android.externalstorage.documents/tree/usb%3APlebeian'),
         metaData: 'srv:item-1',
       );
 
@@ -4714,7 +4714,7 @@ class _RowReadGate extends QueryInterceptor {
 }
 
 /// Where the app's private storage lived before it was moved to another volume.
-const _previousAppDir = '/data/user/0/com.edde746.plezy/app_flutter';
+const _previousAppDir = '/data/user/0/io.github.seanocali.plebeian/app_flutter';
 
 DownloadTask _rootTask(String taskId, String globalKey, String directory) {
   return DownloadTask(

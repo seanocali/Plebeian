@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/navigation/main_screen_scope.dart';
-import 'package:plezy/providers/download_provider.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/theme/mono_theme.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/navigation/main_screen_scope.dart';
+import 'package:plebeian/providers/download_provider.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/theme/mono_theme.dart';
 import 'package:provider/provider.dart';
 
 /// Pumps [tab] under the ancestors every library tab requires: [provider], an

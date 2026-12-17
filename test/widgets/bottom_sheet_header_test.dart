@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/widgets/bottom_sheet_header.dart';
+import 'package:plebeian/widgets/bottom_sheet_header.dart';
 
 void main() {
   testWidgets('back arrow aligns with regular leading icons', (tester) async {

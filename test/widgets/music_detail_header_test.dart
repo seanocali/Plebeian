@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/widgets/music/music_detail_header.dart';
+import 'package:plebeian/widgets/music/music_detail_header.dart';
 
 void main() {
   Widget host({required double width, required MusicDetailHeader header}) {

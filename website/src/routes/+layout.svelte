@@ -7,16 +7,16 @@
 	const siteSchema = {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
-		"name": "Plezy",
-		"url": "https://plezy.app"
+		"name": "Plebeian",
+		"url": "https://github.com/seanocali/Plebeian"
 	};
 
 	const orgSchema = {
 		"@context": "https://schema.org",
 		"@type": "Organization",
-		"name": "Plezy",
-		"url": "https://plezy.app",
-		"sameAs": ["https://github.com/edde746/plezy"]
+		"name": "Plebeian",
+		"url": "https://github.com/seanocali/Plebeian",
+		"sameAs": ["https://github.com/seanocali/Plebeian"]
 	};
 </script>
 

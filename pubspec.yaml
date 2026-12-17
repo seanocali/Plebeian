@@ -1,4 +1,4 @@
-name: plezy
+name: plebeian
 description: "A beautiful Plex and Jellyfin client for Flutter"
 publish_to: "none"
 version: 2.26.0+160

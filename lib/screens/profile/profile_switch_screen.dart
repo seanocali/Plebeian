@@ -112,7 +112,7 @@ class _ProfileSwitchScreenState extends State<ProfileSwitchScreen> with MountedS
                     child: OutlinedButton.icon(
                       onPressed: _switching ? null : _addLocalProfile,
                       icon: const AppIcon(Icons.person_add, fill: 1),
-                      label: Text(t.profiles.addPlezyProfile),
+                      label: Text(t.profiles.addPlebeianProfile),
                     ),
                   ),
                 ),

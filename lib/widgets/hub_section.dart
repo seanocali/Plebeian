@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:plezy/widgets/app_icon.dart';
+import 'package:plebeian/widgets/app_icon.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/dpad_select_long_press_controller.dart';
 import '../focus/focus_theme.dart';
@@ -102,6 +102,25 @@ class HubSection extends StatefulWidget {
   /// Vertical viewport alignment when this hub is focused.
   final double focusScrollAlignment;
 
+  /// Caps the poster height. Cards narrow to keep their aspect ratio, so a
+  /// row still fits when the viewport is shorter than its width-derived size.
+  final double? maxPosterHeight;
+
+  /// Height a desktop (non-TV, non-inset) hub adds around its posters:
+  /// header, list padding, the card's title area and the focus border.
+  static double desktopRowChromeHeight(BuildContext context) {
+    final titleStyle = Theme.of(context).textTheme.titleLarge;
+    final painter = TextPainter(
+      text: TextSpan(text: 'Ag', style: titleStyle),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final headerHeight = math.max(painter.height, 24.0) + 8; // 2 + 2 padding, twice
+    painter.dispose();
+    return headerHeight + 33 + FocusTheme.focusBorderWidth * 2 + 4;
+  }
+
   const HubSection({
     super.key,
     required this.hub,
@@ -126,6 +145,7 @@ class HubSection extends StatefulWidget {
     this.cardSizing = HubCardSizing.shelf,
     this.episodePosterModeOverride,
     this.focusScrollAlignment = 0.3,
+    this.maxPosterHeight,
   }) : _leadingInset = leadingInset,
        usesContinueWatchingAction = usesContinueWatchingAction ?? isInContinueWatching;
 
@@ -615,7 +635,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                     // same gutter the grid uses, so a row and the "see all"
                     // grid behind it render the same card at equal width.
                     final gridGap = svc.read(SettingsService.gridSpacing).gridGap;
-                    final cardWidth = isTv && widget.cardSizing == HubCardSizing.shelf
+                    var cardWidth = isTv && widget.cardSizing == HubCardSizing.shelf
                         ? _getTvCardWidth(
                             context,
                             constraints.maxWidth,
@@ -630,13 +650,18 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                             density: density,
                             useWideAspectRatio: useWideLayout,
                           );
-                    final posterWidth = cardWidth - 6; // 3px padding on each side
-                    final posterHeight = useWideLayout
-                        ? posterWidth *
-                              (9 / 16) // 16:9 for wide layout
+                    final posterAspect = useWideLayout
+                        ? 9 /
+                              16 // 16:9 for wide layout
                         : isSquareHub
-                        ? posterWidth // 1:1 for music artwork
-                        : posterWidth * 1.5; // 2:3 for poster layout
+                        ? 1.0 // 1:1 for music artwork
+                        : 1.5; // 2:3 for poster layout
+                    var posterHeight = (cardWidth - 6) * posterAspect; // 3px padding on each side
+                    final maxPosterHeight = widget.maxPosterHeight;
+                    if (maxPosterHeight != null && maxPosterHeight > 0 && posterHeight > maxPosterHeight) {
+                      posterHeight = maxPosterHeight;
+                      cardWidth = posterHeight / posterAspect + 6;
+                    }
 
                     // Rendered gap between neighbouring cards. The row has
                     // always carried 4px (2px each side) on top of the card's

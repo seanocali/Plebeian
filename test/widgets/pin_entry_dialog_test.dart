@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/screens/profile/pin_entry_dialog.dart';
-import 'package:plezy/utils/platform_detector.dart';
+import 'package:plebeian/screens/profile/pin_entry_dialog.dart';
+import 'package:plebeian/utils/platform_detector.dart';
 
 void main() {
   tearDown(() {

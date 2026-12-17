@@ -7,24 +7,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_library.dart';
-import 'package:plezy/media/media_playlist.dart';
-import 'package:plezy/models/plex/plex_config.dart';
-import 'package:plezy/providers/multi_server_provider.dart';
-import 'package:plezy/screens/libraries/tabs/library_playlists_tab.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/plex_client.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/settings_service.dart';
-import 'package:plezy/utils/layout_constants.dart';
-import 'package:plezy/utils/platform_detector.dart';
-import 'package:plezy/widgets/card_inflation_budget.dart';
-import 'package:plezy/widgets/focusable_media_card.dart';
-import 'package:plezy/widgets/optimized_media_image.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_library.dart';
+import 'package:plebeian/media/media_playlist.dart';
+import 'package:plebeian/models/plex/plex_config.dart';
+import 'package:plebeian/providers/multi_server_provider.dart';
+import 'package:plebeian/screens/libraries/tabs/library_playlists_tab.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/plex_client.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/services/settings_service.dart';
+import 'package:plebeian/utils/layout_constants.dart';
+import 'package:plebeian/utils/platform_detector.dart';
+import 'package:plebeian/widgets/card_inflation_budget.dart';
+import 'package:plebeian/widgets/focusable_media_card.dart';
+import 'package:plebeian/widgets/optimized_media_image.dart';
 
 import '../../test_helpers/backend_client_fixtures.dart';
 import '../../test_helpers/library_tab_scaffold.dart';
@@ -251,7 +251,7 @@ class _PlaylistHarness {
         baseUrl: 'https://plex.example.com',
         token: 'token',
         clientIdentifier: 'client-id',
-        product: 'Plezy',
+        product: 'Plebeian',
         version: 'test',
       ),
       serverId: _serverId,

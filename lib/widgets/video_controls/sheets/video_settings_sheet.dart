@@ -5,7 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:plezy/widgets/app_icon.dart';
+import 'package:plebeian/widgets/app_icon.dart';
 import 'package:path/path.dart' as path;
 
 import 'package:provider/provider.dart';
@@ -337,7 +337,7 @@ class _AudioRenderingModeItemState extends State<_AudioRenderingModeItem> {
 class VideoSettingsSheet extends StatefulWidget {
   final Player player;
 
-  /// Whether this player surface supports Plezy's HDR control.
+  /// Whether this player surface supports Plebeian's HDR control.
   ///
   /// Defaults to the native platform capability, but can be supplied by
   /// embedders whose capability is known independently of the host platform.
@@ -1036,7 +1036,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
             leading: AppIcon(Icons.swap_horiz, fill: 1, color: tokens(context).textMuted),
             title: const Text('Trigger MPV Fallback'),
             onTap: () {
-              const MethodChannel('com.plezy/exo_player').invokeMethod('triggerFallback');
+              const MethodChannel('com.plebeian/exo_player').invokeMethod('triggerFallback');
               OverlaySheetController.of(context).close();
             },
           ),

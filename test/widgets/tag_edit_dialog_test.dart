@@ -5,14 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/focus/input_mode_tracker.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/theme/mono_theme.dart';
-import 'package:plezy/utils/dialogs.dart';
-import 'package:plezy/widgets/dialog_action_button.dart';
-import 'package:plezy/widgets/focusable_filter_chip.dart';
-import 'package:plezy/widgets/focusable_list_tile.dart';
-import 'package:plezy/widgets/tag_edit_dialog.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/utils/dialogs.dart';
+import 'package:plebeian/widgets/dialog_action_button.dart';
+import 'package:plebeian/widgets/focusable_filter_chip.dart';
+import 'package:plebeian/widgets/focusable_list_tile.dart';
+import 'package:plebeian/widgets/tag_edit_dialog.dart';
 
 import '../test_helpers/prefs.dart';
 

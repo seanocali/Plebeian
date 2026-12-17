@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_browser_dialect.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_part.dart';
-import 'package:plezy/media/media_rating.dart';
-import 'package:plezy/media/media_role.dart';
-import 'package:plezy/media/media_version.dart';
-import 'package:plezy/services/settings_service.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_browser_dialect.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_part.dart';
+import 'package:plebeian/media/media_rating.dart';
+import 'package:plebeian/media/media_role.dart';
+import 'package:plebeian/media/media_version.dart';
+import 'package:plebeian/services/settings_service.dart';
 import '../test_helpers/media_items.dart';
 
 /// Backend-agnostic [MediaItem] tests. Existing coverage is split between

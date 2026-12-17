@@ -3,10 +3,10 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/models/companion_remote/remote_command.dart';
-import 'package:plezy/services/companion_remote/companion_remote_receiver.dart';
-import 'package:plezy/widgets/video_controls/player_chrome_controller.dart';
-import 'package:plezy/widgets/video_controls/video_controls.dart';
+import 'package:plebeian/models/companion_remote/remote_command.dart';
+import 'package:plebeian/services/companion_remote/companion_remote_receiver.dart';
+import 'package:plebeian/widgets/video_controls/player_chrome_controller.dart';
+import 'package:plebeian/widgets/video_controls/video_controls.dart';
 
 void main() {
   testWidgets('Back command dispatches semantic gamepad B events', (tester) async {

@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:os_media_controls/os_media_controls.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/providers/playback_state_provider.dart';
-import 'package:plezy/screens/video_player_screen.dart';
-import 'package:plezy/services/settings_service.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/providers/playback_state_provider.dart';
+import 'package:plebeian/screens/video_player_screen.dart';
+import 'package:plebeian/services/settings_service.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/media_items.dart';
@@ -32,8 +32,8 @@ void main() {
     addTearDown(player.dispose);
 
     await withMockPlayerChannels(
-      methodChannelName: 'com.plezy/mpv_player',
-      eventChannelName: 'com.plezy/mpv_player/events',
+      methodChannelName: 'com.plebeian/mpv_player',
+      eventChannelName: 'com.plebeian/mpv_player/events',
       testBody: () async {
         final key = GlobalKey<VideoPlayerScreenState>();
         await tester.pumpWidget(_screen(key));

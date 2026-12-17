@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/utils/layout_constants.dart';
-import 'package:plezy/widgets/optimized_media_image.dart';
+import 'package:plebeian/utils/layout_constants.dart';
+import 'package:plebeian/widgets/optimized_media_image.dart';
 
 void main() {
   const fallbackKey = Key('fallback');

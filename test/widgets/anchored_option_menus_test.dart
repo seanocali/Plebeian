@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/media/library_query.dart';
-import 'package:plezy/media/media_filter.dart';
-import 'package:plezy/media/media_sort.dart';
-import 'package:plezy/screens/libraries/filters_bottom_sheet.dart';
-import 'package:plezy/widgets/anchored_option_menus.dart';
-import 'package:plezy/widgets/overlay_sheet.dart';
+import 'package:plebeian/media/library_query.dart';
+import 'package:plebeian/media/media_filter.dart';
+import 'package:plebeian/media/media_sort.dart';
+import 'package:plebeian/screens/libraries/filters_bottom_sheet.dart';
+import 'package:plebeian/widgets/anchored_option_menus.dart';
+import 'package:plebeian/widgets/overlay_sheet.dart';
 
 import '../test_helpers/theme.dart';
 

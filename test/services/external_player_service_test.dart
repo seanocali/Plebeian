@@ -1,20 +1,20 @@
 import 'package:drift/native.dart';
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/media_backend.dart';
-import 'package:plezy/media/media_item.dart';
-import 'package:plezy/media/media_part.dart';
-import 'package:plezy/media/media_part_timeline.dart';
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/services/external_player_service.dart';
-import 'package:plezy/services/deep_links/deep_link.dart';
-import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/multi_server_manager.dart';
-import 'package:plezy/services/offline_watch_sync_service.dart';
-import 'package:plezy/utils/active_client_scope.dart';
-import 'package:plezy/utils/watch_state_notifier.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_item.dart';
+import 'package:plebeian/media/media_part.dart';
+import 'package:plebeian/media/media_part_timeline.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/services/external_player_service.dart';
+import 'package:plebeian/services/deep_links/deep_link.dart';
+import 'package:plebeian/services/jellyfin_api_cache.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
+import 'package:plebeian/services/offline_watch_sync_service.dart';
+import 'package:plebeian/utils/active_client_scope.dart';
+import 'package:plebeian/utils/watch_state_notifier.dart';
 import '../test_helpers/media_items.dart';
 import '../test_helpers/playback_report_fakes.dart';
 
@@ -432,7 +432,7 @@ void main() {
       }
     });
 
-    test('other plezy links are not callbacks', () async {
+    test('other plebeian links are not callbacks', () async {
       expect(await ExternalPlayerService.handleCallbackUrl(Uri.parse('plebeian://live?channel=4.1')), isFalse);
     });
 

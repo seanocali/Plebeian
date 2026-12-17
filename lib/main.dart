@@ -109,8 +109,10 @@ import 'utils/dialogs.dart';
 import 'widgets/dialog_action_button.dart';
 import 'widgets/startup_failure_view.dart';
 
-const bool _enableSentry = bool.fromEnvironment('ENABLE_SENTRY', defaultValue: false);
-const String _sentryDsn = 'https://6a1a6ef8c72140099b2798973c1bfb2f@bugs.plezy.app/1';
+// Crash reporting needs a DSN for Plebeian's own Sentry instance; none is
+// compiled in by default.
+const String _sentryDsn = String.fromEnvironment('SENTRY_DSN');
+const bool _enableSentry = bool.fromEnvironment('ENABLE_SENTRY', defaultValue: false) && _sentryDsn != '';
 const String gitCommit = String.fromEnvironment('GIT_COMMIT');
 const String _sentryEnvironment = String.fromEnvironment('SENTRY_ENVIRONMENT');
 const String _sentryDist = String.fromEnvironment('SENTRY_DIST');
@@ -147,7 +149,7 @@ void _registerTvosPlatformPlugins() {
 }
 
 void main() {
-  final binding = PlezyWidgetsBinding.ensureInitialized();
+  final binding = PlebeianWidgetsBinding.ensureInitialized();
   if (agentControlEnabled) AgentControlService.instance.register();
   AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.dartMain);
   // Keep the accessibility tree available to Maestro and other UI automation
@@ -194,7 +196,7 @@ void _bootstrapApp() {
       darkTheme: monoTheme(MonoPalette.dark),
       resolveTheme: _resolveStartupTheme,
       // Android runs the Flutter surface in transparent mode over a window
-      // whose background PlezyActivity already restored, so the loading frame
+      // whose background PlebeianActivity already restored, so the loading frame
       // can leave the launch screen on display. Every other platform composites
       // opaquely and has nothing behind Flutter worth showing.
       transparentWhileLoading: Platform.isAndroid,
@@ -280,7 +282,7 @@ Future<_StartupDependencies> _initializeApplication() async {
   if (_enableSentry) {
     // Crash reporting is observability: it must never veto the launch it
     // exists to report on. `Sentry.init` runs its integrations eagerly, so an
-    // integration throwing used to fail the gate before any Plezy code ran.
+    // integration throwing used to fail the gate before any Plebeian code ran.
     //
     // Deliberately no `appRunner`. On every non-web platform `Sentry.init`
     // reduces it to `await appRunner()` after the integrations — error capture
@@ -332,9 +334,9 @@ Future<_StartupDependencies> _initializeApplication() async {
 /// `GIT_COMMIT`, so resolve that first and only pay the platform read — inside
 /// a guard — when there is no commit to use.
 String _sentryRelease() {
-  if (gitCommit.length >= 7) return 'plezy@${gitCommit.substring(0, 7)}';
-  if (gitCommit.isNotEmpty) return 'plezy@$gitCommit';
-  return 'plezy@unknown';
+  if (gitCommit.length >= 7) return 'plebeian@${gitCommit.substring(0, 7)}';
+  if (gitCommit.isNotEmpty) return 'plebeian@$gitCommit';
+  return 'plebeian@unknown';
 }
 
 Future<String?> _sentryNativeDatabasePath() async {
@@ -689,7 +691,7 @@ class StartupBootstrap<T> extends StatefulWidget {
   /// background, so the loading frame must not cover it.
   ///
   /// True only on Android, where `TransparencyMode.transparent` lets the
-  /// window decor show through and `PlezyActivity` has already restored the
+  /// window decor show through and `PlebeianActivity` has already restored the
   /// persisted launch colour.
   final bool transparentWhileLoading;
 
@@ -1081,12 +1083,12 @@ Future<void> _logEnvironmentDiagnostics() async {
   final commitSuffix = gitCommit.isNotEmpty ? ' (${gitCommit.substring(0, 7)})' : '';
   String renderer = '';
   if (Platform.isAndroid) {
-    final rendererName = await const MethodChannel('com.plezy/theme').invokeMethod<String>('getRenderer');
+    final rendererName = await const MethodChannel('com.plebeian/theme').invokeMethod<String>('getRenderer');
     renderer = ' [$rendererName]';
     await Future.sync(() => Sentry.configureScope((scope) => scope.setTag('renderer', rendererName ?? 'unknown')));
   }
   appLogger.i(
-    'Plezy v${appVersion.label}$commitSuffix$renderer'
+    'Plebeian v${appVersion.label}$commitSuffix$renderer'
     ' [effects: ${DevicePerformance.describeSync()}]',
   );
   appLogger.i('Display: ${DevicePerformance.describeDisplay()}');
@@ -1191,7 +1193,7 @@ FutureOr<SentryEvent?> _beforeSend(SentryEvent event, Hint _) {
   return event;
 }
 
-/// Registers notices for code Plezy ships outside its pub packages.
+/// Registers notices for code Plebeian ships outside its pub packages.
 ///
 /// Runs in [main], before `SentryFlutter.init`, and must stay ahead of every
 /// [LicenseRegistry.licenses] reader. Sentry's event enricher walks the

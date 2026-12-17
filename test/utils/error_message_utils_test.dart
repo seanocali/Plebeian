@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logger/logger.dart';
-import 'package:plezy/exceptions/media_server_exceptions.dart';
-import 'package:plezy/i18n/strings.g.dart';
-import 'package:plezy/services/playback_initialization_types.dart';
-import 'package:plezy/utils/app_logger.dart' as logging;
-import 'package:plezy/utils/error_message_utils.dart';
+import 'package:plebeian/exceptions/media_server_exceptions.dart';
+import 'package:plebeian/i18n/strings.g.dart';
+import 'package:plebeian/services/playback_initialization_types.dart';
+import 'package:plebeian/utils/app_logger.dart' as logging;
+import 'package:plebeian/utils/error_message_utils.dart';
 
 void main() {
   late Logger originalLogger;

@@ -1,28 +1,28 @@
 import 'dart:convert';
-import 'package:plezy/media/ids.dart';
+import 'package:plebeian/media/ids.dart';
 import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/database/download_operations.dart';
-import 'package:plezy/media/chapter_marker_classifier.dart';
-import 'package:plezy/media/media_backend.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/database/download_operations.dart';
+import 'package:plebeian/media/chapter_marker_classifier.dart';
+import 'package:plebeian/media/media_backend.dart';
 
-import 'package:plezy/media/media_kind.dart';
-import 'package:plezy/media/media_server_client.dart';
-import 'package:plezy/models/download_models.dart';
-import 'package:plezy/services/cached_playback_metadata_service.dart';
-import 'package:plezy/services/download_storage_service.dart';
-import 'package:plezy/services/jellyfin_api_cache.dart';
-import 'package:plezy/services/jellyfin_media_info_mapper.dart';
-import 'package:plezy/services/playback_initialization_service.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/plex_mappers.dart';
-import 'package:plezy/services/saf_storage_service.dart';
-import 'package:plezy/services/settings_service.dart';
+import 'package:plebeian/media/media_kind.dart';
+import 'package:plebeian/media/media_server_client.dart';
+import 'package:plebeian/models/download_models.dart';
+import 'package:plebeian/services/cached_playback_metadata_service.dart';
+import 'package:plebeian/services/download_storage_service.dart';
+import 'package:plebeian/services/jellyfin_api_cache.dart';
+import 'package:plebeian/services/jellyfin_media_info_mapper.dart';
+import 'package:plebeian/services/playback_initialization_service.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/services/plex_mappers.dart';
+import 'package:plebeian/services/saf_storage_service.dart';
+import 'package:plebeian/services/settings_service.dart';
 
 import '../test_helpers/io_fakes.dart';
 import '../test_helpers/prefs.dart';

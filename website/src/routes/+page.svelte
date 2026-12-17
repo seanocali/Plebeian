@@ -10,17 +10,17 @@
 
   const { data } = $props();
 
-  const title = "Plezy - A Beautiful Plex & Jellyfin Client";
-  const description = "Plezy is a beautiful client for Plex and Jellyfin, available on iOS, Android, Android TV, tvOS, Windows, macOS, and Linux. HDR, Dolby Vision, offline downloads, and more.";
-  const url = "https://plezy.app/";
+  const title = "Plebeian - A Beautiful Plex & Jellyfin Client";
+  const description = "Plebeian is a beautiful client for Plex and Jellyfin, available on iOS, Android, Android TV, tvOS, Windows, macOS, and Linux. HDR, Dolby Vision, offline downloads, and more.";
+  const url = "https://github.com/seanocali/Plebeian/";
 
   const softwareAppSchema = $derived.by(() => {
     const schema: Record<string, unknown> = {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Plezy",
+      "name": "Plebeian",
       "description": description,
-      "url": "https://plezy.app",
+      "url": "https://github.com/seanocali/Plebeian",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "iOS, Android, Android TV, tvOS, Windows, macOS, Linux",
       "offers": buildSoftwareApplicationOffers({

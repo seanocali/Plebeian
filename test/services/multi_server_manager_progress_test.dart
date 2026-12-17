@@ -2,14 +2,14 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:plezy/connection/connection.dart';
-import 'package:plezy/database/app_database.dart';
-import 'package:plezy/media/ids.dart';
-import 'package:plezy/models/plex/plex_config.dart';
-import 'package:plezy/services/plex_api_cache.dart';
-import 'package:plezy/services/plex_auth_service.dart';
-import 'package:plezy/services/plex_client.dart';
-import 'package:plezy/services/multi_server_manager.dart';
+import 'package:plebeian/connection/connection.dart';
+import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/models/plex/plex_config.dart';
+import 'package:plebeian/services/plex_api_cache.dart';
+import 'package:plebeian/services/plex_auth_service.dart';
+import 'package:plebeian/services/plex_client.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
 import '../test_helpers/backend_client_fixtures.dart';
 
 void main() {
@@ -30,7 +30,7 @@ void main() {
         baseUrl: 'http://$serverId:32400',
         token: 'old-token',
         clientIdentifier: 'client-id',
-        product: 'Plezy',
+        product: 'Plebeian',
         version: 'test',
       ),
       serverId: ServerId(serverId),
