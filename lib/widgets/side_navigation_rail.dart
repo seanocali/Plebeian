@@ -427,26 +427,20 @@ class SideNavigationRail extends StatefulWidget {
 }
 
 class SideNavigationRailState extends State<SideNavigationRail> with MountedSetStateMixin {
-  /// Libraries section expansion, held in settings rather than widget state so
-  /// it survives relaunch, remount and layout switches (#1896). The rail's
-  /// [ListenableBuilder] below listens to the pref, so the toggle just writes.
-  bool get _librariesExpanded => SettingsService.instance.read(SettingsService.librariesSectionExpanded);
-
   bool _isHovered = false;
   bool _isTouchExpanded = false;
   bool _lastReportedFloatingPanel = false;
   Timer? _collapseTimer;
   static const double collapsedWidth = 24.0;
   static const double tvCollapsedWidth = 48.0;
-  static const double expandedWidth = 220.0;
+  static const double expandedWidth = 204.0;
   static const double _horizontalPadding = 12.0;
   static const double _collapsedHorizontalPadding = 4.0;
   static const double _itemGap = 4.0;
   static const Duration _collapseDelay = Duration(milliseconds: 150);
 
-  /// Trailing corner radius of the floating (hover/touch) overlay panel; the
-  /// docked open rail keeps the regular radiusLg card rounding.
-  static const double overlayCornerRadius = 32.0;
+  /// Trailing corner radius of the open rail, docked or floating.
+  static const double overlayCornerRadius = 10.0;
 
   /// Collapse/expand morph timing, shared by the rail width, every item's
   /// layout morph, and the shell's content translate + bleed counter
@@ -468,7 +462,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   static const _kHome = 'home';
   static const _kExplore = 'explore';
   static const _kNowPlaying = 'nowPlaying';
-  static const _kLibraries = 'libraries';
   static const _kSearch = 'search';
   static const _kDownloads = 'downloads';
   static const _kSettings = 'settings';
@@ -638,7 +631,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
         return _kExplore;
       case NavigationTabId.libraries:
         final libKey = widget.selectedLibraryKey;
-        if (libKey != null && _librariesExpanded) {
+        if (libKey != null) {
           final visibleKey = '$_kLibraryItemPrefix:${_LibraryNavSection.visible.name}:$libKey';
           if (_mountedFocusNodeFor(visibleKey) != null) return visibleKey;
           if (_hiddenLibrariesExpanded) {
@@ -646,7 +639,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
             if (_mountedFocusNodeFor(hiddenKey) != null) return hiddenKey;
           }
         }
-        return _kLibraries;
+        return null;
       case NavigationTabId.search:
         return _kSearch;
       case NavigationTabId.downloads:
@@ -691,7 +684,6 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     return {
       _kHome,
       if (hasNowPlaying) _kNowPlaying,
-      _kLibraries,
       if (hasExplore) _kExplore,
       _kSearch,
       if (_showDownloads) _kDownloads,
@@ -775,11 +767,10 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
       if (!widget.isOfflineMode) ...[
         _kHome,
         if (hasNowPlaying) _kNowPlaying,
-        _kLibraries,
-        // Library rows render inside ExcludeFocus(excluding: !_librariesExpanded
-        // || isCollapsed); keep the D-pad order in lockstep with that render
-        // condition so a collapsed rail never targets a focus-excluded row.
-        if (_librariesExpanded && !isCollapsed) ...[
+        // Library rows render inside ExcludeFocus(excluding: isCollapsed);
+        // keep the D-pad order in lockstep with that render condition so a
+        // collapsed rail never targets a focus-excluded row.
+        if (!isCollapsed) ...[
           ..._focusKeysForLibraryRows(visibleRows),
           if (hasHiddenLibraries) ...[
             _kHiddenLibraries,
@@ -941,14 +932,12 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     final nowPlayingTrack = widget.isOfflineMode || !PlatformDetector.isTV() ? null : musicService?.currentTrack;
 
     // Listen to fullscreen + the groupLibrariesByServer / showExploreTab
-    // settings so the rail rebuilds when they are toggled in Appearance, and to
-    // librariesSectionExpanded so the Libraries header toggle repaints.
+    // settings so the rail rebuilds when they are toggled in Appearance.
     return ListenableBuilder(
       listenable: Listenable.merge([
         FullscreenStateManager(),
         SettingsService.instance.listenable(SettingsService.groupLibrariesByServer),
         SettingsService.instance.listenable(SettingsService.showExploreTab),
-        SettingsService.instance.listenable(SettingsService.librariesSectionExpanded),
       ]),
       builder: (context, _) {
         final hasExplore =
@@ -1038,7 +1027,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                             borderRadius: isCollapsed
                                 ? BorderRadius.zero
                                 : BorderRadius.horizontal(
-                                    right: Radius.circular(_isFloatingPanel ? overlayCornerRadius : t.radiusLg),
+                                    right: Radius.circular(overlayCornerRadius),
                                   ),
                             boxShadow: _isFloatingPanel
                                 ? [BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 24)]
@@ -1312,6 +1301,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     );
   }
 
+  /// Libraries sit straight in the rail, under any server headers, with no
+  /// folder of their own. The collapsed rail shows none of them.
   Widget _buildLibrariesSection(
     List<_LibraryNavRow> visibleRows,
     List<_LibraryNavRow> hiddenRows,
@@ -1319,99 +1310,53 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     dynamic t, {
     bool isCollapsed = false,
   }) {
-    final librariesProvider = context.watch<LibrariesProvider>();
-    final isLoading = librariesProvider.isLoading;
-    final isLibrariesTabSelected = widget.selectedTab == NavigationTabId.libraries;
+    final isLoading = context.watch<LibrariesProvider>().isLoading;
     final allEmpty = visibleRows.isEmpty && hiddenLibraryCount == 0;
-    final headerLabelColor = isLibrariesTabSelected ? t.text : t.textMuted;
 
-    Widget buildChevron(double opacity) {
-      return AppIcon(
-        _librariesExpanded ? Icons.expand_less : Icons.expand_more,
-        fill: 1,
-        size: 18,
-        color: t.textMuted.withValues(alpha: t.textMuted.a * opacity),
-      );
-    }
-
-    return Column(
-      crossAxisAlignment: .start,
-      children: [
-        // A destination-sized row like Home/Search — same height, icon and
-        // label metrics — with the chevron as the expand affordance. The
-        // smaller header type is reserved for the nested sub-headers.
-        NavigationRailItem(
-          icon: Icons.video_library,
-          label: Text(
-            Translations.of(context).navigation.libraries,
-            style: TextStyle(fontSize: 14, fontWeight: isLibrariesTabSelected ? FontWeight.w600 : FontWeight.w400),
-            overflow: .ellipsis,
-            maxLines: 1,
-          ),
-          labelColor: headerLabelColor,
-          collapsedLabel: Translations.of(context).navigation.libraries,
-          trailing: buildChevron(1),
-          trailingBuilder: buildChevron,
-          isSelected: isLibrariesTabSelected,
-          isCollapsed: isCollapsed,
-          onTap: () =>
-              unawaited(SettingsService.instance.write(SettingsService.librariesSectionExpanded, !_librariesExpanded)),
-          focusNode: _focusTracker.get(_kLibraries),
-          // A selected library owns the highlight; the header only shows it
-          // for the bare Libraries tab.
-          suppressSelectedBackground: widget.isSidebarFocused || widget.selectedLibraryKey != null,
-          focusAlpha: 0.08,
-          selectedFocusAlpha: 0.1,
-          onNavigateRight: widget.onNavigateToContent,
-        ),
-
-        TweenAnimationBuilder<double>(
-          tween: Tween(end: (_librariesExpanded && !isCollapsed) ? 1.0 : 0.0),
-          duration: expandDuration,
-          curve: expandCurve,
-          builder: (context, value, child) {
-            return ClipRect(
-              child: Align(alignment: .topCenter, heightFactor: value, child: child),
-            );
-          },
-          child: ExcludeFocus(
-            excluding: !_librariesExpanded || isCollapsed,
-            child: Column(
-              mainAxisSize: .min,
-              crossAxisAlignment: .start,
-              children: [
-                const SizedBox(height: 4),
-                if (isLoading)
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: t.textMuted),
-                      ),
-                    ),
-                  )
-                else if (allEmpty)
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(
-                      Translations.of(context).libraries.noLibrariesFound,
-                      style: TextStyle(fontSize: 12, color: t.textMuted),
-                    ),
-                  )
-                else ...[
-                  if (visibleRows.isNotEmpty) _buildLibraryGroupedColumn(visibleRows, t),
-                  if (hiddenLibraryCount > 0) ...[
-                    _buildHiddenLibrariesHeader(hiddenLibraryCount, t),
-                    if (_hiddenLibrariesExpanded) _buildLibraryGroupedColumn(hiddenRows, t),
-                  ],
-                ],
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: isCollapsed ? 0.0 : 1.0),
+      duration: expandDuration,
+      curve: expandCurve,
+      builder: (context, value, child) {
+        return ClipRect(
+          child: Align(alignment: .topCenter, heightFactor: value, child: child),
+        );
+      },
+      child: ExcludeFocus(
+        excluding: isCollapsed,
+        child: Column(
+          mainAxisSize: .min,
+          crossAxisAlignment: .start,
+          children: [
+            if (isLoading)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Center(
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2, color: t.textMuted),
+                  ),
+                ),
+              )
+            else if (allEmpty)
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  Translations.of(context).libraries.noLibrariesFound,
+                  style: TextStyle(fontSize: 12, color: t.textMuted),
+                ),
+              )
+            else ...[
+              if (visibleRows.isNotEmpty) _buildLibraryGroupedColumn(visibleRows, t),
+              if (hiddenLibraryCount > 0) ...[
+                _buildHiddenLibrariesHeader(hiddenLibraryCount, t),
+                if (_hiddenLibrariesExpanded) _buildLibraryGroupedColumn(hiddenRows, t),
               ],
-            ),
-          ),
+            ],
+          ],
         ),
-      ],
+      ),
     );
   }
 

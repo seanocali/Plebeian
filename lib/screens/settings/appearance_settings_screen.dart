@@ -1,3 +1,4 @@
+import '../../navigation/navigation_tabs.dart';
 import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +26,8 @@ class AppearanceSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // Nullable watch: hosts without the profile session scope (tests) simply
     // never show the Explore toggle, mirroring the tab's own visibility.
-    final hasExplore = context.watch<CatalogSourcesProvider?>()?.hasAnySource ?? false;
+    final hasExplore =
+        NavigationTab.exploreEnabled && (context.watch<CatalogSourcesProvider?>()?.hasAnySource ?? false);
     return SettingsPage(
       title: Text(t.settings.appearance),
       children: [

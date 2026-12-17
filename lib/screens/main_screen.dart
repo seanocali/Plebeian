@@ -2137,6 +2137,10 @@ class _MainScreenState extends State<MainScreen>
                       ? contentLayout.reservedWidth
                       : 0.0;
                   final homeLeadingInset = homeBleed * 0.8;
+                  // With the rail docked open, keep Home's text and rows clear
+                  // of it instead of tucking the shortened gutter under it.
+                  final homeOpenShift = _isSidebarFocused ? homeBleed - homeLeadingInset : 0.0;
+                  final contentTarget = targetContentOffset + homeOpenShift;
                   return MainScreenFocusScope(
                     focusSidebar: _focusSidebar,
                     sideNavigationWidth: targetContentOffset,
@@ -2155,12 +2159,12 @@ class _MainScreenState extends State<MainScreen>
                           Positioned(
                             top: 0,
                             bottom: 0,
-                            left: contentLayout.left - homeBleed,
-                            width: contentLayout.width + homeBleed,
+                            left: contentLayout.left - homeBleed + homeOpenShift,
+                            width: contentLayout.width + homeBleed - homeOpenShift,
                             child: TweenAnimationBuilder<double>(
                               duration: SideNavigationRailState.expandDuration,
                               curve: SideNavigationRailState.expandCurve,
-                              tween: Tween<double>(end: targetContentOffset),
+                              tween: Tween<double>(end: contentTarget),
                               child: FocusScope(
                                 node: _contentFocusScope,
                                 // No autofocus - we control focus programmatically to prevent
@@ -2172,7 +2176,7 @@ class _MainScreenState extends State<MainScreen>
                               // animation so all three track tick for tick.
                               builder: (context, contentLeftPadding, contentChild) {
                                 return Transform.translate(
-                                  offset: Offset(contentLeftPadding - targetContentOffset, 0),
+                                  offset: Offset(contentLeftPadding - contentTarget, 0),
                                   child: contentChild!,
                                 );
                               },

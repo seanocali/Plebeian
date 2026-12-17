@@ -96,12 +96,6 @@ AnimatedOpacity _railSurfaceOpacity(WidgetTester tester) {
       .singleWhere((widget) => widget.child is AnimatedContainer);
 }
 
-/// The Libraries header's expand/collapse chevron, matched by the symbol that
-/// only the given state renders.
-Finder _librariesChevron(IconData icon) {
-  return find.descendant(of: find.widgetWithText(NavigationRailItem, 'Libraries'), matching: find.byIcon(icon));
-}
-
 Future<void> _pumpBasicRail(
   WidgetTester tester, {
   GlobalKey<SideNavigationRailState>? sideNavKey,
@@ -432,7 +426,7 @@ void main() {
     await tester.pump();
 
     expect(
-      tester.widget<NavigationRailItem>(find.widgetWithText(NavigationRailItem, 'Libraries')).focusNode.hasFocus,
+      tester.widget<NavigationRailItem>(find.widgetWithText(NavigationRailItem, 'Home')).focusNode.hasFocus,
       isTrue,
     );
 
@@ -456,29 +450,8 @@ void main() {
     expect(find.widgetWithText(NavigationRailItem, 'Explore'), findsOneWidget);
   }, skip: !NavigationTab.exploreEnabled);
 
-  testWidgets('collapsing the Libraries section survives a fresh rail', (tester) async {
-    final movies = _library(id: '1', title: 'Movies', serverId: ServerId('server-a'), serverName: 'Server A');
-
-    await _pumpBasicRail(tester, alwaysExpanded: true, libraries: [movies]);
-    expect(_librariesChevron(Icons.expand_less), findsOneWidget);
-
-    await tester.tap(find.widgetWithText(NavigationRailItem, 'Libraries'));
-    await tester.pumpAndSettle();
-    expect(_librariesChevron(Icons.expand_more), findsOneWidget);
-    expect(SettingsService.instance.read(SettingsService.librariesSectionExpanded), isFalse);
-
-    // Tear the rail down so the next pump builds a brand-new State — the app
-    // restart the session-only flag used to lose (#1896).
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpAndSettle();
-
-    await _pumpBasicRail(tester, alwaysExpanded: true, libraries: [movies]);
-    expect(_librariesChevron(Icons.expand_more), findsOneWidget);
-  });
-
-  testWidgets('a collapsed Libraries section keeps its rows out of D-pad order', (tester) async {
+  testWidgets('library rows sit straight after Home in D-pad order', (tester) async {
     await SettingsService.getInstance();
-    await SettingsService.instance.write(SettingsService.librariesSectionExpanded, false);
 
     final movies = _library(id: '1', title: 'Movies', serverId: ServerId('server-a'), serverName: 'Server A');
 
@@ -526,22 +499,25 @@ void main() {
     sideNavKey.currentState!.focusActiveItem();
     await tester.pumpAndSettle();
 
-    // Home -> Libraries -> Search. The Movies row is skipped while collapsed.
+    // Home -> Movies -> Search, with no Libraries folder row in between.
     await _press(tester, LogicalKeyboardKey.arrowDown);
+    expect(
+      tester.widget<NavigationRailItem>(find.widgetWithText(NavigationRailItem, 'Movies')).focusNode.hasFocus,
+      isTrue,
+    );
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.enter);
 
     expect(selectedTab, NavigationTabId.search);
   });
 
-  testWidgets('collapsed TV rail with expanded Libraries skips focus-excluded library rows', (tester) async {
-    // The library rows render under ExcludeFocus while the rail is collapsed
-    // even though the Libraries section pref is expanded; targeting one used
-    // to swallow DOWN forever, cutting off everything below the header.
+  testWidgets('collapsed TV rail skips focus-excluded library rows', (tester) async {
+    // The library rows render under ExcludeFocus while the rail is collapsed;
+    // targeting one used to swallow DOWN forever, cutting off everything
+    // below them.
     TvDetectionService.debugSetAppleTVOverride(true);
     addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
     await SettingsService.getInstance();
-    await SettingsService.instance.write(SettingsService.librariesSectionExpanded, true);
 
     final movies = _library(id: '1', title: 'Movies', serverId: ServerId('server-a'), serverName: 'Server A');
 
@@ -591,9 +567,8 @@ void main() {
     sideNavKey.currentState!.focusActiveItem();
     await tester.pumpAndSettle();
 
-    // Home -> Libraries -> Search. The Movies row stays out of D-pad order
-    // while the rail is collapsed, so DOWN lands on the next real row.
-    await _press(tester, LogicalKeyboardKey.arrowDown);
+    // Home -> Search. The Movies row stays out of D-pad order while the rail
+    // is collapsed, so DOWN lands on the next real row.
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.enter);
 
@@ -669,6 +644,8 @@ void main() {
     expect(tester.getSize(rail).width, SideNavigationRailState.expandedWidth);
 
     await gesture.moveTo(tester.getBottomRight(rail) + const Offset(100, -10));
+    // Let the hover-exit collapse delay run out before settling.
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.pumpAndSettle();
 
     expect(tester.getSize(rail).width, SideNavigationRailState.collapsedWidth);
@@ -699,6 +676,8 @@ void main() {
     expect(scrimReports.last, isTrue);
 
     await gesture.moveTo(tester.getBottomRight(rail) + const Offset(100, -10));
+    // Let the hover-exit collapse delay run out before settling.
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.pumpAndSettle();
     expect(scrimReports.last, isFalse);
   });
@@ -729,6 +708,8 @@ void main() {
     expect(_railSurfaceOpacity(tester).opacity, 1.0);
 
     await gesture.moveTo(tester.getBottomRight(rail) + const Offset(100, -10));
+    // Let the hover-exit collapse delay run out before settling.
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.pumpAndSettle();
 
     expect(tester.getSize(rail).width, SideNavigationRailState.tvCollapsedWidth);
@@ -816,8 +797,7 @@ void main() {
     sideNavKey.currentState!.focusActiveItem();
     await tester.pumpAndSettle();
 
-    // Home -> Libraries -> Search -> Settings. Downloads is hidden on Apple TV.
-    await _press(tester, LogicalKeyboardKey.arrowDown);
+    // Home -> Search -> Settings. Downloads is hidden on Apple TV.
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.arrowDown);
     await _press(tester, LogicalKeyboardKey.enter);
@@ -892,8 +872,8 @@ void main() {
     sideNavKey.currentState!.focusActiveItem();
     await tester.pumpAndSettle();
 
-    // Home -> Libraries -> Server A header -> visible A -> Server B header -> visible B -> Hidden Libraries.
-    for (var i = 0; i < 6; i++) {
+    // Home -> Server A header -> visible A -> Server B header -> visible B -> Hidden Libraries.
+    for (var i = 0; i < 5; i++) {
       await _press(tester, LogicalKeyboardKey.arrowDown);
     }
     await _press(tester, LogicalKeyboardKey.enter);
