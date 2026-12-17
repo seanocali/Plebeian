@@ -370,7 +370,7 @@ jobs:
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: |
           printf -- "-----BEGIN ED25519 PRIVATE KEY-----\n%s\n-----END ED25519 PRIVATE KEY-----\n" "$SPARKLE_PRIVATE_KEY" > ed25519_key.pem
-          OUTPUT=$(dart run auto_updater:sign_update plebeian-macos.dmg ed25519_key.pem)
+          OUTPUT=$(dart run scripts/release/sign_update.dart plebeian-macos.dmg ed25519_key.pem)
           rm ed25519_key.pem
           # Extract edSignature value from output like: sparkle:edSignature="..." length="..."
           SIGNATURE=$(echo "$OUTPUT" | grep -o 'edSignature="[^"]*"' | sed 's/edSignature="//;s/"//')
@@ -602,7 +602,7 @@ jobs:
           $keyPath = Join-Path $env:RUNNER_TEMP "plebeian-winsparkle-ed25519.pem"
           try {
             Set-Content -Path $keyPath -Value $env:SPARKLE_PRIVATE_KEY -Encoding ascii -NoNewline
-            $output = & dart run auto_updater:sign_update plebeian-windows-installer.exe $keyPath
+            $output = & dart run scripts/release/sign_update.dart plebeian-windows-installer.exe $keyPath
             if ($LASTEXITCODE -ne 0) {
               throw "WinSparkle signer failed with exit code $LASTEXITCODE"
             }

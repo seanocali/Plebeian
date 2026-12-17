@@ -103,7 +103,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
 
     def test_downloaded_signer_execution_is_rejected(self) -> None:
         workflow = self._workflow().replace(
-            "dart run auto_updater:sign_update plebeian-windows-installer.exe $keyPath",
+            "dart run scripts/release/sign_update.dart plebeian-windows-installer.exe $keyPath",
             "dart run sign.dart plebeian-windows-installer.exe $keyPath",
             1,
         )
@@ -111,7 +111,7 @@ class BuildWorkflowGuardTest(unittest.TestCase):
         result = self._run(workflow)
 
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("must execute the locked auto_updater package", result.stderr)
+        self.assertIn("must execute the in-repo EdDSA signer", result.stderr)
 
     def test_unlocked_install_is_rejected(self) -> None:
         prefix, package_and_after = self._workflow().split("  package-windows:\n", 1)

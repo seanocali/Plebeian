@@ -1,5 +1,7 @@
+import 'dart:ffi';
 import 'dart:io';
 
+import 'package:ffi/ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:auto_updater/auto_updater.dart';
 import 'package:plebeian/utils/app_logger.dart';
@@ -53,10 +55,33 @@ class UpdateService {
     if (_nativeUpdaterInitialized) return;
 
     try {
+      if (Platform.isWindows) await _setWinSparkleBuildVersion();
       await autoUpdater.setFeedURL(_feedUrl);
       _nativeUpdaterInitialized = true;
     } catch (error, stackTrace) {
       appLogger.e('Failed to initialize native auto updater', error: error, stackTrace: stackTrace);
+    }
+  }
+
+  /// The appcast's `sparkle:version` is the bare build number, but WinSparkle
+  /// defaults to the exe's FileVersion string (`2.26.0+160`), so the two never
+  /// compare as equal. Hand it the build number before setFeedURL runs
+  /// win_sparkle_init, which is when WinSparkle reads it.
+  static Future<void> _setWinSparkleBuildVersion() async {
+    final buildNumber = (await AppVersion.current()).buildNumber;
+    if (buildNumber == null) {
+      appLogger.w('No build number; WinSparkle keeps the FileVersion string');
+      return;
+    }
+    final dllPath = File(Platform.resolvedExecutable).parent.uri.resolve('WinSparkle.dll').toFilePath();
+    final setBuildVersion = DynamicLibrary.open(
+      dllPath,
+    ).lookupFunction<Void Function(Pointer<Utf16>), void Function(Pointer<Utf16>)>('win_sparkle_set_app_build_version');
+    final native = buildNumber.toNativeUtf16();
+    try {
+      setBuildVersion(native);
+    } finally {
+      malloc.free(native);
     }
   }
 

@@ -57,9 +57,9 @@ def validate_windows_signing(block: str) -> None:
         "Windows signing must use the enforced root dependency lock",
     )
     require(
-        "dart run auto_updater:sign_update plebeian-windows-installer.exe $keyPath"
+        "dart run scripts/release/sign_update.dart plebeian-windows-installer.exe $keyPath"
         in signing,
-        "Windows signing must execute the locked auto_updater package",
+        "Windows signing must execute the in-repo EdDSA signer",
     )
     require(
         "$env:RUNNER_TEMP" in signing,

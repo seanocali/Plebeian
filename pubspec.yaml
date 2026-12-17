@@ -7,7 +7,7 @@ environment:
   # Dart floor stays 3.12: freezed 3.x emits `final` constructor parameters,
   # which language 3.13 removed. Raise together with a freezed 4 migration.
   sdk: ">=3.12.0 <4.0.0"
-  flutter: ">=3.47.0"
+  flutter: ">=3.50.0"
 
 dependencies:
   flutter:
@@ -74,11 +74,13 @@ dependencies:
       url: https://github.com/edde746/background_downloader
       ref: 4f361e91f3cb79b7e48486b6397e43974b6e0452
   sentry_flutter: ^9.30.0
-  auto_updater:
-    git:
-      url: https://github.com/edde746/auto_updater
-      path: packages/auto_updater
-      ref: 9e150f7
+  # Upstream leanflutter/auto_updater 2.x: the app picks the platform
+  # implementations. Release signing is scripts/release/sign_update.dart, since
+  # upstream's Windows signer only makes legacy DSA signatures.
+  auto_updater: ^2.0.0
+  auto_updater_sparkle: ^1.0.0
+  auto_updater_winsparkle: ^1.0.0
+  ffi: ^2.2.0
   win_http: ^0.2.3
   collection: ^1.18.0
   freezed_annotation: ^3.1.0
@@ -115,22 +117,6 @@ dev_dependencies:
   freezed: ^3.2.5
   analyzer: 10.2.0
 
-dependency_overrides:
-  auto_updater_platform_interface:
-    git:
-      url: https://github.com/edde746/auto_updater
-      ref: 9e150f7
-      path: packages/auto_updater_platform_interface
-  auto_updater_macos:
-    git:
-      url: https://github.com/edde746/auto_updater
-      ref: 9e150f7
-      path: packages/auto_updater_macos
-  auto_updater_windows:
-    git:
-      url: https://github.com/edde746/auto_updater
-      ref: 9e150f7
-      path: packages/auto_updater_windows
 flutter:
   uses-material-design: true
   assets:
