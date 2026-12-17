@@ -42,7 +42,6 @@ import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/storage_service.dart';
 import 'package:plebeian/theme/mono_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
-import 'package:plebeian/watch_together/watch_together.dart';
 import 'package:plebeian/widgets/side_navigation_rail.dart';
 import 'package:plebeian/widgets/media_card.dart';
 import 'package:plebeian/widgets/optimized_media_image.dart';
@@ -71,7 +70,7 @@ void main() {
     TvDetectionService.debugSetAppleTVOverride(null);
   });
 
-  testWidgets('TV tab focus returns to discover browse rail instead of reload action', (tester) async {
+  testWidgets('TV tab focus returns from the Home toolbar to the browse rail', (tester) async {
     final settings = await SettingsService.getInstance();
     await settings.write(SettingsService.libraryDensity, LibraryDensity.max);
     tester.view.devicePixelRatio = 1.0;
@@ -95,7 +94,6 @@ void main() {
     final multiServerProvider = testMultiServerProvider(manager);
     final hiddenLibrariesProvider = HiddenLibrariesProvider();
     final librariesProvider = LibrariesProvider();
-    final watchTogetherProvider = WatchTogetherProvider();
     final companionRemoteProvider = CompanionRemoteProvider();
 
     final db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -132,7 +130,6 @@ void main() {
       discoverProvider.dispose();
       activeProfileProvider.dispose();
       companionRemoteProvider.dispose();
-      watchTogetherProvider.dispose();
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       multiServerProvider.dispose();
@@ -147,7 +144,6 @@ void main() {
             ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
             ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
             ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
-            ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogetherProvider),
             ChangeNotifierProvider<CompanionRemoteProvider>.value(value: companionRemoteProvider),
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
             ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
@@ -180,6 +176,9 @@ void main() {
 
     expect(find.byType(TvSpotlightBackground), findsNothing);
     expect(tester.widget<TvBrowseRail>(find.byType(TvBrowseRail)).fillAvailableHeight, isTrue);
+
+    final toolbar = tester.widget<FocusableActionBar>(find.byType(FocusableActionBar));
+    expect(toolbar.actions.map((action) => action.icon), isNot(contains(Icons.refresh)));
 
     tester.state<FocusableActionBarState>(find.byType(FocusableActionBar)).requestFocusOnFirst();
     await tester.pump();
@@ -229,7 +228,6 @@ void main() {
     final multiServerProvider = testMultiServer(clients: [client]).provider;
     final hiddenLibrariesProvider = HiddenLibrariesProvider();
     final librariesProvider = LibrariesProvider();
-    final watchTogetherProvider = WatchTogetherProvider();
     final companionRemoteProvider = CompanionRemoteProvider();
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     final connectionRegistry = _FakeConnectionRegistry(db);
@@ -259,7 +257,6 @@ void main() {
       discoverProvider.dispose();
       activeProfileProvider.dispose();
       companionRemoteProvider.dispose();
-      watchTogetherProvider.dispose();
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       // multiServerProvider + its manager are torn down by testMultiServer.
@@ -275,7 +272,6 @@ void main() {
             ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
             ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
             ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
-            ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogetherProvider),
             ChangeNotifierProvider<CompanionRemoteProvider>.value(value: companionRemoteProvider),
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
           ],
@@ -342,7 +338,6 @@ void main() {
     final multiServerProvider = testMultiServer(clients: [client]).provider;
     final hiddenLibrariesProvider = HiddenLibrariesProvider();
     final librariesProvider = LibrariesProvider();
-    final watchTogetherProvider = WatchTogetherProvider();
     final companionRemoteProvider = CompanionRemoteProvider();
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     final connectionRegistry = _FakeConnectionRegistry(db);
@@ -373,7 +368,6 @@ void main() {
       discoverProvider.dispose();
       activeProfileProvider.dispose();
       companionRemoteProvider.dispose();
-      watchTogetherProvider.dispose();
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       // multiServerProvider + its manager are torn down by testMultiServer.
@@ -389,7 +383,6 @@ void main() {
             ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
             ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
             ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
-            ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogetherProvider),
             ChangeNotifierProvider<CompanionRemoteProvider>.value(value: companionRemoteProvider),
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
           ],
@@ -472,7 +465,6 @@ void main() {
     final multiServerProvider = MultiServerProvider(manager, DataAggregationService(manager));
     final hiddenLibrariesProvider = HiddenLibrariesProvider();
     final librariesProvider = LibrariesProvider();
-    final watchTogetherProvider = WatchTogetherProvider();
     final companionRemoteProvider = CompanionRemoteProvider();
 
     final db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -506,7 +498,6 @@ void main() {
       discoverProvider.dispose();
       activeProfileProvider.dispose();
       companionRemoteProvider.dispose();
-      watchTogetherProvider.dispose();
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       multiServerProvider.dispose();
@@ -521,7 +512,6 @@ void main() {
             ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
             ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
             ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
-            ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogetherProvider),
             ChangeNotifierProvider<CompanionRemoteProvider>.value(value: companionRemoteProvider),
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
             ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
@@ -604,7 +594,6 @@ void main() {
     final multiServerProvider = testMultiServerProvider(manager);
     final hiddenLibrariesProvider = HiddenLibrariesProvider();
     final librariesProvider = LibrariesProvider();
-    final watchTogetherProvider = WatchTogetherProvider();
     final companionRemoteProvider = CompanionRemoteProvider();
 
     final db = AppDatabase.forTesting(NativeDatabase.memory());
@@ -637,7 +626,6 @@ void main() {
       discoverProvider.dispose();
       activeProfileProvider.dispose();
       companionRemoteProvider.dispose();
-      watchTogetherProvider.dispose();
       librariesProvider.dispose();
       hiddenLibrariesProvider.dispose();
       multiServerProvider.dispose();
@@ -652,7 +640,6 @@ void main() {
             ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
             ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
             ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
-            ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogetherProvider),
             ChangeNotifierProvider<CompanionRemoteProvider>.value(value: companionRemoteProvider),
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
             ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
@@ -758,17 +745,21 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('clicking the Watch Together participant count opens Watch Together (#2846)', (tester) async {
-    await _pumpDiscoverShell(tester, isTv: false, watchTogether: _InSessionWatchTogether(participantCount: 3));
-    final badge = find.descendant(of: find.byType(FocusableActionBar), matching: find.text('3'));
-    expect(badge, findsOneWidget);
+  testWidgets('phone Home opens the profile menu from the leading button', (tester) async {
+    var opened = false;
+    await _pumpDiscoverShell(
+      tester,
+      isTv: false,
+      platform: TargetPlatform.android,
+      onOpenProfileMenu: (_) async {
+        opened = true;
+      },
+    );
 
-    // Click where the badge is drawn; the button underneath must take it.
-    await tester.tapAt(tester.getCenter(badge));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.byType(WatchTogetherScreen), findsOneWidget, reason: 'the badge sits on the button it labels');
-    await tester.pumpWidget(const SizedBox());
+    final profileMenu = find.byTooltip(t.connections.switchAccount);
+    expect(tester.getCenter(profileMenu).dx, lessThan(tester.getTopLeft(find.text(t.discover.title)).dx));
+    await tester.tap(profileMenu);
+    expect(opened, isTrue);
   });
 
   testWidgets('a pending TV rail focus is dropped once the user has moved to the sidebar', (tester) async {
@@ -794,8 +785,7 @@ void main() {
     tester,
   ) async {
     // Startup shape: the first pass found nothing to show. Focus rests on the
-    // toolbar — the only control, and home of the profile menu (#3117) — and
-    // the rail keeps its initial-focus claim for when hubs arrive.
+    // toolbar and the rail keeps its initial-focus claim for when hubs arrive.
     final gated = await _pumpGatedDiscover(tester);
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
 
@@ -823,8 +813,8 @@ void main() {
 
   testWidgets('a handoff to an empty Home parks on the toolbar and claims the rail when hubs land', (tester) async {
     // Sidebar → Home with nothing to show (#3117): the claim rests on the
-    // toolbar, where the profile menu is, instead of leaving the D-pad on a
-    // bare scope. Items landing later still honor it — focus has not moved.
+    // toolbar instead of leaving the D-pad on a bare scope. Items landing later
+    // still honor it — focus has not moved.
     final gated = await _pumpGatedDiscover(tester);
     gated.sidebarItem.requestFocus();
     await tester.pump();
@@ -875,49 +865,22 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
   });
 
-  testWidgets('the profile menu is reachable with the D-pad from an empty TV Home (#3117)', (tester) async {
-    await _pumpGatedDiscover(tester);
-    final lastAction = tester.widget<FocusableActionBar>(find.byType(FocusableActionBar)).actions.length - 1;
+  testWidgets('an empty TV Home reaches the sidebar from the toolbar', (tester) async {
+    final gated = await _pumpGatedDiscover(tester);
+    expect(find.byTooltip(t.connections.switchAccount), findsNothing);
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
-
-    for (var i = 0; i < lastAction; i++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pump();
-    }
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[$lastAction]');
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
     expect(
       FocusManager.instance.primaryFocus?.debugLabel,
-      'ActionBar[$lastAction]',
+      'ActionBar[0]',
       reason: 'with no rail below, Down must not drop focus',
     );
 
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text(t.profiles.sectionTitle), findsWidgets);
-  });
-
-  testWidgets('hubs landing later leave focus on the toolbar control the user moved to', (tester) async {
-    final gated = await _pumpGatedDiscover(tester);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[1]');
-
-    await gated.landItems(tester);
-
-    expect(find.byType(TvBrowseRail), findsOneWidget);
-    expect(
-      FocusManager.instance.primaryFocus?.debugLabel,
-      'ActionBar[1]',
-      reason: 'the user navigated on; do not yank focus',
-    );
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
+    expect(FocusManager.instance.primaryFocus, same(gated.sidebarItem));
   });
 
   testWidgets('an empty first load under a root route parks on the toolbar when it pops', (tester) async {
@@ -1044,7 +1007,6 @@ Future<_GatedDiscover> _pumpGatedDiscover(
   final multiServerProvider = multiServer.provider;
   final hiddenLibrariesProvider = HiddenLibrariesProvider();
   final librariesProvider = LibrariesProvider();
-  final watchTogetherProvider = WatchTogetherProvider();
   final companionRemoteProvider = CompanionRemoteProvider();
   final db = AppDatabase.forTesting(NativeDatabase.memory());
   final connectionRegistry = _FakeConnectionRegistry(db);
@@ -1081,7 +1043,6 @@ Future<_GatedDiscover> _pumpGatedDiscover(
     discoverProvider.dispose();
     activeProfileProvider.dispose();
     companionRemoteProvider.dispose();
-    watchTogetherProvider.dispose();
     librariesProvider.dispose();
     hiddenLibrariesProvider.dispose();
     // multiServerProvider + its manager are torn down by testMultiServer.
@@ -1116,7 +1077,6 @@ Future<_GatedDiscover> _pumpGatedDiscover(
           ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
           ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
           ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
-          ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogetherProvider),
           ChangeNotifierProvider<CompanionRemoteProvider>.value(value: companionRemoteProvider),
           ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
         ],
@@ -1163,8 +1123,12 @@ Future<_GatedDiscover> _pumpGatedDiscover(
 
 /// Mounts [DiscoverScreen] in the smallest graph both layout branches need, so
 /// one test can compare the TV and non-TV chrome without rebuilding it twice.
-/// Takes ownership of [watchTogether].
-Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv, WatchTogetherProvider? watchTogether}) async {
+Future<void> _pumpDiscoverShell(
+  WidgetTester tester, {
+  required bool isTv,
+  TargetPlatform? platform,
+  Future<void> Function(BuildContext)? onOpenProfileMenu,
+}) async {
   TvDetectionService.debugSetAppleTVOverride(isTv);
   await SettingsService.getInstance();
   tester.view.devicePixelRatio = 1.0;
@@ -1179,12 +1143,15 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv, WatchT
   final multiServerProvider = testMultiServerProvider(manager);
   final hiddenLibrariesProvider = HiddenLibrariesProvider();
   final librariesProvider = LibrariesProvider();
-  final watchTogetherProvider = watchTogether ?? WatchTogetherProvider();
   final companionRemoteProvider = CompanionRemoteProvider();
 
   final db = AppDatabase.forTesting(NativeDatabase.memory());
   final storage = await StorageService.getInstance();
-  final connectionRegistry = _FakeConnectionRegistry(db);
+  // The phone profile button needs two saved accounts to switch between.
+  final connectionRegistry = _FakeConnectionRegistry(
+    db,
+    connections: onOpenProfileMenu == null ? const [] : [_jellyfinAccount('sam'), _jellyfinAccount('alex')],
+  );
   final profileConnectionRegistry = _FakeProfileConnectionRegistry(db);
   final plexHome = PlexHomeService(
     connections: connectionRegistry,
@@ -1199,6 +1166,10 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv, WatchT
     profileConnections: profileConnectionRegistry,
     storage: storage,
   );
+  if (onOpenProfileMenu != null) {
+    await storage.setActiveProfileId(serverAccountScopeId('jelly/sam'));
+    await tester.runAsync(activeProfileProvider.initialize);
+  }
   final discoverProvider = DiscoverProvider(
     multiServerProvider,
     hiddenLibrariesProvider,
@@ -1211,7 +1182,6 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv, WatchT
     discoverProvider.dispose();
     activeProfileProvider.dispose();
     companionRemoteProvider.dispose();
-    watchTogetherProvider.dispose();
     librariesProvider.dispose();
     hiddenLibrariesProvider.dispose();
     multiServerProvider.dispose();
@@ -1226,14 +1196,13 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv, WatchT
           ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
           ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
           ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
-          ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogetherProvider),
           ChangeNotifierProvider<CompanionRemoteProvider>.value(value: companionRemoteProvider),
           ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
           ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
         ],
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: monoTheme(MonoPalette.dark).copyWith(platform: platform),
             home: MainScreenFocusScope(
               focusSidebar: () {},
               sideNavigationWidth: SideNavigationRailState.expandedWidth,
@@ -1241,7 +1210,7 @@ Future<void> _pumpDiscoverShell(WidgetTester tester, {required bool isTv, WatchT
               foregroundLeft: 0,
               foregroundWidth: 1280,
               viewportWidth: 1280,
-              child: const DiscoverScreen(),
+              child: DiscoverScreen(onOpenProfileMenu: onOpenProfileMenu),
             ),
           ),
         ),
@@ -1357,30 +1326,32 @@ class _FakeProfileRegistry extends ProfileRegistry {
 }
 
 class _FakeConnectionRegistry extends ConnectionRegistry {
-  _FakeConnectionRegistry(super.db);
+  _FakeConnectionRegistry(super.db, {this.connections = const []});
+
+  final List<Connection> connections;
 
   @override
-  Stream<List<Connection>> watchConnections() => Stream.value(const []);
+  Stream<List<Connection>> watchConnections() => Stream.value(connections);
 
   @override
-  Future<List<Connection>> list() async => const [];
+  Future<List<Connection>> list() async => connections;
 }
+
+JellyfinConnection _jellyfinAccount(String user) => JellyfinConnection(
+  id: 'jelly/$user',
+  baseUrl: 'http://jelly.test',
+  serverName: 'Media',
+  serverMachineId: 'jelly',
+  userId: user,
+  userName: user,
+  accessToken: 'token',
+  deviceId: 'device',
+  createdAt: DateTime(2026),
+);
 
 class _FakeProfileConnectionRegistry extends ProfileConnectionRegistry {
   _FakeProfileConnectionRegistry(super.db);
 
   @override
   Stream<List<ProfileConnection>> watchAll() => Stream.value(const []);
-}
-
-/// A joined room with [participantCount] people, for chrome that only reads
-/// the session summary.
-class _InSessionWatchTogether extends WatchTogetherProvider {
-  _InSessionWatchTogether({required this.participantCount});
-
-  @override
-  final int participantCount;
-
-  @override
-  bool get isInSession => true;
 }

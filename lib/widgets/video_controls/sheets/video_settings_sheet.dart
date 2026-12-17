@@ -40,8 +40,6 @@ import '../../../widgets/bottom_sheet_page_scaffold.dart';
 import '../../../widgets/file_info_bottom_sheet.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
-import '../../../watch_together/providers/watch_together_provider.dart';
-import '../../../watch_together/widgets/watch_session_sheet.dart';
 import '../models/track_controls_state.dart';
 import '../widgets/sync_offset_control.dart';
 import '../widgets/sleep_timer_content.dart';
@@ -322,11 +320,7 @@ class _AudioRenderingModeItemState extends State<_AudioRenderingModeItem> {
     };
     final highlighted = mode.isDolbyAtmos || mode.isDolbyAudio;
     return FocusableListTile(
-      leading: AppIcon(
-        Icons.spatial_audio,
-        fill: 1,
-        color: highlighted ? Colors.amber : tokens(context).textMuted,
-      ),
+      leading: AppIcon(Icons.spatial_audio, fill: 1, color: highlighted ? Colors.amber : tokens(context).textMuted),
       title: Text(t.videoSettings.audioOutput),
       trailing: Text(label, style: TextStyle(color: tokens(context).textMuted)),
     );
@@ -822,7 +816,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
             stream: widget.player.streams.rate,
             initialData: widget.player.state.rate,
             builder: (context, snapshot) {
-              final currentRate = _displayedRate(snapshot.data ?? 1.0);
+              final currentRate = snapshot.data ?? 1.0;
               return _SettingsMenuItem(
                 icon: Icons.speed,
                 title: t.videoSettings.playbackSpeed,
@@ -1010,17 +1004,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
             ),
           ),
 
-        // The Watch Together room, as the header's room pill opens it.
-        if (context.watch<WatchTogetherProvider?>() case final watchTogether? when watchTogether.isInSession)
-          _SettingsMenuItem(
-            icon: Icons.group,
-            title: t.watchTogether.title,
-            valueText: t.watchTogether.participantCount(n: watchTogether.participantCount),
-            onTap: () => unawaited(
-              OverlaySheetController.of(context).push<void>(builder: (_) => const WatchSessionSheet(nested: true)),
-            ),
-          ),
-
         if (_showDebugDvConversionMode)
           _SettingsMenuItem(
             icon: Icons.hdr_strong,
@@ -1128,24 +1111,12 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     );
   }
 
-  /// The rate the user chose, as opposed to what the player is momentarily
-  /// running at: a Watch Together drift nudge is not a speed setting.
-  double _displayedRate(double playerRate) {
-    try {
-      final session = context.read<WatchTogetherProvider>();
-      if (session.syncOwnsRate) return session.roomRate ?? playerRate;
-    } catch (_) {
-      // No session provider above this sheet.
-    }
-    return playerRate;
-  }
-
   Widget _buildSpeedView() {
     return StreamBuilder<double>(
       stream: widget.player.streams.rate,
       initialData: widget.player.state.rate,
       builder: (context, snapshot) {
-        final currentRate = _displayedRate(snapshot.data ?? 1.0);
+        final currentRate = snapshot.data ?? 1.0;
         const speeds = <double>[
           0.5,
           0.75,
@@ -1212,9 +1183,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
               _formatZoomScale(scale),
               style: TextStyle(color: (_zoomScale - scale).abs() < 0.005 ? primary : null),
             ),
-            trailing: (_zoomScale - scale).abs() < 0.005
-                ? AppIcon(Icons.check, fill: 1, color: primary)
-                : null,
+            trailing: (_zoomScale - scale).abs() < 0.005 ? AppIcon(Icons.check, fill: 1, color: primary) : null,
             onTap: () => _setZoomScale(scale),
           ),
       ],

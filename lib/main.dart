@@ -31,7 +31,7 @@ import 'theme/mono_theme.dart';
 import 'profiles/plex_home_service.dart';
 import 'screens/auth_screen.dart';
 import 'screens/profile/pin_entry_dialog.dart';
-import 'screens/profile/profile_switch_screen.dart';
+import 'screens/profile/account_switch_screen.dart';
 import 'services/storage_service.dart';
 import 'services/assistive_technology_service.dart';
 import 'services/device_performance.dart';
@@ -2371,7 +2371,7 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
       if (shouldPrompt) {
         await Navigator.of(
           context,
-        ).push(MaterialPageRoute(builder: (_) => const ProfileSwitchScreen(requireSelection: true)));
+        ).push(MaterialPageRoute(builder: (_) => const AccountSwitchScreen(requireSelection: true)));
         if (!mounted) return;
         bindingSucceeded = activeProfile.active != null && activeProfile.lastBindingSucceeded;
       } else if (!linkSwitches) {

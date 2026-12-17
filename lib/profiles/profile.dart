@@ -3,22 +3,14 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../connection/connection.dart';
 import '../models/plex/plex_home_user.dart';
+import '../services/jellyfin_mappers.dart';
 
 part 'profile.freezed.dart';
 
-/// Top-level profile — the user-facing identity in the app.
-///
-/// Two kinds:
-/// - [LocalProfile]: a Plebeian-only profile created by the user. May have
-///   an optional 4-digit PIN.
-/// - [PlexHomeProfile]: auto-surfaced from a connected Plex account's
-///   Home users. PIN protection is handled server-side by Plex via the
-///   `/home/users/{uuid}/switch` flow — `pinHash` is unused.
-///
-/// A profile owns 1+ connections via the `profile_connections` join table.
-/// The join row carries the per-profile user-level token used to talk to
-/// each connection.
+/// Identity used by the session and account-scoped storage. The account picker
+/// uses Plex Home users and authenticated Jellyfin or Emby accounts.
 @freezed
 sealed class Profile with _$Profile {
   const Profile._();
@@ -57,10 +49,30 @@ sealed class Profile with _$Profile {
     DateTime? lastUsedAt,
   }) = PlexHomeProfile;
 
-  /// Construct an in-memory virtual `Profile` for a Plex Home user. These
-  /// are never persisted — Plex owns the Home user list, so the picker
-  /// reads them live from [PlexHomeService] and merges them with the local
-  /// rows from `ProfileRegistry`.
+  const factory Profile.serverAccount({
+    required String id,
+    required String displayName,
+    String? avatarThumbUrl,
+    required String connectionId,
+    @Default(0) int sortOrder,
+    required DateTime createdAt,
+    DateTime? lastUsedAt,
+  }) = ServerAccountProfile;
+
+  factory Profile.fromServerAccount(JellyfinConnection connection, {DateTime? lastUsedAt}) => Profile.serverAccount(
+    id: serverAccountScopeId(connection.id),
+    displayName: connection.userName,
+    avatarThumbUrl: jellyfinUserImageUrl(
+      baseUrl: connection.baseUrl,
+      userId: connection.userId,
+      tag: connection.primaryImageTag,
+    ),
+    connectionId: connection.id,
+    createdAt: connection.createdAt,
+    lastUsedAt: lastUsedAt,
+  );
+
+  /// Construct the session identity for a user from Plex Home's account list.
   factory Profile.virtualPlexHome({
     required String connectionId,
     required PlexHomeUser homeUser,
@@ -112,6 +124,7 @@ sealed class Profile with _$Profile {
         createdAt: createdAt,
         lastUsedAt: lastUsedAt,
       ),
+      ProfileKind.serverAccount => throw StateError('Server accounts are loaded from connections'),
     };
   }
 
@@ -121,6 +134,7 @@ sealed class Profile with _$Profile {
   ProfileKind get kind => switch (this) {
     LocalProfile() => ProfileKind.local,
     PlexHomeProfile() => ProfileKind.plexHome,
+    ServerAccountProfile() => ProfileKind.serverAccount,
   };
 
   /// True when entering this profile requires user-supplied PIN.
@@ -130,43 +144,45 @@ sealed class Profile with _$Profile {
   bool get isPinProtected => switch (this) {
     LocalProfile(:final pinHash) => pinHash != null && pinHash.isNotEmpty,
     PlexHomeProfile(:final plexProtected) => plexProtected,
+    ServerAccountProfile() => false,
   };
 
   /// Hashed PIN, only set for [LocalProfile]. Returns null for plexHome.
   String? get pinHash => switch (this) {
     LocalProfile(:final pinHash) => pinHash,
-    PlexHomeProfile() => null,
+    _ => null,
   };
 
   /// Parent Plex account connection id, only set for [PlexHomeProfile].
   String? get parentConnectionId => switch (this) {
-    LocalProfile() => null,
     PlexHomeProfile(:final parentConnectionId) => parentConnectionId,
+    _ => null,
   };
 
   /// Plex Home user UUID, only set for [PlexHomeProfile].
   String? get plexHomeUserUuid => switch (this) {
-    LocalProfile() => null,
     PlexHomeProfile(:final plexHomeUserUuid) => plexHomeUserUuid,
+    _ => null,
   };
 
   bool get plexRestricted => switch (this) {
-    LocalProfile() => false,
     PlexHomeProfile(:final plexRestricted) => plexRestricted,
+    _ => false,
   };
 
   bool get plexAdmin => switch (this) {
-    LocalProfile() => false,
     PlexHomeProfile(:final plexAdmin) => plexAdmin,
+    _ => false,
   };
 
   bool get plexProtected => switch (this) {
-    LocalProfile() => false,
     PlexHomeProfile(:final plexProtected) => plexProtected,
+    _ => false,
   };
 
   Map<String, Object?> toConfigJson() => switch (this) {
     LocalProfile(:final pinHash) => {'pinHash': pinHash},
+    ServerAccountProfile(:final connectionId) => {'connectionId': connectionId},
     PlexHomeProfile(:final parentConnectionId, :final plexRestricted, :final plexAdmin, :final plexProtected) => {
       'parentConnectionId': parentConnectionId,
       'restricted': plexRestricted,
@@ -178,19 +194,29 @@ sealed class Profile with _$Profile {
 
 enum ProfileKind {
   local,
-  plexHome;
+  plexHome,
+  serverAccount;
 
   String get id => switch (this) {
     ProfileKind.local => 'local',
     ProfileKind.plexHome => 'plex_home',
+    ProfileKind.serverAccount => 'server_account',
   };
 
   static ProfileKind fromId(String id) => switch (id) {
     'local' => ProfileKind.local,
     'plex_home' => ProfileKind.plexHome,
+    'server_account' => ProfileKind.serverAccount,
     _ => throw ArgumentError('Unknown ProfileKind id: $id'),
   };
 }
+
+const _serverAccountScopePrefix = 'server-account:';
+
+String serverAccountScopeId(String connectionId) => '$_serverAccountScopePrefix$connectionId';
+
+String? connectionIdForServerAccount(String id) =>
+    id.startsWith(_serverAccountScopePrefix) ? id.substring(_serverAccountScopePrefix.length) : null;
 
 /// Salted SHA-256 of the PIN. The salt is fixed (per-app) — this is a
 /// social-barrier hash, not real authentication. The threat model is

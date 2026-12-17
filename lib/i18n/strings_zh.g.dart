@@ -78,7 +78,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$collections$zh collections = Translations$collections$zh.internal(_root);
 	@override late final Translations$playlists$zh playlists = Translations$playlists$zh.internal(_root);
 	@override late final Translations$music$zh music = Translations$music$zh.internal(_root);
-	@override late final Translations$watchTogether$zh watchTogether = Translations$watchTogether$zh.internal(_root);
 	@override late final Translations$downloads$zh downloads = Translations$downloads$zh.internal(_root);
 	@override late final Translations$shaders$zh shaders = Translations$shaders$zh.internal(_root);
 	@override late final Translations$companionRemote$zh companionRemote = Translations$companionRemote$zh.internal(_root);
@@ -375,10 +374,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => '自定义键盘快捷键';
 	@override String get videoPlayerNavigation => '视频播放器导航';
 	@override String get videoPlayerNavigationDescription => '使用方向键导航视频播放器控件';
-	@override String get watchTogetherRelay => '一起看中继服务器';
-	@override String get watchTogetherRelayDescription => '除非自行设置，否则使用公共 Open Watch Party 中继服务器';
-	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
-	@override String get watchTogetherRelayInvalid => '请输入有效的 HTTP 或 HTTPS 中继服务器基础 URL。';
 	@override String get crashReporting => '崩溃报告';
 	@override String get crashReportingDescription => '发送崩溃报告以帮助改进应用';
 	@override String get debugLogging => '调试日志';
@@ -1764,123 +1759,6 @@ class Translations$music$zh extends Translations$music$en {
 	@override late final Translations$music$discography$zh discography = Translations$music$discography$zh.internal(_root);
 }
 
-// Path: watchTogether
-class Translations$watchTogether$zh extends Translations$watchTogether$en {
-	Translations$watchTogether$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '一起看';
-	@override String get description => '与朋友和家人同步观看内容';
-	@override String get createRoom => '创建房间';
-	@override String get creatingRoom => '正在创建房间…';
-	@override String get joinRoom => '加入房间';
-	@override String get joiningRoom => '正在加入房间…';
-	@override String get connecting => '正在连接…';
-	@override String get relayPublic => '房间使用公共 Open Watch Party 中继服务器。';
-	@override String relayCustom({required Object url}) => '房间使用你位于 ${url} 的中继服务器。';
-	@override String get recentRooms => '最近的房间';
-	@override String get roomActions => '房间操作';
-	@override String get renameRoom => '重命名房间';
-	@override String get removeRoom => '移除';
-	@override String get enterRoomCode => '输入主持人提供的 6 位代码。';
-	@override String get roomCode => '房间代码';
-	@override String get paste => '粘贴';
-	@override String get noCodeInClipboard => '剪贴板中没有房间代码';
-	@override String get copyCode => '复制代码';
-	@override String get codeCopied => '房间代码已复制';
-	@override String get shareInvite => '分享邀请';
-	@override String get inviteCopied => '邀请已复制。请将其粘贴到消息中。';
-	@override String inviteMessage({required Object code}) => '加入我在 Plebeian 中的“一起看”房间：打开“一起看”，选择“加入房间”，然后输入 ${code}。';
-	@override String get openSessionControls => '打开“一起看”会话控制';
-	@override String get reconnecting => '正在重新连接…';
-	@override String get reconnectingDescription => '连接已中断。你将自动重新加入房间。';
-	@override String get connected => '已连接';
-	@override String get disconnected => '已断开连接';
-	@override String get youAreHost => '你是主持人';
-	@override String hostedBy({required Object name}) => '由 ${name} 主持';
-	@override String get hostControlsPlayback => '主持人控制播放';
-	@override String get anyoneCanControl => '任何人都可以控制播放';
-	@override String get roomLocked => '房间已锁定';
-	@override String get nowPlaying => '正在播放';
-	@override String get nothingPlaying => '未在播放';
-	@override String get nothingPlayingHost => '从任意媒体库播放内容，即可与房间成员分享。';
-	@override String get nothingPlayingGuest => '主持人播放内容后，将在此处打开。';
-	@override String get notShareable => '此视频没有匹配的影视目录条目，因此只有能访问同一服务器的人才能播放。';
-	@override String get searching => '正在你的媒体库中查找此视频…';
-	@override String get yourCopy => '你的副本';
-	@override String get sharingYourCopy => '你正在分享你的副本';
-	@override String playingOtherLength({required Object difference}) => '正在播放你的副本（${difference}）';
-	@override String get mismatchTitle => '你的副本时长不同';
-	@override String mismatchDescription({required Object difference}) => '你最接近的副本比房间的视频${difference}。它可能是其他剪辑版或版本。';
-	@override String get playAnyway => '仍要播放';
-	@override String get chooseAnotherCopy => '选择其他副本';
-	@override String get dontPlay => '不播放';
-	@override String get unavailableTitle => '你没有此视频';
-	@override String get unavailableDescription => 'Plebeian 在你的媒体库中找不到它。请自行选择副本或重新搜索。';
-	@override String get chooseCopy => '选择副本';
-	@override String get searchAgain => '重新搜索';
-	@override String get noCandidates => '在你的媒体库中未找到副本。';
-	@override String get choiceFailed => '无法为房间播放此副本';
-	@override String lengthLonger({required Object duration}) => '长 ${duration}';
-	@override String lengthShorter({required Object duration}) => '短 ${duration}';
-	@override String get lengthSame => '时长相同';
-	@override String get lengthUnknown => '时长未知';
-	@override String get joinCurrentPlayback => '加入当前播放';
-	@override String get joinCurrentPlaybackDescription => '加入主持人当前正在观看的内容';
-	@override String get stopMedia => '为所有人停止视频';
-	@override String get syncOffset => '同步偏移';
-	@override String get syncOffsetDescription => '如果你的视频比房间快或慢，可在此调整。';
-	@override String offsetHint({required Object difference}) => '你的副本比房间的视频${difference}。';
-	@override String applyDifference({required Object offset}) => '使用 ${offset}';
-	@override String get offsetMinusSecond => '-1 秒';
-	@override String get offsetMinusTenth => '-100 毫秒';
-	@override String get offsetPlusTenth => '+100 毫秒';
-	@override String get offsetPlusSecond => '+1 秒';
-	@override String get participants => '参与者';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
-		other: '${n} 位参与者',
-	);
-	@override String get hostBadge => '主持人';
-	@override String nameYou({required Object name}) => '${name}（你）';
-	@override String get playerIdle => '空闲';
-	@override String get playerLoading => '加载中';
-	@override String get playerReady => '就绪';
-	@override String get playerBuffering => '缓冲中';
-	@override String get matchSearching => '搜索中';
-	@override String get matchMatched => '有此视频';
-	@override String get matchMismatched => '时长不同';
-	@override String get matchUnavailable => '没有此视频';
-	@override String participantOffset({required Object offset}) => '偏移 ${offset}';
-	@override String get makeHost => '设为主持人';
-	@override String get makeHostQuestion => '移交主持人？';
-	@override String makeHostConfirm({required Object name}) => '${name} 将控制播放并主导所有人的会话。';
-	@override String get transfer => '移交';
-	@override String get removeParticipant => '移出房间';
-	@override String removeParticipantQuestion({required Object name}) => '移除 ${name}？';
-	@override String removeParticipantConfirm({required Object name}) => '${name} 将离开房间。除非你锁定房间，否则对方仍可使用代码重新加入。';
-	@override String get remove => '移除';
-	@override String get roomSettings => '房间设置';
-	@override String get letEveryoneControl => '允许所有人控制播放';
-	@override String get lockRoom => '锁定房间';
-	@override String get lockRoomDescription => '新成员无法加入';
-	@override String get leaveRoom => '离开房间';
-	@override String get leaveRoomQuestion => '离开房间？';
-	@override String get leaveRoomConfirm => '你可以使用房间代码重新加入。';
-	@override String get leave => '离开';
-	@override String get endRoom => '结束房间';
-	@override String get endRoomQuestion => '结束房间？';
-	@override String get endRoomConfirm => '这将为所有人结束此房间。';
-	@override String get end => '结束';
-	@override String get playBlockedTitle => '播放未开始';
-	@override String get playBlockedDescription => '按下播放，开始与房间成员一起观看。';
-	@override late final Translations$watchTogether$notices$zh notices = Translations$watchTogether$notices$zh.internal(_root);
-	@override late final Translations$watchTogether$ended$zh ended = Translations$watchTogether$ended$zh.internal(_root);
-	@override late final Translations$watchTogether$errors$zh errors = Translations$watchTogether$errors$zh.internal(_root);
-	@override String untitledEpisode({required Object number}) => '第${number}集';
-}
-
 // Path: downloads
 class Translations$downloads$zh extends Translations$downloads$en {
 	Translations$downloads$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3025,77 +2903,6 @@ class Translations$music$discography$zh extends Translations$music$discography$e
 	@override String get compilations => '合集';
 }
 
-// Path: watchTogether.notices
-class Translations$watchTogether$notices$zh extends Translations$watchTogether$notices$en {
-	Translations$watchTogether$notices$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} 按下了播放';
-	@override String get playbackStarted => '已开始播放';
-	@override String paused({required Object name}) => '${name} 暂停了播放';
-	@override String get playbackPaused => '已暂停播放';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} 跳转到了 ${position}';
-	@override String roomJumpedTo({required Object position}) => '已跳转到 ${position}';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} 将速度设为 ${speed}';
-	@override String speedChanged({required Object speed}) => '速度已设为 ${speed}';
-	@override String startedMedia({required Object name, required Object title}) => '${name} 开始播放 ${title}';
-	@override String mediaStarted({required Object title}) => '正在播放 ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} 停止了视频';
-	@override String get mediaStopped => '视频已停止';
-	@override String waitingFor({required Object name}) => '正在等待 ${name}…';
-	@override String get waitingForSomeone => '正在等待其他人跟上…';
-	@override String get finished => '已播放完毕';
-	@override String hostChangedTo({required Object name}) => '${name} 现在是主持人';
-	@override String get youAreNowHost => '你现在是主持人';
-	@override String joined({required Object name}) => '${name} 已加入';
-	@override String left({required Object name}) => '${name} 已离开';
-	@override String get controlRefused => '只有主持人可以控制播放';
-	@override String get searchFailed => '无法在部分服务器上搜索房间的视频';
-	@override String get playBlocked => '按下播放即可开始';
-	@override String get shareFailed => '无法与房间分享此视频';
-	@override String get downloadNotShared => '下载内容所属的服务器离线时，无法与房间分享';
-	@override String get openFailed => '无法打开房间的视频';
-}
-
-// Path: watchTogether.ended
-class Translations$watchTogether$ended$zh extends Translations$watchTogether$ended$en {
-	Translations$watchTogether$ended$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => '主持人已结束房间';
-	@override String get kicked => '你已被移出房间';
-	@override String get expired => '房间已过期';
-	@override String get replaced => '你已在另一台设备上加入此房间';
-	@override String get lost => '与房间的连接已断开';
-}
-
-// Path: watchTogether.errors
-class Translations$watchTogether$errors$zh extends Translations$watchTogether$errors$en {
-	Translations$watchTogether$errors$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => '这不是房间代码。代码由 6 位字母和数字组成，不含 0、1、I、L 或 O。';
-	@override String get roomNotFound => '没有使用此代码的房间。该房间可能已结束。';
-	@override String get roomFull => '该房间已满。';
-	@override String get roomLocked => '主持人已锁定该房间。';
-	@override String get relayFull => '“一起看”当前繁忙。请稍后再试。';
-	@override String get unreachable => '无法连接到“一起看”中继服务器。请检查网络连接。';
-	@override String get rateLimited => '尝试次数过多。请稍等片刻后重试。';
-	@override String get clientBlocked => '此版本的 Plebeian 无法使用该中继服务器。请更新应用。';
-	@override String get forbidden => '只有主持人可以执行此操作。';
-	@override String get notInRoom => '你不在房间中。';
-	@override String get alreadyInRoom => '你已在房间中。';
-	@override String get resumeFailed => '无法重新加入房间。';
-	@override String get unsupported => '该中继服务器不支持此操作。';
-	@override String get generic => '出现问题。请重试。';
-}
-
 // Path: downloads.backgroundWarning
 class Translations$downloads$backgroundWarning$zh extends Translations$downloads$backgroundWarning$en {
 	Translations$downloads$backgroundWarning$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3580,10 +3387,6 @@ extension on TranslationsZh {
 			'settings.keyboardShortcutsDescription' => '自定义键盘快捷键',
 			'settings.videoPlayerNavigation' => '视频播放器导航',
 			'settings.videoPlayerNavigationDescription' => '使用方向键导航视频播放器控件',
-			'settings.watchTogetherRelay' => '一起看中继服务器',
-			'settings.watchTogetherRelayDescription' => '除非自行设置，否则使用公共 Open Watch Party 中继服务器',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => '请输入有效的 HTTP 或 HTTPS 中继服务器基础 URL。',
 			'settings.crashReporting' => '崩溃报告',
 			'settings.crashReportingDescription' => '发送崩溃报告以帮助改进应用',
 			'settings.debugLogging' => '调试日志',
@@ -3844,12 +3647,12 @@ extension on TranslationsZh {
 			'hotkeys.actions.playPause' => '播放/暂停',
 			'hotkeys.actions.volumeUp' => '增大音量',
 			'hotkeys.actions.volumeDown' => '减小音量',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => '快进 (${seconds}秒)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '快退 (${seconds}秒)',
 			'hotkeys.actions.fullscreenToggle' => '切换全屏',
 			'hotkeys.actions.muteToggle' => '切换静音',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => '切换字幕',
 			'hotkeys.actions.audioTrackNext' => '下一音轨',
 			'hotkeys.actions.subtitleTrackNext' => '下一字幕轨',
@@ -4358,12 +4161,12 @@ extension on TranslationsZh {
 			'accountPreferences.subtitleModes.defaultMode' => '遵循轨道标记',
 			'accountPreferences.subtitleModes.defaultModeDescription' => '使用存储在各字幕轨道上的默认和强制标记。',
 			'accountPreferences.subtitleModes.always' => '始终启用',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => '只要有首选语言的字幕轨道就将其打开。',
 			'accountPreferences.subtitleModes.onlyForced' => '仅强制字幕',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '只加载标记为强制的轨道。',
 			'accountPreferences.subtitleModes.smart' => '外语音频时显示',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => '仅在音频为其他语言时打开字幕。',
 			'accountPreferences.subtitleAccessibility' => 'SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => '优先非 SDH 字幕',
@@ -4872,12 +4675,12 @@ extension on TranslationsZh {
 			'playlists.create' => '创建播放列表',
 			'playlists.playlistName' => '播放列表名称',
 			'playlists.enterPlaylistName' => '输入播放列表名称',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => '删除播放列表',
 			'playlists.removeItem' => '从播放列表中移除',
 			'playlists.smartPlaylist' => '智能播放列表',
 			'playlists.itemCount' => ({required Object count}) => '${count} 个项目',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 个项目',
 			'playlists.emptyPlaylist' => '此播放列表为空',
 			'playlists.deleteConfirm' => '删除播放列表？',
@@ -4923,153 +4726,6 @@ extension on TranslationsZh {
 			'music.discography.singlesAndEps' => '单曲和 EP',
 			'music.discography.live' => '现场',
 			'music.discography.compilations' => '合集',
-			'watchTogether.title' => '一起看',
-			'watchTogether.description' => '与朋友和家人同步观看内容',
-			'watchTogether.createRoom' => '创建房间',
-			'watchTogether.creatingRoom' => '正在创建房间…',
-			'watchTogether.joinRoom' => '加入房间',
-			'watchTogether.joiningRoom' => '正在加入房间…',
-			'watchTogether.connecting' => '正在连接…',
-			'watchTogether.relayPublic' => '房间使用公共 Open Watch Party 中继服务器。',
-			'watchTogether.relayCustom' => ({required Object url}) => '房间使用你位于 ${url} 的中继服务器。',
-			'watchTogether.recentRooms' => '最近的房间',
-			'watchTogether.roomActions' => '房间操作',
-			'watchTogether.renameRoom' => '重命名房间',
-			'watchTogether.removeRoom' => '移除',
-			'watchTogether.enterRoomCode' => '输入主持人提供的 6 位代码。',
-			'watchTogether.roomCode' => '房间代码',
-			'watchTogether.paste' => '粘贴',
-			'watchTogether.noCodeInClipboard' => '剪贴板中没有房间代码',
-			'watchTogether.copyCode' => '复制代码',
-			'watchTogether.codeCopied' => '房间代码已复制',
-			'watchTogether.shareInvite' => '分享邀请',
-			'watchTogether.inviteCopied' => '邀请已复制。请将其粘贴到消息中。',
-			'watchTogether.inviteMessage' => ({required Object code}) => '加入我在 Plebeian 中的“一起看”房间：打开“一起看”，选择“加入房间”，然后输入 ${code}。',
-			'watchTogether.openSessionControls' => '打开“一起看”会话控制',
-			'watchTogether.reconnecting' => '正在重新连接…',
-			'watchTogether.reconnectingDescription' => '连接已中断。你将自动重新加入房间。',
-			'watchTogether.connected' => '已连接',
-			'watchTogether.disconnected' => '已断开连接',
-			'watchTogether.youAreHost' => '你是主持人',
-			'watchTogether.hostedBy' => ({required Object name}) => '由 ${name} 主持',
-			'watchTogether.hostControlsPlayback' => '主持人控制播放',
-			'watchTogether.anyoneCanControl' => '任何人都可以控制播放',
-			'watchTogether.roomLocked' => '房间已锁定',
-			'watchTogether.nowPlaying' => '正在播放',
-			'watchTogether.nothingPlaying' => '未在播放',
-			'watchTogether.nothingPlayingHost' => '从任意媒体库播放内容，即可与房间成员分享。',
-			'watchTogether.nothingPlayingGuest' => '主持人播放内容后，将在此处打开。',
-			'watchTogether.notShareable' => '此视频没有匹配的影视目录条目，因此只有能访问同一服务器的人才能播放。',
-			'watchTogether.searching' => '正在你的媒体库中查找此视频…',
-			'watchTogether.yourCopy' => '你的副本',
-			'watchTogether.sharingYourCopy' => '你正在分享你的副本',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => '正在播放你的副本（${difference}）',
-			'watchTogether.mismatchTitle' => '你的副本时长不同',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => '你最接近的副本比房间的视频${difference}。它可能是其他剪辑版或版本。',
-			'watchTogether.playAnyway' => '仍要播放',
-			'watchTogether.chooseAnotherCopy' => '选择其他副本',
-			'watchTogether.dontPlay' => '不播放',
-			'watchTogether.unavailableTitle' => '你没有此视频',
-			'watchTogether.unavailableDescription' => 'Plebeian 在你的媒体库中找不到它。请自行选择副本或重新搜索。',
-			'watchTogether.chooseCopy' => '选择副本',
-			'watchTogether.searchAgain' => '重新搜索',
-			'watchTogether.noCandidates' => '在你的媒体库中未找到副本。',
-			'watchTogether.choiceFailed' => '无法为房间播放此副本',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '长 ${duration}',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '短 ${duration}',
-			'watchTogether.lengthSame' => '时长相同',
-			'watchTogether.lengthUnknown' => '时长未知',
-			'watchTogether.joinCurrentPlayback' => '加入当前播放',
-			'watchTogether.joinCurrentPlaybackDescription' => '加入主持人当前正在观看的内容',
-			'watchTogether.stopMedia' => '为所有人停止视频',
-			'watchTogether.syncOffset' => '同步偏移',
-			'watchTogether.syncOffsetDescription' => '如果你的视频比房间快或慢，可在此调整。',
-			'watchTogether.offsetHint' => ({required Object difference}) => '你的副本比房间的视频${difference}。',
-			'watchTogether.applyDifference' => ({required Object offset}) => '使用 ${offset}',
-			'watchTogether.offsetMinusSecond' => '-1 秒',
-			'watchTogether.offsetMinusTenth' => '-100 毫秒',
-			'watchTogether.offsetPlusTenth' => '+100 毫秒',
-			'watchTogether.offsetPlusSecond' => '+1 秒',
-			'watchTogether.participants' => '参与者',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 位参与者', ), 
-			'watchTogether.hostBadge' => '主持人',
-			'watchTogether.nameYou' => ({required Object name}) => '${name}（你）',
-			'watchTogether.playerIdle' => '空闲',
-			'watchTogether.playerLoading' => '加载中',
-			'watchTogether.playerReady' => '就绪',
-			'watchTogether.playerBuffering' => '缓冲中',
-			'watchTogether.matchSearching' => '搜索中',
-			'watchTogether.matchMatched' => '有此视频',
-			'watchTogether.matchMismatched' => '时长不同',
-			'watchTogether.matchUnavailable' => '没有此视频',
-			'watchTogether.participantOffset' => ({required Object offset}) => '偏移 ${offset}',
-			'watchTogether.makeHost' => '设为主持人',
-			'watchTogether.makeHostQuestion' => '移交主持人？',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} 将控制播放并主导所有人的会话。',
-			'watchTogether.transfer' => '移交',
-			'watchTogether.removeParticipant' => '移出房间',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '移除 ${name}？',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} 将离开房间。除非你锁定房间，否则对方仍可使用代码重新加入。',
-			'watchTogether.remove' => '移除',
-			'watchTogether.roomSettings' => '房间设置',
-			'watchTogether.letEveryoneControl' => '允许所有人控制播放',
-			'watchTogether.lockRoom' => '锁定房间',
-			'watchTogether.lockRoomDescription' => '新成员无法加入',
-			'watchTogether.leaveRoom' => '离开房间',
-			'watchTogether.leaveRoomQuestion' => '离开房间？',
-			'watchTogether.leaveRoomConfirm' => '你可以使用房间代码重新加入。',
-			'watchTogether.leave' => '离开',
-			'watchTogether.endRoom' => '结束房间',
-			'watchTogether.endRoomQuestion' => '结束房间？',
-			'watchTogether.endRoomConfirm' => '这将为所有人结束此房间。',
-			'watchTogether.end' => '结束',
-			'watchTogether.playBlockedTitle' => '播放未开始',
-			'watchTogether.playBlockedDescription' => '按下播放，开始与房间成员一起观看。',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} 按下了播放',
-			'watchTogether.notices.playbackStarted' => '已开始播放',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} 暂停了播放',
-			'watchTogether.notices.playbackPaused' => '已暂停播放',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} 跳转到了 ${position}',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => '已跳转到 ${position}',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} 将速度设为 ${speed}',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => '速度已设为 ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} 开始播放 ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => '正在播放 ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} 停止了视频',
-			'watchTogether.notices.mediaStopped' => '视频已停止',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => '正在等待 ${name}…',
-			'watchTogether.notices.waitingForSomeone' => '正在等待其他人跟上…',
-			'watchTogether.notices.finished' => '已播放完毕',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} 现在是主持人',
-			'watchTogether.notices.youAreNowHost' => '你现在是主持人',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} 已加入',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} 已离开',
-			'watchTogether.notices.controlRefused' => '只有主持人可以控制播放',
-			'watchTogether.notices.searchFailed' => '无法在部分服务器上搜索房间的视频',
-			'watchTogether.notices.playBlocked' => '按下播放即可开始',
-			'watchTogether.notices.shareFailed' => '无法与房间分享此视频',
-			'watchTogether.notices.downloadNotShared' => '下载内容所属的服务器离线时，无法与房间分享',
-			'watchTogether.notices.openFailed' => '无法打开房间的视频',
-			'watchTogether.ended.ended' => '主持人已结束房间',
-			'watchTogether.ended.kicked' => '你已被移出房间',
-			'watchTogether.ended.expired' => '房间已过期',
-			'watchTogether.ended.replaced' => '你已在另一台设备上加入此房间',
-			'watchTogether.ended.lost' => '与房间的连接已断开',
-			'watchTogether.errors.invalidCode' => '这不是房间代码。代码由 6 位字母和数字组成，不含 0、1、I、L 或 O。',
-			'watchTogether.errors.roomNotFound' => '没有使用此代码的房间。该房间可能已结束。',
-			'watchTogether.errors.roomFull' => '该房间已满。',
-			'watchTogether.errors.roomLocked' => '主持人已锁定该房间。',
-			'watchTogether.errors.relayFull' => '“一起看”当前繁忙。请稍后再试。',
-			'watchTogether.errors.unreachable' => '无法连接到“一起看”中继服务器。请检查网络连接。',
-			'watchTogether.errors.rateLimited' => '尝试次数过多。请稍等片刻后重试。',
-			'watchTogether.errors.clientBlocked' => '此版本的 Plebeian 无法使用该中继服务器。请更新应用。',
-			'watchTogether.errors.forbidden' => '只有主持人可以执行此操作。',
-			'watchTogether.errors.notInRoom' => '你不在房间中。',
-			'watchTogether.errors.alreadyInRoom' => '你已在房间中。',
-			'watchTogether.errors.resumeFailed' => '无法重新加入房间。',
-			'watchTogether.errors.unsupported' => '该中继服务器不支持此操作。',
-			'watchTogether.errors.generic' => '出现问题。请重试。',
-			'watchTogether.untitledEpisode' => ({required Object number}) => '第${number}集',
 			'downloads.title' => '下载',
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => '电视剧',
@@ -5386,8 +5042,6 @@ extension on TranslationsZh {
 			'metadataEdit.summary' => '简介',
 			'metadataEdit.poster' => '海报',
 			'metadataEdit.background' => '背景',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => '标志',
 			'metadataEdit.squareArt' => '方形图片',
 			'metadataEdit.selectPoster' => '选择海报',
@@ -5539,6 +5193,8 @@ extension on TranslationsZh {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => '重新连接 Simkl',
 			'services.simklReconnect.subtitle' => 'Simkl 即将停用此连接所使用的登录方式。重新连接将打开 simkl.com 以授权 Plebeian — Plebeian 永远不会看到你的密码。你的观看记录仍保留在 Simkl 上。',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => '在 ${service} 上激活 Plebeian',
 			'services.deviceCode.instructions' => '扫描二维码，或访问下方地址并输入此代码：',
 			'services.deviceCode.openToActivate' => ({required Object service}) => '打开 ${service} 以激活',

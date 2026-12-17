@@ -78,7 +78,6 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$bg collections = _Translations$collections$bg._(_root);
 	@override late final _Translations$playlists$bg playlists = _Translations$playlists$bg._(_root);
 	@override late final _Translations$music$bg music = _Translations$music$bg._(_root);
-	@override late final _Translations$watchTogether$bg watchTogether = _Translations$watchTogether$bg._(_root);
 	@override late final _Translations$downloads$bg downloads = _Translations$downloads$bg._(_root);
 	@override late final _Translations$shaders$bg shaders = _Translations$shaders$bg._(_root);
 	@override late final _Translations$companionRemote$bg companionRemote = _Translations$companionRemote$bg._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Настройване на клавишните комбинации';
 	@override String get videoPlayerNavigation => 'Навигация във видео плейъра';
 	@override String get videoPlayerNavigationDescription => 'Използвай стрелките за навигация в контролите на видео плейъра';
-	@override String get watchTogetherRelay => 'Релеен сървър за гледане заедно';
-	@override String get watchTogetherRelayDescription => 'Публичните релейни сървъри на Open Watch Party, освен ако не зададете свой';
-	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
-	@override String get watchTogetherRelayInvalid => 'Въведете валиден основен HTTP или HTTPS URL адрес на релейния сървър.';
 	@override String get crashReporting => 'Докладване на сривове';
 	@override String get crashReportingDescription => 'Изпращай доклади за сривове, за да помогнеш за подобряване на приложението';
 	@override String get debugLogging => 'Логове за отстраняване на грешки';
@@ -1773,124 +1768,6 @@ class _Translations$music$bg extends Translations$music$en {
 	@override late final _Translations$music$discography$bg discography = _Translations$music$discography$bg._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$bg extends Translations$watchTogether$en {
-	_Translations$watchTogether$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Гледане заедно';
-	@override String get description => 'Гледайте съдържание синхронизирано с приятели и семейство';
-	@override String get createRoom => 'Създай стая';
-	@override String get creatingRoom => 'Създаване на стая...';
-	@override String get joinRoom => 'Присъедини се към стая';
-	@override String get joiningRoom => 'Присъединяване към стаята...';
-	@override String get connecting => 'Свързване...';
-	@override String get relayPublic => 'Стаите използват публичните релейни сървъри на Open Watch Party.';
-	@override String relayCustom({required Object url}) => 'Стаите използват вашия релеен сървър на ${url}.';
-	@override String get recentRooms => 'Скорошни стаи';
-	@override String get roomActions => 'Действия за стаята';
-	@override String get renameRoom => 'Преименувай стая';
-	@override String get removeRoom => 'Премахни';
-	@override String get enterRoomCode => 'Въведете 6-символния код от организатора.';
-	@override String get roomCode => 'Код на стаята';
-	@override String get paste => 'Постави';
-	@override String get noCodeInClipboard => 'В клипборда няма код на стая';
-	@override String get copyCode => 'Копирай кода';
-	@override String get codeCopied => 'Кодът на стаята е копиран';
-	@override String get shareInvite => 'Сподели покана';
-	@override String get inviteCopied => 'Поканата е копирана. Поставете я в съобщение.';
-	@override String inviteMessage({required Object code}) => 'Присъедини се към моята стая в Plebeian: отвори „Гледане заедно“, избери „Присъедини се към стая“ и въведи ${code}.';
-	@override String get openSessionControls => 'Отвори контролите за сесията „Гледане заедно“';
-	@override String get reconnecting => 'Повторно свързване...';
-	@override String get reconnectingDescription => 'Връзката прекъсна. Ще се присъедините отново към стаята автоматично.';
-	@override String get connected => 'Свързано';
-	@override String get disconnected => 'Връзката е прекъсната';
-	@override String get youAreHost => 'Вие сте организаторът';
-	@override String hostedBy({required Object name}) => 'Организатор: ${name}';
-	@override String get hostControlsPlayback => 'Организаторът управлява възпроизвеждането';
-	@override String get anyoneCanControl => 'Всеки може да управлява възпроизвеждането';
-	@override String get roomLocked => 'Стаята е заключена';
-	@override String get nowPlaying => 'Сега се възпроизвежда';
-	@override String get nothingPlaying => 'Нищо не се възпроизвежда';
-	@override String get nothingPlayingHost => 'Пуснете нещо от която и да е библиотека, за да го споделите със стаята.';
-	@override String get nothingPlayingGuest => 'Когато организаторът пусне нещо, то ще се отвори тук.';
-	@override String get notShareable => 'Това видео няма съответствие в каталога, затова могат да го пуснат само хора с достъп до същия сървър.';
-	@override String get searching => 'Търсене на видеото в библиотеките ви...';
-	@override String get yourCopy => 'Вашето копие';
-	@override String get sharingYourCopy => 'Споделяте своето копие';
-	@override String playingOtherLength({required Object difference}) => 'Пуска се вашето копие: ${difference}';
-	@override String get mismatchTitle => 'Вашето копие е с различна дължина';
-	@override String mismatchDescription({required Object difference}) => 'Най-близкото ви копие е ${difference} от видеото на стаята. Може да е друга версия или монтаж.';
-	@override String get playAnyway => 'Пусни въпреки това';
-	@override String get chooseAnotherCopy => 'Избери друго копие';
-	@override String get dontPlay => 'Не пускай';
-	@override String get unavailableTitle => 'Нямате това видео';
-	@override String get unavailableDescription => 'Plebeian не можа да го намери в библиотеките ви. Изберете копие сами или потърсете отново.';
-	@override String get chooseCopy => 'Избери копие';
-	@override String get searchAgain => 'Търси отново';
-	@override String get noCandidates => 'В библиотеките ви не са намерени копия.';
-	@override String get choiceFailed => 'Това копие не можа да бъде пуснато за стаята';
-	@override String lengthLonger({required Object duration}) => 'с ${duration} по-дълго';
-	@override String lengthShorter({required Object duration}) => 'с ${duration} по-късо';
-	@override String get lengthSame => 'същата дължина';
-	@override String get lengthUnknown => 'неизвестна дължина';
-	@override String get joinCurrentPlayback => 'Присъедини се към текущото възпроизвеждане';
-	@override String get joinCurrentPlaybackDescription => 'Върнете се към това, което организаторът гледа в момента';
-	@override String get stopMedia => 'Спри видеото за всички';
-	@override String get syncOffset => 'Отместване на синхронизацията';
-	@override String get syncOffsetDescription => 'Отместете видеото си, ако избързва или изостава спрямо стаята.';
-	@override String offsetHint({required Object difference}) => 'Вашето копие е ${difference} от видеото на стаята.';
-	@override String applyDifference({required Object offset}) => 'Приложи ${offset}';
-	@override String get offsetMinusSecond => '-1 с';
-	@override String get offsetMinusTenth => '-100 мс';
-	@override String get offsetPlusTenth => '+100 мс';
-	@override String get offsetPlusSecond => '+1 с';
-	@override String get participants => 'Участници';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n,
-		one: '${n} участник',
-		other: '${n} участници',
-	);
-	@override String get hostBadge => 'ОРГАНИЗАТОР';
-	@override String nameYou({required Object name}) => '${name} (Вие)';
-	@override String get playerIdle => 'Неактивен';
-	@override String get playerLoading => 'Зареждане';
-	@override String get playerReady => 'Готов';
-	@override String get playerBuffering => 'Буфериране';
-	@override String get matchSearching => 'Търсене';
-	@override String get matchMatched => 'Има видеото';
-	@override String get matchMismatched => 'Различна дължина';
-	@override String get matchUnavailable => 'Няма видеото';
-	@override String participantOffset({required Object offset}) => 'Отместване ${offset}';
-	@override String get makeHost => 'Направи организатор';
-	@override String get makeHostQuestion => 'Предаване на ролята на организатор?';
-	@override String makeHostConfirm({required Object name}) => '${name} ще управлява възпроизвеждането и ще води сесията за всички.';
-	@override String get transfer => 'Предай';
-	@override String get removeParticipant => 'Премахни от стаята';
-	@override String removeParticipantQuestion({required Object name}) => 'Да се премахне ли ${name}?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} ще напусне стаята. Може да се присъедини отново с кода, освен ако не заключите стаята.';
-	@override String get remove => 'Премахни';
-	@override String get roomSettings => 'Настройки на стаята';
-	@override String get letEveryoneControl => 'Разреши на всички да управляват възпроизвеждането';
-	@override String get lockRoom => 'Заключи стаята';
-	@override String get lockRoomDescription => 'Никой нов не може да се присъедини';
-	@override String get leaveRoom => 'Напусни стаята';
-	@override String get leaveRoomQuestion => 'Да напуснете ли стаята?';
-	@override String get leaveRoomConfirm => 'Можете да се присъедините отново с кода на стаята.';
-	@override String get leave => 'Напусни';
-	@override String get endRoom => 'Закрий стаята';
-	@override String get endRoomQuestion => 'Да закриете ли стаята?';
-	@override String get endRoomConfirm => 'Това ще закрие стаята за всички.';
-	@override String get end => 'Край';
-	@override String get playBlockedTitle => 'Възпроизвеждането не започна';
-	@override String get playBlockedDescription => 'Натиснете „Пусни“, за да започнете да гледате заедно със стаята.';
-	@override late final _Translations$watchTogether$notices$bg notices = _Translations$watchTogether$notices$bg._(_root);
-	@override late final _Translations$watchTogether$ended$bg ended = _Translations$watchTogether$ended$bg._(_root);
-	@override late final _Translations$watchTogether$errors$bg errors = _Translations$watchTogether$errors$bg._(_root);
-	@override String untitledEpisode({required Object number}) => 'Епизод ${number}';
-}
-
 // Path: downloads
 class _Translations$downloads$bg extends Translations$downloads$en {
 	_Translations$downloads$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$bg extends Translations$music$discography$
 	@override String get compilations => 'Компилации';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$bg extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} пусна възпроизвеждането';
-	@override String get playbackStarted => 'Възпроизвеждането започна';
-	@override String paused({required Object name}) => '${name} постави на пауза';
-	@override String get playbackPaused => 'Възпроизвеждането е на пауза';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} превъртя до ${position}';
-	@override String roomJumpedTo({required Object position}) => 'Превъртяно до ${position}';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} промени скоростта на ${speed}';
-	@override String speedChanged({required Object speed}) => 'Скоростта е зададена на ${speed}';
-	@override String startedMedia({required Object name, required Object title}) => '${name} пусна ${title}';
-	@override String mediaStarted({required Object title}) => 'Сега се възпроизвежда: ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} спря видеото';
-	@override String get mediaStopped => 'Видеото спря';
-	@override String waitingFor({required Object name}) => 'Изчакване на ${name}...';
-	@override String get waitingForSomeone => 'Изчакване някой да навакса...';
-	@override String get finished => 'Завършено';
-	@override String hostChangedTo({required Object name}) => '${name} вече е организатор';
-	@override String get youAreNowHost => 'Вече сте организаторът';
-	@override String joined({required Object name}) => '${name} се присъедини';
-	@override String left({required Object name}) => '${name} напусна';
-	@override String get controlRefused => 'Само организаторът може да управлява възпроизвеждането';
-	@override String get searchFailed => 'Видеото на стаята не можа да бъде потърсено в някои сървъри';
-	@override String get playBlocked => 'Натиснете „Пусни“, за да започнете';
-	@override String get shareFailed => 'Това видео не можа да бъде споделено със стаята';
-	@override String get downloadNotShared => 'Изтеглянията не се споделят със стаята, докато сървърът им е офлайн';
-	@override String get openFailed => 'Видеото на стаята не можа да бъде отворено';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$bg extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'Организаторът закри стаята';
-	@override String get kicked => 'Бяхте премахнати от стаята';
-	@override String get expired => 'Срокът на стаята изтече';
-	@override String get replaced => 'Присъединихте се към тази стая от друго устройство';
-	@override String get lost => 'Връзката със стаята беше загубена';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$bg extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Това не е код на стая. Кодовете се състоят от 6 букви и цифри, без 0, 1, I, L или O.';
-	@override String get roomNotFound => 'Няма стая с този код. Може вече да е закрита.';
-	@override String get roomFull => 'Тази стая е пълна.';
-	@override String get roomLocked => 'Организаторът е заключил тази стая.';
-	@override String get relayFull => 'Услугата „Гледане заедно“ в момента е претоварена. Опитайте отново по-късно.';
-	@override String get unreachable => 'Релейният сървър за „Гледане заедно“ не е достъпен. Проверете връзката си.';
-	@override String get rateLimited => 'Твърде много опити. Изчакайте малко и опитайте отново.';
-	@override String get clientBlocked => 'Тази версия на Plebeian не може да използва релейния сървър. Актуализирайте приложението.';
-	@override String get forbidden => 'Само организаторът може да направи това.';
-	@override String get notInRoom => 'Не сте в стая.';
-	@override String get alreadyInRoom => 'Вече сте в стая.';
-	@override String get resumeFailed => 'Повторното присъединяване към стаята е неуспешно.';
-	@override String get unsupported => 'Релейният сървър не поддържа това.';
-	@override String get generic => 'Нещо се обърка. Опитайте отново.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$bg extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$bg._(TranslationsBg root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsBg {
 			'settings.keyboardShortcutsDescription' => 'Настройване на клавишните комбинации',
 			'settings.videoPlayerNavigation' => 'Навигация във видео плейъра',
 			'settings.videoPlayerNavigationDescription' => 'Използвай стрелките за навигация в контролите на видео плейъра',
-			'settings.watchTogetherRelay' => 'Релеен сървър за гледане заедно',
-			'settings.watchTogetherRelayDescription' => 'Публичните релейни сървъри на Open Watch Party, освен ако не зададете свой',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => 'Въведете валиден основен HTTP или HTTPS URL адрес на релейния сървър.',
 			'settings.crashReporting' => 'Докладване на сривове',
 			'settings.crashReportingDescription' => 'Изпращай доклади за сривове, за да помогнеш за подобряване на приложението',
 			'settings.debugLogging' => 'Логове за отстраняване на грешки',
@@ -3856,12 +3658,12 @@ extension on TranslationsBg {
 			'hotkeys.actions.playPause' => 'Пускане/пауза',
 			'hotkeys.actions.volumeUp' => 'Увеличи звука',
 			'hotkeys.actions.volumeDown' => 'Намали звука',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Превърти напред (${seconds} сек.)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Превърти назад (${seconds} сек.)',
 			'hotkeys.actions.fullscreenToggle' => 'Превключи цял екран',
 			'hotkeys.actions.muteToggle' => 'Превключи заглушаване',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Превключи субтитри',
 			'hotkeys.actions.audioTrackNext' => 'Следваща аудиопътечка',
 			'hotkeys.actions.subtitleTrackNext' => 'Следваща пътечка със субтитри',
@@ -4370,12 +4172,12 @@ extension on TranslationsBg {
 			'accountPreferences.subtitleModes.defaultMode' => 'Следвай флаговете на пътечката',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Използвай флаговете по подразбиране и принудителните, съхранени на всяка пътечка със субтитри.',
 			'accountPreferences.subtitleModes.always' => 'Винаги включени',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Включвай пътечка със субтитри на предпочитания език, когато има такава.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Само принудителни субтитри',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Зареждай само пътечките, маркирани като принудителни.',
 			'accountPreferences.subtitleModes.smart' => 'Показване при чуждоезично аудио',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Включвай субтитри само когато аудиото е на друг език.',
 			'accountPreferences.subtitleAccessibility' => 'SDH субтитри',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Предпочитай субтитри без SDH',
@@ -4884,12 +4686,12 @@ extension on TranslationsBg {
 			'playlists.create' => 'Създай плейлист',
 			'playlists.playlistName' => 'Име на плейлист',
 			'playlists.enterPlaylistName' => 'Въведете име на плейлист',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Изтрий плейлист',
 			'playlists.removeItem' => 'Премахни от плейлист',
 			'playlists.smartPlaylist' => 'Умен плейлист',
 			'playlists.itemCount' => ({required Object count}) => '${count} елемента',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 елемент',
 			'playlists.emptyPlaylist' => 'Този плейлист е празен',
 			'playlists.deleteConfirm' => 'Да се изтрие ли плейлистът?',
@@ -4935,153 +4737,6 @@ extension on TranslationsBg {
 			'music.discography.singlesAndEps' => 'Сингли и EP',
 			'music.discography.live' => 'Концертни',
 			'music.discography.compilations' => 'Компилации',
-			'watchTogether.title' => 'Гледане заедно',
-			'watchTogether.description' => 'Гледайте съдържание синхронизирано с приятели и семейство',
-			'watchTogether.createRoom' => 'Създай стая',
-			'watchTogether.creatingRoom' => 'Създаване на стая...',
-			'watchTogether.joinRoom' => 'Присъедини се към стая',
-			'watchTogether.joiningRoom' => 'Присъединяване към стаята...',
-			'watchTogether.connecting' => 'Свързване...',
-			'watchTogether.relayPublic' => 'Стаите използват публичните релейни сървъри на Open Watch Party.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Стаите използват вашия релеен сървър на ${url}.',
-			'watchTogether.recentRooms' => 'Скорошни стаи',
-			'watchTogether.roomActions' => 'Действия за стаята',
-			'watchTogether.renameRoom' => 'Преименувай стая',
-			'watchTogether.removeRoom' => 'Премахни',
-			'watchTogether.enterRoomCode' => 'Въведете 6-символния код от организатора.',
-			'watchTogether.roomCode' => 'Код на стаята',
-			'watchTogether.paste' => 'Постави',
-			'watchTogether.noCodeInClipboard' => 'В клипборда няма код на стая',
-			'watchTogether.copyCode' => 'Копирай кода',
-			'watchTogether.codeCopied' => 'Кодът на стаята е копиран',
-			'watchTogether.shareInvite' => 'Сподели покана',
-			'watchTogether.inviteCopied' => 'Поканата е копирана. Поставете я в съобщение.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Присъедини се към моята стая в Plebeian: отвори „Гледане заедно“, избери „Присъедини се към стая“ и въведи ${code}.',
-			'watchTogether.openSessionControls' => 'Отвори контролите за сесията „Гледане заедно“',
-			'watchTogether.reconnecting' => 'Повторно свързване...',
-			'watchTogether.reconnectingDescription' => 'Връзката прекъсна. Ще се присъедините отново към стаята автоматично.',
-			'watchTogether.connected' => 'Свързано',
-			'watchTogether.disconnected' => 'Връзката е прекъсната',
-			'watchTogether.youAreHost' => 'Вие сте организаторът',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Организатор: ${name}',
-			'watchTogether.hostControlsPlayback' => 'Организаторът управлява възпроизвеждането',
-			'watchTogether.anyoneCanControl' => 'Всеки може да управлява възпроизвеждането',
-			'watchTogether.roomLocked' => 'Стаята е заключена',
-			'watchTogether.nowPlaying' => 'Сега се възпроизвежда',
-			'watchTogether.nothingPlaying' => 'Нищо не се възпроизвежда',
-			'watchTogether.nothingPlayingHost' => 'Пуснете нещо от която и да е библиотека, за да го споделите със стаята.',
-			'watchTogether.nothingPlayingGuest' => 'Когато организаторът пусне нещо, то ще се отвори тук.',
-			'watchTogether.notShareable' => 'Това видео няма съответствие в каталога, затова могат да го пуснат само хора с достъп до същия сървър.',
-			'watchTogether.searching' => 'Търсене на видеото в библиотеките ви...',
-			'watchTogether.yourCopy' => 'Вашето копие',
-			'watchTogether.sharingYourCopy' => 'Споделяте своето копие',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Пуска се вашето копие: ${difference}',
-			'watchTogether.mismatchTitle' => 'Вашето копие е с различна дължина',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Най-близкото ви копие е ${difference} от видеото на стаята. Може да е друга версия или монтаж.',
-			'watchTogether.playAnyway' => 'Пусни въпреки това',
-			'watchTogether.chooseAnotherCopy' => 'Избери друго копие',
-			'watchTogether.dontPlay' => 'Не пускай',
-			'watchTogether.unavailableTitle' => 'Нямате това видео',
-			'watchTogether.unavailableDescription' => 'Plebeian не можа да го намери в библиотеките ви. Изберете копие сами или потърсете отново.',
-			'watchTogether.chooseCopy' => 'Избери копие',
-			'watchTogether.searchAgain' => 'Търси отново',
-			'watchTogether.noCandidates' => 'В библиотеките ви не са намерени копия.',
-			'watchTogether.choiceFailed' => 'Това копие не можа да бъде пуснато за стаята',
-			'watchTogether.lengthLonger' => ({required Object duration}) => 'с ${duration} по-дълго',
-			'watchTogether.lengthShorter' => ({required Object duration}) => 'с ${duration} по-късо',
-			'watchTogether.lengthSame' => 'същата дължина',
-			'watchTogether.lengthUnknown' => 'неизвестна дължина',
-			'watchTogether.joinCurrentPlayback' => 'Присъедини се към текущото възпроизвеждане',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Върнете се към това, което организаторът гледа в момента',
-			'watchTogether.stopMedia' => 'Спри видеото за всички',
-			'watchTogether.syncOffset' => 'Отместване на синхронизацията',
-			'watchTogether.syncOffsetDescription' => 'Отместете видеото си, ако избързва или изостава спрямо стаята.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Вашето копие е ${difference} от видеото на стаята.',
-			'watchTogether.applyDifference' => ({required Object offset}) => 'Приложи ${offset}',
-			'watchTogether.offsetMinusSecond' => '-1 с',
-			'watchTogether.offsetMinusTenth' => '-100 мс',
-			'watchTogether.offsetPlusTenth' => '+100 мс',
-			'watchTogether.offsetPlusSecond' => '+1 с',
-			'watchTogether.participants' => 'Участници',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: '${n} участник', other: '${n} участници', ), 
-			'watchTogether.hostBadge' => 'ОРГАНИЗАТОР',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (Вие)',
-			'watchTogether.playerIdle' => 'Неактивен',
-			'watchTogether.playerLoading' => 'Зареждане',
-			'watchTogether.playerReady' => 'Готов',
-			'watchTogether.playerBuffering' => 'Буфериране',
-			'watchTogether.matchSearching' => 'Търсене',
-			'watchTogether.matchMatched' => 'Има видеото',
-			'watchTogether.matchMismatched' => 'Различна дължина',
-			'watchTogether.matchUnavailable' => 'Няма видеото',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Отместване ${offset}',
-			'watchTogether.makeHost' => 'Направи организатор',
-			'watchTogether.makeHostQuestion' => 'Предаване на ролята на организатор?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} ще управлява възпроизвеждането и ще води сесията за всички.',
-			'watchTogether.transfer' => 'Предай',
-			'watchTogether.removeParticipant' => 'Премахни от стаята',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => 'Да се премахне ли ${name}?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} ще напусне стаята. Може да се присъедини отново с кода, освен ако не заключите стаята.',
-			'watchTogether.remove' => 'Премахни',
-			'watchTogether.roomSettings' => 'Настройки на стаята',
-			'watchTogether.letEveryoneControl' => 'Разреши на всички да управляват възпроизвеждането',
-			'watchTogether.lockRoom' => 'Заключи стаята',
-			'watchTogether.lockRoomDescription' => 'Никой нов не може да се присъедини',
-			'watchTogether.leaveRoom' => 'Напусни стаята',
-			'watchTogether.leaveRoomQuestion' => 'Да напуснете ли стаята?',
-			'watchTogether.leaveRoomConfirm' => 'Можете да се присъедините отново с кода на стаята.',
-			'watchTogether.leave' => 'Напусни',
-			'watchTogether.endRoom' => 'Закрий стаята',
-			'watchTogether.endRoomQuestion' => 'Да закриете ли стаята?',
-			'watchTogether.endRoomConfirm' => 'Това ще закрие стаята за всички.',
-			'watchTogether.end' => 'Край',
-			'watchTogether.playBlockedTitle' => 'Възпроизвеждането не започна',
-			'watchTogether.playBlockedDescription' => 'Натиснете „Пусни“, за да започнете да гледате заедно със стаята.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} пусна възпроизвеждането',
-			'watchTogether.notices.playbackStarted' => 'Възпроизвеждането започна',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} постави на пауза',
-			'watchTogether.notices.playbackPaused' => 'Възпроизвеждането е на пауза',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} превъртя до ${position}',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => 'Превъртяно до ${position}',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} промени скоростта на ${speed}',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Скоростта е зададена на ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} пусна ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Сега се възпроизвежда: ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} спря видеото',
-			'watchTogether.notices.mediaStopped' => 'Видеото спря',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => 'Изчакване на ${name}...',
-			'watchTogether.notices.waitingForSomeone' => 'Изчакване някой да навакса...',
-			'watchTogether.notices.finished' => 'Завършено',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} вече е организатор',
-			'watchTogether.notices.youAreNowHost' => 'Вече сте организаторът',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} се присъедини',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} напусна',
-			'watchTogether.notices.controlRefused' => 'Само организаторът може да управлява възпроизвеждането',
-			'watchTogether.notices.searchFailed' => 'Видеото на стаята не можа да бъде потърсено в някои сървъри',
-			'watchTogether.notices.playBlocked' => 'Натиснете „Пусни“, за да започнете',
-			'watchTogether.notices.shareFailed' => 'Това видео не можа да бъде споделено със стаята',
-			'watchTogether.notices.downloadNotShared' => 'Изтеглянията не се споделят със стаята, докато сървърът им е офлайн',
-			'watchTogether.notices.openFailed' => 'Видеото на стаята не можа да бъде отворено',
-			'watchTogether.ended.ended' => 'Организаторът закри стаята',
-			'watchTogether.ended.kicked' => 'Бяхте премахнати от стаята',
-			'watchTogether.ended.expired' => 'Срокът на стаята изтече',
-			'watchTogether.ended.replaced' => 'Присъединихте се към тази стая от друго устройство',
-			'watchTogether.ended.lost' => 'Връзката със стаята беше загубена',
-			'watchTogether.errors.invalidCode' => 'Това не е код на стая. Кодовете се състоят от 6 букви и цифри, без 0, 1, I, L или O.',
-			'watchTogether.errors.roomNotFound' => 'Няма стая с този код. Може вече да е закрита.',
-			'watchTogether.errors.roomFull' => 'Тази стая е пълна.',
-			'watchTogether.errors.roomLocked' => 'Организаторът е заключил тази стая.',
-			'watchTogether.errors.relayFull' => 'Услугата „Гледане заедно“ в момента е претоварена. Опитайте отново по-късно.',
-			'watchTogether.errors.unreachable' => 'Релейният сървър за „Гледане заедно“ не е достъпен. Проверете връзката си.',
-			'watchTogether.errors.rateLimited' => 'Твърде много опити. Изчакайте малко и опитайте отново.',
-			'watchTogether.errors.clientBlocked' => 'Тази версия на Plebeian не може да използва релейния сървър. Актуализирайте приложението.',
-			'watchTogether.errors.forbidden' => 'Само организаторът може да направи това.',
-			'watchTogether.errors.notInRoom' => 'Не сте в стая.',
-			'watchTogether.errors.alreadyInRoom' => 'Вече сте в стая.',
-			'watchTogether.errors.resumeFailed' => 'Повторното присъединяване към стаята е неуспешно.',
-			'watchTogether.errors.unsupported' => 'Релейният сървър не поддържа това.',
-			'watchTogether.errors.generic' => 'Нещо се обърка. Опитайте отново.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => 'Епизод ${number}',
 			'downloads.title' => 'Изтегляния',
 			'downloads.manage' => 'Управление',
 			'downloads.tvShows' => 'ТВ сериали',
@@ -5398,8 +5053,6 @@ extension on TranslationsBg {
 			'metadataEdit.summary' => 'Резюме',
 			'metadataEdit.poster' => 'Постер',
 			'metadataEdit.background' => 'Фон',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Лого',
 			'metadataEdit.squareArt' => 'Квадратно изображение',
 			'metadataEdit.selectPoster' => 'Избери постер',
@@ -5551,6 +5204,8 @@ extension on TranslationsBg {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Свържи отново Simkl',
 			'services.simklReconnect.subtitle' => 'Simkl спира поддръжката на метода за вход, който използва тази връзка. Повторното свързване отваря simkl.com, за да одобрите Plebeian — Plebeian никога не вижда паролата ви. Историята ви на гледане остава в Simkl.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Активиране на Plebeian в ${service}',
 			'services.deviceCode.instructions' => 'Сканирайте QR кода или посетете адреса по-долу и въведете този код:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Отворете ${service}, за да активирате',

@@ -19,6 +19,7 @@ import 'package:plebeian/services/system_shelf_service.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/prefs.dart';
+import '../test_helpers/legacy_profile_fixture_provider.dart';
 
 class _PlexHome extends PlexHomeService {
   _PlexHome({required super.connections, required super.profileConnections, required super.storage})
@@ -124,7 +125,7 @@ class _RollbackBinder implements ActiveProfileBinder {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-class _ThrowingActiveProfileProvider extends ActiveProfileProvider {
+class _ThrowingActiveProfileProvider extends LegacyProfileFixtureProvider {
   _ThrowingActiveProfileProvider({
     required super.registry,
     required super.plexHome,

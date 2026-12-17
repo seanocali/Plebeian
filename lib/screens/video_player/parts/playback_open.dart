@@ -433,9 +433,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     }
 
     // Everything below drives pause/play transitions the viewer did not ask
-    // for (the measurement window, the hold around the switch); a Watch
-    // Together room must not command the player mid-measurement.
-    await _withWatchTogetherHeld(() async {
+    // for (the measurement window, the hold around the switch).
+    await () async {
       try {
         if (PlatformDetector.isAppleTV()) {
           // The decoded stream's criteria already went to AVDisplayManager
@@ -472,7 +471,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       } catch (e) {
         appLogger.w('Failed to negotiate the display at the first frame', error: e);
       }
-    });
+    }();
     if (!isCurrent()) return;
     await resumeAfterRefresh('first-frame display negotiation');
   }
@@ -668,25 +667,16 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
   }
 
   /// Resolves the post-gate playback decision without inventing a play
-  /// intent. A Watch Together owner also receives its readiness release.
+  /// intent.
   Future<void> _finishPlaybackAfterStartupGate({
     required Player currentPlayer,
     required String reason,
     required bool shouldResume,
-    required bool watchTogetherOwnsStart,
-    Completer<void>? wtStartupHold,
   }) async {
     if (shouldResume) {
       return _resumeAfterFrameRateStartupGate(currentPlayer: currentPlayer, reason: reason);
     }
-    appLogger.d(
-      watchTogetherOwnsStart
-          ? 'Frame rate matching: yielding post-gate resume to Watch Together ($reason)'
-          : 'Frame rate matching: preserving paused playback after $reason',
-    );
-    if (watchTogetherOwnsStart && wtStartupHold != null && !wtStartupHold.isCompleted) {
-      wtStartupHold.complete();
-    }
+    appLogger.d('Frame rate matching: preserving paused playback after $reason');
   }
 
   /// Push the user's subtitle style to the native rendering layer. Must run
@@ -749,7 +739,6 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       showMessage: (message, {duration}) {
         if (mounted) showAppSnackBar(context, message, duration: duration);
       },
-      playbackRateOwnedExternally: _watchTogetherOwnsPlaybackRate,
     );
   }
 
@@ -1002,16 +991,9 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // startup gate, sidecar guard) derives from it, so a failed or aborted
     // open settles them all at once.
     required PlaybackOpenOutcome outcome,
-    // Whether an active Watch Together session owns the (group) start. The
-    // start flow reads it live right after the frame-rate negotiation (its
-    // original position); the reload flow captured it before detaching the
-    // player from the session and replays that value.
-    required bool Function() watchTogetherOwnsStart,
-    // Whether this open should end in playing. start: !wtOwnsStart (an
-    // initial start always intends to play unless the sync layer owns the
-    // group start); reload: shouldAutoStartReloadedMedia (was-playing /
-    // startPaused / Watch Together).
-    required bool Function(bool wtOwnsStart) resolveShouldAutoStart,
+    // Whether this open should end in playing. start: always; reload:
+    // shouldAutoStartReloadedMedia (was-playing / startPaused).
+    required bool shouldAutoStart,
     // Where playback starts. reload resolves it before the old stop report;
     // start resolves it in [beforeColorHint] (after audio focus, its original
     // position) and exposes the value here.
@@ -1051,19 +1033,15 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // Return false to abort.
     Future<bool> Function()? beforeArm,
     // Runs right after the open boundary (incl. the sidecar-fallback session
-    // recompute), only when a video URL was opened. start: Watch Together
-    // attach + deferred automotive start; reload: completion-latch/scrub/
+    // recompute), only when a video URL was opened. start: deferred
+    // automotive start; reload: completion-latch/scrub/
     // loading-flag upkeep and disposing the previous track manager. Return
     // false to abort.
-    required Future<bool> Function(bool shouldAutoPlay, bool holdPlaybackStart, bool wtOwnsStart) afterMediaOpened,
+    required Future<bool> Function(bool shouldAutoPlay, bool holdPlaybackStart) afterMediaOpened,
     // start-only: mounted gate + per-screen service setup (scrub preview,
     // video filter/PiP, shaders) between the open branch and the track
     // manager build. Return false to abort.
     Future<bool> Function()? beforeTrackSetup,
-    // start-only: reads the Watch Together startup hold its
-    // [afterMediaOpened] may have created, consumed when the startup gate
-    // resolves the post-gate playback decision.
-    Completer<void>? Function()? wtStartupHold,
     // Open-boundary callbacks passed through to [_openMediaOnPlayer]: reload
     // disarms the 503 watchdog in [onOpening] and commits its session in
     // [onOpened]; start tracks primary-media availability for its error
@@ -1086,8 +1064,6 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     );
     if (frameRatePlan == null || (staleGuard != null && !staleGuard())) return false;
 
-    final wtOwnsStart = watchTogetherOwnsStart();
-    final shouldAutoStart = resolveShouldAutoStart(wtOwnsStart);
     var openSession = session;
     var openSubtitleSelection = subtitleSelection;
 
@@ -1153,7 +1129,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
         openSubtitleSelection = openSession.subtitleSelection;
       }
 
-      if (!await afterMediaOpened(shouldAutoPlay, frameRatePlan.holdPlaybackStart, wtOwnsStart)) return false;
+      if (!await afterMediaOpened(shouldAutoPlay, frameRatePlan.holdPlaybackStart)) return false;
     }
 
     if (beforeTrackSetup != null && !await beforeTrackSetup()) return false;
@@ -1197,16 +1173,10 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
       settingsService: settingsService,
       plan: frameRatePlan,
       isCurrent: isCurrent,
-      // Paused opens use the same no-resume branch as an externally
-      // coordinated start: no new play intent is manufactured, and a Watch
-      // Together owner also gets its readiness hold released.
-      resumeAfterStartupGate: (reason) => _finishPlaybackAfterStartupGate(
-        currentPlayer: currentPlayer,
-        reason: reason,
-        shouldResume: shouldAutoStart,
-        watchTogetherOwnsStart: wtOwnsStart,
-        wtStartupHold: wtStartupHold?.call(),
-      ),
+      // Paused opens take the no-resume branch: no new play intent is
+      // manufactured.
+      resumeAfterStartupGate: (reason) =>
+          _finishPlaybackAfterStartupGate(currentPlayer: currentPlayer, reason: reason, shouldResume: shouldAutoStart),
     );
 
     return true;

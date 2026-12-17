@@ -5,14 +5,18 @@ import 'package:plebeian/media/ids.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plebeian/connection/connection.dart';
 import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_browser_dialect.dart';
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/media/media_library.dart';
 import 'package:plebeian/media/media_server_client.dart';
 import 'package:plebeian/media/server_capabilities.dart';
 import 'package:plebeian/navigation/navigation_tabs.dart';
+import 'package:plebeian/profiles/active_profile_provider.dart';
+import 'package:plebeian/profiles/profile.dart';
 import 'package:plebeian/providers/catalog_sources_provider.dart';
 import 'package:plebeian/providers/hidden_libraries_provider.dart';
 import 'package:plebeian/providers/libraries_provider.dart';
@@ -62,6 +66,30 @@ class _FakeCatalogSourcesProvider extends CatalogSourcesProvider {
   bool get hasAnySource => true;
 }
 
+class _FakeActiveProfileProvider extends ChangeNotifier implements ActiveProfileProvider {
+  _FakeActiveProfileProvider(this.connections);
+
+  final Map<Profile, Connection> connections;
+
+  @override
+  Profile get active => connections.keys.first;
+
+  @override
+  String get activeId => active.id;
+
+  @override
+  String? avatarUrlFor(String profileId) => null;
+
+  @override
+  List<Profile> get profiles => connections.keys.toList();
+
+  @override
+  Connection? connectionForAccount(Profile account) => connections[account];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 MediaLibrary _library({
   required String id,
   required String title,
@@ -107,6 +135,8 @@ Future<void> _pumpBasicRail(
   double? height,
   CatalogSourcesProvider? catalogSources,
   ValueChanged<bool>? onFloatingPanelChanged,
+  ActiveProfileProvider? activeProfiles,
+  ValueChanged<Profile>? onSwitchProfile,
 }) async {
   await SettingsService.getInstance();
 
@@ -133,6 +163,7 @@ Future<void> _pumpBasicRail(
     onDestinationSelected: (_) {},
     onLibrarySelected: (_) {},
     onFloatingPanelChanged: onFloatingPanelChanged,
+    onSwitchProfile: onSwitchProfile,
   );
 
   await tester.pumpWidget(
@@ -143,6 +174,7 @@ Future<void> _pumpBasicRail(
           ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibrariesProvider),
           ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
           if (catalogSources != null) ChangeNotifierProvider<CatalogSourcesProvider>.value(value: catalogSources),
+          if (activeProfiles != null) ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfiles),
         ],
         child: MaterialApp(
           theme: ThemeData(extensions: const [testMonoTokens]),
@@ -165,6 +197,89 @@ void main() {
     TvDetectionService.debugSetAppleTVOverride(null);
     TvDetectionService.setForceTVSync(false);
     LocaleSettings.setLocaleSync(AppLocale.en);
+  });
+
+  testWidgets('the profile row opens a submenu of the other server profiles', (tester) async {
+    TvDetectionService.debugSetAppleTVOverride(true);
+    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    final createdAt = DateTime(2026);
+    final plex = PlexAccountConnection(
+      id: 'plex',
+      accountToken: 'token',
+      clientIdentifier: 'client',
+      accountLabel: 'Alex',
+      createdAt: createdAt,
+    );
+    final alex = Profile.plexHome(id: 'alex', displayName: 'Alex', parentConnectionId: plex.id, createdAt: createdAt);
+    final jellyfin = JellyfinConnection(
+      id: 'jelly/sam',
+      baseUrl: 'http://jelly.test',
+      serverName: 'Media',
+      serverMachineId: 'jelly',
+      userId: 'sam',
+      userName: 'Sam',
+      accessToken: 'token',
+      deviceId: 'device',
+      createdAt: createdAt,
+    );
+    final emby = jellyfin.copyWith(
+      id: 'emby/sam',
+      baseUrl: 'http://emby.test',
+      serverMachineId: 'emby',
+      dialect: MediaBrowserDialect.emby,
+    );
+    final jellyAccount = Profile.fromServerAccount(jellyfin);
+    final embyAccount = Profile.fromServerAccount(emby);
+    final profiles = _FakeActiveProfileProvider({alex: plex, jellyAccount: jellyfin, embyAccount: emby});
+    addTearDown(profiles.dispose);
+    final railKey = GlobalKey<SideNavigationRailState>();
+    final selections = <Profile>[];
+    await _pumpBasicRail(
+      tester,
+      sideNavKey: railKey,
+      isSidebarFocused: true,
+      activeProfiles: profiles,
+      onSwitchProfile: selections.add,
+    );
+
+    // Folded: one "Profile" row pinned below Settings, no other profiles.
+    final profileRow = find.text(t.profiles.profile);
+    expect(profileRow, findsOneWidget);
+    expect(find.text('Media · Jellyfin'), findsNothing);
+    expect(tester.getTopLeft(profileRow).dy, greaterThan(tester.getTopLeft(find.text(t.common.settings)).dy));
+
+    // The submenu opens above the row.
+    await tester.tap(profileRow);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.text('Media · Emby')).dy, lessThan(tester.getTopLeft(profileRow).dy));
+    expect(find.text('Media · Jellyfin'), findsOneWidget);
+
+    // D-pad: down past Settings reaches the options, then the row itself.
+    railKey.currentState!.focusHomeItem();
+    await tester.pumpAndSettle();
+    final visited = <String?>[];
+    for (var i = 0; i < 10 && railKey.currentState!.lastFocusedKey != 'profile'; i++) {
+      await _press(tester, LogicalKeyboardKey.arrowDown);
+      visited.add(railKey.currentState!.lastFocusedKey);
+    }
+    expect(visited.skipWhile((key) => key != 'settings').toList(), [
+      'settings',
+      'profile:${jellyAccount.id}',
+      'profile:${embyAccount.id}',
+      'profile',
+    ]);
+
+    await tester.tap(find.text('Media · Emby'));
+    await tester.pumpAndSettle();
+    expect(selections, [embyAccount]);
+    // Picking a profile folds the submenu again.
+    expect(find.text('Media · Emby'), findsNothing);
+
+    await tester.tap(profileRow);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Media · Jellyfin'));
+    await tester.pumpAndSettle();
+    expect(selections, [embyAccount, jellyAccount]);
   });
 
   testWidgets('closed TV rail is slim and keeps primary icons centered', (tester) async {

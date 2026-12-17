@@ -78,7 +78,6 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$kk collections = _Translations$collections$kk._(_root);
 	@override late final _Translations$playlists$kk playlists = _Translations$playlists$kk._(_root);
 	@override late final _Translations$music$kk music = _Translations$music$kk._(_root);
-	@override late final _Translations$watchTogether$kk watchTogether = _Translations$watchTogether$kk._(_root);
 	@override late final _Translations$downloads$kk downloads = _Translations$downloads$kk._(_root);
 	@override late final _Translations$shaders$kk shaders = _Translations$shaders$kk._(_root);
 	@override late final _Translations$companionRemote$kk companionRemote = _Translations$companionRemote$kk._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Пернетақта пернелер тіркесін реттеу';
 	@override String get videoPlayerNavigation => 'Видео ойнатқыш навигациясы';
 	@override String get videoPlayerNavigationDescription => 'Ойнатқышты басқару үшін бағыттауыш пернелерді пайдалану';
-	@override String get watchTogetherRelay => 'Бірге көру релесі';
-	@override String get watchTogetherRelayDescription => 'Өз релеңізді көрсетпесеңіз, жалпыға ортақ Open Watch Party релелері пайдаланылады';
-	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
-	@override String get watchTogetherRelayInvalid => 'Дұрыс HTTP немесе HTTPS реле мекенжайын енгізіңіз.';
 	@override String get crashReporting => 'Қателіктер туралы есеп';
 	@override String get crashReportingDescription => 'Қолданбаны жақсартуға көмектесу үшін қателіктер есебін жіберу';
 	@override String get debugLogging => 'Жөндеу журналы';
@@ -1773,124 +1768,6 @@ class _Translations$music$kk extends Translations$music$en {
 	@override late final _Translations$music$discography$kk discography = _Translations$music$discography$kk._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$kk extends Translations$watchTogether$en {
-	_Translations$watchTogether$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Бірге көру';
-	@override String get description => 'Достарыңызбен және отбасыңызбен синхронды түрде бірге көріңіз';
-	@override String get createRoom => 'Бөлме құру';
-	@override String get creatingRoom => 'Бөлме құрылуда...';
-	@override String get joinRoom => 'Бөлмеге қосылу';
-	@override String get joiningRoom => 'Бөлмеге қосылуда...';
-	@override String get connecting => 'Қосылуда...';
-	@override String get relayPublic => 'Бөлмелер жалпыға ортақ Open Watch Party релелерін пайдаланады.';
-	@override String relayCustom({required Object url}) => 'Бөлмелер ${url} мекенжайындағы релеңізді пайдаланады.';
-	@override String get recentRooms => 'Соңғы бөлмелер';
-	@override String get roomActions => 'Бөлме әрекеттері';
-	@override String get renameRoom => 'Бөлме атын өзгерткіңіз келе ме?';
-	@override String get removeRoom => 'Өшіру';
-	@override String get enterRoomCode => 'Ұйымдастырушыдан алған 6 таңбалы кодты енгізіңіз.';
-	@override String get roomCode => 'Бөлме коды';
-	@override String get paste => 'Қою';
-	@override String get noCodeInClipboard => 'Алмасу буферінде бөлме коды жоқ';
-	@override String get copyCode => 'Кодты көшіру';
-	@override String get codeCopied => 'Бөлме коды көшірілді';
-	@override String get shareInvite => 'Шақыру жіберу';
-	@override String get inviteCopied => 'Шақыру көшірілді. Оны хабарламаға қойыңыз.';
-	@override String inviteMessage({required Object code}) => 'Plebeian-дегі «Бірге көру» бөлмеме қосылыңыз: «Бірге көру» бөлімін ашып, «Бөлмеге қосылу» түймесін таңдаңыз да, ${code} кодын енгізіңіз.';
-	@override String get openSessionControls => 'Басқару элементтерін ашу';
-	@override String get reconnecting => 'Қайта қосылуда...';
-	@override String get reconnectingDescription => 'Байланыс үзілді. Бөлмеге автоматты түрде қайта қосыласыз.';
-	@override String get connected => 'Қосылды';
-	@override String get disconnected => 'Ажыратылды';
-	@override String get youAreHost => 'Сіз ұйымдастырушысыз';
-	@override String hostedBy({required Object name}) => 'Ұйымдастырушы: ${name}';
-	@override String get hostControlsPlayback => 'Ойнатуды ұйымдастырушы басқарады';
-	@override String get anyoneCanControl => 'Ойнатуды кез келген адам басқара алады';
-	@override String get roomLocked => 'Бөлме бұғатталған';
-	@override String get nowPlaying => 'Қазір ойнатылуда';
-	@override String get nothingPlaying => 'Ештеңе ойнатылмай тұр';
-	@override String get nothingPlayingHost => 'Бөлмемен бөлісу үшін кез келген кітапханадан бірдеңе ойнатыңыз.';
-	@override String get nothingPlayingGuest => 'Ұйымдастырушы бірдеңе ойнатқанда, ол осы жерде ашылады.';
-	@override String get notShareable => 'Бұл видеоның каталогта сәйкестігі жоқ, сондықтан оны тек сол серверге қолжетімділігі бар адамдар ғана ойната алады.';
-	@override String get searching => 'Бұл видео кітапханаларыңыздан ізделуде...';
-	@override String get yourCopy => 'Сіздің көшірмеңіз';
-	@override String get sharingYourCopy => 'Сіз өз көшірмеңізбен бөлісудесіз';
-	@override String playingOtherLength({required Object difference}) => 'Көшірмеңіз ойнатылуда, ${difference}';
-	@override String get mismatchTitle => 'Көшірмеңіздің ұзақтығы басқа';
-	@override String mismatchDescription({required Object difference}) => 'Ең жақын көшірмеңіз бөлмедегі видеодан ${difference}. Бұл басқа монтаж немесе нұсқа болуы мүмкін.';
-	@override String get playAnyway => 'Сонда да ойнату';
-	@override String get chooseAnotherCopy => 'Басқа көшірмені таңдау';
-	@override String get dontPlay => 'Ойнатпау';
-	@override String get unavailableTitle => 'Сізде бұл видео жоқ';
-	@override String get unavailableDescription => 'Plebeian оны кітапханаларыңыздан таба алмады. Көшірмені өзіңіз таңдаңыз немесе қайта іздеңіз.';
-	@override String get chooseCopy => 'Көшірмені таңдау';
-	@override String get searchAgain => 'Қайта іздеу';
-	@override String get noCandidates => 'Кітапханаларыңыздан көшірмелер табылмады.';
-	@override String get choiceFailed => 'Бұл көшірмені бөлме үшін ойнату мүмкін болмады';
-	@override String lengthLonger({required Object duration}) => '${duration} ұзағырақ';
-	@override String lengthShorter({required Object duration}) => '${duration} қысқарақ';
-	@override String get lengthSame => 'Ұзақтығы бірдей';
-	@override String get lengthUnknown => 'Ұзақтығы белгісіз';
-	@override String get joinCurrentPlayback => 'Ағымдағы ойнатуға қосылу';
-	@override String get joinCurrentPlaybackDescription => 'Ұйымдастырушы көріп жатқан жерге өту';
-	@override String get stopMedia => 'Видеоны барлығы үшін тоқтату';
-	@override String get syncOffset => 'Синхрондау ығысуы';
-	@override String get syncOffsetDescription => 'Видеоңыз бөлмеден озып немесе қалып бара жатса, оны жылжытыңыз.';
-	@override String offsetHint({required Object difference}) => 'Көшірмеңіз бөлмедегі видеодан ${difference}.';
-	@override String applyDifference({required Object offset}) => '${offset} қолдану';
-	@override String get offsetMinusSecond => '-1 сек';
-	@override String get offsetMinusTenth => '-100 мс';
-	@override String get offsetPlusTenth => '+100 мс';
-	@override String get offsetPlusSecond => '+1 сек';
-	@override String get participants => 'Қатысушылар';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n,
-		one: '${n} қатысушы',
-		other: '${n} қатысушы',
-	);
-	@override String get hostBadge => 'ҰЙЫМДАСТЫРУШЫ';
-	@override String nameYou({required Object name}) => '${name} (Сіз)';
-	@override String get playerIdle => 'Әрекетсіз';
-	@override String get playerLoading => 'Жүктелуде';
-	@override String get playerReady => 'Дайын';
-	@override String get playerBuffering => 'Буферленуде';
-	@override String get matchSearching => 'Іздеуде';
-	@override String get matchMatched => 'Видеосы бар';
-	@override String get matchMismatched => 'Ұзақтығы басқа';
-	@override String get matchUnavailable => 'Видеосы жоқ';
-	@override String participantOffset({required Object offset}) => 'Ығысу ${offset}';
-	@override String get makeHost => 'Ұйымдастырушы ету';
-	@override String get makeHostQuestion => 'Ұйымдастырушыны ауыстыру керек пе?';
-	@override String makeHostConfirm({required Object name}) => '${name} ойнатуды басқарып, сеансты барлығы үшін жүргізеді.';
-	@override String get transfer => 'Ауыстыру';
-	@override String get removeParticipant => 'Бөлмеден шығару';
-	@override String removeParticipantQuestion({required Object name}) => '${name} шығарылсын ба?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} бөлмеден шығады. Бөлмені бұғаттамасаңыз, ол кодпен қайта қосыла алады.';
-	@override String get remove => 'Шығару';
-	@override String get roomSettings => 'Бөлме баптаулары';
-	@override String get letEveryoneControl => 'Ойнатуды барлығына басқаруға рұқсат беру';
-	@override String get lockRoom => 'Бөлмені бұғаттау';
-	@override String get lockRoomDescription => 'Жаңа ешкім қосыла алмайды';
-	@override String get leaveRoom => 'Бөлмеден шығу';
-	@override String get leaveRoomQuestion => 'Бөлмеден шығасыз ба?';
-	@override String get leaveRoomConfirm => 'Бөлме коды арқылы қайта қосыла аласыз.';
-	@override String get leave => 'Шығу';
-	@override String get endRoom => 'Бөлмені жабу';
-	@override String get endRoomQuestion => 'Бөлме жабылсын ба?';
-	@override String get endRoomConfirm => 'Бұл бөлмені барлығы үшін жабады.';
-	@override String get end => 'Аяқтау';
-	@override String get playBlockedTitle => 'Ойнату басталмады';
-	@override String get playBlockedDescription => 'Бөлмемен бірге көруді бастау үшін ойнату түймесін басыңыз.';
-	@override late final _Translations$watchTogether$notices$kk notices = _Translations$watchTogether$notices$kk._(_root);
-	@override late final _Translations$watchTogether$ended$kk ended = _Translations$watchTogether$ended$kk._(_root);
-	@override late final _Translations$watchTogether$errors$kk errors = _Translations$watchTogether$errors$kk._(_root);
-	@override String untitledEpisode({required Object number}) => '${number}-бөлім';
-}
-
 // Path: downloads
 class _Translations$downloads$kk extends Translations$downloads$en {
 	_Translations$downloads$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$kk extends Translations$music$discography$
 	@override String get compilations => 'Жинақтар';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$kk extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} ойнату түймесін басты';
-	@override String get playbackStarted => 'Ойнату басталды';
-	@override String paused({required Object name}) => '${name} кідіртті';
-	@override String get playbackPaused => 'Ойнату кідіртілді';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} ${position} сәтіне өтті';
-	@override String roomJumpedTo({required Object position}) => '${position} сәтіне өтілді';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} жылдамдықты ${speed} етіп орнатты';
-	@override String speedChanged({required Object speed}) => 'Жылдамдық ${speed} етіп орнатылды';
-	@override String startedMedia({required Object name, required Object title}) => '${name} ойнатуды бастады: ${title}';
-	@override String mediaStarted({required Object title}) => 'Қазір ойнатылуда: ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} видеоны тоқтатты';
-	@override String get mediaStopped => 'Видео тоқтатылды';
-	@override String waitingFor({required Object name}) => '${name} күтілуде...';
-	@override String get waitingForSomeone => 'Біреудің қуып жетуі күтілуде...';
-	@override String get finished => 'Аяқталды';
-	@override String hostChangedTo({required Object name}) => '${name} енді ұйымдастырушы';
-	@override String get youAreNowHost => 'Енді ұйымдастырушы сізсіз';
-	@override String joined({required Object name}) => '${name} қосылды';
-	@override String left({required Object name}) => '${name} шықты';
-	@override String get controlRefused => 'Ойнатуды тек ұйымдастырушы басқара алады';
-	@override String get searchFailed => 'Кейбір серверлерден бөлме видеосын іздеу мүмкін болмады';
-	@override String get playBlocked => 'Бастау үшін ойнату түймесін басыңыз';
-	@override String get shareFailed => 'Бұл видеоны бөлмемен бөлісу мүмкін болмады';
-	@override String get downloadNotShared => 'Жүктеулердің сервері офлайн болғанда, олар бөлмемен бөлісілмейді';
-	@override String get openFailed => 'Бөлме видеосын ашу мүмкін болмады';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$kk extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'Ұйымдастырушы бөлмені жапты';
-	@override String get kicked => 'Сіз бөлмеден шығарылдыңыз';
-	@override String get expired => 'Бөлменің мерзімі аяқталды';
-	@override String get replaced => 'Сіз бұл бөлмеге басқа құрылғыда қосылдыңыз';
-	@override String get lost => 'Бөлмемен байланыс үзілді';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$kk extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Бұл бөлме коды емес. Кодтар 6 әріп пен цифрдан тұрады, оларда 0, 1, I, L немесе O болмайды.';
-	@override String get roomNotFound => 'Бұл кодпен бөлме жоқ. Ол жабылған болуы мүмкін.';
-	@override String get roomFull => 'Бұл бөлме толы.';
-	@override String get roomLocked => 'Ұйымдастырушы бұл бөлмені бұғаттады.';
-	@override String get relayFull => 'Бірге көру қызметі қазір шамадан тыс жүктелген. Кейінірек қайталап көріңіз.';
-	@override String get unreachable => 'Бірге көру релесіне қосылу мүмкін болмады. Қосылымды тексеріңіз.';
-	@override String get rateLimited => 'Әрекеттер тым көп. Біраз күтіп, қайтадан байқап көріңіз.';
-	@override String get clientBlocked => 'Plebeian-дің бұл нұсқасы релені пайдалана алмайды. Қолданбаны жаңартыңыз.';
-	@override String get forbidden => 'Мұны тек ұйымдастырушы жасай алады.';
-	@override String get notInRoom => 'Сіз бөлмеде емессіз.';
-	@override String get alreadyInRoom => 'Сіз бұрыннан бөлмедесіз.';
-	@override String get resumeFailed => 'Бөлмеге қайта қосылу мүмкін болмады.';
-	@override String get unsupported => 'Реле бұған қолдау көрсетпейді.';
-	@override String get generic => 'Қате орын алды. Қайтадан байқап көріңіз.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$kk extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsKk {
 			'settings.keyboardShortcutsDescription' => 'Пернетақта пернелер тіркесін реттеу',
 			'settings.videoPlayerNavigation' => 'Видео ойнатқыш навигациясы',
 			'settings.videoPlayerNavigationDescription' => 'Ойнатқышты басқару үшін бағыттауыш пернелерді пайдалану',
-			'settings.watchTogetherRelay' => 'Бірге көру релесі',
-			'settings.watchTogetherRelayDescription' => 'Өз релеңізді көрсетпесеңіз, жалпыға ортақ Open Watch Party релелері пайдаланылады',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => 'Дұрыс HTTP немесе HTTPS реле мекенжайын енгізіңіз.',
 			'settings.crashReporting' => 'Қателіктер туралы есеп',
 			'settings.crashReportingDescription' => 'Қолданбаны жақсартуға көмектесу үшін қателіктер есебін жіберу',
 			'settings.debugLogging' => 'Жөндеу журналы',
@@ -3856,12 +3658,12 @@ extension on TranslationsKk {
 			'hotkeys.actions.playPause' => 'Ойнату/Кідірту',
 			'hotkeys.actions.volumeUp' => 'Дыбысты үлкейту',
 			'hotkeys.actions.volumeDown' => 'Дыбысты азайту',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Алға айналдыру (${seconds}сек)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Артқа айналдыру (${seconds}сек)',
 			'hotkeys.actions.fullscreenToggle' => 'Толық экранды ауыстыру',
 			'hotkeys.actions.muteToggle' => 'Дыбысты өшіру/қосу',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Субтитрді қосу/өшіру',
 			'hotkeys.actions.audioTrackNext' => 'Келесі аудиожол',
 			'hotkeys.actions.subtitleTrackNext' => 'Келесі субтитр жолы',
@@ -4370,12 +4172,12 @@ extension on TranslationsKk {
 			'accountPreferences.subtitleModes.defaultMode' => 'Трек белгілерін қолдану',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Әр субтитр трегінде сақталған әдепкі және мәжбүрлі белгілерді пайдалану.',
 			'accountPreferences.subtitleModes.always' => 'Әрдайым қосылған',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Қалаулы тілдегі субтитр трегі бар болса, оны қосу.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Тек мәжбүрлі субтитрлер',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Тек мәжбүрлі деп белгіленген тректерді жүктеу.',
 			'accountPreferences.subtitleModes.smart' => 'Шет тіліндегі аудио кезінде көрсету',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Субтитрлерді тек аудио басқа тілде болғанда қосу.',
 			'accountPreferences.subtitleAccessibility' => 'SDH субтитрлері',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH емес субтитрлерді артық көру',
@@ -4884,12 +4686,12 @@ extension on TranslationsKk {
 			'playlists.create' => 'Ойнату тізімін жасау',
 			'playlists.playlistName' => 'Ойнату тізімінің атауы',
 			'playlists.enterPlaylistName' => 'Тізім атауын енгізіңіз',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Ойнату тізімін өшіру',
 			'playlists.removeItem' => 'Тізімнен өшіру',
 			'playlists.smartPlaylist' => 'Ақылды ойнату тізімі',
 			'playlists.itemCount' => ({required Object count}) => '${count} элемент',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 элемент',
 			'playlists.emptyPlaylist' => 'Бұл ойнату тізімі бос',
 			'playlists.deleteConfirm' => 'Ойнату тізімі өшірілсін бе?',
@@ -4935,153 +4737,6 @@ extension on TranslationsKk {
 			'music.discography.singlesAndEps' => 'Синглдер және EP',
 			'music.discography.live' => 'Жанды',
 			'music.discography.compilations' => 'Жинақтар',
-			'watchTogether.title' => 'Бірге көру',
-			'watchTogether.description' => 'Достарыңызбен және отбасыңызбен синхронды түрде бірге көріңіз',
-			'watchTogether.createRoom' => 'Бөлме құру',
-			'watchTogether.creatingRoom' => 'Бөлме құрылуда...',
-			'watchTogether.joinRoom' => 'Бөлмеге қосылу',
-			'watchTogether.joiningRoom' => 'Бөлмеге қосылуда...',
-			'watchTogether.connecting' => 'Қосылуда...',
-			'watchTogether.relayPublic' => 'Бөлмелер жалпыға ортақ Open Watch Party релелерін пайдаланады.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Бөлмелер ${url} мекенжайындағы релеңізді пайдаланады.',
-			'watchTogether.recentRooms' => 'Соңғы бөлмелер',
-			'watchTogether.roomActions' => 'Бөлме әрекеттері',
-			'watchTogether.renameRoom' => 'Бөлме атын өзгерткіңіз келе ме?',
-			'watchTogether.removeRoom' => 'Өшіру',
-			'watchTogether.enterRoomCode' => 'Ұйымдастырушыдан алған 6 таңбалы кодты енгізіңіз.',
-			'watchTogether.roomCode' => 'Бөлме коды',
-			'watchTogether.paste' => 'Қою',
-			'watchTogether.noCodeInClipboard' => 'Алмасу буферінде бөлме коды жоқ',
-			'watchTogether.copyCode' => 'Кодты көшіру',
-			'watchTogether.codeCopied' => 'Бөлме коды көшірілді',
-			'watchTogether.shareInvite' => 'Шақыру жіберу',
-			'watchTogether.inviteCopied' => 'Шақыру көшірілді. Оны хабарламаға қойыңыз.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Plebeian-дегі «Бірге көру» бөлмеме қосылыңыз: «Бірге көру» бөлімін ашып, «Бөлмеге қосылу» түймесін таңдаңыз да, ${code} кодын енгізіңіз.',
-			'watchTogether.openSessionControls' => 'Басқару элементтерін ашу',
-			'watchTogether.reconnecting' => 'Қайта қосылуда...',
-			'watchTogether.reconnectingDescription' => 'Байланыс үзілді. Бөлмеге автоматты түрде қайта қосыласыз.',
-			'watchTogether.connected' => 'Қосылды',
-			'watchTogether.disconnected' => 'Ажыратылды',
-			'watchTogether.youAreHost' => 'Сіз ұйымдастырушысыз',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Ұйымдастырушы: ${name}',
-			'watchTogether.hostControlsPlayback' => 'Ойнатуды ұйымдастырушы басқарады',
-			'watchTogether.anyoneCanControl' => 'Ойнатуды кез келген адам басқара алады',
-			'watchTogether.roomLocked' => 'Бөлме бұғатталған',
-			'watchTogether.nowPlaying' => 'Қазір ойнатылуда',
-			'watchTogether.nothingPlaying' => 'Ештеңе ойнатылмай тұр',
-			'watchTogether.nothingPlayingHost' => 'Бөлмемен бөлісу үшін кез келген кітапханадан бірдеңе ойнатыңыз.',
-			'watchTogether.nothingPlayingGuest' => 'Ұйымдастырушы бірдеңе ойнатқанда, ол осы жерде ашылады.',
-			'watchTogether.notShareable' => 'Бұл видеоның каталогта сәйкестігі жоқ, сондықтан оны тек сол серверге қолжетімділігі бар адамдар ғана ойната алады.',
-			'watchTogether.searching' => 'Бұл видео кітапханаларыңыздан ізделуде...',
-			'watchTogether.yourCopy' => 'Сіздің көшірмеңіз',
-			'watchTogether.sharingYourCopy' => 'Сіз өз көшірмеңізбен бөлісудесіз',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Көшірмеңіз ойнатылуда, ${difference}',
-			'watchTogether.mismatchTitle' => 'Көшірмеңіздің ұзақтығы басқа',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Ең жақын көшірмеңіз бөлмедегі видеодан ${difference}. Бұл басқа монтаж немесе нұсқа болуы мүмкін.',
-			'watchTogether.playAnyway' => 'Сонда да ойнату',
-			'watchTogether.chooseAnotherCopy' => 'Басқа көшірмені таңдау',
-			'watchTogether.dontPlay' => 'Ойнатпау',
-			'watchTogether.unavailableTitle' => 'Сізде бұл видео жоқ',
-			'watchTogether.unavailableDescription' => 'Plebeian оны кітапханаларыңыздан таба алмады. Көшірмені өзіңіз таңдаңыз немесе қайта іздеңіз.',
-			'watchTogether.chooseCopy' => 'Көшірмені таңдау',
-			'watchTogether.searchAgain' => 'Қайта іздеу',
-			'watchTogether.noCandidates' => 'Кітапханаларыңыздан көшірмелер табылмады.',
-			'watchTogether.choiceFailed' => 'Бұл көшірмені бөлме үшін ойнату мүмкін болмады',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} ұзағырақ',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} қысқарақ',
-			'watchTogether.lengthSame' => 'Ұзақтығы бірдей',
-			'watchTogether.lengthUnknown' => 'Ұзақтығы белгісіз',
-			'watchTogether.joinCurrentPlayback' => 'Ағымдағы ойнатуға қосылу',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Ұйымдастырушы көріп жатқан жерге өту',
-			'watchTogether.stopMedia' => 'Видеоны барлығы үшін тоқтату',
-			'watchTogether.syncOffset' => 'Синхрондау ығысуы',
-			'watchTogether.syncOffsetDescription' => 'Видеоңыз бөлмеден озып немесе қалып бара жатса, оны жылжытыңыз.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Көшірмеңіз бөлмедегі видеодан ${difference}.',
-			'watchTogether.applyDifference' => ({required Object offset}) => '${offset} қолдану',
-			'watchTogether.offsetMinusSecond' => '-1 сек',
-			'watchTogether.offsetMinusTenth' => '-100 мс',
-			'watchTogether.offsetPlusTenth' => '+100 мс',
-			'watchTogether.offsetPlusSecond' => '+1 сек',
-			'watchTogether.participants' => 'Қатысушылар',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: '${n} қатысушы', other: '${n} қатысушы', ), 
-			'watchTogether.hostBadge' => 'ҰЙЫМДАСТЫРУШЫ',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (Сіз)',
-			'watchTogether.playerIdle' => 'Әрекетсіз',
-			'watchTogether.playerLoading' => 'Жүктелуде',
-			'watchTogether.playerReady' => 'Дайын',
-			'watchTogether.playerBuffering' => 'Буферленуде',
-			'watchTogether.matchSearching' => 'Іздеуде',
-			'watchTogether.matchMatched' => 'Видеосы бар',
-			'watchTogether.matchMismatched' => 'Ұзақтығы басқа',
-			'watchTogether.matchUnavailable' => 'Видеосы жоқ',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Ығысу ${offset}',
-			'watchTogether.makeHost' => 'Ұйымдастырушы ету',
-			'watchTogether.makeHostQuestion' => 'Ұйымдастырушыны ауыстыру керек пе?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} ойнатуды басқарып, сеансты барлығы үшін жүргізеді.',
-			'watchTogether.transfer' => 'Ауыстыру',
-			'watchTogether.removeParticipant' => 'Бөлмеден шығару',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '${name} шығарылсын ба?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} бөлмеден шығады. Бөлмені бұғаттамасаңыз, ол кодпен қайта қосыла алады.',
-			'watchTogether.remove' => 'Шығару',
-			'watchTogether.roomSettings' => 'Бөлме баптаулары',
-			'watchTogether.letEveryoneControl' => 'Ойнатуды барлығына басқаруға рұқсат беру',
-			'watchTogether.lockRoom' => 'Бөлмені бұғаттау',
-			'watchTogether.lockRoomDescription' => 'Жаңа ешкім қосыла алмайды',
-			'watchTogether.leaveRoom' => 'Бөлмеден шығу',
-			'watchTogether.leaveRoomQuestion' => 'Бөлмеден шығасыз ба?',
-			'watchTogether.leaveRoomConfirm' => 'Бөлме коды арқылы қайта қосыла аласыз.',
-			'watchTogether.leave' => 'Шығу',
-			'watchTogether.endRoom' => 'Бөлмені жабу',
-			'watchTogether.endRoomQuestion' => 'Бөлме жабылсын ба?',
-			'watchTogether.endRoomConfirm' => 'Бұл бөлмені барлығы үшін жабады.',
-			'watchTogether.end' => 'Аяқтау',
-			'watchTogether.playBlockedTitle' => 'Ойнату басталмады',
-			'watchTogether.playBlockedDescription' => 'Бөлмемен бірге көруді бастау үшін ойнату түймесін басыңыз.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} ойнату түймесін басты',
-			'watchTogether.notices.playbackStarted' => 'Ойнату басталды',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} кідіртті',
-			'watchTogether.notices.playbackPaused' => 'Ойнату кідіртілді',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} ${position} сәтіне өтті',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => '${position} сәтіне өтілді',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} жылдамдықты ${speed} етіп орнатты',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Жылдамдық ${speed} етіп орнатылды',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} ойнатуды бастады: ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Қазір ойнатылуда: ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} видеоны тоқтатты',
-			'watchTogether.notices.mediaStopped' => 'Видео тоқтатылды',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => '${name} күтілуде...',
-			'watchTogether.notices.waitingForSomeone' => 'Біреудің қуып жетуі күтілуде...',
-			'watchTogether.notices.finished' => 'Аяқталды',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} енді ұйымдастырушы',
-			'watchTogether.notices.youAreNowHost' => 'Енді ұйымдастырушы сізсіз',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} қосылды',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} шықты',
-			'watchTogether.notices.controlRefused' => 'Ойнатуды тек ұйымдастырушы басқара алады',
-			'watchTogether.notices.searchFailed' => 'Кейбір серверлерден бөлме видеосын іздеу мүмкін болмады',
-			'watchTogether.notices.playBlocked' => 'Бастау үшін ойнату түймесін басыңыз',
-			'watchTogether.notices.shareFailed' => 'Бұл видеоны бөлмемен бөлісу мүмкін болмады',
-			'watchTogether.notices.downloadNotShared' => 'Жүктеулердің сервері офлайн болғанда, олар бөлмемен бөлісілмейді',
-			'watchTogether.notices.openFailed' => 'Бөлме видеосын ашу мүмкін болмады',
-			'watchTogether.ended.ended' => 'Ұйымдастырушы бөлмені жапты',
-			'watchTogether.ended.kicked' => 'Сіз бөлмеден шығарылдыңыз',
-			'watchTogether.ended.expired' => 'Бөлменің мерзімі аяқталды',
-			'watchTogether.ended.replaced' => 'Сіз бұл бөлмеге басқа құрылғыда қосылдыңыз',
-			'watchTogether.ended.lost' => 'Бөлмемен байланыс үзілді',
-			'watchTogether.errors.invalidCode' => 'Бұл бөлме коды емес. Кодтар 6 әріп пен цифрдан тұрады, оларда 0, 1, I, L немесе O болмайды.',
-			'watchTogether.errors.roomNotFound' => 'Бұл кодпен бөлме жоқ. Ол жабылған болуы мүмкін.',
-			'watchTogether.errors.roomFull' => 'Бұл бөлме толы.',
-			'watchTogether.errors.roomLocked' => 'Ұйымдастырушы бұл бөлмені бұғаттады.',
-			'watchTogether.errors.relayFull' => 'Бірге көру қызметі қазір шамадан тыс жүктелген. Кейінірек қайталап көріңіз.',
-			'watchTogether.errors.unreachable' => 'Бірге көру релесіне қосылу мүмкін болмады. Қосылымды тексеріңіз.',
-			'watchTogether.errors.rateLimited' => 'Әрекеттер тым көп. Біраз күтіп, қайтадан байқап көріңіз.',
-			'watchTogether.errors.clientBlocked' => 'Plebeian-дің бұл нұсқасы релені пайдалана алмайды. Қолданбаны жаңартыңыз.',
-			'watchTogether.errors.forbidden' => 'Мұны тек ұйымдастырушы жасай алады.',
-			'watchTogether.errors.notInRoom' => 'Сіз бөлмеде емессіз.',
-			'watchTogether.errors.alreadyInRoom' => 'Сіз бұрыннан бөлмедесіз.',
-			'watchTogether.errors.resumeFailed' => 'Бөлмеге қайта қосылу мүмкін болмады.',
-			'watchTogether.errors.unsupported' => 'Реле бұған қолдау көрсетпейді.',
-			'watchTogether.errors.generic' => 'Қате орын алды. Қайтадан байқап көріңіз.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => '${number}-бөлім',
 			'downloads.title' => 'Жүктеулер',
 			'downloads.manage' => 'Басқару',
 			'downloads.tvShows' => 'TV Шоулар',
@@ -5398,8 +5053,6 @@ extension on TranslationsKk {
 			'metadataEdit.summary' => 'Сипаттамасы/Күйі',
 			'metadataEdit.poster' => 'Постер',
 			'metadataEdit.background' => 'Фон',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Логотип',
 			'metadataEdit.squareArt' => 'Шаршы сурет',
 			'metadataEdit.selectPoster' => 'Постерді таңдау',
@@ -5551,6 +5204,8 @@ extension on TranslationsKk {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Simkl-ге қайта қосылу',
 			'services.simklReconnect.subtitle' => 'Simkl бұл қосылым пайдаланатын кіру әдісін тоқтатуда. Қайта қосылғанда Plebeian-ді растау үшін simkl.com ашылады — Plebeian құпия сөзіңізді ешқашан көрмейді. Көру тарихыңыз Simkl-де сақталады.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Plebeian-ді ${service} қызметінде белсендіру',
 			'services.deviceCode.instructions' => 'QR кодын сканерлеңіз немесе төмендегі мекенжайға өтіп, мына кодты енгізіңіз:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Белсендіру үшін ${service} ашу',

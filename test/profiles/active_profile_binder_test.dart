@@ -30,6 +30,7 @@ import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:plebeian/utils/media_server_timeouts.dart';
 
 import '../test_helpers/multi_server_fixtures.dart';
+import '../test_helpers/legacy_profile_fixture_provider.dart';
 import '../test_helpers/prefs.dart';
 
 /// Poll [condition] until it holds, failing after [timeout]. Used to observe
@@ -72,7 +73,7 @@ void main() {
       storage: storage,
       plexHomeUserFetcher: (_) async => fetchedHomeUsers,
     );
-    activeProfile = ActiveProfileProvider(
+    activeProfile = LegacyProfileFixtureProvider(
       registry: profiles,
       plexHome: plexHome,
       connections: connections,
@@ -1265,7 +1266,7 @@ void main() {
       );
       final nextProfile = Profile.local(id: 'local-next', displayName: 'Next', createdAt: DateTime(2026, 1, 2));
       await profiles.upsert(nextProfile);
-      await pumpUntil(() async => activeProfile.profiles.any((profile) => profile.id == nextProfile.id));
+      await activeProfile.initialize();
 
       binder.start();
       await requestStarted.future;
@@ -1341,7 +1342,7 @@ void main() {
       final profileA = await createActiveLocalProfile('local-a');
       final profileB = Profile.local(id: 'local-b', displayName: 'B', createdAt: DateTime(2026, 1, 2));
       await profiles.upsert(profileB);
-      await pumpUntil(() async => activeProfile.profiles.any((profile) => profile.id == profileB.id));
+      await activeProfile.initialize();
 
       final jellyfin = _jellyfinConnection();
       await connections.upsert(jellyfin);

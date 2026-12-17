@@ -6,7 +6,9 @@ import '../connection/connection_registry.dart';
 import '../database/app_database.dart';
 import '../database/download_operations.dart';
 import '../i18n/strings.g.dart';
+import '../media/media_backend.dart';
 import '../screens/profile/pin_entry_dialog.dart';
+import '../utils/media_server_http_client.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/app_logger.dart';
 import '../services/system_shelf_service.dart';
@@ -41,6 +43,16 @@ class _ProfileActivationResult {
 /// the profile is marked pre-verified on the binder, so it reuses the cached
 /// token instead of re-prompting for the same PIN.
 Future<_ProfileActivationResult> _activateProfileWithPin(BuildContext context, Profile profile) async {
+  if (profile is ServerAccountProfile) {
+    final connection = context.read<ActiveProfileProvider>().connectionForAccount(profile);
+    if (connection is! JellyfinConnection) return const _ProfileActivationResult(ProfileActivationOutcome.failed);
+    if (connection.kind == MediaBackend.emby) {
+      final verification = await _verifyEmbyAccount(context, connection);
+      if (!context.mounted) return const _ProfileActivationResult(ProfileActivationOutcome.cancelled);
+      if (verification != null) return _ProfileActivationResult(verification);
+    }
+    return _activateVerifiedProfile(context, profile);
+  }
   if (profile.isPlexHome) {
     if (profile.plexProtected) {
       final verified = await _preVerifyPlexHomePin(context, profile);
@@ -79,6 +91,40 @@ Future<_ProfileActivationResult> _activateProfileWithPin(BuildContext context, P
       return _activateVerifiedProfile(context, profile, pin: pin);
     }
     errorMessage = t.profiles.incorrectPinTryAgain;
+  }
+}
+
+/// Emby publishes the user-configured PIN to authenticated clients. Check it
+/// before selecting a remembered account, without storing a copy of the PIN.
+Future<ProfileActivationOutcome?> _verifyEmbyAccount(BuildContext context, JellyfinConnection connection) async {
+  final client = MediaServerHttpClient(
+    baseUrl: connection.baseUrl,
+    defaultHeaders: {'X-Emby-Token': connection.accessToken, 'Accept': 'application/json'},
+  );
+  final String? pin;
+  try {
+    final response = await client.get('/Users/${Uri.encodeComponent(connection.userId)}');
+    final data = response.data;
+    if (response.statusCode != 200 || data is! Map || data['Id'] != connection.userId) {
+      return ProfileActivationOutcome.failed;
+    }
+    final configuration = data['Configuration'];
+    final value = configuration is Map ? configuration['ProfilePin'] : null;
+    pin = value is String && value.isNotEmpty ? value : null;
+  } catch (_) {
+    return ProfileActivationOutcome.failed;
+  } finally {
+    client.close();
+  }
+  if (pin == null) return null;
+
+  String? error;
+  while (true) {
+    if (!context.mounted) return ProfileActivationOutcome.cancelled;
+    final entered = await showPinEntryDialog(context, connection.userName, errorMessage: error);
+    if (entered == null) return ProfileActivationOutcome.cancelled;
+    if (entered == pin) return null;
+    error = t.profiles.incorrectPinTryAgain;
   }
 }
 
@@ -147,7 +193,7 @@ Future<_ProfileActivationResult> _activateVerifiedProfile(BuildContext context, 
 /// which is the user changing their mind, not an error.
 ///
 /// Past the PIN prompt nothing here needs [context]: a switch started from a
-/// profile-scoped screen (Discover's profile menu) outlives that screen,
+/// profile-scoped screen (such as the navigation drawer) outlives that screen,
 /// whose subtree the activation rebuilds, so the offline keep-active decision
 /// and the failure message must not depend on it staying mounted.
 Future<bool> switchProfileFromUi(BuildContext context, Profile profile) async {
@@ -294,18 +340,4 @@ Future<PlexHomeSwitchStatus> _preVerifyPlexHomePin(BuildContext context, Profile
   );
   if (result.succeeded) binder.markPlexHomePreVerified(profile.id);
   return result.status;
-}
-
-/// Verify [pin] against [profile]'s stored PIN hash *without* activating it.
-/// Used by the borrow flow: we need to confirm the user knows the source
-/// profile's PIN before letting them copy a connection out of it.
-///
-/// Plex Home profiles can't be verified locally — their PIN lives on Plex's
-/// servers. Callers should fall through to a real `/home/users/.../switch`
-/// call instead.
-bool verifyProfilePin(Profile profile, String pin) {
-  if (!profile.isLocal) return false;
-  final hash = profile.pinHash;
-  if (hash == null || hash.isEmpty) return true;
-  return verifyPin(pin, hash);
 }

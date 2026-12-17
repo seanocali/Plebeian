@@ -78,7 +78,6 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$uz collections = _Translations$collections$uz._(_root);
 	@override late final _Translations$playlists$uz playlists = _Translations$playlists$uz._(_root);
 	@override late final _Translations$music$uz music = _Translations$music$uz._(_root);
-	@override late final _Translations$watchTogether$uz watchTogether = _Translations$watchTogether$uz._(_root);
 	@override late final _Translations$downloads$uz downloads = _Translations$downloads$uz._(_root);
 	@override late final _Translations$shaders$uz shaders = _Translations$shaders$uz._(_root);
 	@override late final _Translations$companionRemote$uz companionRemote = _Translations$companionRemote$uz._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Klaviatura tugmalarini moslashtiring';
 	@override String get videoPlayerNavigation => 'Video pleyer navigatsiyasi';
 	@override String get videoPlayerNavigationDescription => 'Pleyerni boshqarish uchun yoʻnalish tugmalaridan foydalaning';
-	@override String get watchTogetherRelay => 'Birgalikda tomosha relesi';
-	@override String get watchTogetherRelayDescription => 'Oʻz relengizni belgilamasangiz, ommaviy Open Watch Party relelari ishlatiladi';
-	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
-	@override String get watchTogetherRelayInvalid => 'Toʻgʻri HTTP yoki HTTPS rele manzilini kiriting.';
 	@override String get crashReporting => 'Xatoliklar haqida hisobot';
 	@override String get crashReportingDescription => 'Ilovani takomillashtirishga yordam berish uchun xatoliklar hisobotini yuboring';
 	@override String get debugLogging => 'Nosozliklarni aniqlash jurnali';
@@ -1773,124 +1768,6 @@ class _Translations$music$uz extends Translations$music$en {
 	@override late final _Translations$music$discography$uz discography = _Translations$music$discography$uz._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$uz extends Translations$watchTogether$en {
-	_Translations$watchTogether$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Birgalikda tomosha qilish';
-	@override String get description => 'Doʻstlaringiz va oilangiz bilan birga tomosha qiling';
-	@override String get createRoom => 'Xona yaratish';
-	@override String get creatingRoom => 'Xona yaratilmoqda...';
-	@override String get joinRoom => 'Xonaga qoʻshilish';
-	@override String get joiningRoom => 'Xonaga qoʻshilmoqda...';
-	@override String get connecting => 'Ulanmoqda...';
-	@override String get relayPublic => 'Xonalar ommaviy Open Watch Party relelaridan foydalanadi.';
-	@override String relayCustom({required Object url}) => 'Xonalar ${url} manzilidagi relengizdan foydalanadi.';
-	@override String get recentRooms => 'Yaqindagi xonalar';
-	@override String get roomActions => 'Xona amallari';
-	@override String get renameRoom => 'Xona nomini oʻzgartirish';
-	@override String get removeRoom => 'Oʻchirish';
-	@override String get enterRoomCode => 'Tashkilotchidan olingan 6 belgili kodni kiriting.';
-	@override String get roomCode => 'Xona kodi';
-	@override String get paste => 'Qoʻyish';
-	@override String get noCodeInClipboard => 'Almashish buferida xona kodi yoʻq';
-	@override String get copyCode => 'Kodni nusxalash';
-	@override String get codeCopied => 'Xona kodi nusxalandi';
-	@override String get shareInvite => 'Taklifni ulashish';
-	@override String get inviteCopied => 'Taklif nusxalandi. Uni xabarga joylashtiring.';
-	@override String inviteMessage({required Object code}) => 'Plebeian-dagi "Birgalikda tomosha qilish" xonamga qoʻshiling: "Birgalikda tomosha qilish" boʻlimini oching, "Xonaga qoʻshilish" tugmasini tanlang va ${code} kodini kiriting.';
-	@override String get openSessionControls => 'Boshqaruv elementlarini ochish';
-	@override String get reconnecting => 'Qayta ulanmoqda...';
-	@override String get reconnectingDescription => 'Ulanish uzildi. Xonaga avtomatik ravishda qayta qoʻshilasiz.';
-	@override String get connected => 'Ulandi';
-	@override String get disconnected => 'Uzildi';
-	@override String get youAreHost => 'Siz tashkilotchisiz';
-	@override String hostedBy({required Object name}) => 'Tashkilotchi: ${name}';
-	@override String get hostControlsPlayback => 'Ijroni tashkilotchi boshqaradi';
-	@override String get anyoneCanControl => 'Ijroni har kim boshqara oladi';
-	@override String get roomLocked => 'Xona qulflangan';
-	@override String get nowPlaying => 'Hozir ijro etilmoqda';
-	@override String get nothingPlaying => 'Hech narsa ijro etilmayapti';
-	@override String get nothingPlayingHost => 'Xona bilan ulashish uchun istalgan kutubxonadan biror narsani ijro eting.';
-	@override String get nothingPlayingGuest => 'Tashkilotchi biror narsani ijro etganda, u shu yerda ochiladi.';
-	@override String get notShareable => 'Bu video katalogdagi hech bir nomga mos kelmadi, shuning uchun uni faqat shu serverga kirish huquqi bor foydalanuvchilar ijro eta oladi.';
-	@override String get searching => 'Bu video kutubxonalaringizdan qidirilmoqda...';
-	@override String get yourCopy => 'Sizning nusxangiz';
-	@override String get sharingYourCopy => 'Siz oʻz nusxangizni ulashyapsiz';
-	@override String playingOtherLength({required Object difference}) => 'Nusxangiz ijro etilmoqda, ${difference}';
-	@override String get mismatchTitle => 'Nusxangizning uzunligi boshqacha';
-	@override String mismatchDescription({required Object difference}) => 'Eng yaqin nusxangiz xonadagi videodan ${difference}. Bu boshqa montaj yoki versiya boʻlishi mumkin.';
-	@override String get playAnyway => 'Baribir ijro etish';
-	@override String get chooseAnotherCopy => 'Boshqa nusxani tanlash';
-	@override String get dontPlay => 'Ijro etmaslik';
-	@override String get unavailableTitle => 'Sizda bu video yoʻq';
-	@override String get unavailableDescription => 'Plebeian uni kutubxonalaringizdan topa olmadi. Nusxani oʻzingiz tanlang yoki qaytadan qidiring.';
-	@override String get chooseCopy => 'Nusxani tanlash';
-	@override String get searchAgain => 'Qaytadan qidirish';
-	@override String get noCandidates => 'Kutubxonalaringizda nusxalar topilmadi.';
-	@override String get choiceFailed => 'Bu nusxani xona uchun ijro etib boʻlmadi';
-	@override String lengthLonger({required Object duration}) => '${duration} uzunroq';
-	@override String lengthShorter({required Object duration}) => '${duration} qisqaroq';
-	@override String get lengthSame => 'Uzunligi bir xil';
-	@override String get lengthUnknown => 'Uzunligi nomaʼlum';
-	@override String get joinCurrentPlayback => 'Joriy ijroga qoʻshilish';
-	@override String get joinCurrentPlaybackDescription => 'Tashkilotchi koʻrayotgan joyga oʻting';
-	@override String get stopMedia => 'Videoni hamma uchun toʻxtatish';
-	@override String get syncOffset => 'Sinxronlash siljishi';
-	@override String get syncOffsetDescription => 'Videongiz xonadan oldinda yoki orqada boʻlsa, uni siljiting.';
-	@override String offsetHint({required Object difference}) => 'Nusxangiz xonadagi videodan ${difference}.';
-	@override String applyDifference({required Object offset}) => 'Qoʻllash: ${offset}';
-	@override String get offsetMinusSecond => '-1 s';
-	@override String get offsetMinusTenth => '-100 ms';
-	@override String get offsetPlusTenth => '+100 ms';
-	@override String get offsetPlusSecond => '+1 s';
-	@override String get participants => 'Ishtirokchilar';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n,
-		one: '${n} ishtirokchi',
-		other: '${n} ishtirokchi',
-	);
-	@override String get hostBadge => 'TASHKILOTCHI';
-	@override String nameYou({required Object name}) => '${name} (Siz)';
-	@override String get playerIdle => 'Nofaol';
-	@override String get playerLoading => 'Yuklanmoqda';
-	@override String get playerReady => 'Tayyor';
-	@override String get playerBuffering => 'Buferlanmoqda';
-	@override String get matchSearching => 'Qidirilmoqda';
-	@override String get matchMatched => 'Video bor';
-	@override String get matchMismatched => 'Uzunligi boshqacha';
-	@override String get matchUnavailable => 'Video yoʻq';
-	@override String participantOffset({required Object offset}) => 'Siljish: ${offset}';
-	@override String get makeHost => 'Tashkilotchi qilish';
-	@override String get makeHostQuestion => 'Tashkilotchi oʻtkazilsinmi?';
-	@override String makeHostConfirm({required Object name}) => '${name} ijroni boshqaradi va seansni hamma uchun olib boradi.';
-	@override String get transfer => 'Oʻtkazish';
-	@override String get removeParticipant => 'Xonadan chiqarish';
-	@override String removeParticipantQuestion({required Object name}) => '${name} chiqarilsinmi?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} xonadan chiqariladi. Xonani qulflamasangiz, u kod orqali qayta qoʻshila oladi.';
-	@override String get remove => 'Chiqarish';
-	@override String get roomSettings => 'Xona sozlamalari';
-	@override String get letEveryoneControl => 'Hammaga ijroni boshqarishga ruxsat berish';
-	@override String get lockRoom => 'Xonani qulflash';
-	@override String get lockRoomDescription => 'Yangi ishtirokchilar qoʻshila olmaydi';
-	@override String get leaveRoom => 'Xonadan chiqish';
-	@override String get leaveRoomQuestion => 'Xonadan chiqilsinmi?';
-	@override String get leaveRoomConfirm => 'Xona kodi orqali qayta qoʻshilishingiz mumkin.';
-	@override String get leave => 'Chiqish';
-	@override String get endRoom => 'Xonani yakunlash';
-	@override String get endRoomQuestion => 'Xona yakunlansinmi?';
-	@override String get endRoomConfirm => 'Bu xonani hamma uchun yakunlaydi.';
-	@override String get end => 'Yakunlash';
-	@override String get playBlockedTitle => 'Ijro boshlanmadi';
-	@override String get playBlockedDescription => 'Xona bilan birga tomosha qilishni boshlash uchun ijro tugmasini bosing.';
-	@override late final _Translations$watchTogether$notices$uz notices = _Translations$watchTogether$notices$uz._(_root);
-	@override late final _Translations$watchTogether$ended$uz ended = _Translations$watchTogether$ended$uz._(_root);
-	@override late final _Translations$watchTogether$errors$uz errors = _Translations$watchTogether$errors$uz._(_root);
-	@override String untitledEpisode({required Object number}) => '${number}-qism';
-}
-
 // Path: downloads
 class _Translations$downloads$uz extends Translations$downloads$en {
 	_Translations$downloads$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$uz extends Translations$music$discography$
 	@override String get compilations => 'Toʻplamlar';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$uz extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} ijro tugmasini bosdi';
-	@override String get playbackStarted => 'Ijro boshlandi';
-	@override String paused({required Object name}) => '${name} toʻxtatdi';
-	@override String get playbackPaused => 'Ijro pauza qilindi';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} ${position} ga oʻtdi';
-	@override String roomJumpedTo({required Object position}) => '${position} ga oʻtildi';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} tezlikni ${speed} ga oʻrnatdi';
-	@override String speedChanged({required Object speed}) => 'Tezlik ${speed} ga oʻrnatildi';
-	@override String startedMedia({required Object name, required Object title}) => '${name} "${title}" ijrosini boshladi';
-	@override String mediaStarted({required Object title}) => 'Hozir ijro etilmoqda: ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} videoni toʻxtatdi';
-	@override String get mediaStopped => 'Video toʻxtatildi';
-	@override String waitingFor({required Object name}) => '${name} kutilmoqda...';
-	@override String get waitingForSomeone => 'Kimdir yetib olishi kutilmoqda...';
-	@override String get finished => 'Tugadi';
-	@override String hostChangedTo({required Object name}) => '${name} endi tashkilotchi';
-	@override String get youAreNowHost => 'Endi tashkilotchi sizsiz';
-	@override String joined({required Object name}) => '${name} qoʻshildi';
-	@override String left({required Object name}) => '${name} chiqdi';
-	@override String get controlRefused => 'Ijroni faqat tashkilotchi boshqara oladi';
-	@override String get searchFailed => 'Baʼzi serverlarda xona videosini qidirib boʻlmadi';
-	@override String get playBlocked => 'Boshlash uchun ijro tugmasini bosing';
-	@override String get shareFailed => 'Bu videoni xona bilan ulashib boʻlmadi';
-	@override String get downloadNotShared => 'Server oflayn boʻlganda yuklamalar xona bilan ulashilmaydi';
-	@override String get openFailed => 'Xona videosini ochib boʻlmadi';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$uz extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'Tashkilotchi xonani yakunladi';
-	@override String get kicked => 'Siz xonadan chiqarildingiz';
-	@override String get expired => 'Xona muddati tugadi';
-	@override String get replaced => 'Siz bu xonaga boshqa qurilmada qoʻshildingiz';
-	@override String get lost => 'Xona bilan aloqa uzildi';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$uz extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Bu xona kodi emas. Kodlar 6 ta harf va raqamdan iborat boʻlib, ularda 0, 1, I, L yoki O boʻlmaydi.';
-	@override String get roomNotFound => 'Bunday kodli xona yoʻq. U yakunlangan boʻlishi mumkin.';
-	@override String get roomFull => 'Bu xona toʻla.';
-	@override String get roomLocked => 'Tashkilotchi bu xonani qulflagan.';
-	@override String get relayFull => 'Birgalikda tomosha qilish xizmati hozir band. Keyinroq qaytadan urinib koʻring.';
-	@override String get unreachable => 'Birgalikda tomosha relesiga ulanib boʻlmadi. Ulanishni tekshiring.';
-	@override String get rateLimited => 'Urinishlar juda koʻp. Biroz kuting va qaytadan urinib koʻring.';
-	@override String get clientBlocked => 'Plebeian-ning bu versiyasi reledan foydalana olmaydi. Ilovani yangilang.';
-	@override String get forbidden => 'Buni faqat tashkilotchi qila oladi.';
-	@override String get notInRoom => 'Siz xonada emassiz.';
-	@override String get alreadyInRoom => 'Siz allaqachon xonadasiz.';
-	@override String get resumeFailed => 'Xonaga qayta qoʻshilib boʻlmadi.';
-	@override String get unsupported => 'Rele buni qoʻllab-quvvatlamaydi.';
-	@override String get generic => 'Nimadir xato ketdi. Qaytadan urinib koʻring.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$uz extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsUz {
 			'settings.keyboardShortcutsDescription' => 'Klaviatura tugmalarini moslashtiring',
 			'settings.videoPlayerNavigation' => 'Video pleyer navigatsiyasi',
 			'settings.videoPlayerNavigationDescription' => 'Pleyerni boshqarish uchun yoʻnalish tugmalaridan foydalaning',
-			'settings.watchTogetherRelay' => 'Birgalikda tomosha relesi',
-			'settings.watchTogetherRelayDescription' => 'Oʻz relengizni belgilamasangiz, ommaviy Open Watch Party relelari ishlatiladi',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => 'Toʻgʻri HTTP yoki HTTPS rele manzilini kiriting.',
 			'settings.crashReporting' => 'Xatoliklar haqida hisobot',
 			'settings.crashReportingDescription' => 'Ilovani takomillashtirishga yordam berish uchun xatoliklar hisobotini yuboring',
 			'settings.debugLogging' => 'Nosozliklarni aniqlash jurnali',
@@ -3856,12 +3658,12 @@ extension on TranslationsUz {
 			'hotkeys.actions.playPause' => 'Ijro/Pauza',
 			'hotkeys.actions.volumeUp' => 'Ovozni balandlatish',
 			'hotkeys.actions.volumeDown' => 'Ovozni pastlatish',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Oldinga oʻtkazish (${seconds}son)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Orqaga oʻtkazish (${seconds}son)',
 			'hotkeys.actions.fullscreenToggle' => 'Toʻliq ekranga oʻtish/chiqish',
 			'hotkeys.actions.muteToggle' => 'Ovozni oʻchirish/yoqish',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Subtitrni yoqish/oʻchirish',
 			'hotkeys.actions.audioTrackNext' => 'Keyingi audio yoʻlak',
 			'hotkeys.actions.subtitleTrackNext' => 'Keyingi subtitr yoʻlagi',
@@ -4370,12 +4172,12 @@ extension on TranslationsUz {
 			'accountPreferences.subtitleModes.defaultMode' => 'Trek bayroqlariga amal qilish',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Har bir subtitr trekida saqlangan standart va majburiy bayroqlardan foydalanish.',
 			'accountPreferences.subtitleModes.always' => 'Har doim yoqilgan',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Mavjud boʻlganda afzal koʻrilgan tildagi subtitr treki yoqiladi.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Faqat majburiy subtitrlar',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Faqat majburiy deb belgilangan treklar yuklanadi.',
 			'accountPreferences.subtitleModes.smart' => 'Chet el audiosi bilan koʻrsatiladi',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Subtitr faqat audio boshqa tilda boʻlganda yoqiladi.',
 			'accountPreferences.subtitleAccessibility' => 'SDH subtitrlar',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH boʻlmagan subtitrlarga ustunlik berish',
@@ -4884,12 +4686,12 @@ extension on TranslationsUz {
 			'playlists.create' => 'Ijro roʻyxatini yaratish',
 			'playlists.playlistName' => 'Ijro roʻyxati nomi',
 			'playlists.enterPlaylistName' => 'Roʻyxat nomini kiriting',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Ijro roʻyxatini oʻchirish',
 			'playlists.removeItem' => 'Roʻyxatdan oʻchirish',
 			'playlists.smartPlaylist' => 'Aqlli ijro roʻyxati',
 			'playlists.itemCount' => ({required Object count}) => '${count} element',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Ushbu roʻyxat boʻsh',
 			'playlists.deleteConfirm' => 'Ijro roʻyxati oʻchirilsinmi?',
@@ -4935,153 +4737,6 @@ extension on TranslationsUz {
 			'music.discography.singlesAndEps' => 'Singllar va EP',
 			'music.discography.live' => 'Jonli',
 			'music.discography.compilations' => 'Toʻplamlar',
-			'watchTogether.title' => 'Birgalikda tomosha qilish',
-			'watchTogether.description' => 'Doʻstlaringiz va oilangiz bilan birga tomosha qiling',
-			'watchTogether.createRoom' => 'Xona yaratish',
-			'watchTogether.creatingRoom' => 'Xona yaratilmoqda...',
-			'watchTogether.joinRoom' => 'Xonaga qoʻshilish',
-			'watchTogether.joiningRoom' => 'Xonaga qoʻshilmoqda...',
-			'watchTogether.connecting' => 'Ulanmoqda...',
-			'watchTogether.relayPublic' => 'Xonalar ommaviy Open Watch Party relelaridan foydalanadi.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Xonalar ${url} manzilidagi relengizdan foydalanadi.',
-			'watchTogether.recentRooms' => 'Yaqindagi xonalar',
-			'watchTogether.roomActions' => 'Xona amallari',
-			'watchTogether.renameRoom' => 'Xona nomini oʻzgartirish',
-			'watchTogether.removeRoom' => 'Oʻchirish',
-			'watchTogether.enterRoomCode' => 'Tashkilotchidan olingan 6 belgili kodni kiriting.',
-			'watchTogether.roomCode' => 'Xona kodi',
-			'watchTogether.paste' => 'Qoʻyish',
-			'watchTogether.noCodeInClipboard' => 'Almashish buferida xona kodi yoʻq',
-			'watchTogether.copyCode' => 'Kodni nusxalash',
-			'watchTogether.codeCopied' => 'Xona kodi nusxalandi',
-			'watchTogether.shareInvite' => 'Taklifni ulashish',
-			'watchTogether.inviteCopied' => 'Taklif nusxalandi. Uni xabarga joylashtiring.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Plebeian-dagi "Birgalikda tomosha qilish" xonamga qoʻshiling: "Birgalikda tomosha qilish" boʻlimini oching, "Xonaga qoʻshilish" tugmasini tanlang va ${code} kodini kiriting.',
-			'watchTogether.openSessionControls' => 'Boshqaruv elementlarini ochish',
-			'watchTogether.reconnecting' => 'Qayta ulanmoqda...',
-			'watchTogether.reconnectingDescription' => 'Ulanish uzildi. Xonaga avtomatik ravishda qayta qoʻshilasiz.',
-			'watchTogether.connected' => 'Ulandi',
-			'watchTogether.disconnected' => 'Uzildi',
-			'watchTogether.youAreHost' => 'Siz tashkilotchisiz',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Tashkilotchi: ${name}',
-			'watchTogether.hostControlsPlayback' => 'Ijroni tashkilotchi boshqaradi',
-			'watchTogether.anyoneCanControl' => 'Ijroni har kim boshqara oladi',
-			'watchTogether.roomLocked' => 'Xona qulflangan',
-			'watchTogether.nowPlaying' => 'Hozir ijro etilmoqda',
-			'watchTogether.nothingPlaying' => 'Hech narsa ijro etilmayapti',
-			'watchTogether.nothingPlayingHost' => 'Xona bilan ulashish uchun istalgan kutubxonadan biror narsani ijro eting.',
-			'watchTogether.nothingPlayingGuest' => 'Tashkilotchi biror narsani ijro etganda, u shu yerda ochiladi.',
-			'watchTogether.notShareable' => 'Bu video katalogdagi hech bir nomga mos kelmadi, shuning uchun uni faqat shu serverga kirish huquqi bor foydalanuvchilar ijro eta oladi.',
-			'watchTogether.searching' => 'Bu video kutubxonalaringizdan qidirilmoqda...',
-			'watchTogether.yourCopy' => 'Sizning nusxangiz',
-			'watchTogether.sharingYourCopy' => 'Siz oʻz nusxangizni ulashyapsiz',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Nusxangiz ijro etilmoqda, ${difference}',
-			'watchTogether.mismatchTitle' => 'Nusxangizning uzunligi boshqacha',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Eng yaqin nusxangiz xonadagi videodan ${difference}. Bu boshqa montaj yoki versiya boʻlishi mumkin.',
-			'watchTogether.playAnyway' => 'Baribir ijro etish',
-			'watchTogether.chooseAnotherCopy' => 'Boshqa nusxani tanlash',
-			'watchTogether.dontPlay' => 'Ijro etmaslik',
-			'watchTogether.unavailableTitle' => 'Sizda bu video yoʻq',
-			'watchTogether.unavailableDescription' => 'Plebeian uni kutubxonalaringizdan topa olmadi. Nusxani oʻzingiz tanlang yoki qaytadan qidiring.',
-			'watchTogether.chooseCopy' => 'Nusxani tanlash',
-			'watchTogether.searchAgain' => 'Qaytadan qidirish',
-			'watchTogether.noCandidates' => 'Kutubxonalaringizda nusxalar topilmadi.',
-			'watchTogether.choiceFailed' => 'Bu nusxani xona uchun ijro etib boʻlmadi',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} uzunroq',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} qisqaroq',
-			'watchTogether.lengthSame' => 'Uzunligi bir xil',
-			'watchTogether.lengthUnknown' => 'Uzunligi nomaʼlum',
-			'watchTogether.joinCurrentPlayback' => 'Joriy ijroga qoʻshilish',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Tashkilotchi koʻrayotgan joyga oʻting',
-			'watchTogether.stopMedia' => 'Videoni hamma uchun toʻxtatish',
-			'watchTogether.syncOffset' => 'Sinxronlash siljishi',
-			'watchTogether.syncOffsetDescription' => 'Videongiz xonadan oldinda yoki orqada boʻlsa, uni siljiting.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Nusxangiz xonadagi videodan ${difference}.',
-			'watchTogether.applyDifference' => ({required Object offset}) => 'Qoʻllash: ${offset}',
-			'watchTogether.offsetMinusSecond' => '-1 s',
-			'watchTogether.offsetMinusTenth' => '-100 ms',
-			'watchTogether.offsetPlusTenth' => '+100 ms',
-			'watchTogether.offsetPlusSecond' => '+1 s',
-			'watchTogether.participants' => 'Ishtirokchilar',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: '${n} ishtirokchi', other: '${n} ishtirokchi', ), 
-			'watchTogether.hostBadge' => 'TASHKILOTCHI',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (Siz)',
-			'watchTogether.playerIdle' => 'Nofaol',
-			'watchTogether.playerLoading' => 'Yuklanmoqda',
-			'watchTogether.playerReady' => 'Tayyor',
-			'watchTogether.playerBuffering' => 'Buferlanmoqda',
-			'watchTogether.matchSearching' => 'Qidirilmoqda',
-			'watchTogether.matchMatched' => 'Video bor',
-			'watchTogether.matchMismatched' => 'Uzunligi boshqacha',
-			'watchTogether.matchUnavailable' => 'Video yoʻq',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Siljish: ${offset}',
-			'watchTogether.makeHost' => 'Tashkilotchi qilish',
-			'watchTogether.makeHostQuestion' => 'Tashkilotchi oʻtkazilsinmi?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} ijroni boshqaradi va seansni hamma uchun olib boradi.',
-			'watchTogether.transfer' => 'Oʻtkazish',
-			'watchTogether.removeParticipant' => 'Xonadan chiqarish',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '${name} chiqarilsinmi?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} xonadan chiqariladi. Xonani qulflamasangiz, u kod orqali qayta qoʻshila oladi.',
-			'watchTogether.remove' => 'Chiqarish',
-			'watchTogether.roomSettings' => 'Xona sozlamalari',
-			'watchTogether.letEveryoneControl' => 'Hammaga ijroni boshqarishga ruxsat berish',
-			'watchTogether.lockRoom' => 'Xonani qulflash',
-			'watchTogether.lockRoomDescription' => 'Yangi ishtirokchilar qoʻshila olmaydi',
-			'watchTogether.leaveRoom' => 'Xonadan chiqish',
-			'watchTogether.leaveRoomQuestion' => 'Xonadan chiqilsinmi?',
-			'watchTogether.leaveRoomConfirm' => 'Xona kodi orqali qayta qoʻshilishingiz mumkin.',
-			'watchTogether.leave' => 'Chiqish',
-			'watchTogether.endRoom' => 'Xonani yakunlash',
-			'watchTogether.endRoomQuestion' => 'Xona yakunlansinmi?',
-			'watchTogether.endRoomConfirm' => 'Bu xonani hamma uchun yakunlaydi.',
-			'watchTogether.end' => 'Yakunlash',
-			'watchTogether.playBlockedTitle' => 'Ijro boshlanmadi',
-			'watchTogether.playBlockedDescription' => 'Xona bilan birga tomosha qilishni boshlash uchun ijro tugmasini bosing.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} ijro tugmasini bosdi',
-			'watchTogether.notices.playbackStarted' => 'Ijro boshlandi',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} toʻxtatdi',
-			'watchTogether.notices.playbackPaused' => 'Ijro pauza qilindi',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} ${position} ga oʻtdi',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => '${position} ga oʻtildi',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} tezlikni ${speed} ga oʻrnatdi',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Tezlik ${speed} ga oʻrnatildi',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} "${title}" ijrosini boshladi',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Hozir ijro etilmoqda: ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} videoni toʻxtatdi',
-			'watchTogether.notices.mediaStopped' => 'Video toʻxtatildi',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => '${name} kutilmoqda...',
-			'watchTogether.notices.waitingForSomeone' => 'Kimdir yetib olishi kutilmoqda...',
-			'watchTogether.notices.finished' => 'Tugadi',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} endi tashkilotchi',
-			'watchTogether.notices.youAreNowHost' => 'Endi tashkilotchi sizsiz',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} qoʻshildi',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} chiqdi',
-			'watchTogether.notices.controlRefused' => 'Ijroni faqat tashkilotchi boshqara oladi',
-			'watchTogether.notices.searchFailed' => 'Baʼzi serverlarda xona videosini qidirib boʻlmadi',
-			'watchTogether.notices.playBlocked' => 'Boshlash uchun ijro tugmasini bosing',
-			'watchTogether.notices.shareFailed' => 'Bu videoni xona bilan ulashib boʻlmadi',
-			'watchTogether.notices.downloadNotShared' => 'Server oflayn boʻlganda yuklamalar xona bilan ulashilmaydi',
-			'watchTogether.notices.openFailed' => 'Xona videosini ochib boʻlmadi',
-			'watchTogether.ended.ended' => 'Tashkilotchi xonani yakunladi',
-			'watchTogether.ended.kicked' => 'Siz xonadan chiqarildingiz',
-			'watchTogether.ended.expired' => 'Xona muddati tugadi',
-			'watchTogether.ended.replaced' => 'Siz bu xonaga boshqa qurilmada qoʻshildingiz',
-			'watchTogether.ended.lost' => 'Xona bilan aloqa uzildi',
-			'watchTogether.errors.invalidCode' => 'Bu xona kodi emas. Kodlar 6 ta harf va raqamdan iborat boʻlib, ularda 0, 1, I, L yoki O boʻlmaydi.',
-			'watchTogether.errors.roomNotFound' => 'Bunday kodli xona yoʻq. U yakunlangan boʻlishi mumkin.',
-			'watchTogether.errors.roomFull' => 'Bu xona toʻla.',
-			'watchTogether.errors.roomLocked' => 'Tashkilotchi bu xonani qulflagan.',
-			'watchTogether.errors.relayFull' => 'Birgalikda tomosha qilish xizmati hozir band. Keyinroq qaytadan urinib koʻring.',
-			'watchTogether.errors.unreachable' => 'Birgalikda tomosha relesiga ulanib boʻlmadi. Ulanishni tekshiring.',
-			'watchTogether.errors.rateLimited' => 'Urinishlar juda koʻp. Biroz kuting va qaytadan urinib koʻring.',
-			'watchTogether.errors.clientBlocked' => 'Plebeian-ning bu versiyasi reledan foydalana olmaydi. Ilovani yangilang.',
-			'watchTogether.errors.forbidden' => 'Buni faqat tashkilotchi qila oladi.',
-			'watchTogether.errors.notInRoom' => 'Siz xonada emassiz.',
-			'watchTogether.errors.alreadyInRoom' => 'Siz allaqachon xonadasiz.',
-			'watchTogether.errors.resumeFailed' => 'Xonaga qayta qoʻshilib boʻlmadi.',
-			'watchTogether.errors.unsupported' => 'Rele buni qoʻllab-quvvatlamaydi.',
-			'watchTogether.errors.generic' => 'Nimadir xato ketdi. Qaytadan urinib koʻring.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => '${number}-qism',
 			'downloads.title' => 'Yuklamalar',
 			'downloads.manage' => 'Boshqarish',
 			'downloads.tvShows' => 'TV Shoular',
@@ -5398,8 +5053,6 @@ extension on TranslationsUz {
 			'metadataEdit.summary' => 'Tavsif/Qisqacha',
 			'metadataEdit.poster' => 'Poster',
 			'metadataEdit.background' => 'Fon',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logotip',
 			'metadataEdit.squareArt' => 'Kvadrat rasm',
 			'metadataEdit.selectPoster' => 'Posterni tanlash',
@@ -5551,6 +5204,8 @@ extension on TranslationsUz {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Simkl-ni qayta ulash',
 			'services.simklReconnect.subtitle' => 'Simkl bu ulanishda ishlatiladigan kirish usulini toʻxtatmoqda. Qayta ulanganda Plebeian-ni tasdiqlash uchun simkl.com ochiladi — Plebeian parolingizni hech qachon koʻrmaydi. Tomosha tarixingiz Simkl-da saqlanib qoladi.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Plebeian-ni ${service} xizmatida faollashtiring',
 			'services.deviceCode.instructions' => 'QR-kodni skanerlang yoki quyidagi manzilga oʻtib, bu kodni kiriting:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Faollashtirish uchun ${service} xizmatini oching',

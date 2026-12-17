@@ -238,26 +238,7 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                     final newSize = Size(constraints.maxWidth, constraints.maxHeight);
                     _scheduleVideoLayoutUpdate(newSize);
 
-                    var authority = (canControlPlayback: true, canNavigateMediaItems: true);
-                    // A room at its media's end has no item left to end.
-                    var canEndItem = true;
-                    try {
-                      authority = context
-                          .select<WatchTogetherProvider, ({bool canControlPlayback, bool canNavigateMediaItems})>((wt) {
-                            final adapter = _wtAdapter;
-                            final following = adapter != null && wt.follows(adapter);
-                            return (
-                              canControlPlayback: !following || wt.canControl,
-                              canNavigateMediaItems: !following || wt.isHost,
-                            );
-                          });
-                      canEndItem = context.select<WatchTogetherProvider, bool>((wt) {
-                        final adapter = _wtAdapter;
-                        return adapter == null || !wt.follows(adapter) || !wt.isAtMediaEnd;
-                      });
-                    } catch (_) {
-                      // Watch Together is optional outside the main app shell.
-                    }
+                    const authority = (canControlPlayback: true, canNavigateMediaItems: true);
                     if (_lastMediaControlAuthority != authority) {
                       _lastMediaControlAuthority = authority;
                       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -320,10 +301,8 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                         onRateRequested: _setPlaybackRate,
                         onPlayPauseRequested: _handleControlsTransport,
                         onBack: _handleBackButton,
-                        onReachedEnd: canEndItem
-                            ? ({required skipAutoPlayCountdown}) =>
-                                  unawaited(_finishItem(skipAutoPlayCountdown: skipAutoPlayCountdown))
-                            : null,
+                        onReachedEnd: ({required skipAutoPlayCountdown}) =>
+                            unawaited(_finishItem(skipAutoPlayCountdown: skipAutoPlayCountdown)),
                         canControl: authority.canControlPlayback,
                         canNavigateMediaItems: authority.canNavigateMediaItems,
                         hasFirstFrame: _firstFrame.uiReady,
@@ -380,8 +359,6 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                 hasFirstFrame: _firstFrame.uiReady,
                 isExiting: _isExiting,
               ),
-              // Watch Together overlays (isolated from video surface repaints)
-              const VideoPlayerWatchTogetherOverlays(),
               // Black overlay during exit (no spinner - just covers transparency)
               VideoPlayerExitOverlay(isExiting: _isExiting),
             ],

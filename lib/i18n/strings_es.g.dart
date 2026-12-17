@@ -78,7 +78,6 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$es collections = _Translations$collections$es._(_root);
 	@override late final _Translations$playlists$es playlists = _Translations$playlists$es._(_root);
 	@override late final _Translations$music$es music = _Translations$music$es._(_root);
-	@override late final _Translations$watchTogether$es watchTogether = _Translations$watchTogether$es._(_root);
 	@override late final _Translations$downloads$es downloads = _Translations$downloads$es._(_root);
 	@override late final _Translations$shaders$es shaders = _Translations$shaders$es._(_root);
 	@override late final _Translations$companionRemote$es companionRemote = _Translations$companionRemote$es._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$es extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Personalizar los atajos de teclado';
 	@override String get videoPlayerNavigation => 'Navegación del reproductor de video';
 	@override String get videoPlayerNavigationDescription => 'Usar las teclas de flecha para navegar por los controles del reproductor';
-	@override String get watchTogetherRelay => 'Servidor de retransmisión de Ver juntos';
-	@override String get watchTogetherRelayDescription => 'Servidores de retransmisión públicos de Open Watch Party, salvo que configures el tuyo';
-	@override String get watchTogetherRelayHint => 'https://mi-relay.ejemplo.com';
-	@override String get watchTogetherRelayInvalid => 'Introduce una URL base HTTP o HTTPS válida para el servidor de retransmisión.';
 	@override String get crashReporting => 'Informes de errores';
 	@override String get crashReportingDescription => 'Enviar informes de errores para mejorar la aplicación';
 	@override String get debugLogging => 'Registro de depuración';
@@ -1773,124 +1768,6 @@ class _Translations$music$es extends Translations$music$en {
 	@override late final _Translations$music$discography$es discography = _Translations$music$discography$es._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$es extends Translations$watchTogether$en {
-	_Translations$watchTogether$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Ver juntos';
-	@override String get description => 'Mira contenido sincronizado con amigos y familiares';
-	@override String get createRoom => 'Crear sala';
-	@override String get creatingRoom => 'Creando sala...';
-	@override String get joinRoom => 'Unirse a una sala';
-	@override String get joiningRoom => 'Uniéndote a la sala...';
-	@override String get connecting => 'Conectando...';
-	@override String get relayPublic => 'Las salas usan los servidores de retransmisión públicos de Open Watch Party.';
-	@override String relayCustom({required Object url}) => 'Las salas usan tu servidor de retransmisión en ${url}.';
-	@override String get recentRooms => 'Salas recientes';
-	@override String get roomActions => 'Acciones de la sala';
-	@override String get renameRoom => 'Renombrar sala';
-	@override String get removeRoom => 'Eliminar';
-	@override String get enterRoomCode => 'Introduce el código de 6 caracteres del anfitrión.';
-	@override String get roomCode => 'Código de sala';
-	@override String get paste => 'Pegar';
-	@override String get noCodeInClipboard => 'El portapapeles no contiene un código de sala';
-	@override String get copyCode => 'Copiar código';
-	@override String get codeCopied => 'Código de sala copiado';
-	@override String get shareInvite => 'Compartir invitación';
-	@override String get inviteCopied => 'Invitación copiada. Pégala en un mensaje.';
-	@override String inviteMessage({required Object code}) => 'Únete a mi sala de Ver juntos en Plebeian: abre «Ver juntos», elige «Unirse a una sala» e introduce ${code}.';
-	@override String get openSessionControls => 'Abrir los controles de la sesión de Ver juntos';
-	@override String get reconnecting => 'Reconectando...';
-	@override String get reconnectingDescription => 'Se perdió la conexión. Volverás a unirte a la sala automáticamente.';
-	@override String get connected => 'Conectado';
-	@override String get disconnected => 'Desconectado';
-	@override String get youAreHost => 'Eres el anfitrión';
-	@override String hostedBy({required Object name}) => 'Anfitrión: ${name}';
-	@override String get hostControlsPlayback => 'El anfitrión controla la reproducción';
-	@override String get anyoneCanControl => 'Cualquiera puede controlar la reproducción';
-	@override String get roomLocked => 'Sala bloqueada';
-	@override String get nowPlaying => 'Reproduciendo ahora';
-	@override String get nothingPlaying => 'No se está reproduciendo nada';
-	@override String get nothingPlayingHost => 'Reproduce algo de cualquier biblioteca para compartirlo con la sala.';
-	@override String get nothingPlayingGuest => 'Cuando el anfitrión reproduzca algo, se abrirá aquí.';
-	@override String get notShareable => 'Este video no coincide con ningún catálogo, así que solo pueden reproducirlo quienes tengan acceso al mismo servidor.';
-	@override String get searching => 'Buscando este video en tus bibliotecas...';
-	@override String get yourCopy => 'Tu copia';
-	@override String get sharingYourCopy => 'Estás compartiendo tu copia';
-	@override String playingOtherLength({required Object difference}) => 'Reproduciendo tu copia · ${difference}';
-	@override String get mismatchTitle => 'Tu copia tiene otra duración';
-	@override String mismatchDescription({required Object difference}) => 'Tu copia más parecida es ${difference} que el video de la sala. Puede ser otro montaje o versión.';
-	@override String get playAnyway => 'Reproducir de todos modos';
-	@override String get chooseAnotherCopy => 'Elegir otra copia';
-	@override String get dontPlay => 'No reproducir';
-	@override String get unavailableTitle => 'No tienes este video';
-	@override String get unavailableDescription => 'Plebeian no lo encontró en tus bibliotecas. Elige una copia tú mismo o vuelve a buscar.';
-	@override String get chooseCopy => 'Elegir una copia';
-	@override String get searchAgain => 'Buscar de nuevo';
-	@override String get noCandidates => 'No se encontraron copias en tus bibliotecas.';
-	@override String get choiceFailed => 'No se pudo reproducir esta copia para la sala';
-	@override String lengthLonger({required Object duration}) => '${duration} más larga';
-	@override String lengthShorter({required Object duration}) => '${duration} más corta';
-	@override String get lengthSame => 'Misma duración';
-	@override String get lengthUnknown => 'Duración desconocida';
-	@override String get joinCurrentPlayback => 'Unirse a la reproducción actual';
-	@override String get joinCurrentPlaybackDescription => 'Vuelve a lo que el anfitrión está viendo ahora mismo';
-	@override String get stopMedia => 'Detener el video para todos';
-	@override String get syncOffset => 'Ajuste de sincronización';
-	@override String get syncOffsetDescription => 'Desplaza tu video si va por delante o por detrás de la sala.';
-	@override String offsetHint({required Object difference}) => 'Tu copia es ${difference} que el video de la sala.';
-	@override String applyDifference({required Object offset}) => 'Usar ${offset}';
-	@override String get offsetMinusSecond => '-1 s';
-	@override String get offsetMinusTenth => '-100 ms';
-	@override String get offsetPlusTenth => '+100 ms';
-	@override String get offsetPlusSecond => '+1 s';
-	@override String get participants => 'Participantes';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
-		one: '${n} participante',
-		other: '${n} participantes',
-	);
-	@override String get hostBadge => 'ANFITRIÓN';
-	@override String nameYou({required Object name}) => '${name} (tú)';
-	@override String get playerIdle => 'Inactivo';
-	@override String get playerLoading => 'Cargando';
-	@override String get playerReady => 'Listo';
-	@override String get playerBuffering => 'Almacenando en búfer';
-	@override String get matchSearching => 'Buscando';
-	@override String get matchMatched => 'Tiene el video';
-	@override String get matchMismatched => 'Duración distinta';
-	@override String get matchUnavailable => 'No tiene el video';
-	@override String participantOffset({required Object offset}) => 'Desfase ${offset}';
-	@override String get makeHost => 'Hacer anfitrión';
-	@override String get makeHostQuestion => '¿Transferir el rol de anfitrión?';
-	@override String makeHostConfirm({required Object name}) => '${name} controlará la reproducción y dirigirá la sesión para todos.';
-	@override String get transfer => 'Transferir';
-	@override String get removeParticipant => 'Expulsar de la sala';
-	@override String removeParticipantQuestion({required Object name}) => '¿Expulsar a ${name}?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} saldrá de la sala. Podrá volver a unirse con el código, salvo que bloquees la sala.';
-	@override String get remove => 'Expulsar';
-	@override String get roomSettings => 'Ajustes de la sala';
-	@override String get letEveryoneControl => 'Permitir que todos controlen la reproducción';
-	@override String get lockRoom => 'Bloquear sala';
-	@override String get lockRoomDescription => 'Nadie nuevo puede unirse';
-	@override String get leaveRoom => 'Salir de la sala';
-	@override String get leaveRoomQuestion => '¿Salir de la sala?';
-	@override String get leaveRoomConfirm => 'Puedes volver a unirte con el código de sala.';
-	@override String get leave => 'Salir';
-	@override String get endRoom => 'Finalizar sala';
-	@override String get endRoomQuestion => '¿Finalizar la sala?';
-	@override String get endRoomConfirm => 'La sala se cerrará para todos.';
-	@override String get end => 'Finalizar';
-	@override String get playBlockedTitle => 'La reproducción no se inició';
-	@override String get playBlockedDescription => 'Pulsa reproducir para empezar a ver con la sala.';
-	@override late final _Translations$watchTogether$notices$es notices = _Translations$watchTogether$notices$es._(_root);
-	@override late final _Translations$watchTogether$ended$es ended = _Translations$watchTogether$ended$es._(_root);
-	@override late final _Translations$watchTogether$errors$es errors = _Translations$watchTogether$errors$es._(_root);
-	@override String untitledEpisode({required Object number}) => 'Episodio ${number}';
-}
-
 // Path: downloads
 class _Translations$downloads$es extends Translations$downloads$en {
 	_Translations$downloads$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$es extends Translations$music$discography$
 	@override String get compilations => 'Recopilaciones';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$es extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} pulsó reproducir';
-	@override String get playbackStarted => 'Reproducción iniciada';
-	@override String paused({required Object name}) => '${name} pausó';
-	@override String get playbackPaused => 'Reproducción pausada';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} saltó a ${position}';
-	@override String roomJumpedTo({required Object position}) => 'Salto a ${position}';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} estableció la velocidad en ${speed}';
-	@override String speedChanged({required Object speed}) => 'Velocidad establecida en ${speed}';
-	@override String startedMedia({required Object name, required Object title}) => '${name} inició ${title}';
-	@override String mediaStarted({required Object title}) => 'Reproduciendo ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} detuvo el video';
-	@override String get mediaStopped => 'El video se detuvo';
-	@override String waitingFor({required Object name}) => 'Esperando a ${name}...';
-	@override String get waitingForSomeone => 'Esperando a que alguien se ponga al día...';
-	@override String get finished => 'Terminado';
-	@override String hostChangedTo({required Object name}) => '${name} ahora es el anfitrión';
-	@override String get youAreNowHost => 'Ahora eres el anfitrión';
-	@override String joined({required Object name}) => '${name} se unió';
-	@override String left({required Object name}) => '${name} se fue';
-	@override String get controlRefused => 'Solo el anfitrión puede controlar la reproducción';
-	@override String get searchFailed => 'No se pudo buscar el video de la sala en algunos servidores';
-	@override String get playBlocked => 'Pulsa reproducir para empezar';
-	@override String get shareFailed => 'No se pudo compartir este video con la sala';
-	@override String get downloadNotShared => 'Las descargas no se comparten con la sala mientras su servidor esté sin conexión';
-	@override String get openFailed => 'No se pudo abrir el video de la sala';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$es extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'El anfitrión finalizó la sala';
-	@override String get kicked => 'Te han expulsado de la sala';
-	@override String get expired => 'La sala caducó';
-	@override String get replaced => 'Te uniste a esta sala en otro dispositivo';
-	@override String get lost => 'Se perdió la conexión con la sala';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$es extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$es._(TranslationsEs root) : this._root = root, super.internal(root);
-
-	final TranslationsEs _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Eso no es un código de sala. Los códigos tienen 6 letras y dígitos, sin 0, 1, I, L ni O.';
-	@override String get roomNotFound => 'Ninguna sala tiene ese código. Puede que haya finalizado.';
-	@override String get roomFull => 'Esa sala está llena.';
-	@override String get roomLocked => 'El anfitrión bloqueó esa sala.';
-	@override String get relayFull => 'Ver juntos está saturado en este momento. Inténtalo de nuevo más tarde.';
-	@override String get unreachable => 'No se pudo conectar con el servidor de retransmisión de Ver juntos. Comprueba tu conexión.';
-	@override String get rateLimited => 'Demasiados intentos. Espera un momento e inténtalo de nuevo.';
-	@override String get clientBlocked => 'Esta versión de Plebeian no puede usar el servidor de retransmisión. Actualiza la aplicación.';
-	@override String get forbidden => 'Solo el anfitrión puede hacer eso.';
-	@override String get notInRoom => 'No estás en ninguna sala.';
-	@override String get alreadyInRoom => 'Ya estás en una sala.';
-	@override String get resumeFailed => 'No se pudo reconectar a la sala.';
-	@override String get unsupported => 'El servidor de retransmisión no admite esta función.';
-	@override String get generic => 'Algo salió mal. Inténtalo de nuevo.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$es extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$es._(TranslationsEs root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsEs {
 			'settings.keyboardShortcutsDescription' => 'Personalizar los atajos de teclado',
 			'settings.videoPlayerNavigation' => 'Navegación del reproductor de video',
 			'settings.videoPlayerNavigationDescription' => 'Usar las teclas de flecha para navegar por los controles del reproductor',
-			'settings.watchTogetherRelay' => 'Servidor de retransmisión de Ver juntos',
-			'settings.watchTogetherRelayDescription' => 'Servidores de retransmisión públicos de Open Watch Party, salvo que configures el tuyo',
-			'settings.watchTogetherRelayHint' => 'https://mi-relay.ejemplo.com',
-			'settings.watchTogetherRelayInvalid' => 'Introduce una URL base HTTP o HTTPS válida para el servidor de retransmisión.',
 			'settings.crashReporting' => 'Informes de errores',
 			'settings.crashReportingDescription' => 'Enviar informes de errores para mejorar la aplicación',
 			'settings.debugLogging' => 'Registro de depuración',
@@ -3856,12 +3658,12 @@ extension on TranslationsEs {
 			'hotkeys.actions.playPause' => 'Reproducir/pausar',
 			'hotkeys.actions.volumeUp' => 'Subir volumen',
 			'hotkeys.actions.volumeDown' => 'Bajar volumen',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Avanzar (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Retroceder (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Alternar pantalla completa',
 			'hotkeys.actions.muteToggle' => 'Activar/desactivar silencio',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Activar/desactivar subtítulos',
 			'hotkeys.actions.audioTrackNext' => 'Pista de audio siguiente',
 			'hotkeys.actions.subtitleTrackNext' => 'Pista de subtítulos siguiente',
@@ -4370,12 +4172,12 @@ extension on TranslationsEs {
 			'accountPreferences.subtitleModes.defaultMode' => 'Seguir las marcas de la pista',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Usar las marcas de predeterminada y forzada guardadas en cada pista de subtítulos.',
 			'accountPreferences.subtitleModes.always' => 'Siempre activado',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Activar una pista de subtítulos en el idioma preferido siempre que exista.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Solo subtítulos forzados',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Cargar solo las pistas marcadas como forzadas.',
 			'accountPreferences.subtitleModes.smart' => 'Mostrar con audio extranjero',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Activar los subtítulos solo cuando el audio está en otro idioma.',
 			'accountPreferences.subtitleAccessibility' => 'Subtítulos SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Preferir subtítulos no SDH',
@@ -4884,12 +4686,12 @@ extension on TranslationsEs {
 			'playlists.create' => 'Crear lista de reproducción',
 			'playlists.playlistName' => 'Nombre de la lista de reproducción',
 			'playlists.enterPlaylistName' => 'Introduce el nombre de la lista de reproducción',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Eliminar lista de reproducción',
 			'playlists.removeItem' => 'Eliminar de la lista de reproducción',
 			'playlists.smartPlaylist' => 'Lista de reproducción inteligente',
 			'playlists.itemCount' => ({required Object count}) => '${count} elementos',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 elemento',
 			'playlists.emptyPlaylist' => 'Esta lista de reproducción está vacía',
 			'playlists.deleteConfirm' => '¿Eliminar lista de reproducción?',
@@ -4935,153 +4737,6 @@ extension on TranslationsEs {
 			'music.discography.singlesAndEps' => 'Sencillos y EP',
 			'music.discography.live' => 'En directo',
 			'music.discography.compilations' => 'Recopilaciones',
-			'watchTogether.title' => 'Ver juntos',
-			'watchTogether.description' => 'Mira contenido sincronizado con amigos y familiares',
-			'watchTogether.createRoom' => 'Crear sala',
-			'watchTogether.creatingRoom' => 'Creando sala...',
-			'watchTogether.joinRoom' => 'Unirse a una sala',
-			'watchTogether.joiningRoom' => 'Uniéndote a la sala...',
-			'watchTogether.connecting' => 'Conectando...',
-			'watchTogether.relayPublic' => 'Las salas usan los servidores de retransmisión públicos de Open Watch Party.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Las salas usan tu servidor de retransmisión en ${url}.',
-			'watchTogether.recentRooms' => 'Salas recientes',
-			'watchTogether.roomActions' => 'Acciones de la sala',
-			'watchTogether.renameRoom' => 'Renombrar sala',
-			'watchTogether.removeRoom' => 'Eliminar',
-			'watchTogether.enterRoomCode' => 'Introduce el código de 6 caracteres del anfitrión.',
-			'watchTogether.roomCode' => 'Código de sala',
-			'watchTogether.paste' => 'Pegar',
-			'watchTogether.noCodeInClipboard' => 'El portapapeles no contiene un código de sala',
-			'watchTogether.copyCode' => 'Copiar código',
-			'watchTogether.codeCopied' => 'Código de sala copiado',
-			'watchTogether.shareInvite' => 'Compartir invitación',
-			'watchTogether.inviteCopied' => 'Invitación copiada. Pégala en un mensaje.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Únete a mi sala de Ver juntos en Plebeian: abre «Ver juntos», elige «Unirse a una sala» e introduce ${code}.',
-			'watchTogether.openSessionControls' => 'Abrir los controles de la sesión de Ver juntos',
-			'watchTogether.reconnecting' => 'Reconectando...',
-			'watchTogether.reconnectingDescription' => 'Se perdió la conexión. Volverás a unirte a la sala automáticamente.',
-			'watchTogether.connected' => 'Conectado',
-			'watchTogether.disconnected' => 'Desconectado',
-			'watchTogether.youAreHost' => 'Eres el anfitrión',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Anfitrión: ${name}',
-			'watchTogether.hostControlsPlayback' => 'El anfitrión controla la reproducción',
-			'watchTogether.anyoneCanControl' => 'Cualquiera puede controlar la reproducción',
-			'watchTogether.roomLocked' => 'Sala bloqueada',
-			'watchTogether.nowPlaying' => 'Reproduciendo ahora',
-			'watchTogether.nothingPlaying' => 'No se está reproduciendo nada',
-			'watchTogether.nothingPlayingHost' => 'Reproduce algo de cualquier biblioteca para compartirlo con la sala.',
-			'watchTogether.nothingPlayingGuest' => 'Cuando el anfitrión reproduzca algo, se abrirá aquí.',
-			'watchTogether.notShareable' => 'Este video no coincide con ningún catálogo, así que solo pueden reproducirlo quienes tengan acceso al mismo servidor.',
-			'watchTogether.searching' => 'Buscando este video en tus bibliotecas...',
-			'watchTogether.yourCopy' => 'Tu copia',
-			'watchTogether.sharingYourCopy' => 'Estás compartiendo tu copia',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Reproduciendo tu copia · ${difference}',
-			'watchTogether.mismatchTitle' => 'Tu copia tiene otra duración',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Tu copia más parecida es ${difference} que el video de la sala. Puede ser otro montaje o versión.',
-			'watchTogether.playAnyway' => 'Reproducir de todos modos',
-			'watchTogether.chooseAnotherCopy' => 'Elegir otra copia',
-			'watchTogether.dontPlay' => 'No reproducir',
-			'watchTogether.unavailableTitle' => 'No tienes este video',
-			'watchTogether.unavailableDescription' => 'Plebeian no lo encontró en tus bibliotecas. Elige una copia tú mismo o vuelve a buscar.',
-			'watchTogether.chooseCopy' => 'Elegir una copia',
-			'watchTogether.searchAgain' => 'Buscar de nuevo',
-			'watchTogether.noCandidates' => 'No se encontraron copias en tus bibliotecas.',
-			'watchTogether.choiceFailed' => 'No se pudo reproducir esta copia para la sala',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} más larga',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} más corta',
-			'watchTogether.lengthSame' => 'Misma duración',
-			'watchTogether.lengthUnknown' => 'Duración desconocida',
-			'watchTogether.joinCurrentPlayback' => 'Unirse a la reproducción actual',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Vuelve a lo que el anfitrión está viendo ahora mismo',
-			'watchTogether.stopMedia' => 'Detener el video para todos',
-			'watchTogether.syncOffset' => 'Ajuste de sincronización',
-			'watchTogether.syncOffsetDescription' => 'Desplaza tu video si va por delante o por detrás de la sala.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Tu copia es ${difference} que el video de la sala.',
-			'watchTogether.applyDifference' => ({required Object offset}) => 'Usar ${offset}',
-			'watchTogether.offsetMinusSecond' => '-1 s',
-			'watchTogether.offsetMinusTenth' => '-100 ms',
-			'watchTogether.offsetPlusTenth' => '+100 ms',
-			'watchTogether.offsetPlusSecond' => '+1 s',
-			'watchTogether.participants' => 'Participantes',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} participante', other: '${n} participantes', ), 
-			'watchTogether.hostBadge' => 'ANFITRIÓN',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (tú)',
-			'watchTogether.playerIdle' => 'Inactivo',
-			'watchTogether.playerLoading' => 'Cargando',
-			'watchTogether.playerReady' => 'Listo',
-			'watchTogether.playerBuffering' => 'Almacenando en búfer',
-			'watchTogether.matchSearching' => 'Buscando',
-			'watchTogether.matchMatched' => 'Tiene el video',
-			'watchTogether.matchMismatched' => 'Duración distinta',
-			'watchTogether.matchUnavailable' => 'No tiene el video',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Desfase ${offset}',
-			'watchTogether.makeHost' => 'Hacer anfitrión',
-			'watchTogether.makeHostQuestion' => '¿Transferir el rol de anfitrión?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} controlará la reproducción y dirigirá la sesión para todos.',
-			'watchTogether.transfer' => 'Transferir',
-			'watchTogether.removeParticipant' => 'Expulsar de la sala',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '¿Expulsar a ${name}?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} saldrá de la sala. Podrá volver a unirse con el código, salvo que bloquees la sala.',
-			'watchTogether.remove' => 'Expulsar',
-			'watchTogether.roomSettings' => 'Ajustes de la sala',
-			'watchTogether.letEveryoneControl' => 'Permitir que todos controlen la reproducción',
-			'watchTogether.lockRoom' => 'Bloquear sala',
-			'watchTogether.lockRoomDescription' => 'Nadie nuevo puede unirse',
-			'watchTogether.leaveRoom' => 'Salir de la sala',
-			'watchTogether.leaveRoomQuestion' => '¿Salir de la sala?',
-			'watchTogether.leaveRoomConfirm' => 'Puedes volver a unirte con el código de sala.',
-			'watchTogether.leave' => 'Salir',
-			'watchTogether.endRoom' => 'Finalizar sala',
-			'watchTogether.endRoomQuestion' => '¿Finalizar la sala?',
-			'watchTogether.endRoomConfirm' => 'La sala se cerrará para todos.',
-			'watchTogether.end' => 'Finalizar',
-			'watchTogether.playBlockedTitle' => 'La reproducción no se inició',
-			'watchTogether.playBlockedDescription' => 'Pulsa reproducir para empezar a ver con la sala.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} pulsó reproducir',
-			'watchTogether.notices.playbackStarted' => 'Reproducción iniciada',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} pausó',
-			'watchTogether.notices.playbackPaused' => 'Reproducción pausada',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} saltó a ${position}',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => 'Salto a ${position}',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} estableció la velocidad en ${speed}',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Velocidad establecida en ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} inició ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Reproduciendo ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} detuvo el video',
-			'watchTogether.notices.mediaStopped' => 'El video se detuvo',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => 'Esperando a ${name}...',
-			'watchTogether.notices.waitingForSomeone' => 'Esperando a que alguien se ponga al día...',
-			'watchTogether.notices.finished' => 'Terminado',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} ahora es el anfitrión',
-			'watchTogether.notices.youAreNowHost' => 'Ahora eres el anfitrión',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} se unió',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} se fue',
-			'watchTogether.notices.controlRefused' => 'Solo el anfitrión puede controlar la reproducción',
-			'watchTogether.notices.searchFailed' => 'No se pudo buscar el video de la sala en algunos servidores',
-			'watchTogether.notices.playBlocked' => 'Pulsa reproducir para empezar',
-			'watchTogether.notices.shareFailed' => 'No se pudo compartir este video con la sala',
-			'watchTogether.notices.downloadNotShared' => 'Las descargas no se comparten con la sala mientras su servidor esté sin conexión',
-			'watchTogether.notices.openFailed' => 'No se pudo abrir el video de la sala',
-			'watchTogether.ended.ended' => 'El anfitrión finalizó la sala',
-			'watchTogether.ended.kicked' => 'Te han expulsado de la sala',
-			'watchTogether.ended.expired' => 'La sala caducó',
-			'watchTogether.ended.replaced' => 'Te uniste a esta sala en otro dispositivo',
-			'watchTogether.ended.lost' => 'Se perdió la conexión con la sala',
-			'watchTogether.errors.invalidCode' => 'Eso no es un código de sala. Los códigos tienen 6 letras y dígitos, sin 0, 1, I, L ni O.',
-			'watchTogether.errors.roomNotFound' => 'Ninguna sala tiene ese código. Puede que haya finalizado.',
-			'watchTogether.errors.roomFull' => 'Esa sala está llena.',
-			'watchTogether.errors.roomLocked' => 'El anfitrión bloqueó esa sala.',
-			'watchTogether.errors.relayFull' => 'Ver juntos está saturado en este momento. Inténtalo de nuevo más tarde.',
-			'watchTogether.errors.unreachable' => 'No se pudo conectar con el servidor de retransmisión de Ver juntos. Comprueba tu conexión.',
-			'watchTogether.errors.rateLimited' => 'Demasiados intentos. Espera un momento e inténtalo de nuevo.',
-			'watchTogether.errors.clientBlocked' => 'Esta versión de Plebeian no puede usar el servidor de retransmisión. Actualiza la aplicación.',
-			'watchTogether.errors.forbidden' => 'Solo el anfitrión puede hacer eso.',
-			'watchTogether.errors.notInRoom' => 'No estás en ninguna sala.',
-			'watchTogether.errors.alreadyInRoom' => 'Ya estás en una sala.',
-			'watchTogether.errors.resumeFailed' => 'No se pudo reconectar a la sala.',
-			'watchTogether.errors.unsupported' => 'El servidor de retransmisión no admite esta función.',
-			'watchTogether.errors.generic' => 'Algo salió mal. Inténtalo de nuevo.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => 'Episodio ${number}',
 			'downloads.title' => 'Descargas',
 			'downloads.manage' => 'Gestionar',
 			'downloads.tvShows' => 'Series de TV',
@@ -5398,8 +5053,6 @@ extension on TranslationsEs {
 			'metadataEdit.summary' => 'Resumen',
 			'metadataEdit.poster' => 'Póster',
 			'metadataEdit.background' => 'Fondo',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Imagen cuadrada',
 			'metadataEdit.selectPoster' => 'Seleccionar póster',
@@ -5551,6 +5204,8 @@ extension on TranslationsEs {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Reconectar Simkl',
 			'services.simklReconnect.subtitle' => 'Simkl va a retirar el método de inicio de sesión que usa esta conexión. Al reconectar se abre simkl.com para autorizar a Plebeian — Plebeian nunca ve tu contraseña. Tu historial de visualización se conserva en Simkl.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Activar Plebeian en ${service}',
 			'services.deviceCode.instructions' => 'Escanea el código QR o visita la dirección que aparece a continuación e introduce este código:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Abrir ${service} para activar',

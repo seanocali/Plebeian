@@ -30,7 +30,6 @@ import 'package:plebeian/services/playback_initialization_types.dart';
 import 'package:plebeian/services/playback_launch_observer.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/utils/video_player_navigation.dart';
-import 'package:plebeian/watch_together/providers/watch_together_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/hdr_startup.dart';
@@ -134,7 +133,6 @@ void main() {
               ChangeNotifierProvider<OfflineWatchSyncService>.value(value: offlineWatch),
               ChangeNotifierProvider<AccountPreferencesController>.value(value: accountPreferences),
               ChangeNotifierProvider(create: (_) => CompanionRemoteProvider()),
-              ChangeNotifierProvider(create: (_) => WatchTogetherProvider()),
               ChangeNotifierProvider(create: (_) => ShaderProvider()),
               ChangeNotifierProvider<MusicPlaybackService>(create: (_) => StubMusicPlaybackService()),
               Provider<AppDatabase>.value(value: db),

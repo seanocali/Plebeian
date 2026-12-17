@@ -33,7 +33,6 @@ class MainScreenFocusScope extends InheritedModel<MainScreenScopeAspect> {
   /// Extra desktop Home viewport space to the left of its content alignment.
   double get homeLeadingInset => _homeLeadingInset ?? 0.0;
   final void Function(String libraryGlobalKey)? selectLibrary;
-  final VoidCallback? openSettings;
 
   const MainScreenFocusScope({
     super.key,
@@ -45,7 +44,6 @@ class MainScreenFocusScope extends InheritedModel<MainScreenScopeAspect> {
     this.viewportWidth,
     double? homeLeadingInset,
     this.selectLibrary,
-    this.openSettings,
     required super.child,
   }) : _homeLeadingInset = homeLeadingInset;
 

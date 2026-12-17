@@ -5,9 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:plebeian/connection/connection.dart';
-import 'package:plebeian/media/account_preferences.dart';
-import 'package:plebeian/media/account_ref.dart';
-import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/media/media_browser_dialect.dart';
 import 'package:plebeian/models/plex/plex_home_user.dart';
 import 'package:plebeian/profiles/profile.dart';
@@ -84,134 +81,6 @@ void main() {
       expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'jpn');
     });
 
-    test('local profile reads with the selected account, not another bound owner token', () async {
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-
-      await fixture.controller.ensureActiveLoaded();
-
-      expect(fixture.requests, hasLength(1));
-      expect(fixture.requests.single.headers['X-Plex-Token'], 'selected-owner-token');
-      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'fra');
-    });
-
-    test('ensureActiveLoaded keeps an already loaded value instead of re-fetching', () async {
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-
-      await fixture.controller.ensureActiveLoaded();
-      await fixture.controller.ensureActiveLoaded();
-
-      expect(fixture.requests, hasLength(1));
-    });
-
-    test('a profile switch nulls the active preferences synchronously and notifies', () async {
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      expect(fixture.controller.activePreferences, isNotNull);
-
-      final other = Profile.local(id: 'local-other', displayName: 'Other', createdAt: DateTime(2026, 1, 2));
-      await fixture.stack.profiles.upsert(other);
-      var notified = 0;
-      fixture.controller.addListener(() => notified++);
-      await fixture.stack.active.activate(other);
-
-      expect(fixture.controller.activePreferences, isNull);
-      expect(notified, greaterThan(0));
-    });
-
-    test('a settings-screen write to the active account is visible to playback', () async {
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      final ref = fixture.controller.accounts.single.ref;
-
-      var notified = 0;
-      fixture.controller.addListener(() => notified++);
-      fixture.audioLanguage = 'deu';
-      await fixture.controller.repository.update(
-        ref,
-        AccountPreferencesPatch.of(AccountPreferenceKey.preferredAudioLanguage, 'deu'),
-      );
-
-      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
-      expect(notified, 1);
-    });
-
-    test('a Jellyfin account with the remember flag off gets it turned on, once, with its other fields kept', () async {
-      // The flag gates whether the server keeps the stream indexes Plebeian
-      // reports at all. Jellyfin replaces the whole UserConfiguration on write,
-      // so the sibling flag and the fields Plebeian does not model must survive.
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      final borrowed = testJellyfinConnection();
-      await fixture.bindBorrowed(borrowed);
-      await pumpEventQueue();
-      final posts = <http.Request>[];
-      fixture.registerBorrowedClient(
-        borrowed,
-        configuration: {
-          'AudioLanguagePreference': 'deu',
-          'RememberAudioSelections': false,
-          'RememberSubtitleSelections': false,
-          'OrderedViews': ['movies', 'shows'],
-        },
-        onPost: posts.add,
-      );
-      final ref = AccountRef.mediaBrowser(backend: MediaBackend.jellyfin, connectionId: borrowed.id);
-
-      expect(
-        await fixture.controller.ensureRemembersTrackSelections(ref, AccountPreferenceKey.rememberAudioSelections),
-        isTrue,
-      );
-      expect(posts.map((post) => post.url.path), ['/Users/user-1/Configuration']);
-      expect(jsonDecode(posts.single.body), {
-        'AudioLanguagePreference': 'deu',
-        'RememberAudioSelections': true,
-        'RememberSubtitleSelections': false,
-        'OrderedViews': ['movies', 'shows'],
-      });
-
-      // The next pick of the same type is answered from the cache.
-      expect(
-        await fixture.controller.ensureRemembersTrackSelections(ref, AccountPreferenceKey.rememberAudioSelections),
-        isTrue,
-      );
-      expect(posts, hasLength(1));
-
-      // The sibling flag is its own switch.
-      expect(
-        await fixture.controller.ensureRemembersTrackSelections(ref, AccountPreferenceKey.rememberSubtitleSelections),
-        isTrue,
-      );
-      expect(posts, hasLength(2));
-      expect(jsonDecode(posts.last.body), containsPair('RememberSubtitleSelections', true));
-    });
-
-    test('an Emby account cannot be asked to remember picks and is not written', () async {
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      final borrowed = testJellyfinConnection(dialect: MediaBrowserDialect.emby);
-      await fixture.bindBorrowed(borrowed);
-      await pumpEventQueue();
-      var requests = 0;
-      fixture.registerBorrowedClient(
-        borrowed,
-        configuration: {'RememberAudioSelections': false},
-        onRequest: () => requests++,
-      );
-      final ref = AccountRef.mediaBrowser(backend: MediaBackend.emby, connectionId: borrowed.id);
-
-      expect(
-        await fixture.controller.ensureRemembersTrackSelections(ref, AccountPreferenceKey.rememberAudioSelections),
-        isFalse,
-      );
-      expect(requests, 0);
-    });
-
     for (final dialect in MediaBrowserDialect.values) {
       test('Home jpn survives a borrowed $dialect default, inverse changes and profile switches', () async {
         final fixture = await _Fixture.plexHome(switchedToken: 'home-token');
@@ -252,40 +121,7 @@ void main() {
         expect(fixture.requests.every((request) => request.headers['X-Plex-Token'] == 'home-token'), isTrue);
       });
 
-      test('local $dialect default selects its own preferences without reachable-account substitution', () async {
-        final fixture = await _Fixture.local();
-        addTearDown(fixture.dispose);
-        await fixture.controller.ensureActiveLoaded();
-        final borrowed = testJellyfinConnection(dialect: dialect);
-        await fixture.bindBorrowed(borrowed);
-        await pumpEventQueue();
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences, isNull);
-        fixture.registerBorrowedClient(borrowed, language: 'deu');
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
-        await fixture.stack.profileConnections.setDefault(fixture.stack.active.activeId!, 'plex-b');
-        await pumpEventQueue();
-        await fixture.controller.ensureActiveLoaded();
-        expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'fra');
-      });
     }
-
-    test('a non-default Jellyfin account still reads its Next Up rewatching switch', () async {
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      final other = testJellyfinConnection();
-      fixture.registerBorrowedClient(other, rewatchingInNextUp: true);
-      await fixture.bindBorrowed(other, isDefault: false);
-      await pumpEventQueue();
-      await fixture.controller.ensureActiveLoaded();
-      await pumpEventQueue();
-
-      // Playback defaults still come from the default Plex account.
-      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'fra');
-      expect(fixture.serverManager.getJellyfinClientByCompoundId(other.id)?.sendNextUpRewatching, isTrue);
-    });
 
     test('a borrowed default before Home token mint never supplies playback preferences', () async {
       final fixture = await _Fixture.plexHome();
@@ -327,30 +163,6 @@ void main() {
       expect(fixture.controller.activePreferences, isNull);
       expect(observed, isNotEmpty);
       expect(observed, everyElement(isNull));
-    });
-
-    test('an old load cannot repopulate preferences after A to B to A', () async {
-      final fixture = await _Fixture.local();
-      addTearDown(fixture.dispose);
-      await fixture.controller.ensureActiveLoaded();
-      final original = fixture.stack.active.active!;
-      final oldGate = Completer<void>();
-      final started = Completer<void>();
-      fixture.responseGate = oldGate.future;
-      fixture.requestStarted = started;
-      final oldLoad = fixture.controller.repository.load(fixture.controller.accounts.single.ref, forceRefresh: true);
-      await started.future;
-      final other = Profile.local(id: 'other', displayName: 'Other', createdAt: DateTime(2026));
-      await fixture.stack.profiles.upsert(other);
-      await fixture.stack.active.activate(other);
-      fixture.responseGate = null;
-      fixture.audioLanguage = 'deu';
-      await fixture.stack.active.activate(original);
-      await fixture.controller.ensureActiveLoaded();
-      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
-      oldGate.complete();
-      await oldLoad;
-      expect(fixture.controller.activePreferences?.defaultAudioLanguage, 'deu');
     });
 
     test('same-principal token refresh detaches an old load before publishing the replacement', () async {
@@ -490,40 +302,6 @@ class _Fixture {
     await stack.storage.setActiveProfileId(activeId);
     await stack.active.initialize();
     return _attach(stack, audioLanguage: 'jpn');
-  }
-
-  static Future<_Fixture> local() async {
-    final stack = await ProfileStack.create();
-    final profile = Profile.local(id: 'local-owner', displayName: 'Owner', createdAt: DateTime(2026, 1, 1));
-    final accountA = PlexAccountConnection(
-      id: 'plex-a',
-      accountToken: 'wrong-owner-token',
-      clientIdentifier: 'client-a',
-      accountLabel: 'Plex A',
-      createdAt: DateTime(2026, 1, 1),
-    );
-    final accountB = PlexAccountConnection(
-      id: 'plex-b',
-      accountToken: 'selected-owner-token',
-      clientIdentifier: 'client-b',
-      accountLabel: 'Plex B',
-      createdAt: DateTime(2026, 1, 1),
-    );
-    await stack.profiles.upsert(profile);
-    await stack.connections.upsert(accountA);
-    await stack.connections.upsert(accountB);
-    await stack.profileConnections.upsert(
-      ProfileConnection(
-        profileId: profile.id,
-        connectionId: accountB.id,
-        userIdentifier: 'home-user-b',
-        isDefault: true,
-      ),
-      makeDefault: true,
-    );
-    await stack.storage.setActiveProfileId(profile.id);
-    await stack.active.initialize();
-    return _attach(stack, audioLanguage: 'fra');
   }
 
   static _Fixture _attach(ProfileStack stack, {required String audioLanguage}) {

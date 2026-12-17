@@ -5,7 +5,6 @@ import 'package:plebeian/focus/focusable_wrapper.dart';
 import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/media/media_browser_dialect.dart';
-import 'package:plebeian/profiles/profile.dart';
 import 'package:plebeian/screens/settings/add_connection_screen.dart';
 import 'package:plebeian/screens/settings/add_jellyfin_screen.dart';
 import 'package:plebeian/screens/settings/add_plex_account_screen.dart';
@@ -19,9 +18,6 @@ void main() {
     theme: monoTheme(MonoPalette.dark),
     home: InputModeTracker(child: home),
   );
-
-  Profile profile(String id) =>
-      Profile.local(id: id, displayName: id, sortOrder: 0, createdAt: DateTime.fromMillisecondsSinceEpoch(0));
 
   testWidgets('offers Plex, Jellyfin and Emby, each with its own badge', (tester) async {
     await tester.pumpWidget(app(const AddConnectionScreen()));
@@ -52,7 +48,6 @@ void main() {
 
     final screen = await tapCard(tester, 'Connect to Emby');
     expect(screen.dialect, MediaBrowserDialect.emby);
-    expect(screen.targetProfile, isNull);
     expect(find.text('Add Emby server'), findsOneWidget);
   });
 
@@ -75,19 +70,6 @@ void main() {
 
     expect(find.byType(AddPlexAccountScreen), findsOneWidget);
     expect(find.byType(AddJellyfinScreen), findsNothing);
-  });
-
-  testWidgets('a scoped Emby card names the profile it will bind to', (tester) async {
-    final target = profile('Living Room');
-    await tester.pumpWidget(app(AddConnectionScreen(targetProfile: target)));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Sign in to your Emby server. Binds to Living Room.'), findsOneWidget);
-    expect(find.text('Sign in to your Jellyfin server. Binds to Living Room.'), findsOneWidget);
-
-    final screen = await tapCard(tester, 'Connect to Emby');
-    expect(screen.dialect, MediaBrowserDialect.emby);
-    expect(screen.targetProfile?.id, target.id);
   });
 
   testWidgets('the D-pad steps through all three backend cards', (tester) async {

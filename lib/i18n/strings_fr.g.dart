@@ -78,7 +78,6 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$fr collections = _Translations$collections$fr._(_root);
 	@override late final _Translations$playlists$fr playlists = _Translations$playlists$fr._(_root);
 	@override late final _Translations$music$fr music = _Translations$music$fr._(_root);
-	@override late final _Translations$watchTogether$fr watchTogether = _Translations$watchTogether$fr._(_root);
 	@override late final _Translations$downloads$fr downloads = _Translations$downloads$fr._(_root);
 	@override late final _Translations$shaders$fr shaders = _Translations$shaders$fr._(_root);
 	@override late final _Translations$companionRemote$fr companionRemote = _Translations$companionRemote$fr._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$fr extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Personnaliser les raccourcis clavier';
 	@override String get videoPlayerNavigation => 'Navigation dans le lecteur vidéo';
 	@override String get videoPlayerNavigationDescription => 'Utiliser les touches fléchées pour parcourir les commandes du lecteur vidéo';
-	@override String get watchTogetherRelay => 'Relais pour Regarder ensemble';
-	@override String get watchTogetherRelayDescription => 'Relais publics Open Watch Party, sauf si vous définissez le vôtre';
-	@override String get watchTogetherRelayHint => 'https://mon-relais.exemple.fr';
-	@override String get watchTogetherRelayInvalid => 'Saisissez une URL de base HTTP ou HTTPS valide pour le relais.';
 	@override String get crashReporting => 'Rapports de plantage';
 	@override String get crashReportingDescription => 'Envoyer des rapports de plantage pour améliorer l\'application';
 	@override String get debugLogging => 'Journalisation de débogage';
@@ -1773,124 +1768,6 @@ class _Translations$music$fr extends Translations$music$en {
 	@override late final _Translations$music$discography$fr discography = _Translations$music$discography$fr._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$fr extends Translations$watchTogether$en {
-	_Translations$watchTogether$fr._(TranslationsFr root) : this._root = root, super.internal(root);
-
-	final TranslationsFr _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Regarder ensemble';
-	@override String get description => 'Regarder du contenu en synchronisation avec vos proches';
-	@override String get createRoom => 'Créer un salon';
-	@override String get creatingRoom => 'Création du salon...';
-	@override String get joinRoom => 'Rejoindre un salon';
-	@override String get joiningRoom => 'Connexion au salon...';
-	@override String get connecting => 'Connexion...';
-	@override String get relayPublic => 'Les salons utilisent les relais publics Open Watch Party.';
-	@override String relayCustom({required Object url}) => 'Les salons utilisent votre relais à l’adresse ${url}.';
-	@override String get recentRooms => 'Salons récents';
-	@override String get roomActions => 'Actions du salon';
-	@override String get renameRoom => 'Renommer le salon';
-	@override String get removeRoom => 'Supprimer';
-	@override String get enterRoomCode => 'Saisissez le code à 6 caractères communiqué par l’hôte.';
-	@override String get roomCode => 'Code du salon';
-	@override String get paste => 'Coller';
-	@override String get noCodeInClipboard => 'Le presse-papiers ne contient pas de code de salon';
-	@override String get copyCode => 'Copier le code';
-	@override String get codeCopied => 'Code du salon copié';
-	@override String get shareInvite => 'Partager l’invitation';
-	@override String get inviteCopied => 'Invitation copiée. Collez-la dans un message.';
-	@override String inviteMessage({required Object code}) => 'Rejoignez mon salon Regarder ensemble dans Plebeian : ouvrez « Regarder ensemble », choisissez « Rejoindre un salon » et saisissez ${code}.';
-	@override String get openSessionControls => 'Ouvrir les commandes de la session Regarder ensemble';
-	@override String get reconnecting => 'Reconnexion...';
-	@override String get reconnectingDescription => 'La connexion a été interrompue. Vous rejoindrez le salon automatiquement.';
-	@override String get connected => 'Connecté';
-	@override String get disconnected => 'Déconnecté';
-	@override String get youAreHost => 'Vous êtes l\'hôte';
-	@override String hostedBy({required Object name}) => 'Hôte : ${name}';
-	@override String get hostControlsPlayback => 'L\'hôte contrôle la lecture';
-	@override String get anyoneCanControl => 'Tout le monde peut contrôler la lecture';
-	@override String get roomLocked => 'Salon verrouillé';
-	@override String get nowPlaying => 'En cours de lecture';
-	@override String get nothingPlaying => 'Aucune lecture en cours';
-	@override String get nothingPlayingHost => 'Lancez un contenu depuis n’importe quelle bibliothèque pour le partager avec le salon.';
-	@override String get nothingPlayingGuest => 'Quand l’hôte lancera un contenu, il s’ouvrira ici.';
-	@override String get notShareable => 'Cette vidéo n’a aucune correspondance dans le catalogue : seules les personnes ayant accès au même serveur peuvent la lire.';
-	@override String get searching => 'Recherche de cette vidéo dans vos bibliothèques...';
-	@override String get yourCopy => 'Votre copie';
-	@override String get sharingYourCopy => 'Vous partagez votre copie';
-	@override String playingOtherLength({required Object difference}) => 'Lecture de votre copie, ${difference}';
-	@override String get mismatchTitle => 'Votre copie a une durée différente';
-	@override String mismatchDescription({required Object difference}) => 'Votre copie la plus proche est ${difference} que la vidéo du salon. Il peut s’agir d’un autre montage ou d’une autre version.';
-	@override String get playAnyway => 'Lire quand même';
-	@override String get chooseAnotherCopy => 'Choisir une autre copie';
-	@override String get dontPlay => 'Ne pas lire';
-	@override String get unavailableTitle => 'Vous n’avez pas cette vidéo';
-	@override String get unavailableDescription => 'Plebeian ne l’a pas trouvée dans vos bibliothèques. Choisissez vous-même une copie ou relancez la recherche.';
-	@override String get chooseCopy => 'Choisir une copie';
-	@override String get searchAgain => 'Relancer la recherche';
-	@override String get noCandidates => 'Aucune copie trouvée dans vos bibliothèques.';
-	@override String get choiceFailed => 'Impossible de lire cette copie pour le salon';
-	@override String lengthLonger({required Object duration}) => 'plus longue de ${duration}';
-	@override String lengthShorter({required Object duration}) => 'plus courte de ${duration}';
-	@override String get lengthSame => 'même durée';
-	@override String get lengthUnknown => 'durée inconnue';
-	@override String get joinCurrentPlayback => 'Rejoindre la lecture en cours';
-	@override String get joinCurrentPlaybackDescription => 'Reprendre le contenu que l’hôte regarde actuellement';
-	@override String get stopMedia => 'Arrêter la vidéo pour tout le monde';
-	@override String get syncOffset => 'Décalage de synchronisation';
-	@override String get syncOffsetDescription => 'Décalez votre vidéo si elle est en avance ou en retard sur le salon.';
-	@override String offsetHint({required Object difference}) => 'Votre copie est ${difference} que la vidéo du salon.';
-	@override String applyDifference({required Object offset}) => 'Appliquer ${offset}';
-	@override String get offsetMinusSecond => '-1 s';
-	@override String get offsetMinusTenth => '-100 ms';
-	@override String get offsetPlusTenth => '+100 ms';
-	@override String get offsetPlusSecond => '+1 s';
-	@override String get participants => 'Participants';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
-		one: '${n} participant',
-		other: '${n} participants',
-	);
-	@override String get hostBadge => 'HÔTE';
-	@override String nameYou({required Object name}) => '${name} (vous)';
-	@override String get playerIdle => 'Inactif';
-	@override String get playerLoading => 'Chargement';
-	@override String get playerReady => 'Prêt';
-	@override String get playerBuffering => 'Mise en tampon';
-	@override String get matchSearching => 'Recherche en cours';
-	@override String get matchMatched => 'Possède la vidéo';
-	@override String get matchMismatched => 'Durée différente';
-	@override String get matchUnavailable => 'Ne possède pas la vidéo';
-	@override String participantOffset({required Object offset}) => 'Décalage ${offset}';
-	@override String get makeHost => 'Nommer hôte';
-	@override String get makeHostQuestion => 'Transférer le rôle d’hôte ?';
-	@override String makeHostConfirm({required Object name}) => '${name} contrôlera la lecture et dirigera la session pour tout le monde.';
-	@override String get transfer => 'Transférer';
-	@override String get removeParticipant => 'Retirer du salon';
-	@override String removeParticipantQuestion({required Object name}) => 'Retirer ${name} ?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} quittera le salon. Cette personne pourra revenir avec le code, sauf si vous verrouillez le salon.';
-	@override String get remove => 'Retirer';
-	@override String get roomSettings => 'Paramètres du salon';
-	@override String get letEveryoneControl => 'Laisser tout le monde contrôler la lecture';
-	@override String get lockRoom => 'Verrouiller le salon';
-	@override String get lockRoomDescription => 'Aucun nouveau participant ne peut rejoindre le salon';
-	@override String get leaveRoom => 'Quitter le salon';
-	@override String get leaveRoomQuestion => 'Quitter le salon ?';
-	@override String get leaveRoomConfirm => 'Vous pourrez revenir avec le code du salon.';
-	@override String get leave => 'Quitter';
-	@override String get endRoom => 'Fermer le salon';
-	@override String get endRoomQuestion => 'Fermer le salon ?';
-	@override String get endRoomConfirm => 'Le salon sera fermé pour tout le monde.';
-	@override String get end => 'Terminer';
-	@override String get playBlockedTitle => 'La lecture n’a pas démarré';
-	@override String get playBlockedDescription => 'Appuyez sur Lecture pour commencer à regarder avec le salon.';
-	@override late final _Translations$watchTogether$notices$fr notices = _Translations$watchTogether$notices$fr._(_root);
-	@override late final _Translations$watchTogether$ended$fr ended = _Translations$watchTogether$ended$fr._(_root);
-	@override late final _Translations$watchTogether$errors$fr errors = _Translations$watchTogether$errors$fr._(_root);
-	@override String untitledEpisode({required Object number}) => 'Épisode ${number}';
-}
-
 // Path: downloads
 class _Translations$downloads$fr extends Translations$downloads$en {
 	_Translations$downloads$fr._(TranslationsFr root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$fr extends Translations$music$discography$
 	@override String get compilations => 'Compilations';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$fr extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$fr._(TranslationsFr root) : this._root = root, super.internal(root);
-
-	final TranslationsFr _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} a lancé la lecture';
-	@override String get playbackStarted => 'Lecture lancée';
-	@override String paused({required Object name}) => '${name} a mis en pause';
-	@override String get playbackPaused => 'Lecture en pause';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} a sauté à ${position}';
-	@override String roomJumpedTo({required Object position}) => 'Passage à ${position}';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} a réglé la vitesse sur ${speed}';
-	@override String speedChanged({required Object speed}) => 'Vitesse réglée sur ${speed}';
-	@override String startedMedia({required Object name, required Object title}) => '${name} a lancé ${title}';
-	@override String mediaStarted({required Object title}) => 'Lecture en cours : ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} a arrêté la vidéo';
-	@override String get mediaStopped => 'La vidéo s’est arrêtée';
-	@override String waitingFor({required Object name}) => 'En attente de ${name}...';
-	@override String get waitingForSomeone => 'En attente d’un participant en retard...';
-	@override String get finished => 'Terminé';
-	@override String hostChangedTo({required Object name}) => '${name} est maintenant l’hôte';
-	@override String get youAreNowHost => 'Vous êtes maintenant l’hôte';
-	@override String joined({required Object name}) => '${name} a rejoint';
-	@override String left({required Object name}) => '${name} est parti';
-	@override String get controlRefused => 'Seul l’hôte peut contrôler la lecture';
-	@override String get searchFailed => 'Impossible de rechercher la vidéo du salon sur certains serveurs';
-	@override String get playBlocked => 'Appuyez sur Lecture pour commencer';
-	@override String get shareFailed => 'Impossible de partager cette vidéo avec le salon';
-	@override String get downloadNotShared => 'Les téléchargements ne sont pas partagés avec le salon tant que leur serveur est hors ligne';
-	@override String get openFailed => 'Impossible d’ouvrir la vidéo du salon';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$fr extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$fr._(TranslationsFr root) : this._root = root, super.internal(root);
-
-	final TranslationsFr _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'L’hôte a fermé le salon';
-	@override String get kicked => 'Vous avez été retiré du salon';
-	@override String get expired => 'Le salon a expiré';
-	@override String get replaced => 'Vous avez rejoint ce salon sur un autre appareil';
-	@override String get lost => 'Connexion au salon perdue';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$fr extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$fr._(TranslationsFr root) : this._root = root, super.internal(root);
-
-	final TranslationsFr _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Ce n’est pas un code de salon. Les codes comportent 6 lettres et chiffres, sans 0, 1, I, L ni O.';
-	@override String get roomNotFound => 'Aucun salon ne correspond à ce code. Il a peut-être été fermé.';
-	@override String get roomFull => 'Ce salon est complet.';
-	@override String get roomLocked => 'L’hôte a verrouillé ce salon.';
-	@override String get relayFull => 'Le service Regarder ensemble est saturé pour le moment. Réessayez plus tard.';
-	@override String get unreachable => 'Impossible de joindre le relais Regarder ensemble. Vérifiez votre connexion.';
-	@override String get rateLimited => 'Trop de tentatives. Patientez un instant, puis réessayez.';
-	@override String get clientBlocked => 'Cette version de Plebeian ne peut pas utiliser le relais. Mettez l’application à jour.';
-	@override String get forbidden => 'Seul l’hôte peut faire cela.';
-	@override String get notInRoom => 'Vous n’êtes pas dans un salon.';
-	@override String get alreadyInRoom => 'Vous êtes déjà dans un salon.';
-	@override String get resumeFailed => 'Impossible de rejoindre à nouveau le salon.';
-	@override String get unsupported => 'Le relais ne prend pas en charge cette fonction.';
-	@override String get generic => 'Une erreur s’est produite. Réessayez.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$fr extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$fr._(TranslationsFr root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsFr {
 			'settings.keyboardShortcutsDescription' => 'Personnaliser les raccourcis clavier',
 			'settings.videoPlayerNavigation' => 'Navigation dans le lecteur vidéo',
 			'settings.videoPlayerNavigationDescription' => 'Utiliser les touches fléchées pour parcourir les commandes du lecteur vidéo',
-			'settings.watchTogetherRelay' => 'Relais pour Regarder ensemble',
-			'settings.watchTogetherRelayDescription' => 'Relais publics Open Watch Party, sauf si vous définissez le vôtre',
-			'settings.watchTogetherRelayHint' => 'https://mon-relais.exemple.fr',
-			'settings.watchTogetherRelayInvalid' => 'Saisissez une URL de base HTTP ou HTTPS valide pour le relais.',
 			'settings.crashReporting' => 'Rapports de plantage',
 			'settings.crashReportingDescription' => 'Envoyer des rapports de plantage pour améliorer l\'application',
 			'settings.debugLogging' => 'Journalisation de débogage',
@@ -3856,12 +3658,12 @@ extension on TranslationsFr {
 			'hotkeys.actions.playPause' => 'Lecture/Pause',
 			'hotkeys.actions.volumeUp' => 'Augmenter le volume',
 			'hotkeys.actions.volumeDown' => 'Baisser le volume',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Avancer (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Reculer (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Basculer en mode plein écran',
 			'hotkeys.actions.muteToggle' => 'Activer/désactiver le mode silencieux',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Activer/désactiver les sous-titres',
 			'hotkeys.actions.audioTrackNext' => 'Piste audio suivante',
 			'hotkeys.actions.subtitleTrackNext' => 'Piste de sous-titres suivante',
@@ -4370,12 +4172,12 @@ extension on TranslationsFr {
 			'accountPreferences.subtitleModes.defaultMode' => 'Suivre les indicateurs des pistes',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Utiliser les indicateurs par défaut et forcés enregistrés sur chaque piste de sous-titres.',
 			'accountPreferences.subtitleModes.always' => 'Toujours activé',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Activer une piste de sous-titres dans la langue préférée lorsqu\'elle existe.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Sous-titres forcés uniquement',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Charger uniquement les pistes marquées comme forcées.',
 			'accountPreferences.subtitleModes.smart' => 'Avec l\'audio en langue étrangère',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Activer les sous-titres uniquement lorsque l\'audio est dans une autre langue.',
 			'accountPreferences.subtitleAccessibility' => 'Sous-titres SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Préférer les sous-titres non SDH',
@@ -4884,12 +4686,12 @@ extension on TranslationsFr {
 			'playlists.create' => 'Créer une playlist',
 			'playlists.playlistName' => 'Nom de playlist',
 			'playlists.enterPlaylistName' => 'Saisissez le nom de la playlist',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Supprimer la playlist',
 			'playlists.removeItem' => 'Retirer de la playlist',
 			'playlists.smartPlaylist' => 'Playlist intelligente',
 			'playlists.itemCount' => ({required Object count}) => '${count} éléments',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 élément',
 			'playlists.emptyPlaylist' => 'Cette playlist est vide',
 			'playlists.deleteConfirm' => 'Supprimer la playlist ?',
@@ -4935,153 +4737,6 @@ extension on TranslationsFr {
 			'music.discography.singlesAndEps' => 'Singles et EP',
 			'music.discography.live' => 'Live',
 			'music.discography.compilations' => 'Compilations',
-			'watchTogether.title' => 'Regarder ensemble',
-			'watchTogether.description' => 'Regarder du contenu en synchronisation avec vos proches',
-			'watchTogether.createRoom' => 'Créer un salon',
-			'watchTogether.creatingRoom' => 'Création du salon...',
-			'watchTogether.joinRoom' => 'Rejoindre un salon',
-			'watchTogether.joiningRoom' => 'Connexion au salon...',
-			'watchTogether.connecting' => 'Connexion...',
-			'watchTogether.relayPublic' => 'Les salons utilisent les relais publics Open Watch Party.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Les salons utilisent votre relais à l’adresse ${url}.',
-			'watchTogether.recentRooms' => 'Salons récents',
-			'watchTogether.roomActions' => 'Actions du salon',
-			'watchTogether.renameRoom' => 'Renommer le salon',
-			'watchTogether.removeRoom' => 'Supprimer',
-			'watchTogether.enterRoomCode' => 'Saisissez le code à 6 caractères communiqué par l’hôte.',
-			'watchTogether.roomCode' => 'Code du salon',
-			'watchTogether.paste' => 'Coller',
-			'watchTogether.noCodeInClipboard' => 'Le presse-papiers ne contient pas de code de salon',
-			'watchTogether.copyCode' => 'Copier le code',
-			'watchTogether.codeCopied' => 'Code du salon copié',
-			'watchTogether.shareInvite' => 'Partager l’invitation',
-			'watchTogether.inviteCopied' => 'Invitation copiée. Collez-la dans un message.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Rejoignez mon salon Regarder ensemble dans Plebeian : ouvrez « Regarder ensemble », choisissez « Rejoindre un salon » et saisissez ${code}.',
-			'watchTogether.openSessionControls' => 'Ouvrir les commandes de la session Regarder ensemble',
-			'watchTogether.reconnecting' => 'Reconnexion...',
-			'watchTogether.reconnectingDescription' => 'La connexion a été interrompue. Vous rejoindrez le salon automatiquement.',
-			'watchTogether.connected' => 'Connecté',
-			'watchTogether.disconnected' => 'Déconnecté',
-			'watchTogether.youAreHost' => 'Vous êtes l\'hôte',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Hôte : ${name}',
-			'watchTogether.hostControlsPlayback' => 'L\'hôte contrôle la lecture',
-			'watchTogether.anyoneCanControl' => 'Tout le monde peut contrôler la lecture',
-			'watchTogether.roomLocked' => 'Salon verrouillé',
-			'watchTogether.nowPlaying' => 'En cours de lecture',
-			'watchTogether.nothingPlaying' => 'Aucune lecture en cours',
-			'watchTogether.nothingPlayingHost' => 'Lancez un contenu depuis n’importe quelle bibliothèque pour le partager avec le salon.',
-			'watchTogether.nothingPlayingGuest' => 'Quand l’hôte lancera un contenu, il s’ouvrira ici.',
-			'watchTogether.notShareable' => 'Cette vidéo n’a aucune correspondance dans le catalogue : seules les personnes ayant accès au même serveur peuvent la lire.',
-			'watchTogether.searching' => 'Recherche de cette vidéo dans vos bibliothèques...',
-			'watchTogether.yourCopy' => 'Votre copie',
-			'watchTogether.sharingYourCopy' => 'Vous partagez votre copie',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Lecture de votre copie, ${difference}',
-			'watchTogether.mismatchTitle' => 'Votre copie a une durée différente',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Votre copie la plus proche est ${difference} que la vidéo du salon. Il peut s’agir d’un autre montage ou d’une autre version.',
-			'watchTogether.playAnyway' => 'Lire quand même',
-			'watchTogether.chooseAnotherCopy' => 'Choisir une autre copie',
-			'watchTogether.dontPlay' => 'Ne pas lire',
-			'watchTogether.unavailableTitle' => 'Vous n’avez pas cette vidéo',
-			'watchTogether.unavailableDescription' => 'Plebeian ne l’a pas trouvée dans vos bibliothèques. Choisissez vous-même une copie ou relancez la recherche.',
-			'watchTogether.chooseCopy' => 'Choisir une copie',
-			'watchTogether.searchAgain' => 'Relancer la recherche',
-			'watchTogether.noCandidates' => 'Aucune copie trouvée dans vos bibliothèques.',
-			'watchTogether.choiceFailed' => 'Impossible de lire cette copie pour le salon',
-			'watchTogether.lengthLonger' => ({required Object duration}) => 'plus longue de ${duration}',
-			'watchTogether.lengthShorter' => ({required Object duration}) => 'plus courte de ${duration}',
-			'watchTogether.lengthSame' => 'même durée',
-			'watchTogether.lengthUnknown' => 'durée inconnue',
-			'watchTogether.joinCurrentPlayback' => 'Rejoindre la lecture en cours',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Reprendre le contenu que l’hôte regarde actuellement',
-			'watchTogether.stopMedia' => 'Arrêter la vidéo pour tout le monde',
-			'watchTogether.syncOffset' => 'Décalage de synchronisation',
-			'watchTogether.syncOffsetDescription' => 'Décalez votre vidéo si elle est en avance ou en retard sur le salon.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Votre copie est ${difference} que la vidéo du salon.',
-			'watchTogether.applyDifference' => ({required Object offset}) => 'Appliquer ${offset}',
-			'watchTogether.offsetMinusSecond' => '-1 s',
-			'watchTogether.offsetMinusTenth' => '-100 ms',
-			'watchTogether.offsetPlusTenth' => '+100 ms',
-			'watchTogether.offsetPlusSecond' => '+1 s',
-			'watchTogether.participants' => 'Participants',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} participant', other: '${n} participants', ), 
-			'watchTogether.hostBadge' => 'HÔTE',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (vous)',
-			'watchTogether.playerIdle' => 'Inactif',
-			'watchTogether.playerLoading' => 'Chargement',
-			'watchTogether.playerReady' => 'Prêt',
-			'watchTogether.playerBuffering' => 'Mise en tampon',
-			'watchTogether.matchSearching' => 'Recherche en cours',
-			'watchTogether.matchMatched' => 'Possède la vidéo',
-			'watchTogether.matchMismatched' => 'Durée différente',
-			'watchTogether.matchUnavailable' => 'Ne possède pas la vidéo',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Décalage ${offset}',
-			'watchTogether.makeHost' => 'Nommer hôte',
-			'watchTogether.makeHostQuestion' => 'Transférer le rôle d’hôte ?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} contrôlera la lecture et dirigera la session pour tout le monde.',
-			'watchTogether.transfer' => 'Transférer',
-			'watchTogether.removeParticipant' => 'Retirer du salon',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => 'Retirer ${name} ?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} quittera le salon. Cette personne pourra revenir avec le code, sauf si vous verrouillez le salon.',
-			'watchTogether.remove' => 'Retirer',
-			'watchTogether.roomSettings' => 'Paramètres du salon',
-			'watchTogether.letEveryoneControl' => 'Laisser tout le monde contrôler la lecture',
-			'watchTogether.lockRoom' => 'Verrouiller le salon',
-			'watchTogether.lockRoomDescription' => 'Aucun nouveau participant ne peut rejoindre le salon',
-			'watchTogether.leaveRoom' => 'Quitter le salon',
-			'watchTogether.leaveRoomQuestion' => 'Quitter le salon ?',
-			'watchTogether.leaveRoomConfirm' => 'Vous pourrez revenir avec le code du salon.',
-			'watchTogether.leave' => 'Quitter',
-			'watchTogether.endRoom' => 'Fermer le salon',
-			'watchTogether.endRoomQuestion' => 'Fermer le salon ?',
-			'watchTogether.endRoomConfirm' => 'Le salon sera fermé pour tout le monde.',
-			'watchTogether.end' => 'Terminer',
-			'watchTogether.playBlockedTitle' => 'La lecture n’a pas démarré',
-			'watchTogether.playBlockedDescription' => 'Appuyez sur Lecture pour commencer à regarder avec le salon.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} a lancé la lecture',
-			'watchTogether.notices.playbackStarted' => 'Lecture lancée',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} a mis en pause',
-			'watchTogether.notices.playbackPaused' => 'Lecture en pause',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} a sauté à ${position}',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => 'Passage à ${position}',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} a réglé la vitesse sur ${speed}',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Vitesse réglée sur ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} a lancé ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Lecture en cours : ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} a arrêté la vidéo',
-			'watchTogether.notices.mediaStopped' => 'La vidéo s’est arrêtée',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => 'En attente de ${name}...',
-			'watchTogether.notices.waitingForSomeone' => 'En attente d’un participant en retard...',
-			'watchTogether.notices.finished' => 'Terminé',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} est maintenant l’hôte',
-			'watchTogether.notices.youAreNowHost' => 'Vous êtes maintenant l’hôte',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} a rejoint',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} est parti',
-			'watchTogether.notices.controlRefused' => 'Seul l’hôte peut contrôler la lecture',
-			'watchTogether.notices.searchFailed' => 'Impossible de rechercher la vidéo du salon sur certains serveurs',
-			'watchTogether.notices.playBlocked' => 'Appuyez sur Lecture pour commencer',
-			'watchTogether.notices.shareFailed' => 'Impossible de partager cette vidéo avec le salon',
-			'watchTogether.notices.downloadNotShared' => 'Les téléchargements ne sont pas partagés avec le salon tant que leur serveur est hors ligne',
-			'watchTogether.notices.openFailed' => 'Impossible d’ouvrir la vidéo du salon',
-			'watchTogether.ended.ended' => 'L’hôte a fermé le salon',
-			'watchTogether.ended.kicked' => 'Vous avez été retiré du salon',
-			'watchTogether.ended.expired' => 'Le salon a expiré',
-			'watchTogether.ended.replaced' => 'Vous avez rejoint ce salon sur un autre appareil',
-			'watchTogether.ended.lost' => 'Connexion au salon perdue',
-			'watchTogether.errors.invalidCode' => 'Ce n’est pas un code de salon. Les codes comportent 6 lettres et chiffres, sans 0, 1, I, L ni O.',
-			'watchTogether.errors.roomNotFound' => 'Aucun salon ne correspond à ce code. Il a peut-être été fermé.',
-			'watchTogether.errors.roomFull' => 'Ce salon est complet.',
-			'watchTogether.errors.roomLocked' => 'L’hôte a verrouillé ce salon.',
-			'watchTogether.errors.relayFull' => 'Le service Regarder ensemble est saturé pour le moment. Réessayez plus tard.',
-			'watchTogether.errors.unreachable' => 'Impossible de joindre le relais Regarder ensemble. Vérifiez votre connexion.',
-			'watchTogether.errors.rateLimited' => 'Trop de tentatives. Patientez un instant, puis réessayez.',
-			'watchTogether.errors.clientBlocked' => 'Cette version de Plebeian ne peut pas utiliser le relais. Mettez l’application à jour.',
-			'watchTogether.errors.forbidden' => 'Seul l’hôte peut faire cela.',
-			'watchTogether.errors.notInRoom' => 'Vous n’êtes pas dans un salon.',
-			'watchTogether.errors.alreadyInRoom' => 'Vous êtes déjà dans un salon.',
-			'watchTogether.errors.resumeFailed' => 'Impossible de rejoindre à nouveau le salon.',
-			'watchTogether.errors.unsupported' => 'Le relais ne prend pas en charge cette fonction.',
-			'watchTogether.errors.generic' => 'Une erreur s’est produite. Réessayez.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => 'Épisode ${number}',
 			'downloads.title' => 'Téléchargements',
 			'downloads.manage' => 'Gérer',
 			'downloads.tvShows' => 'Séries TV',
@@ -5398,8 +5053,6 @@ extension on TranslationsFr {
 			'metadataEdit.summary' => 'Résumé',
 			'metadataEdit.poster' => 'Affiche',
 			'metadataEdit.background' => 'Arrière-plan',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Image carrée',
 			'metadataEdit.selectPoster' => 'Sélectionner l\'affiche',
@@ -5551,6 +5204,8 @@ extension on TranslationsFr {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Reconnecter Simkl',
 			'services.simklReconnect.subtitle' => 'Simkl va retirer la méthode de connexion utilisée par cette liaison. La reconnexion ouvre simkl.com pour autoriser Plebeian — Plebeian n’a jamais accès à votre mot de passe. Votre historique de visionnage reste sur Simkl.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Activer Plebeian sur ${service}',
 			'services.deviceCode.instructions' => 'Scannez le code QR ou accédez à l’adresse ci-dessous et saisissez ce code :',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Ouvrir ${service} pour activer',

@@ -2,9 +2,12 @@ import 'dart:async';
 
 import 'package:drift/drift.dart';
 
+import '../connection/connection.dart';
+import '../connection/connection_registry.dart';
 import '../database/app_database.dart';
 import '../services/credential_vault.dart';
 import '../utils/app_logger.dart';
+import 'profile.dart';
 import 'profile_connection.dart';
 
 /// CRUD over the [ProfileConnections] join table.
@@ -30,9 +33,26 @@ class ProfileConnectionRegistry {
   }
 
   Future<List<ProfileConnection>> listForProfile(String profileId) async {
+    if (connectionIdForServerAccount(profileId) case final connectionId?) {
+      final connection = await ConnectionRegistry(_db).get(connectionId);
+      if (connection is! JellyfinConnection) return const [];
+      return [
+        ProfileConnection(
+          profileId: profileId,
+          connectionId: connection.id,
+          userIdentifier: connection.userId,
+          isDefault: true,
+        ),
+      ];
+    }
+    final plexAccountId = parsePlexHomeProfileId(profileId)?.accountConnectionId;
     final rows =
         await (_db.select(_db.profileConnections)
-              ..where((t) => t.profileId.equals(profileId))
+              ..where(
+                (t) =>
+                    t.profileId.equals(profileId) &
+                    (plexAccountId == null ? const Constant(true) : t.connectionId.equals(plexAccountId)),
+              )
               ..orderBy(_orderingForProfile))
             .get();
     return Future.wait(rows.map(_rowToModel));

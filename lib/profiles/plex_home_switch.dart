@@ -33,10 +33,7 @@ typedef PlexHomeSwitchPinPrompt = Future<String?> Function({String? errorMessage
 /// set; otherwise the call is attempted without a PIN first and the loop
 /// only kicks in if Plex returns 1041 anyway.
 ///
-/// Used by both [ActiveProfileBinder] (lazy-fetching a missing token on
-/// activation) and the borrow flow (minting an independent token for a
-/// borrower). See `lib/profiles/active_profile_binder.dart` and
-/// `lib/screens/profile/borrow_connection_screen.dart`.
+/// Used when activating a Plex Home user and binding that user's server token.
 Future<PlexHomeSwitchResult> switchPlexHomeUserWithPin({
   required PlexAuthService auth,
   required String accountToken,

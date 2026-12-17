@@ -21,7 +21,7 @@ class ProfileSwitchingOverlay extends StatelessWidget {
                   children: [
                     const SizedBox(width: 56, height: 56, child: CircularProgressIndicator()),
                     const SizedBox(height: 16),
-                    Text(t.profiles.switchingProfile),
+                    Text(t.connections.switchingAccount),
                   ],
                 ),
               ),

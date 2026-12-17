@@ -91,12 +91,13 @@ extension ProfilePatterns on Profile {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LocalProfile value)?  local,TResult Function( PlexHomeProfile value)?  plexHome,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( LocalProfile value)?  local,TResult Function( PlexHomeProfile value)?  plexHome,TResult Function( ServerAccountProfile value)?  serverAccount,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case LocalProfile() when local != null:
 return local(_that);case PlexHomeProfile() when plexHome != null:
-return plexHome(_that);case _:
+return plexHome(_that);case ServerAccountProfile() when serverAccount != null:
+return serverAccount(_that);case _:
   return orElse();
 
 }
@@ -114,12 +115,13 @@ return plexHome(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LocalProfile value)  local,required TResult Function( PlexHomeProfile value)  plexHome,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( LocalProfile value)  local,required TResult Function( PlexHomeProfile value)  plexHome,required TResult Function( ServerAccountProfile value)  serverAccount,}){
 final _that = this;
 switch (_that) {
 case LocalProfile():
 return local(_that);case PlexHomeProfile():
-return plexHome(_that);}
+return plexHome(_that);case ServerAccountProfile():
+return serverAccount(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -133,12 +135,13 @@ return plexHome(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LocalProfile value)?  local,TResult? Function( PlexHomeProfile value)?  plexHome,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( LocalProfile value)?  local,TResult? Function( PlexHomeProfile value)?  plexHome,TResult? Function( ServerAccountProfile value)?  serverAccount,}){
 final _that = this;
 switch (_that) {
 case LocalProfile() when local != null:
 return local(_that);case PlexHomeProfile() when plexHome != null:
-return plexHome(_that);case _:
+return plexHome(_that);case ServerAccountProfile() when serverAccount != null:
+return serverAccount(_that);case _:
   return null;
 
 }
@@ -155,11 +158,12 @@ return plexHome(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? pinHash,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  local,TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? parentConnectionId,  String? plexHomeUserUuid,  bool plexRestricted,  bool plexAdmin,  bool plexProtected,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  plexHome,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? pinHash,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  local,TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? parentConnectionId,  String? plexHomeUserUuid,  bool plexRestricted,  bool plexAdmin,  bool plexProtected,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  plexHome,TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String connectionId,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  serverAccount,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LocalProfile() when local != null:
 return local(_that.id,_that.displayName,_that.avatarThumbUrl,_that.pinHash,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case PlexHomeProfile() when plexHome != null:
-return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConnectionId,_that.plexHomeUserUuid,_that.plexRestricted,_that.plexAdmin,_that.plexProtected,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case _:
+return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConnectionId,_that.plexHomeUserUuid,_that.plexRestricted,_that.plexAdmin,_that.plexProtected,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case ServerAccountProfile() when serverAccount != null:
+return serverAccount(_that.id,_that.displayName,_that.avatarThumbUrl,_that.connectionId,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case _:
   return orElse();
 
 }
@@ -177,11 +181,12 @@ return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConn
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? pinHash,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)  local,required TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? parentConnectionId,  String? plexHomeUserUuid,  bool plexRestricted,  bool plexAdmin,  bool plexProtected,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)  plexHome,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? pinHash,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)  local,required TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String? parentConnectionId,  String? plexHomeUserUuid,  bool plexRestricted,  bool plexAdmin,  bool plexProtected,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)  plexHome,required TResult Function( String id,  String displayName,  String? avatarThumbUrl,  String connectionId,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)  serverAccount,}) {final _that = this;
 switch (_that) {
 case LocalProfile():
 return local(_that.id,_that.displayName,_that.avatarThumbUrl,_that.pinHash,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case PlexHomeProfile():
-return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConnectionId,_that.plexHomeUserUuid,_that.plexRestricted,_that.plexAdmin,_that.plexProtected,_that.sortOrder,_that.createdAt,_that.lastUsedAt);}
+return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConnectionId,_that.plexHomeUserUuid,_that.plexRestricted,_that.plexAdmin,_that.plexProtected,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case ServerAccountProfile():
+return serverAccount(_that.id,_that.displayName,_that.avatarThumbUrl,_that.connectionId,_that.sortOrder,_that.createdAt,_that.lastUsedAt);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -195,11 +200,12 @@ return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConn
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String id,  String displayName,  String? avatarThumbUrl,  String? pinHash,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  local,TResult? Function( String id,  String displayName,  String? avatarThumbUrl,  String? parentConnectionId,  String? plexHomeUserUuid,  bool plexRestricted,  bool plexAdmin,  bool plexProtected,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  plexHome,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String id,  String displayName,  String? avatarThumbUrl,  String? pinHash,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  local,TResult? Function( String id,  String displayName,  String? avatarThumbUrl,  String? parentConnectionId,  String? plexHomeUserUuid,  bool plexRestricted,  bool plexAdmin,  bool plexProtected,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  plexHome,TResult? Function( String id,  String displayName,  String? avatarThumbUrl,  String connectionId,  int sortOrder,  DateTime createdAt,  DateTime? lastUsedAt)?  serverAccount,}) {final _that = this;
 switch (_that) {
 case LocalProfile() when local != null:
 return local(_that.id,_that.displayName,_that.avatarThumbUrl,_that.pinHash,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case PlexHomeProfile() when plexHome != null:
-return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConnectionId,_that.plexHomeUserUuid,_that.plexRestricted,_that.plexAdmin,_that.plexProtected,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case _:
+return plexHome(_that.id,_that.displayName,_that.avatarThumbUrl,_that.parentConnectionId,_that.plexHomeUserUuid,_that.plexRestricted,_that.plexAdmin,_that.plexProtected,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case ServerAccountProfile() when serverAccount != null:
+return serverAccount(_that.id,_that.displayName,_that.avatarThumbUrl,_that.connectionId,_that.sortOrder,_that.createdAt,_that.lastUsedAt);case _:
   return null;
 
 }
@@ -368,6 +374,84 @@ as String?,plexRestricted: null == plexRestricted ? _self.plexRestricted : plexR
 as bool,plexAdmin: null == plexAdmin ? _self.plexAdmin : plexAdmin // ignore: cast_nullable_to_non_nullable
 as bool,plexProtected: null == plexProtected ? _self.plexProtected : plexProtected // ignore: cast_nullable_to_non_nullable
 as bool,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,lastUsedAt: freezed == lastUsedAt ? _self.lastUsedAt : lastUsedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ServerAccountProfile extends Profile {
+  const ServerAccountProfile({required this.id, required this.displayName, this.avatarThumbUrl, required this.connectionId, this.sortOrder = 0, required this.createdAt, this.lastUsedAt}): super._();
+  
+
+@override final  String id;
+@override final  String displayName;
+@override final  String? avatarThumbUrl;
+ final  String connectionId;
+@override@JsonKey() final  int sortOrder;
+@override final  DateTime createdAt;
+@override final  DateTime? lastUsedAt;
+
+/// Create a copy of Profile
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ServerAccountProfileCopyWith<ServerAccountProfile> get copyWith => _$ServerAccountProfileCopyWithImpl<ServerAccountProfile>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerAccountProfile&&(identical(other.id, id) || other.id == id)&&(identical(other.displayName, displayName) || other.displayName == displayName)&&(identical(other.avatarThumbUrl, avatarThumbUrl) || other.avatarThumbUrl == avatarThumbUrl)&&(identical(other.connectionId, connectionId) || other.connectionId == connectionId)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.lastUsedAt, lastUsedAt) || other.lastUsedAt == lastUsedAt));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,id,displayName,avatarThumbUrl,connectionId,sortOrder,createdAt,lastUsedAt);
+
+@override
+String toString() {
+  return 'Profile.serverAccount(id: $id, displayName: $displayName, avatarThumbUrl: $avatarThumbUrl, connectionId: $connectionId, sortOrder: $sortOrder, createdAt: $createdAt, lastUsedAt: $lastUsedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ServerAccountProfileCopyWith<$Res> implements $ProfileCopyWith<$Res> {
+  factory $ServerAccountProfileCopyWith(ServerAccountProfile value, $Res Function(ServerAccountProfile) _then) = _$ServerAccountProfileCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String displayName, String? avatarThumbUrl, String connectionId, int sortOrder, DateTime createdAt, DateTime? lastUsedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$ServerAccountProfileCopyWithImpl<$Res>
+    implements $ServerAccountProfileCopyWith<$Res> {
+  _$ServerAccountProfileCopyWithImpl(this._self, this._then);
+
+  final ServerAccountProfile _self;
+  final $Res Function(ServerAccountProfile) _then;
+
+/// Create a copy of Profile
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? displayName = null,Object? avatarThumbUrl = freezed,Object? connectionId = null,Object? sortOrder = null,Object? createdAt = null,Object? lastUsedAt = freezed,}) {
+  return _then(ServerAccountProfile(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,displayName: null == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
+as String,avatarThumbUrl: freezed == avatarThumbUrl ? _self.avatarThumbUrl : avatarThumbUrl // ignore: cast_nullable_to_non_nullable
+as String?,connectionId: null == connectionId ? _self.connectionId : connectionId // ignore: cast_nullable_to_non_nullable
+as String,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
 as int,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,lastUsedAt: freezed == lastUsedAt ? _self.lastUsedAt : lastUsedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,

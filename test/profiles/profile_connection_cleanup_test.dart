@@ -204,61 +204,6 @@ void main() {
     });
 
     test(
-      'sign-out removes the account, its virtual profiles, and their borrowed Jellyfin connection (#1423)',
-      () async {
-        const uuid = 'aaaaaaaaaaaaaaaa';
-        final acct = _plex();
-        final jf = _jellyfin();
-        final vProfile = plexHomeProfileId(accountConnectionId: acct.id, homeUserUuid: uuid);
-        await connections.upsert(acct);
-        await connections.upsert(jf);
-        await profileConnections.upsert(_row(vProfile, acct, userIdentifier: uuid));
-        await profileConnections.upsert(_row(vProfile, jf));
-        await storage.savePlexHomeUsersCache(acct.id, [_homeUser(uuid).toJson()]);
-        await storage.markProfileUsed(vProfile, DateTime.fromMillisecondsSinceEpoch(2_000_000));
-        await storage.setActiveProfileId(vProfile);
-        await storage.saveHiddenLibraries({'jf-machine:movies'});
-
-        final plannedRemoval = await planPlexAccountConnectionRemoval(
-          account: acct,
-          profileConnections: profileConnections,
-        );
-        expect(plannedRemoval.removedVirtualProfileIds, {vProfile});
-        expect(await connections.get(acct.id), isNotNull);
-        expect(await profileConnections.listAll(), hasLength(2));
-
-        final removal = await cleanup.removePlexAccountConnection(acct, plannedRemoval: plannedRemoval);
-
-        expect(removal.removedVirtualProfileIds, {vProfile});
-        expect(removal.borrowerProfileIds, isEmpty);
-        expect(await connections.list(), isEmpty);
-        expect(await profileConnections.listAll(), isEmpty);
-        expect(storage.getPlexHomeUsersCacheJson(acct.id), isNull);
-        expect(storage.getProfileLastUsed(vProfile), isNull);
-        expect(storage.getHiddenLibraries(), isEmpty);
-      },
-    );
-
-    test('sign-out keeps a borrowed Jellyfin connection another profile still references', () async {
-      const uuid = 'aaaaaaaaaaaaaaaa';
-      final acct = _plex();
-      final jf = _jellyfin();
-      final vProfile = plexHomeProfileId(accountConnectionId: acct.id, homeUserUuid: uuid);
-      await connections.upsert(acct);
-      await connections.upsert(jf);
-      await profileConnections.upsert(_row(vProfile, acct, userIdentifier: uuid));
-      await profileConnections.upsert(_row(vProfile, jf));
-      await profileConnections.upsert(_row('local-1', jf));
-
-      await cleanup.removePlexAccountConnection(acct);
-
-      expect(await connections.get(jf.id), isNotNull);
-      final remaining = await profileConnections.listAll();
-      expect(remaining, hasLength(1));
-      expect(remaining.single.profileId, 'local-1');
-    });
-
-    test(
       'sign-out from a local borrower keeps the local profile and its Jellyfin connection (repro 2 shape)',
       () async {
         final acct = _plex();
@@ -301,26 +246,6 @@ void main() {
       expect(remaining, hasLength(1));
       expect(remaining.single.profileId, v2);
       expect(storage.getPlexHomeUsersCacheJson(acct2.id), isNotNull);
-    });
-
-    test('sign-out is idempotent', () async {
-      const uuid = 'aaaaaaaaaaaaaaaa';
-      final acct = _plex();
-      final jf = _jellyfin();
-      final vProfile = plexHomeProfileId(accountConnectionId: acct.id, homeUserUuid: uuid);
-      await connections.upsert(acct);
-      await connections.upsert(jf);
-      await profileConnections.upsert(_row(vProfile, acct, userIdentifier: uuid));
-      await profileConnections.upsert(_row(vProfile, jf));
-
-      Future<PlexAccountRemoval> run() => cleanup.removePlexAccountConnection(acct);
-
-      await run();
-      final second = await run();
-
-      expect(second.removedVirtualProfileIds, isEmpty);
-      expect(await connections.list(), isEmpty);
-      expect(await profileConnections.listAll(), isEmpty);
     });
 
     test('Plex profile unlink clears only that profile because Plex Home access can be implicit', () async {

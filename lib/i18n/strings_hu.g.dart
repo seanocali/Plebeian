@@ -78,7 +78,6 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$hu collections = _Translations$collections$hu._(_root);
 	@override late final _Translations$playlists$hu playlists = _Translations$playlists$hu._(_root);
 	@override late final _Translations$music$hu music = _Translations$music$hu._(_root);
-	@override late final _Translations$watchTogether$hu watchTogether = _Translations$watchTogether$hu._(_root);
 	@override late final _Translations$downloads$hu downloads = _Translations$downloads$hu._(_root);
 	@override late final _Translations$shaders$hu shaders = _Translations$shaders$hu._(_root);
 	@override late final _Translations$companionRemote$hu companionRemote = _Translations$companionRemote$hu._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Billentyűparancsok testreszabása';
 	@override String get videoPlayerNavigation => 'Videólejátszó-navigáció';
 	@override String get videoPlayerNavigationDescription => 'A nyílbillentyűk használata a videólejátszó vezérlői közötti navigáláshoz';
-	@override String get watchTogetherRelay => 'Watch Together-relé';
-	@override String get watchTogetherRelayDescription => 'Nyilvános Open Watch Party-relék, hacsak nem adsz meg sajátot';
-	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
-	@override String get watchTogetherRelayInvalid => 'Adj meg egy érvényes HTTP- vagy HTTPS-alapú relészerver-URL-t.';
 	@override String get crashReporting => 'Összeomlási jelentések';
 	@override String get crashReportingDescription => 'Összeomlási jelentések küldése az alkalmazás fejlesztésének elősegítéséhez';
 	@override String get debugLogging => 'Hibakeresési naplózás';
@@ -1773,124 +1768,6 @@ class _Translations$music$hu extends Translations$music$en {
 	@override late final _Translations$music$discography$hu discography = _Translations$music$discography$hu._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$hu extends Translations$watchTogether$en {
-	_Translations$watchTogether$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Watch Together (Közös nézés)';
-	@override String get description => 'Nézz tartalmat szinkronban barátaiddal és családoddal';
-	@override String get createRoom => 'Szoba létrehozása';
-	@override String get creatingRoom => 'Szoba létrehozása...';
-	@override String get joinRoom => 'Csatlakozás szobához';
-	@override String get joiningRoom => 'Csatlakozás a szobához...';
-	@override String get connecting => 'Csatlakozás...';
-	@override String get relayPublic => 'A szobák a nyilvános Open Watch Party-reléket használják.';
-	@override String relayCustom({required Object url}) => 'A szobák a saját relédet használják: ${url}.';
-	@override String get recentRooms => 'Legutóbbi szobák';
-	@override String get roomActions => 'Szobaműveletek';
-	@override String get renameRoom => 'Szoba átnevezése';
-	@override String get removeRoom => 'Eltávolítás';
-	@override String get enterRoomCode => 'Add meg a házigazdától kapott 6 karakteres kódot.';
-	@override String get roomCode => 'Szobakód';
-	@override String get paste => 'Beillesztés';
-	@override String get noCodeInClipboard => 'A vágólapon nincs szobakód';
-	@override String get copyCode => 'Kód másolása';
-	@override String get codeCopied => 'Szobakód másolva';
-	@override String get shareInvite => 'Meghívó megosztása';
-	@override String get inviteCopied => 'Meghívó másolva. Illeszd be egy üzenetbe.';
-	@override String inviteMessage({required Object code}) => 'Csatlakozz a Watch Together-szobámhoz a Plebeianben: nyisd meg a Watch Together (Közös nézés) menüt, válaszd a Csatlakozás szobához lehetőséget, és írd be ezt a kódot: ${code}.';
-	@override String get openSessionControls => 'Watch Together munkamenet-vezérlők megnyitása';
-	@override String get reconnecting => 'Újracsatlakozás...';
-	@override String get reconnectingDescription => 'Megszakadt a kapcsolat. Automatikusan visszacsatlakozol a szobához.';
-	@override String get connected => 'Csatlakozva';
-	@override String get disconnected => 'Kapcsolat bontva';
-	@override String get youAreHost => 'Te vagy a házigazda';
-	@override String hostedBy({required Object name}) => 'Házigazda: ${name}';
-	@override String get hostControlsPlayback => 'A házigazda vezérli a lejátszást';
-	@override String get anyoneCanControl => 'Bárki vezérelheti a lejátszást';
-	@override String get roomLocked => 'Szoba zárolva';
-	@override String get nowPlaying => 'Most megy';
-	@override String get nothingPlaying => 'Nincs lejátszás';
-	@override String get nothingPlayingHost => 'Játssz le valamit bármelyik könyvtárból, hogy megoszd a szobával.';
-	@override String get nothingPlayingGuest => 'Amikor a házigazda lejátszik valamit, itt fog megnyílni.';
-	@override String get notShareable => 'Ehhez a videóhoz nincs katalógusbeli egyezés, ezért csak azok tudják lejátszani, akik hozzáférnek ugyanahhoz a szerverhez.';
-	@override String get searching => 'A videó keresése a könyvtáraidban...';
-	@override String get yourCopy => 'A saját példányod';
-	@override String get sharingYourCopy => 'A saját példányodat osztod meg';
-	@override String playingOtherLength({required Object difference}) => 'Saját példányod lejátszása (${difference})';
-	@override String get mismatchTitle => 'A példányod hossza eltér';
-	@override String mismatchDescription({required Object difference}) => 'A legközelebbi példányod ${difference}, mint a szoba videója. Lehet, hogy más vágás vagy változat.';
-	@override String get playAnyway => 'Lejátszás mégis';
-	@override String get chooseAnotherCopy => 'Másik példány választása';
-	@override String get dontPlay => 'Ne játszd le';
-	@override String get unavailableTitle => 'Ez a videó nincs meg neked';
-	@override String get unavailableDescription => 'A Plebeian nem találta meg a könyvtáraidban. Válassz ki magad egy példányt, vagy keress újra.';
-	@override String get chooseCopy => 'Példány választása';
-	@override String get searchAgain => 'Keresés újra';
-	@override String get noCandidates => 'Nem található példány a könyvtáraidban.';
-	@override String get choiceFailed => 'Nem sikerült lejátszani ezt a példányt a szobának';
-	@override String lengthLonger({required Object duration}) => '${duration} különbséggel hosszabb';
-	@override String lengthShorter({required Object duration}) => '${duration} különbséggel rövidebb';
-	@override String get lengthSame => 'Azonos hosszúságú';
-	@override String get lengthUnknown => 'Ismeretlen hosszúságú';
-	@override String get joinCurrentPlayback => 'Csatlakozás a jelenlegi lejátszáshoz';
-	@override String get joinCurrentPlaybackDescription => 'Visszatérés ahhoz, amit a házigazda éppen néz';
-	@override String get stopMedia => 'Videó leállítása mindenkinél';
-	@override String get syncOffset => 'Szinkroneltolás';
-	@override String get syncOffsetDescription => 'Told el a videódat, ha a szobához képest előrébb jár vagy lemarad.';
-	@override String offsetHint({required Object difference}) => 'A példányod ${difference}, mint a szoba videója.';
-	@override String applyDifference({required Object offset}) => '${offset} alkalmazása';
-	@override String get offsetMinusSecond => '-1 mp';
-	@override String get offsetMinusTenth => '-100 ms';
-	@override String get offsetPlusTenth => '+100 ms';
-	@override String get offsetPlusSecond => '+1 mp';
-	@override String get participants => 'Résztvevők';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
-		one: '${n} résztvevő',
-		other: '${n} résztvevő',
-	);
-	@override String get hostBadge => 'HÁZIGAZDA';
-	@override String nameYou({required Object name}) => '${name} (te)';
-	@override String get playerIdle => 'Tétlen';
-	@override String get playerLoading => 'Betöltés';
-	@override String get playerReady => 'Kész';
-	@override String get playerBuffering => 'Pufferelés';
-	@override String get matchSearching => 'Keresés';
-	@override String get matchMatched => 'Megvan a videó';
-	@override String get matchMismatched => 'Eltérő hosszúságú';
-	@override String get matchUnavailable => 'Nincs meg a videó';
-	@override String participantOffset({required Object offset}) => 'Eltolás: ${offset}';
-	@override String get makeHost => 'Házigazdává tétel';
-	@override String get makeHostQuestion => 'Átadod a házigazdaságot?';
-	@override String makeHostConfirm({required Object name}) => '${name} vezérli majd a lejátszást és a munkamenetet mindenki számára.';
-	@override String get transfer => 'Átadás';
-	@override String get removeParticipant => 'Eltávolítás a szobából';
-	@override String removeParticipantQuestion({required Object name}) => '${name} eltávolítása?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} kikerül a szobából. A kóddal újra csatlakozhat, hacsak nem zárolod a szobát.';
-	@override String get remove => 'Eltávolítás';
-	@override String get roomSettings => 'Szobabeállítások';
-	@override String get letEveryoneControl => 'Mindenki vezérelheti a lejátszást';
-	@override String get lockRoom => 'Szoba zárolása';
-	@override String get lockRoomDescription => 'Új résztvevők nem csatlakozhatnak';
-	@override String get leaveRoom => 'Kilépés a szobából';
-	@override String get leaveRoomQuestion => 'Kilépsz a szobából?';
-	@override String get leaveRoomConfirm => 'A szobakóddal újra csatlakozhatsz.';
-	@override String get leave => 'Kilépés';
-	@override String get endRoom => 'Szoba bezárása';
-	@override String get endRoomQuestion => 'Bezárod a szobát?';
-	@override String get endRoomConfirm => 'Ezzel mindenki számára bezárod a szobát.';
-	@override String get end => 'Befejezés';
-	@override String get playBlockedTitle => 'A lejátszás nem indult el';
-	@override String get playBlockedDescription => 'Nyomd meg a lejátszás gombot, hogy együtt nézhesd a szobával.';
-	@override late final _Translations$watchTogether$notices$hu notices = _Translations$watchTogether$notices$hu._(_root);
-	@override late final _Translations$watchTogether$ended$hu ended = _Translations$watchTogether$ended$hu._(_root);
-	@override late final _Translations$watchTogether$errors$hu errors = _Translations$watchTogether$errors$hu._(_root);
-	@override String untitledEpisode({required Object number}) => '${number}. epizód';
-}
-
 // Path: downloads
 class _Translations$downloads$hu extends Translations$downloads$en {
 	_Translations$downloads$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$hu extends Translations$music$discography$
 	@override String get compilations => 'Válogatások';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$hu extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} elindította a lejátszást';
-	@override String get playbackStarted => 'A lejátszás elindult';
-	@override String paused({required Object name}) => '${name} szüneteltette a lejátszást';
-	@override String get playbackPaused => 'A lejátszás szünetel';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} ide ugrott: ${position}';
-	@override String roomJumpedTo({required Object position}) => 'Ugrás ide: ${position}';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} a sebességet ${speed} értékre állította';
-	@override String speedChanged({required Object speed}) => 'Sebesség beállítva: ${speed}';
-	@override String startedMedia({required Object name, required Object title}) => '${name} elindította: ${title}';
-	@override String mediaStarted({required Object title}) => 'Most megy: ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} leállította a videót';
-	@override String get mediaStopped => 'A videó leállt';
-	@override String waitingFor({required Object name}) => 'Várakozás: ${name}...';
-	@override String get waitingForSomeone => 'Várakozás a lemaradókra...';
-	@override String get finished => 'Befejeződött';
-	@override String hostChangedTo({required Object name}) => '${name} lett a házigazda';
-	@override String get youAreNowHost => 'Mostantól te vagy a házigazda';
-	@override String joined({required Object name}) => '${name} csatlakozott';
-	@override String left({required Object name}) => '${name} kilépett';
-	@override String get controlRefused => 'Csak a házigazda vezérelheti a lejátszást';
-	@override String get searchFailed => 'Néhány szerveren nem sikerült megkeresni a szoba videóját';
-	@override String get playBlocked => 'Az indításhoz nyomd meg a lejátszás gombot';
-	@override String get shareFailed => 'Nem sikerült megosztani ezt a videót a szobával';
-	@override String get downloadNotShared => 'A letöltések nem oszthatók meg a szobával, amíg a szerverük nem érhető el';
-	@override String get openFailed => 'Nem sikerült megnyitni a szoba videóját';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$hu extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'A házigazda bezárta a szobát';
-	@override String get kicked => 'Eltávolítottak a szobából';
-	@override String get expired => 'A szoba lejárt';
-	@override String get replaced => 'Egy másik eszközön csatlakoztál ehhez a szobához';
-	@override String get lost => 'Megszakadt a kapcsolat a szobával';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$hu extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Ez nem szobakód. A kód 6 betűből és számjegyből áll, 0, 1, I, L és O nélkül.';
-	@override String get roomNotFound => 'Nincs ilyen kódú szoba. Lehet, hogy már bezárták.';
-	@override String get roomFull => 'Ez a szoba megtelt.';
-	@override String get roomLocked => 'A házigazda zárolta ezt a szobát.';
-	@override String get relayFull => 'A Watch Together jelenleg túlterhelt. Próbáld újra később.';
-	@override String get unreachable => 'Nem sikerült elérni a Watch Together-relét. Ellenőrizd a kapcsolatot.';
-	@override String get rateLimited => 'Túl sok próbálkozás. Várj egy kicsit, majd próbáld újra.';
-	@override String get clientBlocked => 'A Plebeian ezen verziója nem tudja használni a relét. Frissítsd az alkalmazást.';
-	@override String get forbidden => 'Ezt csak a házigazda teheti meg.';
-	@override String get notInRoom => 'Nem vagy szobában.';
-	@override String get alreadyInRoom => 'Már egy szobában vagy.';
-	@override String get resumeFailed => 'Nem sikerült visszacsatlakozni a szobához.';
-	@override String get unsupported => 'A relé ezt nem támogatja.';
-	@override String get generic => 'Hiba történt. Próbáld újra.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$hu extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsHu {
 			'settings.keyboardShortcutsDescription' => 'Billentyűparancsok testreszabása',
 			'settings.videoPlayerNavigation' => 'Videólejátszó-navigáció',
 			'settings.videoPlayerNavigationDescription' => 'A nyílbillentyűk használata a videólejátszó vezérlői közötti navigáláshoz',
-			'settings.watchTogetherRelay' => 'Watch Together-relé',
-			'settings.watchTogetherRelayDescription' => 'Nyilvános Open Watch Party-relék, hacsak nem adsz meg sajátot',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => 'Adj meg egy érvényes HTTP- vagy HTTPS-alapú relészerver-URL-t.',
 			'settings.crashReporting' => 'Összeomlási jelentések',
 			'settings.crashReportingDescription' => 'Összeomlási jelentések küldése az alkalmazás fejlesztésének elősegítéséhez',
 			'settings.debugLogging' => 'Hibakeresési naplózás',
@@ -3856,12 +3658,12 @@ extension on TranslationsHu {
 			'hotkeys.actions.playPause' => 'Lejátszás/Szünet',
 			'hotkeys.actions.volumeUp' => 'Hangerő fel',
 			'hotkeys.actions.volumeDown' => 'Hangerő le',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Tekerés előre (${seconds} mp)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Tekerés hátra (${seconds} mp)',
 			'hotkeys.actions.fullscreenToggle' => 'Teljes képernyős mód váltása',
 			'hotkeys.actions.muteToggle' => 'Némítás be- és kikapcsolása',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Feliratok be- és kikapcsolása',
 			'hotkeys.actions.audioTrackNext' => 'Következő hangsáv',
 			'hotkeys.actions.subtitleTrackNext' => 'Következő feliratsáv',
@@ -4370,12 +4172,12 @@ extension on TranslationsHu {
 			'accountPreferences.subtitleModes.defaultMode' => 'A sáv jelzőinek követése',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Az egyes feliratsávokon tárolt alapértelmezett és kényszerített jelzők használata.',
 			'accountPreferences.subtitleModes.always' => 'Mindig engedélyezve',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Feliratsáv bekapcsolása az elsődleges nyelven, ha van ilyen.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Csak kényszerített feliratok',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Csak a kényszerítettként megjelölt sávok betöltése.',
 			'accountPreferences.subtitleModes.smart' => 'Idegen nyelvű hang esetén megjelenítve',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Feliratok bekapcsolása csak akkor, ha a hang más nyelven szól.',
 			'accountPreferences.subtitleAccessibility' => 'SDH-feliratok',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Nem SDH-feliratok előnyben részesítése',
@@ -4884,12 +4686,12 @@ extension on TranslationsHu {
 			'playlists.create' => 'Lejátszási lista létrehozása',
 			'playlists.playlistName' => 'Lejátszási lista neve',
 			'playlists.enterPlaylistName' => 'Add meg a lejátszási lista nevét',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Lejátszási lista törlése',
 			'playlists.removeItem' => 'Eltávolítás a lejátszási listáról',
 			'playlists.smartPlaylist' => 'Okos lejátszási lista',
 			'playlists.itemCount' => ({required Object count}) => '${count} elem',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 elem',
 			'playlists.emptyPlaylist' => 'Ez a lejátszási lista üres',
 			'playlists.deleteConfirm' => 'Törlöd a lejátszási listát?',
@@ -4935,153 +4737,6 @@ extension on TranslationsHu {
 			'music.discography.singlesAndEps' => 'Kislemezek és EP-k',
 			'music.discography.live' => 'Élő',
 			'music.discography.compilations' => 'Válogatások',
-			'watchTogether.title' => 'Watch Together (Közös nézés)',
-			'watchTogether.description' => 'Nézz tartalmat szinkronban barátaiddal és családoddal',
-			'watchTogether.createRoom' => 'Szoba létrehozása',
-			'watchTogether.creatingRoom' => 'Szoba létrehozása...',
-			'watchTogether.joinRoom' => 'Csatlakozás szobához',
-			'watchTogether.joiningRoom' => 'Csatlakozás a szobához...',
-			'watchTogether.connecting' => 'Csatlakozás...',
-			'watchTogether.relayPublic' => 'A szobák a nyilvános Open Watch Party-reléket használják.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'A szobák a saját relédet használják: ${url}.',
-			'watchTogether.recentRooms' => 'Legutóbbi szobák',
-			'watchTogether.roomActions' => 'Szobaműveletek',
-			'watchTogether.renameRoom' => 'Szoba átnevezése',
-			'watchTogether.removeRoom' => 'Eltávolítás',
-			'watchTogether.enterRoomCode' => 'Add meg a házigazdától kapott 6 karakteres kódot.',
-			'watchTogether.roomCode' => 'Szobakód',
-			'watchTogether.paste' => 'Beillesztés',
-			'watchTogether.noCodeInClipboard' => 'A vágólapon nincs szobakód',
-			'watchTogether.copyCode' => 'Kód másolása',
-			'watchTogether.codeCopied' => 'Szobakód másolva',
-			'watchTogether.shareInvite' => 'Meghívó megosztása',
-			'watchTogether.inviteCopied' => 'Meghívó másolva. Illeszd be egy üzenetbe.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Csatlakozz a Watch Together-szobámhoz a Plebeianben: nyisd meg a Watch Together (Közös nézés) menüt, válaszd a Csatlakozás szobához lehetőséget, és írd be ezt a kódot: ${code}.',
-			'watchTogether.openSessionControls' => 'Watch Together munkamenet-vezérlők megnyitása',
-			'watchTogether.reconnecting' => 'Újracsatlakozás...',
-			'watchTogether.reconnectingDescription' => 'Megszakadt a kapcsolat. Automatikusan visszacsatlakozol a szobához.',
-			'watchTogether.connected' => 'Csatlakozva',
-			'watchTogether.disconnected' => 'Kapcsolat bontva',
-			'watchTogether.youAreHost' => 'Te vagy a házigazda',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Házigazda: ${name}',
-			'watchTogether.hostControlsPlayback' => 'A házigazda vezérli a lejátszást',
-			'watchTogether.anyoneCanControl' => 'Bárki vezérelheti a lejátszást',
-			'watchTogether.roomLocked' => 'Szoba zárolva',
-			'watchTogether.nowPlaying' => 'Most megy',
-			'watchTogether.nothingPlaying' => 'Nincs lejátszás',
-			'watchTogether.nothingPlayingHost' => 'Játssz le valamit bármelyik könyvtárból, hogy megoszd a szobával.',
-			'watchTogether.nothingPlayingGuest' => 'Amikor a házigazda lejátszik valamit, itt fog megnyílni.',
-			'watchTogether.notShareable' => 'Ehhez a videóhoz nincs katalógusbeli egyezés, ezért csak azok tudják lejátszani, akik hozzáférnek ugyanahhoz a szerverhez.',
-			'watchTogether.searching' => 'A videó keresése a könyvtáraidban...',
-			'watchTogether.yourCopy' => 'A saját példányod',
-			'watchTogether.sharingYourCopy' => 'A saját példányodat osztod meg',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Saját példányod lejátszása (${difference})',
-			'watchTogether.mismatchTitle' => 'A példányod hossza eltér',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'A legközelebbi példányod ${difference}, mint a szoba videója. Lehet, hogy más vágás vagy változat.',
-			'watchTogether.playAnyway' => 'Lejátszás mégis',
-			'watchTogether.chooseAnotherCopy' => 'Másik példány választása',
-			'watchTogether.dontPlay' => 'Ne játszd le',
-			'watchTogether.unavailableTitle' => 'Ez a videó nincs meg neked',
-			'watchTogether.unavailableDescription' => 'A Plebeian nem találta meg a könyvtáraidban. Válassz ki magad egy példányt, vagy keress újra.',
-			'watchTogether.chooseCopy' => 'Példány választása',
-			'watchTogether.searchAgain' => 'Keresés újra',
-			'watchTogether.noCandidates' => 'Nem található példány a könyvtáraidban.',
-			'watchTogether.choiceFailed' => 'Nem sikerült lejátszani ezt a példányt a szobának',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} különbséggel hosszabb',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} különbséggel rövidebb',
-			'watchTogether.lengthSame' => 'Azonos hosszúságú',
-			'watchTogether.lengthUnknown' => 'Ismeretlen hosszúságú',
-			'watchTogether.joinCurrentPlayback' => 'Csatlakozás a jelenlegi lejátszáshoz',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Visszatérés ahhoz, amit a házigazda éppen néz',
-			'watchTogether.stopMedia' => 'Videó leállítása mindenkinél',
-			'watchTogether.syncOffset' => 'Szinkroneltolás',
-			'watchTogether.syncOffsetDescription' => 'Told el a videódat, ha a szobához képest előrébb jár vagy lemarad.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'A példányod ${difference}, mint a szoba videója.',
-			'watchTogether.applyDifference' => ({required Object offset}) => '${offset} alkalmazása',
-			'watchTogether.offsetMinusSecond' => '-1 mp',
-			'watchTogether.offsetMinusTenth' => '-100 ms',
-			'watchTogether.offsetPlusTenth' => '+100 ms',
-			'watchTogether.offsetPlusSecond' => '+1 mp',
-			'watchTogether.participants' => 'Résztvevők',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} résztvevő', other: '${n} résztvevő', ), 
-			'watchTogether.hostBadge' => 'HÁZIGAZDA',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (te)',
-			'watchTogether.playerIdle' => 'Tétlen',
-			'watchTogether.playerLoading' => 'Betöltés',
-			'watchTogether.playerReady' => 'Kész',
-			'watchTogether.playerBuffering' => 'Pufferelés',
-			'watchTogether.matchSearching' => 'Keresés',
-			'watchTogether.matchMatched' => 'Megvan a videó',
-			'watchTogether.matchMismatched' => 'Eltérő hosszúságú',
-			'watchTogether.matchUnavailable' => 'Nincs meg a videó',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Eltolás: ${offset}',
-			'watchTogether.makeHost' => 'Házigazdává tétel',
-			'watchTogether.makeHostQuestion' => 'Átadod a házigazdaságot?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} vezérli majd a lejátszást és a munkamenetet mindenki számára.',
-			'watchTogether.transfer' => 'Átadás',
-			'watchTogether.removeParticipant' => 'Eltávolítás a szobából',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '${name} eltávolítása?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} kikerül a szobából. A kóddal újra csatlakozhat, hacsak nem zárolod a szobát.',
-			'watchTogether.remove' => 'Eltávolítás',
-			'watchTogether.roomSettings' => 'Szobabeállítások',
-			'watchTogether.letEveryoneControl' => 'Mindenki vezérelheti a lejátszást',
-			'watchTogether.lockRoom' => 'Szoba zárolása',
-			'watchTogether.lockRoomDescription' => 'Új résztvevők nem csatlakozhatnak',
-			'watchTogether.leaveRoom' => 'Kilépés a szobából',
-			'watchTogether.leaveRoomQuestion' => 'Kilépsz a szobából?',
-			'watchTogether.leaveRoomConfirm' => 'A szobakóddal újra csatlakozhatsz.',
-			'watchTogether.leave' => 'Kilépés',
-			'watchTogether.endRoom' => 'Szoba bezárása',
-			'watchTogether.endRoomQuestion' => 'Bezárod a szobát?',
-			'watchTogether.endRoomConfirm' => 'Ezzel mindenki számára bezárod a szobát.',
-			'watchTogether.end' => 'Befejezés',
-			'watchTogether.playBlockedTitle' => 'A lejátszás nem indult el',
-			'watchTogether.playBlockedDescription' => 'Nyomd meg a lejátszás gombot, hogy együtt nézhesd a szobával.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} elindította a lejátszást',
-			'watchTogether.notices.playbackStarted' => 'A lejátszás elindult',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} szüneteltette a lejátszást',
-			'watchTogether.notices.playbackPaused' => 'A lejátszás szünetel',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} ide ugrott: ${position}',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => 'Ugrás ide: ${position}',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} a sebességet ${speed} értékre állította',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Sebesség beállítva: ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} elindította: ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Most megy: ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} leállította a videót',
-			'watchTogether.notices.mediaStopped' => 'A videó leállt',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => 'Várakozás: ${name}...',
-			'watchTogether.notices.waitingForSomeone' => 'Várakozás a lemaradókra...',
-			'watchTogether.notices.finished' => 'Befejeződött',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} lett a házigazda',
-			'watchTogether.notices.youAreNowHost' => 'Mostantól te vagy a házigazda',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} csatlakozott',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} kilépett',
-			'watchTogether.notices.controlRefused' => 'Csak a házigazda vezérelheti a lejátszást',
-			'watchTogether.notices.searchFailed' => 'Néhány szerveren nem sikerült megkeresni a szoba videóját',
-			'watchTogether.notices.playBlocked' => 'Az indításhoz nyomd meg a lejátszás gombot',
-			'watchTogether.notices.shareFailed' => 'Nem sikerült megosztani ezt a videót a szobával',
-			'watchTogether.notices.downloadNotShared' => 'A letöltések nem oszthatók meg a szobával, amíg a szerverük nem érhető el',
-			'watchTogether.notices.openFailed' => 'Nem sikerült megnyitni a szoba videóját',
-			'watchTogether.ended.ended' => 'A házigazda bezárta a szobát',
-			'watchTogether.ended.kicked' => 'Eltávolítottak a szobából',
-			'watchTogether.ended.expired' => 'A szoba lejárt',
-			'watchTogether.ended.replaced' => 'Egy másik eszközön csatlakoztál ehhez a szobához',
-			'watchTogether.ended.lost' => 'Megszakadt a kapcsolat a szobával',
-			'watchTogether.errors.invalidCode' => 'Ez nem szobakód. A kód 6 betűből és számjegyből áll, 0, 1, I, L és O nélkül.',
-			'watchTogether.errors.roomNotFound' => 'Nincs ilyen kódú szoba. Lehet, hogy már bezárták.',
-			'watchTogether.errors.roomFull' => 'Ez a szoba megtelt.',
-			'watchTogether.errors.roomLocked' => 'A házigazda zárolta ezt a szobát.',
-			'watchTogether.errors.relayFull' => 'A Watch Together jelenleg túlterhelt. Próbáld újra később.',
-			'watchTogether.errors.unreachable' => 'Nem sikerült elérni a Watch Together-relét. Ellenőrizd a kapcsolatot.',
-			'watchTogether.errors.rateLimited' => 'Túl sok próbálkozás. Várj egy kicsit, majd próbáld újra.',
-			'watchTogether.errors.clientBlocked' => 'A Plebeian ezen verziója nem tudja használni a relét. Frissítsd az alkalmazást.',
-			'watchTogether.errors.forbidden' => 'Ezt csak a házigazda teheti meg.',
-			'watchTogether.errors.notInRoom' => 'Nem vagy szobában.',
-			'watchTogether.errors.alreadyInRoom' => 'Már egy szobában vagy.',
-			'watchTogether.errors.resumeFailed' => 'Nem sikerült visszacsatlakozni a szobához.',
-			'watchTogether.errors.unsupported' => 'A relé ezt nem támogatja.',
-			'watchTogether.errors.generic' => 'Hiba történt. Próbáld újra.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => '${number}. epizód',
 			'downloads.title' => 'Letöltések',
 			'downloads.manage' => 'Kezelés',
 			'downloads.tvShows' => 'TV-sorozatok',
@@ -5398,8 +5053,6 @@ extension on TranslationsHu {
 			'metadataEdit.summary' => 'Összefoglaló',
 			'metadataEdit.poster' => 'Poszter',
 			'metadataEdit.background' => 'Háttér',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logó',
 			'metadataEdit.squareArt' => 'Négyzetes kép',
 			'metadataEdit.selectPoster' => 'Poszter kiválasztása',
@@ -5551,6 +5204,8 @@ extension on TranslationsHu {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Simkl újracsatlakoztatása',
 			'services.simklReconnect.subtitle' => 'A Simkl kivezeti a kapcsolat által használt bejelentkezési módot. Az újracsatlakozás megnyitja a simkl.com oldalt, ahol jóváhagyhatod a Plebeiant — a Plebeian sosem látja a jelszavadat. A megtekintési előzményeid a Simklen maradnak.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Plebeian aktiválása a következőn: ${service}',
 			'services.deviceCode.instructions' => 'Olvasd be a QR-kódot, vagy nyisd meg az alábbi címet, és írd be ezt a kódot:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Nyisd meg a(z) ${service} oldalt az aktiváláshoz',

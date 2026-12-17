@@ -16,14 +16,9 @@ import 'profile_connection_registry.dart';
 import 'profile_merge.dart';
 import 'profile_registry.dart';
 
-/// Holds the currently active [Profile] and a merged list of all available
-/// profiles — local rows from [ProfileRegistry] plus virtual Plex Home
-/// profiles built from [PlexHomeService]'s live cache.
-///
-/// The active id (in storage) can reference either a local row or a Plex
-/// Home virtual id like `plex-home-{connId}-{uuid}`. Resolution checks
-/// local profiles first, then live home users; if neither matches we fall
-/// back to the first profile in the merged list.
+/// Holds the active server account and the accounts available on the device.
+/// Plex Home users come from the Plex account, and Jellyfin and Emby users
+/// come from saved authenticated connections.
 class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifierMixin {
   ActiveProfileProvider({
     required this._registry,
@@ -43,13 +38,11 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
 
   Profile? _active;
   List<Profile> _profiles = const [];
-  List<Profile> _localProfiles = const [];
   Map<String, List<PlexHomeUser>> _plexHomeUsers = const {};
   Map<String, Connection> _connectionsById = const {};
   Map<String, List<ProfileConnection>> _connectionsByProfile = const {};
   Map<String, String?> _avatarUrls = const {};
 
-  StreamSubscription<List<Profile>>? _localSub;
   StreamSubscription<List<Connection>>? _connSub;
   StreamSubscription<List<ProfileConnection>>? _pcSub;
   StreamSubscription<Map<String, List<PlexHomeUser>>>? _plexHomeSub;
@@ -79,6 +72,12 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
   Map<String, List<ProfileConnection>> get connectionsByProfile => _connectionsByProfile;
 
   Map<String, Connection> get connectionsById => _connectionsById;
+
+  Connection? connectionForAccount(Profile account) => switch (account) {
+    ServerAccountProfile(:final connectionId) => _connectionsById[connectionId],
+    PlexHomeProfile(:final parentConnectionId) => _connectionsById[parentConnectionId],
+    _ => null,
+  };
 
   /// Live Plex Home users per account connection id. Chip/label UI needs it
   /// to turn a [ProfileConnection.userIdentifier] uuid into the Home user's
@@ -162,7 +161,7 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
     return future;
   }
 
-  /// Re-read connections, Plex Home cache, local profiles, and active id.
+  /// Re-read connections, Plex Home cache and active id.
   ///
   /// Provider initialization starts before boot-time migration, so the first
   /// snapshot can legitimately miss the migrated connection/profile state.
@@ -193,13 +192,6 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
     // write (including no-op upserts like the binder's server refresh), and
     // each unchecked pass rebuilds every Profile and notifies the whole
     // listener tree (binder, MainScreen, pickers).
-    _localSub = _registry.watchProfiles().listen((list) {
-      if (listEquals(list, _localProfiles)) return;
-      _localProfiles = list;
-      _recomputeProfiles();
-      _resolveActive();
-      safeNotifyListeners();
-    });
     _connSub = _connections.watchConnections().listen((list) {
       final byId = {for (final c in list) c.id: c};
       if (_sameConnections(byId, _connectionsById)) return;
@@ -234,7 +226,6 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
     // is only populated after the disk-cache load finishes.
     await _plexHome.hydrate();
 
-    _localProfiles = await _registry.list();
     final initialConns = await _connections.list();
     _connectionsById = {for (final c in initialConns) c.id: c};
     _connectionsByProfile = groupConnectionsByProfile(await _profileConnections.listAll());
@@ -301,7 +292,13 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
 
   void _recomputeProfiles() {
     _profiles = mergeLocalWithPlexHome(
-      locals: _localProfiles,
+      locals: [
+        for (final connection in _connectionsById.values.whereType<JellyfinConnection>())
+          Profile.fromServerAccount(
+            connection,
+            lastUsedAt: _storage?.getProfileLastUsed(serverAccountScopeId(connection.id)),
+          ),
+      ],
       plexHomeByConnectionId: _plexHomeUsers,
       connectionsById: _connectionsById,
       storage: _storage,
@@ -571,16 +568,13 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
 
   @visibleForTesting
   Future<void> resetForTesting() async {
-    await _localSub?.cancel();
     await _connSub?.cancel();
     await _plexHomeSub?.cancel();
     await _pcSub?.cancel();
-    _localSub = null;
     _connSub = null;
     _plexHomeSub = null;
     _pcSub = null;
     _profiles = const [];
-    _localProfiles = const [];
     _plexHomeUsers = const {};
     _connectionsById = const {};
     _connectionsByProfile = const {};
@@ -613,7 +607,6 @@ class ActiveProfileProvider extends ChangeNotifier with DisposableChangeNotifier
     }
     _identityMutationReservations.clear();
     _initializeFuture = null;
-    _localSub?.cancel();
     _connSub?.cancel();
     _plexHomeSub?.cancel();
     _pcSub?.cancel();

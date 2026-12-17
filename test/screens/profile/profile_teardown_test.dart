@@ -31,6 +31,7 @@ import 'package:provider/provider.dart';
 
 import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/prefs.dart';
+import '../../test_helpers/legacy_profile_fixture_provider.dart';
 
 class _PlexHome extends PlexHomeService {
   _PlexHome({required super.connections, required super.profileConnections, required super.storage})
@@ -310,7 +311,7 @@ Future<_Harness> _pumpHarness(
   final profileConnections = ProfileConnectionRegistry(database);
   final storage = await StorageService.getInstance();
   final plexHome = _PlexHome(connections: connections, profileConnections: profileConnections, storage: storage);
-  final active = ActiveProfileProvider(
+  final active = LegacyProfileFixtureProvider(
     registry: profileRegistry,
     plexHome: plexHome,
     connections: connections,

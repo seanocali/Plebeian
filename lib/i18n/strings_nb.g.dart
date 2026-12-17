@@ -78,7 +78,6 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$nb collections = _Translations$collections$nb._(_root);
 	@override late final _Translations$playlists$nb playlists = _Translations$playlists$nb._(_root);
 	@override late final _Translations$music$nb music = _Translations$music$nb._(_root);
-	@override late final _Translations$watchTogether$nb watchTogether = _Translations$watchTogether$nb._(_root);
 	@override late final _Translations$downloads$nb downloads = _Translations$downloads$nb._(_root);
 	@override late final _Translations$shaders$nb shaders = _Translations$shaders$nb._(_root);
 	@override late final _Translations$companionRemote$nb companionRemote = _Translations$companionRemote$nb._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Tilpass tastatursnarveier';
 	@override String get videoPlayerNavigation => 'Videospillernavigering';
 	@override String get videoPlayerNavigationDescription => 'Bruk piltaster for å navigere videospillerkontroller';
-	@override String get watchTogetherRelay => 'Reléserver for Se sammen';
-	@override String get watchTogetherRelayDescription => 'Offentlige Open Watch Party-reléservere, med mindre du angir din egen';
-	@override String get watchTogetherRelayHint => 'https://min-relay.eksempel.no';
-	@override String get watchTogetherRelayInvalid => 'Angi en gyldig HTTP- eller HTTPS-adresse til reléserveren.';
 	@override String get crashReporting => 'Krasjrapportering';
 	@override String get crashReportingDescription => 'Send krasjrapporter for å hjelpe med å forbedre appen';
 	@override String get debugLogging => 'Feilsøkingslogging';
@@ -1773,124 +1768,6 @@ class _Translations$music$nb extends Translations$music$en {
 	@override late final _Translations$music$discography$nb discography = _Translations$music$discography$nb._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$nb extends Translations$watchTogether$en {
-	_Translations$watchTogether$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Se sammen';
-	@override String get description => 'Se innhold synkronisert med venner og familie';
-	@override String get createRoom => 'Opprett rom';
-	@override String get creatingRoom => 'Oppretter rom...';
-	@override String get joinRoom => 'Bli med i rom';
-	@override String get joiningRoom => 'Blir med i rom...';
-	@override String get connecting => 'Kobler til...';
-	@override String get relayPublic => 'Rom bruker de offentlige Open Watch Party-reléserverne.';
-	@override String relayCustom({required Object url}) => 'Rom bruker reléserveren din på ${url}.';
-	@override String get recentRooms => 'Nylige rom';
-	@override String get roomActions => 'Romhandlinger';
-	@override String get renameRoom => 'Gi nytt navn til rom';
-	@override String get removeRoom => 'Fjern';
-	@override String get enterRoomCode => 'Skriv inn koden på 6 tegn fra verten.';
-	@override String get roomCode => 'Romkode';
-	@override String get paste => 'Lim inn';
-	@override String get noCodeInClipboard => 'Utklippstavlen inneholder ingen romkode';
-	@override String get copyCode => 'Kopier kode';
-	@override String get codeCopied => 'Romkode kopiert';
-	@override String get shareInvite => 'Del invitasjon';
-	@override String get inviteCopied => 'Invitasjon kopiert. Lim den inn i en melding.';
-	@override String inviteMessage({required Object code}) => 'Bli med i Se sammen-rommet mitt i Plebeian: åpne Se sammen, velg «Bli med i rom» og skriv inn ${code}.';
-	@override String get openSessionControls => 'Åpne øktkontroller for Se sammen';
-	@override String get reconnecting => 'Kobler til på nytt...';
-	@override String get reconnectingDescription => 'Tilkoblingen ble brutt. Du blir automatisk med i rommet igjen.';
-	@override String get connected => 'Tilkoblet';
-	@override String get disconnected => 'Frakoblet';
-	@override String get youAreHost => 'Du er verten';
-	@override String hostedBy({required Object name}) => 'Vert: ${name}';
-	@override String get hostControlsPlayback => 'Verten kontrollerer avspilling';
-	@override String get anyoneCanControl => 'Alle kan kontrollere avspilling';
-	@override String get roomLocked => 'Rommet er låst';
-	@override String get nowPlaying => 'Spilles nå';
-	@override String get nothingPlaying => 'Ingenting spilles';
-	@override String get nothingPlayingHost => 'Spill av noe fra et hvilket som helst bibliotek for å dele det med rommet.';
-	@override String get nothingPlayingGuest => 'Når verten spiller av noe, åpnes det her.';
-	@override String get notShareable => 'Denne videoen har ingen treff i katalogen, så bare de med tilgang til samme server kan spille den av.';
-	@override String get searching => 'Ser etter denne videoen i bibliotekene dine...';
-	@override String get yourCopy => 'Din kopi';
-	@override String get sharingYourCopy => 'Du deler din kopi';
-	@override String playingOtherLength({required Object difference}) => 'Spiller av din kopi, ${difference}';
-	@override String get mismatchTitle => 'Kopien din har en annen lengde';
-	@override String mismatchDescription({required Object difference}) => 'Den nærmeste kopien din er ${difference} enn videoen i rommet. Det kan være en annen klipping eller versjon.';
-	@override String get playAnyway => 'Spill av likevel';
-	@override String get chooseAnotherCopy => 'Velg en annen kopi';
-	@override String get dontPlay => 'Ikke spill av';
-	@override String get unavailableTitle => 'Du har ikke denne videoen';
-	@override String get unavailableDescription => 'Plebeian fant den ikke i bibliotekene dine. Velg en kopi selv eller søk på nytt.';
-	@override String get chooseCopy => 'Velg en kopi';
-	@override String get searchAgain => 'Søk på nytt';
-	@override String get noCandidates => 'Fant ingen kopier i bibliotekene dine.';
-	@override String get choiceFailed => 'Kunne ikke spille av denne kopien for rommet';
-	@override String lengthLonger({required Object duration}) => '${duration} lengre';
-	@override String lengthShorter({required Object duration}) => '${duration} kortere';
-	@override String get lengthSame => 'Samme lengde';
-	@override String get lengthUnknown => 'Ukjent lengde';
-	@override String get joinCurrentPlayback => 'Bli med i gjeldende avspilling';
-	@override String get joinCurrentPlaybackDescription => 'Hopp tilbake til det verten ser på nå';
-	@override String get stopMedia => 'Stopp videoen for alle';
-	@override String get syncOffset => 'Tidsforskyvning';
-	@override String get syncOffsetDescription => 'Forskyv videoen din hvis den ligger foran eller bak rommet.';
-	@override String offsetHint({required Object difference}) => 'Kopien din er ${difference} enn videoen i rommet.';
-	@override String applyDifference({required Object offset}) => 'Bruk ${offset}';
-	@override String get offsetMinusSecond => '-1 s';
-	@override String get offsetMinusTenth => '-100 ms';
-	@override String get offsetPlusTenth => '+100 ms';
-	@override String get offsetPlusSecond => '+1 s';
-	@override String get participants => 'Deltakere';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
-		one: '${n} deltaker',
-		other: '${n} deltakere',
-	);
-	@override String get hostBadge => 'VERT';
-	@override String nameYou({required Object name}) => '${name} (deg)';
-	@override String get playerIdle => 'Inaktiv';
-	@override String get playerLoading => 'Laster';
-	@override String get playerReady => 'Klar';
-	@override String get playerBuffering => 'Bufrer';
-	@override String get matchSearching => 'Søker';
-	@override String get matchMatched => 'Har videoen';
-	@override String get matchMismatched => 'Annen lengde';
-	@override String get matchUnavailable => 'Har ikke videoen';
-	@override String participantOffset({required Object offset}) => 'Forskyvning ${offset}';
-	@override String get makeHost => 'Gjør til vert';
-	@override String get makeHostQuestion => 'Overfør vert?';
-	@override String makeHostConfirm({required Object name}) => '${name} vil kontrollere avspillingen og styre økten for alle.';
-	@override String get transfer => 'Overfør';
-	@override String get removeParticipant => 'Fjern fra rommet';
-	@override String removeParticipantQuestion({required Object name}) => 'Fjerne ${name}?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} fjernes fra rommet, men kan bli med igjen med koden med mindre du låser rommet.';
-	@override String get remove => 'Fjern';
-	@override String get roomSettings => 'Rominnstillinger';
-	@override String get letEveryoneControl => 'La alle kontrollere avspillingen';
-	@override String get lockRoom => 'Lås rommet';
-	@override String get lockRoomDescription => 'Ingen nye kan bli med';
-	@override String get leaveRoom => 'Forlat rommet';
-	@override String get leaveRoomQuestion => 'Forlate rommet?';
-	@override String get leaveRoomConfirm => 'Du kan bli med igjen med romkoden.';
-	@override String get leave => 'Forlat';
-	@override String get endRoom => 'Avslutt rommet';
-	@override String get endRoomQuestion => 'Avslutte rommet?';
-	@override String get endRoomConfirm => 'Dette avslutter rommet for alle.';
-	@override String get end => 'Avslutt';
-	@override String get playBlockedTitle => 'Avspillingen startet ikke';
-	@override String get playBlockedDescription => 'Trykk på spill av for å begynne å se sammen med rommet.';
-	@override late final _Translations$watchTogether$notices$nb notices = _Translations$watchTogether$notices$nb._(_root);
-	@override late final _Translations$watchTogether$ended$nb ended = _Translations$watchTogether$ended$nb._(_root);
-	@override late final _Translations$watchTogether$errors$nb errors = _Translations$watchTogether$errors$nb._(_root);
-	@override String untitledEpisode({required Object number}) => 'Episode ${number}';
-}
-
 // Path: downloads
 class _Translations$downloads$nb extends Translations$downloads$en {
 	_Translations$downloads$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$nb extends Translations$music$discography$
 	@override String get compilations => 'Samlealbum';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$nb extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} trykket på spill av';
-	@override String get playbackStarted => 'Avspillingen startet';
-	@override String paused({required Object name}) => '${name} satte avspillingen på pause';
-	@override String get playbackPaused => 'Avspillingen ble satt på pause';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} hoppet til ${position}';
-	@override String roomJumpedTo({required Object position}) => 'Hoppet til ${position}';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} satte hastigheten til ${speed}';
-	@override String speedChanged({required Object speed}) => 'Hastigheten satt til ${speed}';
-	@override String startedMedia({required Object name, required Object title}) => '${name} startet ${title}';
-	@override String mediaStarted({required Object title}) => 'Spilles nå: ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} stoppet videoen';
-	@override String get mediaStopped => 'Videoen stoppet';
-	@override String waitingFor({required Object name}) => 'Venter på ${name}...';
-	@override String get waitingForSomeone => 'Venter på at noen skal ta igjen...';
-	@override String get finished => 'Ferdig';
-	@override String hostChangedTo({required Object name}) => '${name} er nå verten';
-	@override String get youAreNowHost => 'Du er nå verten';
-	@override String joined({required Object name}) => '${name} ble med';
-	@override String left({required Object name}) => '${name} forlot';
-	@override String get controlRefused => 'Bare verten kan kontrollere avspillingen';
-	@override String get searchFailed => 'Enkelte servere kunne ikke gjennomsøkes etter videoen i rommet';
-	@override String get playBlocked => 'Trykk på spill av for å starte';
-	@override String get shareFailed => 'Kunne ikke dele denne videoen med rommet';
-	@override String get downloadNotShared => 'Nedlastinger deles ikke med rommet mens serveren deres er frakoblet';
-	@override String get openFailed => 'Kunne ikke åpne videoen i rommet';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$nb extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'Verten avsluttet rommet';
-	@override String get kicked => 'Du ble fjernet fra rommet';
-	@override String get expired => 'Rommet er utløpt';
-	@override String get replaced => 'Du ble med i dette rommet på en annen enhet';
-	@override String get lost => 'Mistet tilkoblingen til rommet';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$nb extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Det er ikke en romkode. Koder har 6 bokstaver og sifre, uten 0, 1, I, L eller O.';
-	@override String get roomNotFound => 'Ingen rom har den koden. Det kan være avsluttet.';
-	@override String get roomFull => 'Rommet er fullt.';
-	@override String get roomLocked => 'Verten har låst rommet.';
-	@override String get relayFull => 'Se sammen er opptatt akkurat nå. Prøv igjen senere.';
-	@override String get unreachable => 'Kunne ikke nå reléserveren for Se sammen. Sjekk tilkoblingen.';
-	@override String get rateLimited => 'For mange forsøk. Vent litt og prøv igjen.';
-	@override String get clientBlocked => 'Denne versjonen av Plebeian kan ikke bruke reléserveren. Oppdater appen.';
-	@override String get forbidden => 'Bare verten kan gjøre det.';
-	@override String get notInRoom => 'Du er ikke i et rom.';
-	@override String get alreadyInRoom => 'Du er allerede i et rom.';
-	@override String get resumeFailed => 'Kunne ikke bli med i rommet igjen.';
-	@override String get unsupported => 'Reléserveren støtter ikke dette.';
-	@override String get generic => 'Noe gikk galt. Prøv igjen.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$nb extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsNb {
 			'settings.keyboardShortcutsDescription' => 'Tilpass tastatursnarveier',
 			'settings.videoPlayerNavigation' => 'Videospillernavigering',
 			'settings.videoPlayerNavigationDescription' => 'Bruk piltaster for å navigere videospillerkontroller',
-			'settings.watchTogetherRelay' => 'Reléserver for Se sammen',
-			'settings.watchTogetherRelayDescription' => 'Offentlige Open Watch Party-reléservere, med mindre du angir din egen',
-			'settings.watchTogetherRelayHint' => 'https://min-relay.eksempel.no',
-			'settings.watchTogetherRelayInvalid' => 'Angi en gyldig HTTP- eller HTTPS-adresse til reléserveren.',
 			'settings.crashReporting' => 'Krasjrapportering',
 			'settings.crashReportingDescription' => 'Send krasjrapporter for å hjelpe med å forbedre appen',
 			'settings.debugLogging' => 'Feilsøkingslogging',
@@ -3856,12 +3658,12 @@ extension on TranslationsNb {
 			'hotkeys.actions.playPause' => 'Spill av/Pause',
 			'hotkeys.actions.volumeUp' => 'Volum opp',
 			'hotkeys.actions.volumeDown' => 'Volum ned',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Spol fremover (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Spol bakover (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Slå fullskjerm av/på',
 			'hotkeys.actions.muteToggle' => 'Slå lyddemping av/på',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Slå undertekster av/på',
 			'hotkeys.actions.audioTrackNext' => 'Neste lydspor',
 			'hotkeys.actions.subtitleTrackNext' => 'Neste undertekstspor',
@@ -4370,12 +4172,12 @@ extension on TranslationsNb {
 			'accountPreferences.subtitleModes.defaultMode' => 'Følg sporflaggene',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Bruk standard- og tvunget-flaggene som er lagret på hvert undertekstspor.',
 			'accountPreferences.subtitleModes.always' => 'Alltid aktivert',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Slå på et undertekstspor på foretrukket språk når det finnes et.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Kun tvungne undertekster',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Last inn bare sporene som er merket som tvungne.',
 			'accountPreferences.subtitleModes.smart' => 'Vist med fremmedspråklig lyd',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Slå på undertekster bare når lyden er på et annet språk.',
 			'accountPreferences.subtitleAccessibility' => 'SDH-undertekster',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Foretrekk ikke-SDH-undertekster',
@@ -4884,12 +4686,12 @@ extension on TranslationsNb {
 			'playlists.create' => 'Opprett spilleliste',
 			'playlists.playlistName' => 'Spillelistenavn',
 			'playlists.enterPlaylistName' => 'Skriv inn spillelistenavn',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Slett spilleliste',
 			'playlists.removeItem' => 'Fjern fra spilleliste',
 			'playlists.smartPlaylist' => 'Smart spilleliste',
 			'playlists.itemCount' => ({required Object count}) => '${count} elementer',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Denne spillelisten er tom',
 			'playlists.deleteConfirm' => 'Slett spilleliste?',
@@ -4935,153 +4737,6 @@ extension on TranslationsNb {
 			'music.discography.singlesAndEps' => 'Singler og EP-er',
 			'music.discography.live' => 'Live',
 			'music.discography.compilations' => 'Samlealbum',
-			'watchTogether.title' => 'Se sammen',
-			'watchTogether.description' => 'Se innhold synkronisert med venner og familie',
-			'watchTogether.createRoom' => 'Opprett rom',
-			'watchTogether.creatingRoom' => 'Oppretter rom...',
-			'watchTogether.joinRoom' => 'Bli med i rom',
-			'watchTogether.joiningRoom' => 'Blir med i rom...',
-			'watchTogether.connecting' => 'Kobler til...',
-			'watchTogether.relayPublic' => 'Rom bruker de offentlige Open Watch Party-reléserverne.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Rom bruker reléserveren din på ${url}.',
-			'watchTogether.recentRooms' => 'Nylige rom',
-			'watchTogether.roomActions' => 'Romhandlinger',
-			'watchTogether.renameRoom' => 'Gi nytt navn til rom',
-			'watchTogether.removeRoom' => 'Fjern',
-			'watchTogether.enterRoomCode' => 'Skriv inn koden på 6 tegn fra verten.',
-			'watchTogether.roomCode' => 'Romkode',
-			'watchTogether.paste' => 'Lim inn',
-			'watchTogether.noCodeInClipboard' => 'Utklippstavlen inneholder ingen romkode',
-			'watchTogether.copyCode' => 'Kopier kode',
-			'watchTogether.codeCopied' => 'Romkode kopiert',
-			'watchTogether.shareInvite' => 'Del invitasjon',
-			'watchTogether.inviteCopied' => 'Invitasjon kopiert. Lim den inn i en melding.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Bli med i Se sammen-rommet mitt i Plebeian: åpne Se sammen, velg «Bli med i rom» og skriv inn ${code}.',
-			'watchTogether.openSessionControls' => 'Åpne øktkontroller for Se sammen',
-			'watchTogether.reconnecting' => 'Kobler til på nytt...',
-			'watchTogether.reconnectingDescription' => 'Tilkoblingen ble brutt. Du blir automatisk med i rommet igjen.',
-			'watchTogether.connected' => 'Tilkoblet',
-			'watchTogether.disconnected' => 'Frakoblet',
-			'watchTogether.youAreHost' => 'Du er verten',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Vert: ${name}',
-			'watchTogether.hostControlsPlayback' => 'Verten kontrollerer avspilling',
-			'watchTogether.anyoneCanControl' => 'Alle kan kontrollere avspilling',
-			'watchTogether.roomLocked' => 'Rommet er låst',
-			'watchTogether.nowPlaying' => 'Spilles nå',
-			'watchTogether.nothingPlaying' => 'Ingenting spilles',
-			'watchTogether.nothingPlayingHost' => 'Spill av noe fra et hvilket som helst bibliotek for å dele det med rommet.',
-			'watchTogether.nothingPlayingGuest' => 'Når verten spiller av noe, åpnes det her.',
-			'watchTogether.notShareable' => 'Denne videoen har ingen treff i katalogen, så bare de med tilgang til samme server kan spille den av.',
-			'watchTogether.searching' => 'Ser etter denne videoen i bibliotekene dine...',
-			'watchTogether.yourCopy' => 'Din kopi',
-			'watchTogether.sharingYourCopy' => 'Du deler din kopi',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Spiller av din kopi, ${difference}',
-			'watchTogether.mismatchTitle' => 'Kopien din har en annen lengde',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Den nærmeste kopien din er ${difference} enn videoen i rommet. Det kan være en annen klipping eller versjon.',
-			'watchTogether.playAnyway' => 'Spill av likevel',
-			'watchTogether.chooseAnotherCopy' => 'Velg en annen kopi',
-			'watchTogether.dontPlay' => 'Ikke spill av',
-			'watchTogether.unavailableTitle' => 'Du har ikke denne videoen',
-			'watchTogether.unavailableDescription' => 'Plebeian fant den ikke i bibliotekene dine. Velg en kopi selv eller søk på nytt.',
-			'watchTogether.chooseCopy' => 'Velg en kopi',
-			'watchTogether.searchAgain' => 'Søk på nytt',
-			'watchTogether.noCandidates' => 'Fant ingen kopier i bibliotekene dine.',
-			'watchTogether.choiceFailed' => 'Kunne ikke spille av denne kopien for rommet',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} lengre',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} kortere',
-			'watchTogether.lengthSame' => 'Samme lengde',
-			'watchTogether.lengthUnknown' => 'Ukjent lengde',
-			'watchTogether.joinCurrentPlayback' => 'Bli med i gjeldende avspilling',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Hopp tilbake til det verten ser på nå',
-			'watchTogether.stopMedia' => 'Stopp videoen for alle',
-			'watchTogether.syncOffset' => 'Tidsforskyvning',
-			'watchTogether.syncOffsetDescription' => 'Forskyv videoen din hvis den ligger foran eller bak rommet.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Kopien din er ${difference} enn videoen i rommet.',
-			'watchTogether.applyDifference' => ({required Object offset}) => 'Bruk ${offset}',
-			'watchTogether.offsetMinusSecond' => '-1 s',
-			'watchTogether.offsetMinusTenth' => '-100 ms',
-			'watchTogether.offsetPlusTenth' => '+100 ms',
-			'watchTogether.offsetPlusSecond' => '+1 s',
-			'watchTogether.participants' => 'Deltakere',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} deltaker', other: '${n} deltakere', ), 
-			'watchTogether.hostBadge' => 'VERT',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (deg)',
-			'watchTogether.playerIdle' => 'Inaktiv',
-			'watchTogether.playerLoading' => 'Laster',
-			'watchTogether.playerReady' => 'Klar',
-			'watchTogether.playerBuffering' => 'Bufrer',
-			'watchTogether.matchSearching' => 'Søker',
-			'watchTogether.matchMatched' => 'Har videoen',
-			'watchTogether.matchMismatched' => 'Annen lengde',
-			'watchTogether.matchUnavailable' => 'Har ikke videoen',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Forskyvning ${offset}',
-			'watchTogether.makeHost' => 'Gjør til vert',
-			'watchTogether.makeHostQuestion' => 'Overfør vert?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} vil kontrollere avspillingen og styre økten for alle.',
-			'watchTogether.transfer' => 'Overfør',
-			'watchTogether.removeParticipant' => 'Fjern fra rommet',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => 'Fjerne ${name}?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} fjernes fra rommet, men kan bli med igjen med koden med mindre du låser rommet.',
-			'watchTogether.remove' => 'Fjern',
-			'watchTogether.roomSettings' => 'Rominnstillinger',
-			'watchTogether.letEveryoneControl' => 'La alle kontrollere avspillingen',
-			'watchTogether.lockRoom' => 'Lås rommet',
-			'watchTogether.lockRoomDescription' => 'Ingen nye kan bli med',
-			'watchTogether.leaveRoom' => 'Forlat rommet',
-			'watchTogether.leaveRoomQuestion' => 'Forlate rommet?',
-			'watchTogether.leaveRoomConfirm' => 'Du kan bli med igjen med romkoden.',
-			'watchTogether.leave' => 'Forlat',
-			'watchTogether.endRoom' => 'Avslutt rommet',
-			'watchTogether.endRoomQuestion' => 'Avslutte rommet?',
-			'watchTogether.endRoomConfirm' => 'Dette avslutter rommet for alle.',
-			'watchTogether.end' => 'Avslutt',
-			'watchTogether.playBlockedTitle' => 'Avspillingen startet ikke',
-			'watchTogether.playBlockedDescription' => 'Trykk på spill av for å begynne å se sammen med rommet.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} trykket på spill av',
-			'watchTogether.notices.playbackStarted' => 'Avspillingen startet',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} satte avspillingen på pause',
-			'watchTogether.notices.playbackPaused' => 'Avspillingen ble satt på pause',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} hoppet til ${position}',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => 'Hoppet til ${position}',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} satte hastigheten til ${speed}',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Hastigheten satt til ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} startet ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Spilles nå: ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} stoppet videoen',
-			'watchTogether.notices.mediaStopped' => 'Videoen stoppet',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => 'Venter på ${name}...',
-			'watchTogether.notices.waitingForSomeone' => 'Venter på at noen skal ta igjen...',
-			'watchTogether.notices.finished' => 'Ferdig',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} er nå verten',
-			'watchTogether.notices.youAreNowHost' => 'Du er nå verten',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} ble med',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} forlot',
-			'watchTogether.notices.controlRefused' => 'Bare verten kan kontrollere avspillingen',
-			'watchTogether.notices.searchFailed' => 'Enkelte servere kunne ikke gjennomsøkes etter videoen i rommet',
-			'watchTogether.notices.playBlocked' => 'Trykk på spill av for å starte',
-			'watchTogether.notices.shareFailed' => 'Kunne ikke dele denne videoen med rommet',
-			'watchTogether.notices.downloadNotShared' => 'Nedlastinger deles ikke med rommet mens serveren deres er frakoblet',
-			'watchTogether.notices.openFailed' => 'Kunne ikke åpne videoen i rommet',
-			'watchTogether.ended.ended' => 'Verten avsluttet rommet',
-			'watchTogether.ended.kicked' => 'Du ble fjernet fra rommet',
-			'watchTogether.ended.expired' => 'Rommet er utløpt',
-			'watchTogether.ended.replaced' => 'Du ble med i dette rommet på en annen enhet',
-			'watchTogether.ended.lost' => 'Mistet tilkoblingen til rommet',
-			'watchTogether.errors.invalidCode' => 'Det er ikke en romkode. Koder har 6 bokstaver og sifre, uten 0, 1, I, L eller O.',
-			'watchTogether.errors.roomNotFound' => 'Ingen rom har den koden. Det kan være avsluttet.',
-			'watchTogether.errors.roomFull' => 'Rommet er fullt.',
-			'watchTogether.errors.roomLocked' => 'Verten har låst rommet.',
-			'watchTogether.errors.relayFull' => 'Se sammen er opptatt akkurat nå. Prøv igjen senere.',
-			'watchTogether.errors.unreachable' => 'Kunne ikke nå reléserveren for Se sammen. Sjekk tilkoblingen.',
-			'watchTogether.errors.rateLimited' => 'For mange forsøk. Vent litt og prøv igjen.',
-			'watchTogether.errors.clientBlocked' => 'Denne versjonen av Plebeian kan ikke bruke reléserveren. Oppdater appen.',
-			'watchTogether.errors.forbidden' => 'Bare verten kan gjøre det.',
-			'watchTogether.errors.notInRoom' => 'Du er ikke i et rom.',
-			'watchTogether.errors.alreadyInRoom' => 'Du er allerede i et rom.',
-			'watchTogether.errors.resumeFailed' => 'Kunne ikke bli med i rommet igjen.',
-			'watchTogether.errors.unsupported' => 'Reléserveren støtter ikke dette.',
-			'watchTogether.errors.generic' => 'Noe gikk galt. Prøv igjen.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => 'Episode ${number}',
 			'downloads.title' => 'Nedlastinger',
 			'downloads.manage' => 'Administrer',
 			'downloads.tvShows' => 'TV-serier',
@@ -5398,8 +5053,6 @@ extension on TranslationsNb {
 			'metadataEdit.summary' => 'Sammendrag',
 			'metadataEdit.poster' => 'Plakat',
 			'metadataEdit.background' => 'Bakgrunn',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Kvadratisk bilde',
 			'metadataEdit.selectPoster' => 'Velg plakat',
@@ -5551,6 +5204,8 @@ extension on TranslationsNb {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Koble til Simkl på nytt',
 			'services.simklReconnect.subtitle' => 'Simkl avvikler påloggingsmetoden som denne tilkoblingen bruker. Når du kobler til på nytt, åpnes simkl.com slik at du kan godkjenne Plebeian – Plebeian ser aldri passordet ditt. Visningshistorikken din blir liggende på Simkl.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Aktiver Plebeian på ${service}',
 			'services.deviceCode.instructions' => 'Skann QR-koden, eller gå til adressen nedenfor og skriv inn denne koden:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Åpne ${service} for å aktivere',

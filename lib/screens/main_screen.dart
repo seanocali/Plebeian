@@ -19,13 +19,13 @@ import '../services/app_exit_service.dart';
 import '../services/tvos_system_navigation_service.dart';
 import '../services/update_service.dart';
 import '../utils/app_logger.dart';
+import '../widgets/app_menu.dart';
 import '../widgets/auth_error_banner.dart';
 import '../widgets/app_icon.dart';
 import '../utils/iphone_duo.dart';
 import '../utils/platform_detector.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/update_dialog.dart';
-import '../utils/video_player_navigation.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../mixins/refreshable.dart';
 import '../widgets/overlay_sheet.dart';
@@ -37,6 +37,10 @@ import '../profiles/active_profile_binder.dart';
 import '../connection/connection_registry.dart';
 import '../profiles/active_profile_provider.dart';
 import '../profiles/plex_home_service.dart';
+import '../profiles/profile.dart';
+import '../profiles/profile_activation.dart';
+import '../profiles/profile_avatar.dart';
+import '../profiles/server_account_option.dart';
 import '../profiles/profile_selection_policy.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/account_preferences_controller.dart';
@@ -65,8 +69,10 @@ import '../widgets/navigation_label_fit.dart';
 import '../widgets/mobile_navigation_rail.dart';
 import '../widgets/vertical_bar_shell.dart';
 import '../widgets/side_navigation_rail.dart';
+import '../widgets/profile_switching_overlay.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/dpad_navigator.dart';
+import '../focus/input_mode_tracker.dart';
 import '../focus/key_event_utils.dart';
 import 'discover_screen.dart';
 import 'explore_screen.dart';
@@ -76,10 +82,9 @@ import 'livetv/live_tv_screen.dart';
 import 'search_screen.dart';
 import 'downloads/downloads_screen.dart';
 import 'settings/settings_screen.dart';
-import 'profile/profile_switch_screen.dart';
+import 'profile/account_switch_screen.dart';
 import 'video_player_screen.dart';
 import 'profile/profile_teardown.dart';
-import '../watch_together/watch_together.dart';
 
 /// Provides access to the main screen's focus control.
 // MainScreenFocusScope and SideNavigationBleedBuilder live in
@@ -497,6 +502,7 @@ class _MainScreenState extends State<MainScreen>
   // content instead and reports no floating panel.
   bool _isSidebarFloatingPanel = false;
   bool _isOverlaySheetOpen = false;
+  bool _switchingProfile = false;
 
   /// The binder is now owned by a top-level [Provider] (see main.dart) so
   /// the splash can await its first settle before navigating here. We just
@@ -597,11 +603,6 @@ class _MainScreenState extends State<MainScreen>
           if (mounted) warmUpTvVirtualKeyboardText(context);
         });
       });
-    }
-
-    // Set up Watch Together callbacks immediately (must be synchronous to catch early messages)
-    if (!_isOffline) {
-      _setupWatchTogetherCallback();
     }
 
     // Wire profile binder + tracker bootstrap (skip in offline mode)
@@ -869,7 +870,7 @@ class _MainScreenState extends State<MainScreen>
     await Navigator.of(
       context,
       rootNavigator: true,
-    ).push(MaterialPageRoute(builder: (context) => const ProfileSwitchScreen(requireSelection: true)));
+    ).push(MaterialPageRoute(builder: (context) => const AccountSwitchScreen(requireSelection: true)));
     if (!mounted) return;
     _isShowingProfileSelection = false;
     _updateTvosMenuPassthrough();
@@ -925,31 +926,7 @@ class _MainScreenState extends State<MainScreen>
     showSkipVersion: true,
   );
 
-  /// Lets the Watch Together room open its file when no player is open.
-  void _setupWatchTogetherCallback() {
-    try {
-      final watchTogether = context.read<WatchTogetherProvider>();
-      _watchTogether = watchTogether;
-      watchTogether.navigatorOpener = _navigateToWatchTogetherMedia;
-    } catch (e) {
-      appLogger.w('Could not set up Watch Together callback', error: e);
-    }
-  }
-
-  /// Opens the Watch Together room's file in a new player. Returns whether
-  /// navigation started.
-  Future<bool> _navigateToWatchTogetherMedia(WatchCopy copy) async {
-    if (!mounted) return false;
-    try {
-      return await navigateToWatchTogetherPlayback(context, copy);
-    } catch (e) {
-      appLogger.e('WatchTogether: Failed to navigate to media', error: e);
-      return false;
-    }
-  }
-
   bool _companionRemoteSetup = false;
-  WatchTogetherProvider? _watchTogether;
 
   @override
   void didChangeDependencies() {
@@ -1066,7 +1043,6 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   void dispose() {
-    if (_watchTogether?.navigatorOpener == _navigateToWatchTogetherMedia) _watchTogether?.navigatorOpener = null;
     WidgetsBinding.instance.removeObserver(this);
     _profileRouteObserver?.unsubscribe(this);
     if (PlatformDetector.isDesktopOS()) {
@@ -1259,7 +1235,7 @@ class _MainScreenState extends State<MainScreen>
     if (!_mountedTabs.contains(tab)) return const SizedBox.shrink();
 
     return switch (tab) {
-      NavigationTabId.discover => DiscoverScreen(key: _screenKeys[tab]),
+      NavigationTabId.discover => DiscoverScreen(key: _screenKeys[tab], onOpenProfileMenu: _openProfileMenu),
       // Behind the compile-time switch so release builds strip ExploreScreen.
       NavigationTabId.explore =>
         NavigationTab.exploreEnabled ? ExploreScreen(key: _screenKeys[tab]) : const SizedBox.shrink(),
@@ -1896,6 +1872,50 @@ class _MainScreenState extends State<MainScreen>
     Navigator.push(context, buildSettingsRoute());
   }
 
+  /// Mobile has no drawer, so Discover's toolbar avatar opens the same
+  /// profile list as a menu.
+  Future<void> _openProfileMenu(BuildContext anchorContext) async {
+    if (_switchingProfile) return;
+    final anchor = anchorContext.findRenderObject() as RenderBox?;
+    if (anchor == null || !anchor.hasSize) return;
+
+    final profiles = context.read<ActiveProfileProvider>();
+    final others = serverAccountOptions(profiles).where((option) => option.account.id != profiles.activeId).toList();
+    if (others.isEmpty) return;
+    final selection = await showAdaptiveAppMenu<Profile>(
+      anchorContext,
+      anchorRect: anchor.localToGlobal(Offset.zero) & anchor.size,
+      focusFirstItem: InputModeTracker.isKeyboardMode(anchorContext, listen: false),
+      entries: [
+        for (final option in others)
+          AppMenuItem<Profile>(
+            value: option.account,
+            leading: ProfileAvatar(
+              profile: option.account,
+              avatarUrl: profiles.avatarUrlFor(option.account.id),
+              size: 24,
+            ),
+            label: option.account.displayName,
+            subtitle: option.subtitle,
+          ),
+      ],
+    );
+    if (selection != null && mounted) await _switchProfile(selection);
+  }
+
+  Future<void> _switchProfile(Profile profile) async {
+    if (_switchingProfile) return;
+    final profiles = context.read<ActiveProfileProvider>();
+    final target = profiles.profiles.where((item) => item.id == profile.id).firstOrNull;
+    if (target == null || target.id == profiles.activeId) return;
+    setState(() => _switchingProfile = true);
+    try {
+      await switchProfileFromUi(context, target);
+    } finally {
+      if (mounted) setState(() => _switchingProfile = false);
+    }
+  }
+
   void _handleLibrariesScreenSelected(String libraryGlobalKey) {
     if (_selectedLibraryGlobalKey == libraryGlobalKey) return;
     setState(() => _selectedLibraryGlobalKey = libraryGlobalKey);
@@ -2084,7 +2104,12 @@ class _MainScreenState extends State<MainScreen>
     // covers this route without unmounting it. Every focus self-heal below
     // (offline sidebar refocus, library reload, tab claims) is dropped while
     // covered, and focus returns to where it was when the cover pops (#2915).
-    return CoveredRouteFocusBoundary(child: _buildContent(context, useSideNav));
+    return CoveredRouteFocusBoundary(
+      child: Stack(
+        fit: StackFit.expand,
+        children: [_buildContent(context, useSideNav), if (_switchingProfile) const ProfileSwitchingOverlay()],
+      ),
+    );
   }
 
   Widget _buildContent(BuildContext context, bool useSideNav) {
@@ -2150,7 +2175,6 @@ class _MainScreenState extends State<MainScreen>
                     viewportWidth: viewportWidth,
                     homeLeadingInset: homeLeadingInset,
                     selectLibrary: _selectLibrary,
-                    openSettings: _openSettings,
                     child: SideNavigationScope(
                       child: Stack(
                         clipBehavior: Clip.hardEdge,
@@ -2219,6 +2243,7 @@ class _MainScreenState extends State<MainScreen>
                                   _focusContent(restorePreviousFocus: false);
                                 },
                                 onNavigateToContent: _focusContent,
+                                onSwitchProfile: (profile) => unawaited(_switchProfile(profile)),
                                 onFloatingPanelChanged: (floating) {
                                   if (_isSidebarFloatingPanel == floating) return;
                                   setState(() => _isSidebarFloatingPanel = floating);

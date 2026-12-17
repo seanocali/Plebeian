@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:plebeian/widgets/app_icon.dart';
 import 'package:provider/provider.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../connection/connection.dart';
 import '../../connection/connection_registry.dart';
@@ -18,7 +17,6 @@ import '../../mixins/controller_disposer_mixin.dart';
 import '../../profiles/active_profile_binder.dart';
 import '../../profiles/active_profile_provider.dart';
 import '../../profiles/profile.dart';
-import '../../profiles/profile_connection.dart';
 import '../../services/jellyfin_auth_header.dart';
 import '../../services/jellyfin_auth_service.dart';
 import '../../services/jellyfin_endpoint_discovery.dart';
@@ -32,50 +30,21 @@ import '../../utils/platform_detector.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
 import '../../widgets/loading_indicator_box.dart';
 import '../../widgets/quick_connect_code_panel.dart';
-import '../profile/profile_switch_screen.dart';
 import 'async_form_state_mixin.dart';
-import 'connection_persistence.dart';
 import 'quick_connect_flow_mixin.dart';
-
-@visibleForTesting
-bool shouldCreateLocalJellyfinProfile({
-  required Profile? targetProfile,
-  required Profile? activeProfile,
-  required bool hasProfiles,
-}) {
-  return targetProfile == null && activeProfile == null && !hasProfiles;
-}
-
-@visibleForTesting
-bool shouldPromptForJellyfinProfileSelection({
-  required Profile? targetProfile,
-  required Profile? activeProfile,
-  required bool hasProfiles,
-}) {
-  return targetProfile == null && activeProfile == null && hasProfiles;
-}
 
 /// Three-step form to add a Jellyfin or Emby server:
 ///   1. Probe URL candidates (`/System/Info/Public`).
 ///   2. Username + password (`/Users/AuthenticateByName`) or Quick Connect
 ///      when supported by the selected [dialect].
-///   3. Persist via [ConnectionRegistry] and create a [ProfileConnection]
-///      row binding the server to [targetProfile] (or the active profile,
-///      if not provided). When the target *is* the active profile we also
-///      register the client with the manager so libraries refresh
-///      immediately; otherwise the binder picks it up on the next switch.
+///   3. Save the authenticated account so it can be selected directly.
 class AddJellyfinScreen extends StatefulWidget {
-  /// When set, the new MediaBrowser connection is bound to this profile via a
-  /// [ProfileConnection] row. When null, falls back to the currently active
-  /// profile (typical for the global Connections screen entry point).
-  final Profile? targetProfile;
   final MediaBrowserDialect dialect;
   final FutureOr<JellyfinConnectionAuthService> Function()? _authServiceFactory;
   final FutureOr<List<DiscoveredJellyfinServer>> Function()? _localDiscoveryFactory;
 
   const AddJellyfinScreen({
     super.key,
-    this.targetProfile,
     this.dialect = MediaBrowserDialect.jellyfin,
     @visibleForTesting this._authServiceFactory,
     @visibleForTesting this._localDiscoveryFactory,
@@ -353,74 +322,23 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
 
   List<String> _enteredUrls() => JellyfinEndpointDiscovery.parseUserEnteredUrls(_urlController.text);
 
-  /// Shared persistence path for both username/password and Quick Connect:
-  /// atomically provision the optional first-run profile, connection, and
-  /// ownership row, then bind and pop only after durable success.
+  /// Both password sign-in and Quick Connect produce the same account record.
   Future<void> _persistAndExit(JellyfinConnection connection) async {
     if (!mounted) return;
     final activeProvider = context.read<ActiveProfileProvider>();
+    final connections = context.read<ConnectionRegistry>();
+    final binder = context.read<ActiveProfileBinder>();
     await activeProvider.initialize();
     if (!mounted) return;
-    final targetProfile = widget.targetProfile;
-    var boundProfile = targetProfile ?? activeProvider.active;
-    if (shouldPromptForJellyfinProfileSelection(
-      targetProfile: targetProfile,
-      activeProfile: activeProvider.active,
-      hasProfiles: activeProvider.profiles.isNotEmpty,
-    )) {
-      await Navigator.of(
-        context,
-        rootNavigator: true,
-      ).push<bool>(MaterialPageRoute(builder: (_) => const ProfileSwitchScreen(requireSelection: true)));
-      if (!mounted) return;
-      boundProfile = activeProvider.active;
-      if (boundProfile == null) {
-        setErrorText(t.messages.noProfilesAvailable);
-        return;
-      }
+    await connections.upsert(connection);
+    await activeProvider.reloadFromStorage();
+    final account = Profile.fromServerAccount(connection);
+    if (activeProvider.active == null) {
+      if (!await activeProvider.activate(account)) throw StateError('Unable to select the signed-in account');
+      binder.start();
+    } else {
+      await binder.rebindIfActive(account.id);
     }
-
-    Profile? firstRunProfile;
-    if (shouldCreateLocalJellyfinProfile(
-      targetProfile: targetProfile,
-      activeProfile: boundProfile,
-      hasProfiles: activeProvider.profiles.isNotEmpty,
-    )) {
-      final now = DateTime.now();
-      firstRunProfile = Profile.local(
-        id: 'local-${const Uuid().v4()}',
-        displayName: connection.userName.isNotEmpty ? connection.userName : connection.serverName,
-        sortOrder: now.millisecondsSinceEpoch,
-        createdAt: now,
-      );
-      boundProfile = firstRunProfile;
-    }
-
-    final bindProfile = boundProfile;
-    if (bindProfile == null) {
-      setErrorText(t.messages.noProfilesAvailable);
-      return;
-    }
-
-    await persistAndBindConnection(
-      context: context,
-      connection: connection,
-      bindToProfile: ProfileConnection(
-        profileId: bindProfile.id,
-        connectionId: connection.id,
-        userToken: connection.accessToken,
-        userIdentifier: connection.userId,
-        tokenAcquiredAt: DateTime.now(),
-      ),
-      firstRunProfile: firstRunProfile,
-    );
-
-    final boundToActive = bindProfile.id == activeProvider.activeId;
-    if (!mounted) return;
-    if (boundToActive) {
-      await context.read<ActiveProfileBinder>().rebindIfActive(bindProfile.id);
-    }
-
     if (!mounted) return;
     Navigator.of(context).pop(true);
   }
@@ -551,10 +469,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
           enabled: !busy,
           textInputAction: TextInputAction.done,
           onFieldSubmitted: busy ? null : (_) => _signIn(),
-          decoration: InputDecoration(
-            labelText: t.addServer.password,
-            prefixIcon: const AppIcon(Icons.lock, fill: 1),
-          ),
+          decoration: InputDecoration(labelText: t.addServer.password, prefixIcon: const AppIcon(Icons.lock, fill: 1)),
           // Empty passwords are valid on some MediaBrowser servers, so don't
           // require a value.
         ),

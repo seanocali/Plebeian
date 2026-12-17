@@ -15,7 +15,6 @@ import 'package:plebeian/services/fullscreen_state_manager.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/video_volume_controller.dart';
 import 'package:plebeian/utils/platform_detector.dart';
-import 'package:plebeian/watch_together/providers/watch_together_provider.dart';
 import 'package:plebeian/widgets/video_controls/player_chrome_controller.dart';
 import 'package:plebeian/widgets/video_controls/video_control_button.dart';
 import 'package:plebeian/widgets/video_controls/video_controls.dart';
@@ -48,7 +47,6 @@ void main() {
   late PlayerToastController toast;
   late VideoVolumeController volume;
   late PlaybackStateProvider playbackState;
-  late WatchTogetherProvider watchTogether;
   late AppDatabase database;
   late ValueNotifier<bool> hasFirstFrame;
   late int playPauseRequests;
@@ -86,7 +84,6 @@ void main() {
     toast = PlayerToastController();
     volume = VideoVolumeController(player: player, settings: settings, initialVolume: 100);
     playbackState = PlaybackStateProvider();
-    watchTogether = WatchTogetherProvider();
     hasFirstFrame = ValueNotifier<bool>(true);
     playPauseRequests = 0;
     seekRequests = [];
@@ -101,7 +98,6 @@ void main() {
     hasFirstFrame.dispose();
     volume.dispose();
     playbackState.dispose();
-    watchTogether.dispose();
     chrome.dispose();
     toast.dispose();
     await database.close();
@@ -118,7 +114,6 @@ void main() {
         providers: [
           Provider<AppDatabase>.value(value: database),
           ChangeNotifierProvider<PlaybackStateProvider>.value(value: playbackState),
-          ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogether),
         ],
         child: MaterialApp(
           theme: ThemeData(platform: TargetPlatform.linux, extensions: const [testMonoTokens]),

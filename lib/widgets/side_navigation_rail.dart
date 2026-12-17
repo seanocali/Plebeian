@@ -15,6 +15,10 @@ import '../media/media_item.dart';
 import '../media/media_library.dart';
 import '../mixins/mounted_set_state_mixin.dart';
 import '../navigation/navigation_tabs.dart';
+import '../profiles/active_profile_provider.dart';
+import '../profiles/profile.dart';
+import '../profiles/profile_avatar.dart';
+import '../profiles/server_account_option.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/hidden_libraries_provider.dart';
 import '../providers/libraries_provider.dart';
@@ -402,6 +406,10 @@ class SideNavigationRail extends StatefulWidget {
   /// Called when the user taps the reconnect button in offline mode.
   final VoidCallback? onReconnect;
 
+  /// Called when the user picks another server profile from the profile
+  /// submenu. Null hides the profile row.
+  final ValueChanged<Profile>? onSwitchProfile;
+
   /// Called when the rail starts or stops floating over the content as an
   /// M3E modal panel, so the shell can scrim the content it covers. Docked
   /// expansion (always-open, D-pad focus) displaces content and never scrims.
@@ -420,6 +428,7 @@ class SideNavigationRail extends StatefulWidget {
     this.onNavigateToContent,
     this.onFloatingPanelChanged,
     this.onReconnect,
+    this.onSwitchProfile,
   });
 
   @override
@@ -472,15 +481,19 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   static const _kLibraryItemPrefix = 'library';
 
   bool _hiddenLibrariesExpanded = false;
+  bool _profileMenuExpanded = false;
   final Set<String> _collapsedServerGroupKeys = {};
 
   // Unified focus state tracker for all nav items (main + libraries)
   late final FocusMemoryTracker _focusTracker;
 
   /// Whether the sidebar should be expanded (always, hover, or focus)
-  bool get _shouldExpand => widget.alwaysExpanded || _isHovered || _isTouchExpanded || widget.isSidebarFocused;
+  bool get _shouldExpand => widget.alwaysExpanded || _interactionExpanded || widget.isSidebarFocused;
 
   bool get _interactionExpanded => _isHovered || _isTouchExpanded;
+
+  static const _kProfile = 'profile';
+  String _profileOptionFocusKey(Profile profile) => 'profile:${profile.id}';
 
   /// True while the rail floats over the content as an M3E modal panel.
   ///
@@ -674,6 +687,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
 
   /// Build the set of valid focus keys (main nav + currently rendered library rows).
   Set<String> _buildValidFocusKeys({
+    required List<String> profileKeys,
     required List<_LibraryNavRow> visibleRows,
     required List<_LibraryNavRow> hiddenRows,
     required bool hasHiddenLibraries,
@@ -682,6 +696,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     required bool hasExplore,
   }) {
     return {
+      ...profileKeys,
       _kHome,
       if (hasNowPlaying) _kNowPlaying,
       if (hasExplore) _kExplore,
@@ -761,6 +776,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
     required bool hasNowPlaying,
     required bool hasExplore,
     required bool isCollapsed,
+    required List<String> profileKeys,
   }) {
     return [
       if (widget.isOfflineMode && widget.onReconnect != null) _kReconnect,
@@ -783,6 +799,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
       ],
       if (_showDownloads) _kDownloads,
       _kSettings,
+      ...profileKeys,
       if (_showFullscreenToggle) _kFullscreen,
     ];
   }
@@ -917,6 +934,19 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
 
     final isTv = PlatformDetector.isTV();
     final isCollapsed = !_shouldExpand;
+    // The submenu closes whenever the rail does, so it reopens folded.
+    if (isCollapsed) _profileMenuExpanded = false;
+    final profiles = widget.onSwitchProfile == null ? null : context.watch<ActiveProfileProvider?>();
+    final activeProfile = profiles?.active;
+    final otherProfiles = profiles == null || activeProfile == null
+        ? const <ServerAccountOption>[]
+        : serverAccountOptions(profiles).where((option) => option.account.id != activeProfile.id).toList();
+    final showProfileMenu = !isCollapsed && _profileMenuExpanded && otherProfiles.isNotEmpty;
+    final profileKeys = [
+      if (showProfileMenu)
+        for (final option in otherProfiles) _profileOptionFocusKey(option.account),
+      if (activeProfile != null) _kProfile,
+    ];
     final showHandle = !isTv && isCollapsed;
     final effectiveCollapsedWidth = collapsedWidthForContext(context);
     final horizontalPadding = horizontalPaddingForContext(context, isCollapsed: isCollapsed);
@@ -962,6 +992,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
         );
         _focusTracker.pruneExcept(
           _buildValidFocusKeys(
+            profileKeys: profileKeys,
             visibleRows: visibleRows,
             hiddenRows: hiddenRows,
             hasHiddenLibraries: hiddenLibraries.isNotEmpty,
@@ -978,6 +1009,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
           hasNowPlaying: nowPlayingTrack != null,
           hasExplore: hasExplore,
           isCollapsed: isCollapsed,
+          profileKeys: profileKeys,
         );
         _debugAssertUniqueFocusOrder(focusOrder);
         return TapRegion(
@@ -1026,9 +1058,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                             // instead of pushing it.
                             borderRadius: isCollapsed
                                 ? BorderRadius.zero
-                                : BorderRadius.horizontal(
-                                    right: Radius.circular(overlayCornerRadius),
-                                  ),
+                                : BorderRadius.horizontal(right: Radius.circular(overlayCornerRadius)),
                             boxShadow: _isFloatingPanel
                                 ? [BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 24)]
                                 : const [],
@@ -1146,6 +1176,39 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                                   ),
                                 ),
                               ),
+                              // Pinned above Fullscreen (or alone at the bottom);
+                              // its submenu opens upward, above it.
+                              if (activeProfile != null)
+                                AnimatedPadding(
+                                  padding: .fromLTRB(
+                                    horizontalPadding,
+                                    _itemGap,
+                                    horizontalPadding,
+                                    _showFullscreenToggle ? _itemGap : 12,
+                                  ),
+                                  duration: expandDuration,
+                                  curve: expandCurve,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      if (showProfileMenu)
+                                        for (final option in otherProfiles) ...[
+                                          _buildProfileOption(
+                                            option,
+                                            avatarUrl: profiles!.avatarUrlFor(option.account.id),
+                                          ),
+                                          const SizedBox(height: _itemGap),
+                                        ],
+                                      _buildProfileItem(
+                                        activeProfile,
+                                        avatarUrl: profiles!.avatarUrlFor(activeProfile.id),
+                                        canSwitch: otherProfiles.isNotEmpty,
+                                        isCollapsed: isCollapsed,
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               if (_showFullscreenToggle)
                                 AnimatedPadding(
                                   padding: .fromLTRB(horizontalPadding, 0, horizontalPadding, 12),
@@ -1164,6 +1227,76 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
           ),
         );
       },
+    );
+  }
+
+  /// The active profile. Tapping it opens the submenu of the other profiles
+  /// the connected servers offer (Plex Home users, Jellyfin/Emby accounts).
+  Widget _buildProfileItem(
+    Profile profile, {
+    required String? avatarUrl,
+    required bool canSwitch,
+    required bool isCollapsed,
+  }) {
+    final colors = tokens(context);
+    final expanded = _profileMenuExpanded && canSwitch;
+    return NavigationRailItem(
+      key: const ValueKey(_kProfile),
+      icon: Icons.account_circle,
+      iconWidget: ProfileAvatar(profile: profile, avatarUrl: avatarUrl, size: 22, showLockBadge: false),
+      label: Text(Translations.of(context).profiles.profile, maxLines: 1, overflow: TextOverflow.ellipsis),
+      collapsedLabel: Translations.of(context).profiles.profile,
+      trailingBuilder: canSwitch
+          ? (opacity) => AppIcon(
+              expanded ? Icons.expand_more : Icons.expand_less,
+              fill: 1,
+              size: 18,
+              color: colors.textMuted.withValues(alpha: colors.textMuted.a * opacity),
+            )
+          : null,
+      isSelected: false,
+      isCollapsed: isCollapsed,
+      onTap: () {
+        if (canSwitch) setState(() => _profileMenuExpanded = !_profileMenuExpanded);
+      },
+      focusNode: _focusTracker.get(_kProfile),
+      onNavigateRight: widget.onNavigateToContent,
+    );
+  }
+
+  Widget _buildProfileOption(ServerAccountOption option, {required String? avatarUrl}) {
+    final profile = option.account;
+    final colors = tokens(context);
+    return NavigationRailItem(
+      key: ValueKey(_profileOptionFocusKey(profile)),
+      icon: Icons.account_circle,
+      iconWidget: ProfileAvatar(profile: profile, avatarUrl: avatarUrl, size: 22),
+      label: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            profile.displayName,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 13, color: colors.text),
+          ),
+          Text(
+            option.subtitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 11, color: colors.textMuted),
+          ),
+        ],
+      ),
+      isSelected: false,
+      isCollapsed: false,
+      onTap: () {
+        setState(() => _profileMenuExpanded = false);
+        widget.onSwitchProfile?.call(profile);
+      },
+      focusNode: _focusTracker.get(_profileOptionFocusKey(profile)),
+      onNavigateRight: widget.onNavigateToContent,
     );
   }
 

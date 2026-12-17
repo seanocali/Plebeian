@@ -79,7 +79,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$collections$en collections = Translations$collections$en.internal(_root);
 	late final Translations$playlists$en playlists = Translations$playlists$en.internal(_root);
 	late final Translations$music$en music = Translations$music$en.internal(_root);
-	late final Translations$watchTogether$en watchTogether = Translations$watchTogether$en.internal(_root);
 	late final Translations$downloads$en downloads = Translations$downloads$en.internal(_root);
 	late final Translations$shaders$en shaders = Translations$shaders$en.internal(_root);
 	late final Translations$companionRemote$en companionRemote = Translations$companionRemote$en.internal(_root);
@@ -814,18 +813,6 @@ class Translations$settings$en {
 
 	/// en: 'Use arrow keys to navigate video player controls'
 	String get videoPlayerNavigationDescription => 'Use arrow keys to navigate video player controls';
-
-	/// en: 'Watch Together Relay'
-	String get watchTogetherRelay => 'Watch Together Relay';
-
-	/// en: 'Public Open Watch Party relays unless you set your own'
-	String get watchTogetherRelayDescription => 'Public Open Watch Party relays unless you set your own';
-
-	/// en: 'https://my-relay.example.com'
-	String get watchTogetherRelayHint => 'https://my-relay.example.com';
-
-	/// en: 'Enter a valid HTTP or HTTPS relay base URL.'
-	String get watchTogetherRelayInvalid => 'Enter a valid HTTP or HTTPS relay base URL.';
 
 	/// en: 'Crash Reporting'
 	String get crashReporting => 'Crash Reporting';
@@ -2917,6 +2904,9 @@ class Translations$profiles$en {
 	/// en: 'Profiles'
 	String get sectionTitle => 'Profiles';
 
+	/// en: 'Profile'
+	String get profile => 'Profile';
+
 	/// en: 'Add profiles to mix managed users and local identities'
 	String get summarySingle => 'Add profiles to mix managed users and local identities';
 
@@ -3078,6 +3068,12 @@ class Translations$connections$en {
 
 	/// en: 'Connections'
 	String get sectionTitle => 'Connections';
+
+	/// en: 'Switch account'
+	String get switchAccount => 'Switch account';
+
+	/// en: 'Switching account…'
+	String get switchingAccount => 'Switching account…';
 
 	/// en: 'Add connection'
 	String get addConnection => 'Add connection';
@@ -4357,331 +4353,6 @@ class Translations$music$en {
 	String noAudioUrl({required Object track}) => 'No audio URL is available for ${track}';
 
 	late final Translations$music$discography$en discography = Translations$music$discography$en.internal(_root);
-}
-
-// Path: watchTogether
-class Translations$watchTogether$en {
-	Translations$watchTogether$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Watch Together'
-	String get title => 'Watch Together';
-
-	/// en: 'Watch content in sync with friends and family'
-	String get description => 'Watch content in sync with friends and family';
-
-	/// en: 'Create Room'
-	String get createRoom => 'Create Room';
-
-	/// en: 'Creating room...'
-	String get creatingRoom => 'Creating room...';
-
-	/// en: 'Join Room'
-	String get joinRoom => 'Join Room';
-
-	/// en: 'Joining room...'
-	String get joiningRoom => 'Joining room...';
-
-	/// en: 'Connecting...'
-	String get connecting => 'Connecting...';
-
-	/// en: 'Rooms use the public Open Watch Party relays.'
-	String get relayPublic => 'Rooms use the public Open Watch Party relays.';
-
-	/// en: 'Rooms use your relay at ${url}.'
-	String relayCustom({required Object url}) => 'Rooms use your relay at ${url}.';
-
-	/// en: 'Recent Rooms'
-	String get recentRooms => 'Recent Rooms';
-
-	/// en: 'Room actions'
-	String get roomActions => 'Room actions';
-
-	/// en: 'Rename Room'
-	String get renameRoom => 'Rename Room';
-
-	/// en: 'Remove'
-	String get removeRoom => 'Remove';
-
-	/// en: 'Enter the 6-character code from the host.'
-	String get enterRoomCode => 'Enter the 6-character code from the host.';
-
-	/// en: 'Room Code'
-	String get roomCode => 'Room Code';
-
-	/// en: 'Paste'
-	String get paste => 'Paste';
-
-	/// en: 'The clipboard doesn't contain a room code'
-	String get noCodeInClipboard => 'The clipboard doesn\'t contain a room code';
-
-	/// en: 'Copy Code'
-	String get copyCode => 'Copy Code';
-
-	/// en: 'Room code copied'
-	String get codeCopied => 'Room code copied';
-
-	/// en: 'Share Invite'
-	String get shareInvite => 'Share Invite';
-
-	/// en: 'Invite copied. Paste it into a message.'
-	String get inviteCopied => 'Invite copied. Paste it into a message.';
-
-	/// en: 'Join my Watch Together room in Plebeian: open Watch Together, choose Join Room and enter ${code}.'
-	String inviteMessage({required Object code}) => 'Join my Watch Together room in Plebeian: open Watch Together, choose Join Room and enter ${code}.';
-
-	/// en: 'Open Watch Together session controls'
-	String get openSessionControls => 'Open Watch Together session controls';
-
-	/// en: 'Reconnecting...'
-	String get reconnecting => 'Reconnecting...';
-
-	/// en: 'The connection dropped. You rejoin the room automatically.'
-	String get reconnectingDescription => 'The connection dropped. You rejoin the room automatically.';
-
-	/// en: 'Connected'
-	String get connected => 'Connected';
-
-	/// en: 'Disconnected'
-	String get disconnected => 'Disconnected';
-
-	/// en: 'You are the host'
-	String get youAreHost => 'You are the host';
-
-	/// en: 'Hosted by ${name}'
-	String hostedBy({required Object name}) => 'Hosted by ${name}';
-
-	/// en: 'Host controls playback'
-	String get hostControlsPlayback => 'Host controls playback';
-
-	/// en: 'Anyone can control playback'
-	String get anyoneCanControl => 'Anyone can control playback';
-
-	/// en: 'Room locked'
-	String get roomLocked => 'Room locked';
-
-	/// en: 'Now Playing'
-	String get nowPlaying => 'Now Playing';
-
-	/// en: 'Nothing playing'
-	String get nothingPlaying => 'Nothing playing';
-
-	/// en: 'Play something from any library to share it with the room.'
-	String get nothingPlayingHost => 'Play something from any library to share it with the room.';
-
-	/// en: 'When the host plays something, it opens here.'
-	String get nothingPlayingGuest => 'When the host plays something, it opens here.';
-
-	/// en: 'This video has no catalogue match, so only people with access to the same server can play it.'
-	String get notShareable => 'This video has no catalogue match, so only people with access to the same server can play it.';
-
-	/// en: 'Looking for this video in your libraries...'
-	String get searching => 'Looking for this video in your libraries...';
-
-	/// en: 'Your copy'
-	String get yourCopy => 'Your copy';
-
-	/// en: 'You're sharing your copy'
-	String get sharingYourCopy => 'You\'re sharing your copy';
-
-	/// en: 'Playing your copy, ${difference}'
-	String playingOtherLength({required Object difference}) => 'Playing your copy, ${difference}';
-
-	/// en: 'Your Copy Is a Different Length'
-	String get mismatchTitle => 'Your Copy Is a Different Length';
-
-	/// en: 'Your closest copy is ${difference} than the room's video. It may be another cut or version.'
-	String mismatchDescription({required Object difference}) => 'Your closest copy is ${difference} than the room\'s video. It may be another cut or version.';
-
-	/// en: 'Play Anyway'
-	String get playAnyway => 'Play Anyway';
-
-	/// en: 'Choose Another Copy'
-	String get chooseAnotherCopy => 'Choose Another Copy';
-
-	/// en: 'Don't Play'
-	String get dontPlay => 'Don\'t Play';
-
-	/// en: 'You don't have this video'
-	String get unavailableTitle => 'You don\'t have this video';
-
-	/// en: 'Plebeian couldn't find it in your libraries. Pick a copy yourself or search again.'
-	String get unavailableDescription => 'Plebeian couldn\'t find it in your libraries. Pick a copy yourself or search again.';
-
-	/// en: 'Choose a Copy'
-	String get chooseCopy => 'Choose a Copy';
-
-	/// en: 'Search Again'
-	String get searchAgain => 'Search Again';
-
-	/// en: 'No copies found in your libraries.'
-	String get noCandidates => 'No copies found in your libraries.';
-
-	/// en: 'Couldn't play this copy for the room'
-	String get choiceFailed => 'Couldn\'t play this copy for the room';
-
-	/// en: '${duration} longer'
-	String lengthLonger({required Object duration}) => '${duration} longer';
-
-	/// en: '${duration} shorter'
-	String lengthShorter({required Object duration}) => '${duration} shorter';
-
-	/// en: 'Same length'
-	String get lengthSame => 'Same length';
-
-	/// en: 'Length unknown'
-	String get lengthUnknown => 'Length unknown';
-
-	/// en: 'Join Current Playback'
-	String get joinCurrentPlayback => 'Join Current Playback';
-
-	/// en: 'Jump back into what the host is currently watching'
-	String get joinCurrentPlaybackDescription => 'Jump back into what the host is currently watching';
-
-	/// en: 'Stop Video for Everyone'
-	String get stopMedia => 'Stop Video for Everyone';
-
-	/// en: 'Sync Offset'
-	String get syncOffset => 'Sync Offset';
-
-	/// en: 'Shift your video if it runs ahead of or behind the room.'
-	String get syncOffsetDescription => 'Shift your video if it runs ahead of or behind the room.';
-
-	/// en: 'Your copy is ${difference} than the room's video.'
-	String offsetHint({required Object difference}) => 'Your copy is ${difference} than the room\'s video.';
-
-	/// en: 'Use ${offset}'
-	String applyDifference({required Object offset}) => 'Use ${offset}';
-
-	/// en: '-1 s'
-	String get offsetMinusSecond => '-1 s';
-
-	/// en: '-100 ms'
-	String get offsetMinusTenth => '-100 ms';
-
-	/// en: '+100 ms'
-	String get offsetPlusTenth => '+100 ms';
-
-	/// en: '+1 s'
-	String get offsetPlusSecond => '+1 s';
-
-	/// en: 'Participants'
-	String get participants => 'Participants';
-
-	/// en: '(one) {${n} participant} (other) {${n} participants}'
-	String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} participant',
-		other: '${n} participants',
-	);
-
-	/// en: 'HOST'
-	String get hostBadge => 'HOST';
-
-	/// en: '${name} (You)'
-	String nameYou({required Object name}) => '${name} (You)';
-
-	/// en: 'Idle'
-	String get playerIdle => 'Idle';
-
-	/// en: 'Loading'
-	String get playerLoading => 'Loading';
-
-	/// en: 'Ready'
-	String get playerReady => 'Ready';
-
-	/// en: 'Buffering'
-	String get playerBuffering => 'Buffering';
-
-	/// en: 'Searching'
-	String get matchSearching => 'Searching';
-
-	/// en: 'Has the video'
-	String get matchMatched => 'Has the video';
-
-	/// en: 'Different length'
-	String get matchMismatched => 'Different length';
-
-	/// en: 'Doesn't have the video'
-	String get matchUnavailable => 'Doesn\'t have the video';
-
-	/// en: 'Offset ${offset}'
-	String participantOffset({required Object offset}) => 'Offset ${offset}';
-
-	/// en: 'Make host'
-	String get makeHost => 'Make host';
-
-	/// en: 'Transfer host?'
-	String get makeHostQuestion => 'Transfer host?';
-
-	/// en: '${name} will control playback and drive the session for everyone.'
-	String makeHostConfirm({required Object name}) => '${name} will control playback and drive the session for everyone.';
-
-	/// en: 'Transfer'
-	String get transfer => 'Transfer';
-
-	/// en: 'Remove from Room'
-	String get removeParticipant => 'Remove from Room';
-
-	/// en: 'Remove ${name}?'
-	String removeParticipantQuestion({required Object name}) => 'Remove ${name}?';
-
-	/// en: '${name} leaves the room. They can join again with the code unless you lock the room.'
-	String removeParticipantConfirm({required Object name}) => '${name} leaves the room. They can join again with the code unless you lock the room.';
-
-	/// en: 'Remove'
-	String get remove => 'Remove';
-
-	/// en: 'Room Settings'
-	String get roomSettings => 'Room Settings';
-
-	/// en: 'Let Everyone Control Playback'
-	String get letEveryoneControl => 'Let Everyone Control Playback';
-
-	/// en: 'Lock Room'
-	String get lockRoom => 'Lock Room';
-
-	/// en: 'Nobody new can join'
-	String get lockRoomDescription => 'Nobody new can join';
-
-	/// en: 'Leave Room'
-	String get leaveRoom => 'Leave Room';
-
-	/// en: 'Leave Room?'
-	String get leaveRoomQuestion => 'Leave Room?';
-
-	/// en: 'You can join again with the room code.'
-	String get leaveRoomConfirm => 'You can join again with the room code.';
-
-	/// en: 'Leave'
-	String get leave => 'Leave';
-
-	/// en: 'End Room'
-	String get endRoom => 'End Room';
-
-	/// en: 'End Room?'
-	String get endRoomQuestion => 'End Room?';
-
-	/// en: 'This ends the room for everyone.'
-	String get endRoomConfirm => 'This ends the room for everyone.';
-
-	/// en: 'End'
-	String get end => 'End';
-
-	/// en: 'Playback didn't start'
-	String get playBlockedTitle => 'Playback didn\'t start';
-
-	/// en: 'Press play to start watching with the room.'
-	String get playBlockedDescription => 'Press play to start watching with the room.';
-
-	late final Translations$watchTogether$notices$en notices = Translations$watchTogether$notices$en.internal(_root);
-	late final Translations$watchTogether$ended$en ended = Translations$watchTogether$ended$en.internal(_root);
-	late final Translations$watchTogether$errors$en errors = Translations$watchTogether$errors$en.internal(_root);
-
-	/// en: 'Episode ${number}'
-	String untitledEpisode({required Object number}) => 'Episode ${number}';
 }
 
 // Path: downloads
@@ -7364,165 +7035,6 @@ class Translations$music$discography$en {
 	String get compilations => 'Compilations';
 }
 
-// Path: watchTogether.notices
-class Translations$watchTogether$notices$en {
-	Translations$watchTogether$notices$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: '${name} pressed play'
-	String pressedPlay({required Object name}) => '${name} pressed play';
-
-	/// en: 'Playback started'
-	String get playbackStarted => 'Playback started';
-
-	/// en: '${name} paused'
-	String paused({required Object name}) => '${name} paused';
-
-	/// en: 'Playback paused'
-	String get playbackPaused => 'Playback paused';
-
-	/// en: '${name} jumped to ${position}'
-	String jumpedTo({required Object name, required Object position}) => '${name} jumped to ${position}';
-
-	/// en: 'Jumped to ${position}'
-	String roomJumpedTo({required Object position}) => 'Jumped to ${position}';
-
-	/// en: '${name} set the speed to ${speed}'
-	String changedSpeed({required Object name, required Object speed}) => '${name} set the speed to ${speed}';
-
-	/// en: 'Speed set to ${speed}'
-	String speedChanged({required Object speed}) => 'Speed set to ${speed}';
-
-	/// en: '${name} started ${title}'
-	String startedMedia({required Object name, required Object title}) => '${name} started ${title}';
-
-	/// en: 'Now playing ${title}'
-	String mediaStarted({required Object title}) => 'Now playing ${title}';
-
-	/// en: '${name} stopped the video'
-	String stoppedMedia({required Object name}) => '${name} stopped the video';
-
-	/// en: 'The video stopped'
-	String get mediaStopped => 'The video stopped';
-
-	/// en: 'Waiting for ${name}...'
-	String waitingFor({required Object name}) => 'Waiting for ${name}...';
-
-	/// en: 'Waiting for someone to catch up...'
-	String get waitingForSomeone => 'Waiting for someone to catch up...';
-
-	/// en: 'Finished'
-	String get finished => 'Finished';
-
-	/// en: '${name} is now the host'
-	String hostChangedTo({required Object name}) => '${name} is now the host';
-
-	/// en: 'You are now the host'
-	String get youAreNowHost => 'You are now the host';
-
-	/// en: '${name} joined'
-	String joined({required Object name}) => '${name} joined';
-
-	/// en: '${name} left'
-	String left({required Object name}) => '${name} left';
-
-	/// en: 'Only the host can control playback'
-	String get controlRefused => 'Only the host can control playback';
-
-	/// en: 'Some servers couldn't be searched for the room's video'
-	String get searchFailed => 'Some servers couldn\'t be searched for the room\'s video';
-
-	/// en: 'Press play to start'
-	String get playBlocked => 'Press play to start';
-
-	/// en: 'Couldn't share this video with the room'
-	String get shareFailed => 'Couldn\'t share this video with the room';
-
-	/// en: 'Downloads aren't shared with the room while their server is offline'
-	String get downloadNotShared => 'Downloads aren\'t shared with the room while their server is offline';
-
-	/// en: 'Couldn't open the room's video'
-	String get openFailed => 'Couldn\'t open the room\'s video';
-}
-
-// Path: watchTogether.ended
-class Translations$watchTogether$ended$en {
-	Translations$watchTogether$ended$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'The host ended the room'
-	String get ended => 'The host ended the room';
-
-	/// en: 'You were removed from the room'
-	String get kicked => 'You were removed from the room';
-
-	/// en: 'The room expired'
-	String get expired => 'The room expired';
-
-	/// en: 'You joined this room on another device'
-	String get replaced => 'You joined this room on another device';
-
-	/// en: 'Lost the connection to the room'
-	String get lost => 'Lost the connection to the room';
-}
-
-// Path: watchTogether.errors
-class Translations$watchTogether$errors$en {
-	Translations$watchTogether$errors$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'That isn't a room code. Codes have 6 letters and digits, without 0, 1, I, L or O.'
-	String get invalidCode => 'That isn\'t a room code. Codes have 6 letters and digits, without 0, 1, I, L or O.';
-
-	/// en: 'No room has that code. It may have ended.'
-	String get roomNotFound => 'No room has that code. It may have ended.';
-
-	/// en: 'That room is full.'
-	String get roomFull => 'That room is full.';
-
-	/// en: 'The host locked that room.'
-	String get roomLocked => 'The host locked that room.';
-
-	/// en: 'Watch Together is busy right now. Try again later.'
-	String get relayFull => 'Watch Together is busy right now. Try again later.';
-
-	/// en: 'Couldn't reach the Watch Together relay. Check your connection.'
-	String get unreachable => 'Couldn\'t reach the Watch Together relay. Check your connection.';
-
-	/// en: 'Too many attempts. Wait a moment and try again.'
-	String get rateLimited => 'Too many attempts. Wait a moment and try again.';
-
-	/// en: 'This version of Plebeian can't use the relay. Update the app.'
-	String get clientBlocked => 'This version of Plebeian can\'t use the relay. Update the app.';
-
-	/// en: 'Only the host can do that.'
-	String get forbidden => 'Only the host can do that.';
-
-	/// en: 'You're not in a room.'
-	String get notInRoom => 'You\'re not in a room.';
-
-	/// en: 'You're already in a room.'
-	String get alreadyInRoom => 'You\'re already in a room.';
-
-	/// en: 'Couldn't rejoin the room.'
-	String get resumeFailed => 'Couldn\'t rejoin the room.';
-
-	/// en: 'The relay doesn't support this.'
-	String get unsupported => 'The relay doesn\'t support this.';
-
-	/// en: 'Something went wrong. Try again.'
-	String get generic => 'Something went wrong. Try again.';
-}
-
 // Path: downloads.backgroundWarning
 class Translations$downloads$backgroundWarning$en {
 	Translations$downloads$backgroundWarning$en.internal(this._root);
@@ -8247,10 +7759,6 @@ extension on Translations {
 			'settings.keyboardShortcutsDescription' => 'Customize keyboard shortcuts',
 			'settings.videoPlayerNavigation' => 'Video Player Navigation',
 			'settings.videoPlayerNavigationDescription' => 'Use arrow keys to navigate video player controls',
-			'settings.watchTogetherRelay' => 'Watch Together Relay',
-			'settings.watchTogetherRelayDescription' => 'Public Open Watch Party relays unless you set your own',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => 'Enter a valid HTTP or HTTPS relay base URL.',
 			'settings.crashReporting' => 'Crash Reporting',
 			'settings.crashReportingDescription' => 'Send crash reports to help improve the app',
 			'settings.debugLogging' => 'Debug Logging',
@@ -8511,12 +8019,12 @@ extension on Translations {
 			'hotkeys.actions.playPause' => 'Play/Pause',
 			'hotkeys.actions.volumeUp' => 'Volume Up',
 			'hotkeys.actions.volumeDown' => 'Volume Down',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Seek Forward (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Seek Backward (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Toggle Fullscreen',
 			'hotkeys.actions.muteToggle' => 'Toggle Mute',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Toggle Subtitles',
 			'hotkeys.actions.audioTrackNext' => 'Next Audio Track',
 			'hotkeys.actions.subtitleTrackNext' => 'Next Subtitle Track',
@@ -8944,6 +8452,7 @@ extension on Translations {
 			'profiles.signedOutPlex' => 'Signed out of Plex.',
 			'profiles.signOutFailed' => 'Sign out failed.',
 			'profiles.sectionTitle' => 'Profiles',
+			'profiles.profile' => 'Profile',
 			'profiles.summarySingle' => 'Add profiles to mix managed users and local identities',
 			'profiles.summaryMultipleWithActive' => ({required Object count, required Object activeName}) => '${count} profiles · active: ${activeName}',
 			'profiles.summaryMultiple' => ({required Object count}) => '${count} profiles',
@@ -8995,6 +8504,8 @@ extension on Translations {
 			'profiles.pinsDontMatch' => 'PINs don\'t match',
 			'profiles.tokenIdentityMismatch' => 'The Plex profile token resolved to an unexpected server',
 			'connections.sectionTitle' => 'Connections',
+			'connections.switchAccount' => 'Switch account',
+			'connections.switchingAccount' => 'Switching account…',
 			'connections.addConnection' => 'Add connection',
 			'connections.addConnectionSubtitleNoProfile' => 'Sign in with Plex or connect a Jellyfin or Emby server',
 			'connections.addConnectionSubtitleScoped' => ({required Object displayName}) => 'Add to ${displayName}: Plex, Jellyfin, Emby, or another profile connection',
@@ -9025,9 +8536,9 @@ extension on Translations {
 			'accountPreferences.preferredSubtitleLanguage' => 'Preferred subtitle language',
 			'accountPreferences.subtitleMode' => 'Turn subtitles on',
 			'accountPreferences.subtitleModes.none' => 'Manually selected',
+			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			_ => null,
 		} ?? switch (path) {
-			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			'accountPreferences.subtitleModes.defaultMode' => 'Follow the track flags',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Use the default and forced flags stored on each subtitle track.',
 			'accountPreferences.subtitleModes.always' => 'Always enabled',
@@ -9539,9 +9050,9 @@ extension on Translations {
 			'collections.removeFromCollection' => 'Remove from collection',
 			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Remove "${title}" from this collection?',
 			'collections.removedFromCollection' => 'Removed from collection',
+			'collections.removeFromCollectionFailed' => 'Failed to remove from collection',
 			_ => null,
 		} ?? switch (path) {
-			'collections.removeFromCollectionFailed' => 'Failed to remove from collection',
 			'collections.removeFromCollectionError' => ({required Object error}) => 'Error removing from collection: ${error}',
 			'collections.searchCollections' => 'Search collections...',
 			'playlists.title' => 'Playlists',
@@ -9599,153 +9110,6 @@ extension on Translations {
 			'music.discography.singlesAndEps' => 'Singles & EPs',
 			'music.discography.live' => 'Live',
 			'music.discography.compilations' => 'Compilations',
-			'watchTogether.title' => 'Watch Together',
-			'watchTogether.description' => 'Watch content in sync with friends and family',
-			'watchTogether.createRoom' => 'Create Room',
-			'watchTogether.creatingRoom' => 'Creating room...',
-			'watchTogether.joinRoom' => 'Join Room',
-			'watchTogether.joiningRoom' => 'Joining room...',
-			'watchTogether.connecting' => 'Connecting...',
-			'watchTogether.relayPublic' => 'Rooms use the public Open Watch Party relays.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Rooms use your relay at ${url}.',
-			'watchTogether.recentRooms' => 'Recent Rooms',
-			'watchTogether.roomActions' => 'Room actions',
-			'watchTogether.renameRoom' => 'Rename Room',
-			'watchTogether.removeRoom' => 'Remove',
-			'watchTogether.enterRoomCode' => 'Enter the 6-character code from the host.',
-			'watchTogether.roomCode' => 'Room Code',
-			'watchTogether.paste' => 'Paste',
-			'watchTogether.noCodeInClipboard' => 'The clipboard doesn\'t contain a room code',
-			'watchTogether.copyCode' => 'Copy Code',
-			'watchTogether.codeCopied' => 'Room code copied',
-			'watchTogether.shareInvite' => 'Share Invite',
-			'watchTogether.inviteCopied' => 'Invite copied. Paste it into a message.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Join my Watch Together room in Plebeian: open Watch Together, choose Join Room and enter ${code}.',
-			'watchTogether.openSessionControls' => 'Open Watch Together session controls',
-			'watchTogether.reconnecting' => 'Reconnecting...',
-			'watchTogether.reconnectingDescription' => 'The connection dropped. You rejoin the room automatically.',
-			'watchTogether.connected' => 'Connected',
-			'watchTogether.disconnected' => 'Disconnected',
-			'watchTogether.youAreHost' => 'You are the host',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Hosted by ${name}',
-			'watchTogether.hostControlsPlayback' => 'Host controls playback',
-			'watchTogether.anyoneCanControl' => 'Anyone can control playback',
-			'watchTogether.roomLocked' => 'Room locked',
-			'watchTogether.nowPlaying' => 'Now Playing',
-			'watchTogether.nothingPlaying' => 'Nothing playing',
-			'watchTogether.nothingPlayingHost' => 'Play something from any library to share it with the room.',
-			'watchTogether.nothingPlayingGuest' => 'When the host plays something, it opens here.',
-			'watchTogether.notShareable' => 'This video has no catalogue match, so only people with access to the same server can play it.',
-			'watchTogether.searching' => 'Looking for this video in your libraries...',
-			'watchTogether.yourCopy' => 'Your copy',
-			'watchTogether.sharingYourCopy' => 'You\'re sharing your copy',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Playing your copy, ${difference}',
-			'watchTogether.mismatchTitle' => 'Your Copy Is a Different Length',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Your closest copy is ${difference} than the room\'s video. It may be another cut or version.',
-			'watchTogether.playAnyway' => 'Play Anyway',
-			'watchTogether.chooseAnotherCopy' => 'Choose Another Copy',
-			'watchTogether.dontPlay' => 'Don\'t Play',
-			'watchTogether.unavailableTitle' => 'You don\'t have this video',
-			'watchTogether.unavailableDescription' => 'Plebeian couldn\'t find it in your libraries. Pick a copy yourself or search again.',
-			'watchTogether.chooseCopy' => 'Choose a Copy',
-			'watchTogether.searchAgain' => 'Search Again',
-			'watchTogether.noCandidates' => 'No copies found in your libraries.',
-			'watchTogether.choiceFailed' => 'Couldn\'t play this copy for the room',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} longer',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} shorter',
-			'watchTogether.lengthSame' => 'Same length',
-			'watchTogether.lengthUnknown' => 'Length unknown',
-			'watchTogether.joinCurrentPlayback' => 'Join Current Playback',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Jump back into what the host is currently watching',
-			'watchTogether.stopMedia' => 'Stop Video for Everyone',
-			'watchTogether.syncOffset' => 'Sync Offset',
-			'watchTogether.syncOffsetDescription' => 'Shift your video if it runs ahead of or behind the room.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Your copy is ${difference} than the room\'s video.',
-			'watchTogether.applyDifference' => ({required Object offset}) => 'Use ${offset}',
-			'watchTogether.offsetMinusSecond' => '-1 s',
-			'watchTogether.offsetMinusTenth' => '-100 ms',
-			'watchTogether.offsetPlusTenth' => '+100 ms',
-			'watchTogether.offsetPlusSecond' => '+1 s',
-			'watchTogether.participants' => 'Participants',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} participant', other: '${n} participants', ), 
-			'watchTogether.hostBadge' => 'HOST',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (You)',
-			'watchTogether.playerIdle' => 'Idle',
-			'watchTogether.playerLoading' => 'Loading',
-			'watchTogether.playerReady' => 'Ready',
-			'watchTogether.playerBuffering' => 'Buffering',
-			'watchTogether.matchSearching' => 'Searching',
-			'watchTogether.matchMatched' => 'Has the video',
-			'watchTogether.matchMismatched' => 'Different length',
-			'watchTogether.matchUnavailable' => 'Doesn\'t have the video',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Offset ${offset}',
-			'watchTogether.makeHost' => 'Make host',
-			'watchTogether.makeHostQuestion' => 'Transfer host?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} will control playback and drive the session for everyone.',
-			'watchTogether.transfer' => 'Transfer',
-			'watchTogether.removeParticipant' => 'Remove from Room',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => 'Remove ${name}?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} leaves the room. They can join again with the code unless you lock the room.',
-			'watchTogether.remove' => 'Remove',
-			'watchTogether.roomSettings' => 'Room Settings',
-			'watchTogether.letEveryoneControl' => 'Let Everyone Control Playback',
-			'watchTogether.lockRoom' => 'Lock Room',
-			'watchTogether.lockRoomDescription' => 'Nobody new can join',
-			'watchTogether.leaveRoom' => 'Leave Room',
-			'watchTogether.leaveRoomQuestion' => 'Leave Room?',
-			'watchTogether.leaveRoomConfirm' => 'You can join again with the room code.',
-			'watchTogether.leave' => 'Leave',
-			'watchTogether.endRoom' => 'End Room',
-			'watchTogether.endRoomQuestion' => 'End Room?',
-			'watchTogether.endRoomConfirm' => 'This ends the room for everyone.',
-			'watchTogether.end' => 'End',
-			'watchTogether.playBlockedTitle' => 'Playback didn\'t start',
-			'watchTogether.playBlockedDescription' => 'Press play to start watching with the room.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} pressed play',
-			'watchTogether.notices.playbackStarted' => 'Playback started',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} paused',
-			'watchTogether.notices.playbackPaused' => 'Playback paused',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} jumped to ${position}',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => 'Jumped to ${position}',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} set the speed to ${speed}',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Speed set to ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} started ${title}',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Now playing ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} stopped the video',
-			'watchTogether.notices.mediaStopped' => 'The video stopped',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => 'Waiting for ${name}...',
-			'watchTogether.notices.waitingForSomeone' => 'Waiting for someone to catch up...',
-			'watchTogether.notices.finished' => 'Finished',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} is now the host',
-			'watchTogether.notices.youAreNowHost' => 'You are now the host',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} joined',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} left',
-			'watchTogether.notices.controlRefused' => 'Only the host can control playback',
-			'watchTogether.notices.searchFailed' => 'Some servers couldn\'t be searched for the room\'s video',
-			'watchTogether.notices.playBlocked' => 'Press play to start',
-			'watchTogether.notices.shareFailed' => 'Couldn\'t share this video with the room',
-			'watchTogether.notices.downloadNotShared' => 'Downloads aren\'t shared with the room while their server is offline',
-			'watchTogether.notices.openFailed' => 'Couldn\'t open the room\'s video',
-			'watchTogether.ended.ended' => 'The host ended the room',
-			'watchTogether.ended.kicked' => 'You were removed from the room',
-			'watchTogether.ended.expired' => 'The room expired',
-			'watchTogether.ended.replaced' => 'You joined this room on another device',
-			'watchTogether.ended.lost' => 'Lost the connection to the room',
-			'watchTogether.errors.invalidCode' => 'That isn\'t a room code. Codes have 6 letters and digits, without 0, 1, I, L or O.',
-			'watchTogether.errors.roomNotFound' => 'No room has that code. It may have ended.',
-			'watchTogether.errors.roomFull' => 'That room is full.',
-			'watchTogether.errors.roomLocked' => 'The host locked that room.',
-			'watchTogether.errors.relayFull' => 'Watch Together is busy right now. Try again later.',
-			'watchTogether.errors.unreachable' => 'Couldn\'t reach the Watch Together relay. Check your connection.',
-			'watchTogether.errors.rateLimited' => 'Too many attempts. Wait a moment and try again.',
-			'watchTogether.errors.clientBlocked' => 'This version of Plebeian can\'t use the relay. Update the app.',
-			'watchTogether.errors.forbidden' => 'Only the host can do that.',
-			'watchTogether.errors.notInRoom' => 'You\'re not in a room.',
-			'watchTogether.errors.alreadyInRoom' => 'You\'re already in a room.',
-			'watchTogether.errors.resumeFailed' => 'Couldn\'t rejoin the room.',
-			'watchTogether.errors.unsupported' => 'The relay doesn\'t support this.',
-			'watchTogether.errors.generic' => 'Something went wrong. Try again.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => 'Episode ${number}',
 			'downloads.title' => 'Downloads',
 			'downloads.manage' => 'Manage',
 			'downloads.tvShows' => 'TV Shows',
@@ -10053,8 +9417,6 @@ extension on Translations {
 			'metadataEdit.basicInfo' => 'Basic Info',
 			'metadataEdit.artwork' => 'Artwork',
 			'metadataEdit.advancedSettings' => 'Advanced Settings',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.title' => 'Title',
 			'metadataEdit.sortTitle' => 'Sort Title',
 			'metadataEdit.originalTitle' => 'Original Title',
@@ -10203,6 +9565,8 @@ extension on Translations {
 			'services.hubSubtitle' => 'Sync watch progress and request new titles.',
 			'services.integrations' => 'Integrations',
 			'services.notConnected' => 'Not connected',
+			_ => null,
+		} ?? switch (path) {
 			'services.connectedAs' => ({required Object username}) => 'Connected as @${username}',
 			'services.scrobble' => 'Track progress automatically',
 			'services.scrobbleDescription' => 'Update your list when you finish an episode or movie.',

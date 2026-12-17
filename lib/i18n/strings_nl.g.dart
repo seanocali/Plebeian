@@ -78,7 +78,6 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$nl collections = _Translations$collections$nl._(_root);
 	@override late final _Translations$playlists$nl playlists = _Translations$playlists$nl._(_root);
 	@override late final _Translations$music$nl music = _Translations$music$nl._(_root);
-	@override late final _Translations$watchTogether$nl watchTogether = _Translations$watchTogether$nl._(_root);
 	@override late final _Translations$downloads$nl downloads = _Translations$downloads$nl._(_root);
 	@override late final _Translations$shaders$nl shaders = _Translations$shaders$nl._(_root);
 	@override late final _Translations$companionRemote$nl companionRemote = _Translations$companionRemote$nl._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'Pas de toetsenbordsneltoetsen aan';
 	@override String get videoPlayerNavigation => 'Videospelernavigatie';
 	@override String get videoPlayerNavigationDescription => 'Gebruik de pijltjestoetsen om door de videospelerbediening te navigeren';
-	@override String get watchTogetherRelay => 'Relay voor Samen kijken';
-	@override String get watchTogetherRelayDescription => 'Openbare Open Watch Party-relays, tenzij je een eigen relay instelt';
-	@override String get watchTogetherRelayHint => 'https://mijn-relay.voorbeeld.nl';
-	@override String get watchTogetherRelayInvalid => 'Voer een geldige HTTP- of HTTPS-basis-URL voor de relay in.';
 	@override String get crashReporting => 'Crashrapportage';
 	@override String get crashReportingDescription => 'Crashrapporten verzenden om de app te verbeteren';
 	@override String get debugLogging => 'Debuglogboek';
@@ -1773,124 +1768,6 @@ class _Translations$music$nl extends Translations$music$en {
 	@override late final _Translations$music$discography$nl discography = _Translations$music$discography$nl._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$nl extends Translations$watchTogether$en {
-	_Translations$watchTogether$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Samen kijken';
-	@override String get description => 'Kijk synchroon met vrienden en familie';
-	@override String get createRoom => 'Kamer maken';
-	@override String get creatingRoom => 'Kamer maken...';
-	@override String get joinRoom => 'Deelnemen aan kamer';
-	@override String get joiningRoom => 'Deelnemen aan kamer...';
-	@override String get connecting => 'Verbinden...';
-	@override String get relayPublic => 'Kamers gebruiken de openbare Open Watch Party-relays.';
-	@override String relayCustom({required Object url}) => 'Kamers gebruiken je relay op ${url}.';
-	@override String get recentRooms => 'Recente kamers';
-	@override String get roomActions => 'Acties voor kamer';
-	@override String get renameRoom => 'Kamer hernoemen';
-	@override String get removeRoom => 'Verwijderen';
-	@override String get enterRoomCode => 'Voer de code van 6 tekens van de host in.';
-	@override String get roomCode => 'Kamercode';
-	@override String get paste => 'Plakken';
-	@override String get noCodeInClipboard => 'Het klembord bevat geen kamercode';
-	@override String get copyCode => 'Code kopiëren';
-	@override String get codeCopied => 'Kamercode gekopieerd';
-	@override String get shareInvite => 'Uitnodiging delen';
-	@override String get inviteCopied => 'Uitnodiging gekopieerd. Plak deze in een bericht.';
-	@override String inviteMessage({required Object code}) => 'Neem deel aan mijn Samen kijken-kamer in Plebeian: open Samen kijken, kies "Deelnemen aan kamer" en voer ${code} in.';
-	@override String get openSessionControls => 'Bediening voor Samen kijken openen';
-	@override String get reconnecting => 'Opnieuw verbinden...';
-	@override String get reconnectingDescription => 'De verbinding is verbroken. Je neemt automatisch weer deel aan de kamer.';
-	@override String get connected => 'Verbonden';
-	@override String get disconnected => 'Verbinding verbroken';
-	@override String get youAreHost => 'Jij bent de host';
-	@override String hostedBy({required Object name}) => 'Gehost door ${name}';
-	@override String get hostControlsPlayback => 'Host bedient het afspelen';
-	@override String get anyoneCanControl => 'Iedereen kan het afspelen bedienen';
-	@override String get roomLocked => 'Kamer vergrendeld';
-	@override String get nowPlaying => 'Speelt nu';
-	@override String get nothingPlaying => 'Er wordt niets afgespeeld';
-	@override String get nothingPlayingHost => 'Speel iets af uit een bibliotheek om het met de kamer te delen.';
-	@override String get nothingPlayingGuest => 'Als de host iets afspeelt, wordt het hier geopend.';
-	@override String get notShareable => 'Er is geen catalogusovereenkomst voor deze video, dus alleen wie toegang heeft tot dezelfde server kan hem afspelen.';
-	@override String get searching => 'Deze video zoeken in je bibliotheken...';
-	@override String get yourCopy => 'Jouw kopie';
-	@override String get sharingYourCopy => 'Je deelt je eigen kopie';
-	@override String playingOtherLength({required Object difference}) => 'Jouw kopie wordt afgespeeld, ${difference}';
-	@override String get mismatchTitle => 'Jouw kopie heeft een andere lengte';
-	@override String mismatchDescription({required Object difference}) => 'Je best passende kopie is ${difference} dan de video van de kamer. Mogelijk is het een andere montage of versie.';
-	@override String get playAnyway => 'Toch afspelen';
-	@override String get chooseAnotherCopy => 'Andere kopie kiezen';
-	@override String get dontPlay => 'Niet afspelen';
-	@override String get unavailableTitle => 'Je hebt deze video niet';
-	@override String get unavailableDescription => 'Plebeian kon hem niet vinden in je bibliotheken. Kies zelf een kopie of zoek opnieuw.';
-	@override String get chooseCopy => 'Kopie kiezen';
-	@override String get searchAgain => 'Opnieuw zoeken';
-	@override String get noCandidates => 'Geen kopieën gevonden in je bibliotheken.';
-	@override String get choiceFailed => 'Kan deze kopie niet afspelen voor de kamer';
-	@override String lengthLonger({required Object duration}) => '${duration} langer';
-	@override String lengthShorter({required Object duration}) => '${duration} korter';
-	@override String get lengthSame => 'Even lang';
-	@override String get lengthUnknown => 'Lengte onbekend';
-	@override String get joinCurrentPlayback => 'Deelnemen aan huidige weergave';
-	@override String get joinCurrentPlaybackDescription => 'Ga terug naar wat de host nu kijkt';
-	@override String get stopMedia => 'Video stoppen voor iedereen';
-	@override String get syncOffset => 'Synchronisatieverschuiving';
-	@override String get syncOffsetDescription => 'Verschuif je video als die voor- of achterloopt op de kamer.';
-	@override String offsetHint({required Object difference}) => 'Jouw kopie is ${difference} dan de video van de kamer.';
-	@override String applyDifference({required Object offset}) => '${offset} toepassen';
-	@override String get offsetMinusSecond => '-1 s';
-	@override String get offsetMinusTenth => '-100 ms';
-	@override String get offsetPlusTenth => '+100 ms';
-	@override String get offsetPlusSecond => '+1 s';
-	@override String get participants => 'Deelnemers';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
-		one: '${n} deelnemer',
-		other: '${n} deelnemers',
-	);
-	@override String get hostBadge => 'HOST';
-	@override String nameYou({required Object name}) => '${name} (jij)';
-	@override String get playerIdle => 'Inactief';
-	@override String get playerLoading => 'Laden';
-	@override String get playerReady => 'Klaar';
-	@override String get playerBuffering => 'Bufferen';
-	@override String get matchSearching => 'Zoeken';
-	@override String get matchMatched => 'Heeft de video';
-	@override String get matchMismatched => 'Andere lengte';
-	@override String get matchUnavailable => 'Heeft de video niet';
-	@override String participantOffset({required Object offset}) => 'Verschuiving ${offset}';
-	@override String get makeHost => 'Tot host maken';
-	@override String get makeHostQuestion => 'Host overdragen?';
-	@override String makeHostConfirm({required Object name}) => '${name} bedient dan het afspelen en de sessie voor iedereen.';
-	@override String get transfer => 'Overdragen';
-	@override String get removeParticipant => 'Uit kamer verwijderen';
-	@override String removeParticipantQuestion({required Object name}) => '${name} verwijderen?';
-	@override String removeParticipantConfirm({required Object name}) => '${name} wordt uit de kamer verwijderd en kan met de code opnieuw deelnemen, tenzij je de kamer vergrendelt.';
-	@override String get remove => 'Verwijderen';
-	@override String get roomSettings => 'Kamerinstellingen';
-	@override String get letEveryoneControl => 'Iedereen het afspelen laten bedienen';
-	@override String get lockRoom => 'Kamer vergrendelen';
-	@override String get lockRoomDescription => 'Nieuwe deelnemers kunnen niet meer toetreden';
-	@override String get leaveRoom => 'Kamer verlaten';
-	@override String get leaveRoomQuestion => 'Kamer verlaten?';
-	@override String get leaveRoomConfirm => 'Je kunt opnieuw deelnemen met de kamercode.';
-	@override String get leave => 'Verlaten';
-	@override String get endRoom => 'Kamer sluiten';
-	@override String get endRoomQuestion => 'Kamer sluiten?';
-	@override String get endRoomConfirm => 'Hiermee wordt de kamer voor iedereen gesloten.';
-	@override String get end => 'Beëindigen';
-	@override String get playBlockedTitle => 'Afspelen is niet gestart';
-	@override String get playBlockedDescription => 'Druk op afspelen om samen met de kamer te kijken.';
-	@override late final _Translations$watchTogether$notices$nl notices = _Translations$watchTogether$notices$nl._(_root);
-	@override late final _Translations$watchTogether$ended$nl ended = _Translations$watchTogether$ended$nl._(_root);
-	@override late final _Translations$watchTogether$errors$nl errors = _Translations$watchTogether$errors$nl._(_root);
-	@override String untitledEpisode({required Object number}) => 'Aflevering ${number}';
-}
-
 // Path: downloads
 class _Translations$downloads$nl extends Translations$downloads$en {
 	_Translations$downloads$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3037,77 +2914,6 @@ class _Translations$music$discography$nl extends Translations$music$discography$
 	@override String get compilations => 'Compilaties';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$nl extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name} heeft op afspelen gedrukt';
-	@override String get playbackStarted => 'Afspelen gestart';
-	@override String paused({required Object name}) => '${name} heeft gepauzeerd';
-	@override String get playbackPaused => 'Afspelen gepauzeerd';
-	@override String jumpedTo({required Object name, required Object position}) => '${name} is naar ${position} gesprongen';
-	@override String roomJumpedTo({required Object position}) => 'Naar ${position} gesprongen';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name} heeft de snelheid op ${speed} gezet';
-	@override String speedChanged({required Object speed}) => 'Snelheid ingesteld op ${speed}';
-	@override String startedMedia({required Object name, required Object title}) => '${name} heeft ${title} gestart';
-	@override String mediaStarted({required Object title}) => 'Speelt nu: ${title}';
-	@override String stoppedMedia({required Object name}) => '${name} heeft de video gestopt';
-	@override String get mediaStopped => 'De video is gestopt';
-	@override String waitingFor({required Object name}) => 'Wachten op ${name}...';
-	@override String get waitingForSomeone => 'Wachten tot iedereen bij is...';
-	@override String get finished => 'Afgelopen';
-	@override String hostChangedTo({required Object name}) => '${name} is nu de host';
-	@override String get youAreNowHost => 'Jij bent nu de host';
-	@override String joined({required Object name}) => '${name} is toegetreden';
-	@override String left({required Object name}) => '${name} heeft de sessie verlaten';
-	@override String get controlRefused => 'Alleen de host kan het afspelen bedienen';
-	@override String get searchFailed => 'Op sommige servers kon niet naar de video van de kamer worden gezocht';
-	@override String get playBlocked => 'Druk op afspelen om te beginnen';
-	@override String get shareFailed => 'Kan deze video niet met de kamer delen';
-	@override String get downloadNotShared => 'Downloads worden niet met de kamer gedeeld zolang hun server offline is';
-	@override String get openFailed => 'Kan de video van de kamer niet openen';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$nl extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'De host heeft de kamer gesloten';
-	@override String get kicked => 'Je bent uit de kamer verwijderd';
-	@override String get expired => 'De kamer is verlopen';
-	@override String get replaced => 'Je neemt op een ander apparaat deel aan deze kamer';
-	@override String get lost => 'Verbinding met de kamer verbroken';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$nl extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'Dat is geen kamercode. Codes bestaan uit 6 letters en cijfers, zonder 0, 1, I, L of O.';
-	@override String get roomNotFound => 'Er is geen kamer met die code. Mogelijk is de kamer gesloten.';
-	@override String get roomFull => 'Die kamer is vol.';
-	@override String get roomLocked => 'De host heeft die kamer vergrendeld.';
-	@override String get relayFull => 'Samen kijken is momenteel druk. Probeer het later opnieuw.';
-	@override String get unreachable => 'Kan de relay voor Samen kijken niet bereiken. Controleer je verbinding.';
-	@override String get rateLimited => 'Te veel pogingen. Wacht even en probeer het opnieuw.';
-	@override String get clientBlocked => 'Deze versie van Plebeian kan de relay niet gebruiken. Werk de app bij.';
-	@override String get forbidden => 'Alleen de host kan dat doen.';
-	@override String get notInRoom => 'Je zit niet in een kamer.';
-	@override String get alreadyInRoom => 'Je zit al in een kamer.';
-	@override String get resumeFailed => 'Kan niet opnieuw deelnemen aan de kamer.';
-	@override String get unsupported => 'De relay ondersteunt dit niet.';
-	@override String get generic => 'Er is iets misgegaan. Probeer het opnieuw.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$nl extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3592,10 +3398,6 @@ extension on TranslationsNl {
 			'settings.keyboardShortcutsDescription' => 'Pas de toetsenbordsneltoetsen aan',
 			'settings.videoPlayerNavigation' => 'Videospelernavigatie',
 			'settings.videoPlayerNavigationDescription' => 'Gebruik de pijltjestoetsen om door de videospelerbediening te navigeren',
-			'settings.watchTogetherRelay' => 'Relay voor Samen kijken',
-			'settings.watchTogetherRelayDescription' => 'Openbare Open Watch Party-relays, tenzij je een eigen relay instelt',
-			'settings.watchTogetherRelayHint' => 'https://mijn-relay.voorbeeld.nl',
-			'settings.watchTogetherRelayInvalid' => 'Voer een geldige HTTP- of HTTPS-basis-URL voor de relay in.',
 			'settings.crashReporting' => 'Crashrapportage',
 			'settings.crashReportingDescription' => 'Crashrapporten verzenden om de app te verbeteren',
 			'settings.debugLogging' => 'Debuglogboek',
@@ -3856,12 +3658,12 @@ extension on TranslationsNl {
 			'hotkeys.actions.playPause' => 'Afspelen/Pauzeren',
 			'hotkeys.actions.volumeUp' => 'Volume omhoog',
 			'hotkeys.actions.volumeDown' => 'Volume omlaag',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Vooruitspoelen (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Terugspoelen (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Volledig scherm',
 			'hotkeys.actions.muteToggle' => 'Dempen',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Ondertiteling',
 			'hotkeys.actions.audioTrackNext' => 'Volgende audiotrack',
 			'hotkeys.actions.subtitleTrackNext' => 'Volgende ondertiteltrack',
@@ -4370,12 +4172,12 @@ extension on TranslationsNl {
 			'accountPreferences.subtitleModes.defaultMode' => 'Trackvlaggen volgen',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Gebruik de standaard- en geforceerde vlaggen die op elke ondertiteltrack zijn opgeslagen.',
 			'accountPreferences.subtitleModes.always' => 'Altijd ingeschakeld',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Schakel een ondertiteltrack in de voorkeurstaal in zodra er een beschikbaar is.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Alleen geforceerde ondertitels',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Laad alleen de tracks die als geforceerd zijn gemarkeerd.',
 			'accountPreferences.subtitleModes.smart' => 'Weergeven bij anderstalig geluid',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Schakel ondertitels alleen in wanneer de audio in een andere taal is.',
 			'accountPreferences.subtitleAccessibility' => 'SDH-ondertitels',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Voorkeur voor niet-SDH-ondertitels',
@@ -4884,12 +4686,12 @@ extension on TranslationsNl {
 			'playlists.create' => 'Afspeellijst maken',
 			'playlists.playlistName' => 'Naam van de afspeellijst',
 			'playlists.enterPlaylistName' => 'Voer een naam voor de afspeellijst in',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'Afspeellijst verwijderen',
 			'playlists.removeItem' => 'Verwijderen uit afspeellijst',
 			'playlists.smartPlaylist' => 'Slimme afspeellijst',
 			'playlists.itemCount' => ({required Object count}) => '${count} items',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1 item',
 			'playlists.emptyPlaylist' => 'Deze afspeellijst is leeg',
 			'playlists.deleteConfirm' => 'Afspeellijst verwijderen?',
@@ -4935,153 +4737,6 @@ extension on TranslationsNl {
 			'music.discography.singlesAndEps' => 'Singles en EP\'s',
 			'music.discography.live' => 'Live',
 			'music.discography.compilations' => 'Compilaties',
-			'watchTogether.title' => 'Samen kijken',
-			'watchTogether.description' => 'Kijk synchroon met vrienden en familie',
-			'watchTogether.createRoom' => 'Kamer maken',
-			'watchTogether.creatingRoom' => 'Kamer maken...',
-			'watchTogether.joinRoom' => 'Deelnemen aan kamer',
-			'watchTogether.joiningRoom' => 'Deelnemen aan kamer...',
-			'watchTogether.connecting' => 'Verbinden...',
-			'watchTogether.relayPublic' => 'Kamers gebruiken de openbare Open Watch Party-relays.',
-			'watchTogether.relayCustom' => ({required Object url}) => 'Kamers gebruiken je relay op ${url}.',
-			'watchTogether.recentRooms' => 'Recente kamers',
-			'watchTogether.roomActions' => 'Acties voor kamer',
-			'watchTogether.renameRoom' => 'Kamer hernoemen',
-			'watchTogether.removeRoom' => 'Verwijderen',
-			'watchTogether.enterRoomCode' => 'Voer de code van 6 tekens van de host in.',
-			'watchTogether.roomCode' => 'Kamercode',
-			'watchTogether.paste' => 'Plakken',
-			'watchTogether.noCodeInClipboard' => 'Het klembord bevat geen kamercode',
-			'watchTogether.copyCode' => 'Code kopiëren',
-			'watchTogether.codeCopied' => 'Kamercode gekopieerd',
-			'watchTogether.shareInvite' => 'Uitnodiging delen',
-			'watchTogether.inviteCopied' => 'Uitnodiging gekopieerd. Plak deze in een bericht.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Neem deel aan mijn Samen kijken-kamer in Plebeian: open Samen kijken, kies "Deelnemen aan kamer" en voer ${code} in.',
-			'watchTogether.openSessionControls' => 'Bediening voor Samen kijken openen',
-			'watchTogether.reconnecting' => 'Opnieuw verbinden...',
-			'watchTogether.reconnectingDescription' => 'De verbinding is verbroken. Je neemt automatisch weer deel aan de kamer.',
-			'watchTogether.connected' => 'Verbonden',
-			'watchTogether.disconnected' => 'Verbinding verbroken',
-			'watchTogether.youAreHost' => 'Jij bent de host',
-			'watchTogether.hostedBy' => ({required Object name}) => 'Gehost door ${name}',
-			'watchTogether.hostControlsPlayback' => 'Host bedient het afspelen',
-			'watchTogether.anyoneCanControl' => 'Iedereen kan het afspelen bedienen',
-			'watchTogether.roomLocked' => 'Kamer vergrendeld',
-			'watchTogether.nowPlaying' => 'Speelt nu',
-			'watchTogether.nothingPlaying' => 'Er wordt niets afgespeeld',
-			'watchTogether.nothingPlayingHost' => 'Speel iets af uit een bibliotheek om het met de kamer te delen.',
-			'watchTogether.nothingPlayingGuest' => 'Als de host iets afspeelt, wordt het hier geopend.',
-			'watchTogether.notShareable' => 'Er is geen catalogusovereenkomst voor deze video, dus alleen wie toegang heeft tot dezelfde server kan hem afspelen.',
-			'watchTogether.searching' => 'Deze video zoeken in je bibliotheken...',
-			'watchTogether.yourCopy' => 'Jouw kopie',
-			'watchTogether.sharingYourCopy' => 'Je deelt je eigen kopie',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'Jouw kopie wordt afgespeeld, ${difference}',
-			'watchTogether.mismatchTitle' => 'Jouw kopie heeft een andere lengte',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => 'Je best passende kopie is ${difference} dan de video van de kamer. Mogelijk is het een andere montage of versie.',
-			'watchTogether.playAnyway' => 'Toch afspelen',
-			'watchTogether.chooseAnotherCopy' => 'Andere kopie kiezen',
-			'watchTogether.dontPlay' => 'Niet afspelen',
-			'watchTogether.unavailableTitle' => 'Je hebt deze video niet',
-			'watchTogether.unavailableDescription' => 'Plebeian kon hem niet vinden in je bibliotheken. Kies zelf een kopie of zoek opnieuw.',
-			'watchTogether.chooseCopy' => 'Kopie kiezen',
-			'watchTogether.searchAgain' => 'Opnieuw zoeken',
-			'watchTogether.noCandidates' => 'Geen kopieën gevonden in je bibliotheken.',
-			'watchTogether.choiceFailed' => 'Kan deze kopie niet afspelen voor de kamer',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} langer',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} korter',
-			'watchTogether.lengthSame' => 'Even lang',
-			'watchTogether.lengthUnknown' => 'Lengte onbekend',
-			'watchTogether.joinCurrentPlayback' => 'Deelnemen aan huidige weergave',
-			'watchTogether.joinCurrentPlaybackDescription' => 'Ga terug naar wat de host nu kijkt',
-			'watchTogether.stopMedia' => 'Video stoppen voor iedereen',
-			'watchTogether.syncOffset' => 'Synchronisatieverschuiving',
-			'watchTogether.syncOffsetDescription' => 'Verschuif je video als die voor- of achterloopt op de kamer.',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'Jouw kopie is ${difference} dan de video van de kamer.',
-			'watchTogether.applyDifference' => ({required Object offset}) => '${offset} toepassen',
-			'watchTogether.offsetMinusSecond' => '-1 s',
-			'watchTogether.offsetMinusTenth' => '-100 ms',
-			'watchTogether.offsetPlusTenth' => '+100 ms',
-			'watchTogether.offsetPlusSecond' => '+1 s',
-			'watchTogether.participants' => 'Deelnemers',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} deelnemer', other: '${n} deelnemers', ), 
-			'watchTogether.hostBadge' => 'HOST',
-			'watchTogether.nameYou' => ({required Object name}) => '${name} (jij)',
-			'watchTogether.playerIdle' => 'Inactief',
-			'watchTogether.playerLoading' => 'Laden',
-			'watchTogether.playerReady' => 'Klaar',
-			'watchTogether.playerBuffering' => 'Bufferen',
-			'watchTogether.matchSearching' => 'Zoeken',
-			'watchTogether.matchMatched' => 'Heeft de video',
-			'watchTogether.matchMismatched' => 'Andere lengte',
-			'watchTogether.matchUnavailable' => 'Heeft de video niet',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'Verschuiving ${offset}',
-			'watchTogether.makeHost' => 'Tot host maken',
-			'watchTogether.makeHostQuestion' => 'Host overdragen?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name} bedient dan het afspelen en de sessie voor iedereen.',
-			'watchTogether.transfer' => 'Overdragen',
-			'watchTogether.removeParticipant' => 'Uit kamer verwijderen',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '${name} verwijderen?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name} wordt uit de kamer verwijderd en kan met de code opnieuw deelnemen, tenzij je de kamer vergrendelt.',
-			'watchTogether.remove' => 'Verwijderen',
-			'watchTogether.roomSettings' => 'Kamerinstellingen',
-			'watchTogether.letEveryoneControl' => 'Iedereen het afspelen laten bedienen',
-			'watchTogether.lockRoom' => 'Kamer vergrendelen',
-			'watchTogether.lockRoomDescription' => 'Nieuwe deelnemers kunnen niet meer toetreden',
-			'watchTogether.leaveRoom' => 'Kamer verlaten',
-			'watchTogether.leaveRoomQuestion' => 'Kamer verlaten?',
-			'watchTogether.leaveRoomConfirm' => 'Je kunt opnieuw deelnemen met de kamercode.',
-			'watchTogether.leave' => 'Verlaten',
-			'watchTogether.endRoom' => 'Kamer sluiten',
-			'watchTogether.endRoomQuestion' => 'Kamer sluiten?',
-			'watchTogether.endRoomConfirm' => 'Hiermee wordt de kamer voor iedereen gesloten.',
-			'watchTogether.end' => 'Beëindigen',
-			'watchTogether.playBlockedTitle' => 'Afspelen is niet gestart',
-			'watchTogether.playBlockedDescription' => 'Druk op afspelen om samen met de kamer te kijken.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name} heeft op afspelen gedrukt',
-			'watchTogether.notices.playbackStarted' => 'Afspelen gestart',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name} heeft gepauzeerd',
-			'watchTogether.notices.playbackPaused' => 'Afspelen gepauzeerd',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name} is naar ${position} gesprongen',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => 'Naar ${position} gesprongen',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name} heeft de snelheid op ${speed} gezet',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => 'Snelheid ingesteld op ${speed}',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name} heeft ${title} gestart',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => 'Speelt nu: ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name} heeft de video gestopt',
-			'watchTogether.notices.mediaStopped' => 'De video is gestopt',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => 'Wachten op ${name}...',
-			'watchTogether.notices.waitingForSomeone' => 'Wachten tot iedereen bij is...',
-			'watchTogether.notices.finished' => 'Afgelopen',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name} is nu de host',
-			'watchTogether.notices.youAreNowHost' => 'Jij bent nu de host',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name} is toegetreden',
-			'watchTogether.notices.left' => ({required Object name}) => '${name} heeft de sessie verlaten',
-			'watchTogether.notices.controlRefused' => 'Alleen de host kan het afspelen bedienen',
-			'watchTogether.notices.searchFailed' => 'Op sommige servers kon niet naar de video van de kamer worden gezocht',
-			'watchTogether.notices.playBlocked' => 'Druk op afspelen om te beginnen',
-			'watchTogether.notices.shareFailed' => 'Kan deze video niet met de kamer delen',
-			'watchTogether.notices.downloadNotShared' => 'Downloads worden niet met de kamer gedeeld zolang hun server offline is',
-			'watchTogether.notices.openFailed' => 'Kan de video van de kamer niet openen',
-			'watchTogether.ended.ended' => 'De host heeft de kamer gesloten',
-			'watchTogether.ended.kicked' => 'Je bent uit de kamer verwijderd',
-			'watchTogether.ended.expired' => 'De kamer is verlopen',
-			'watchTogether.ended.replaced' => 'Je neemt op een ander apparaat deel aan deze kamer',
-			'watchTogether.ended.lost' => 'Verbinding met de kamer verbroken',
-			'watchTogether.errors.invalidCode' => 'Dat is geen kamercode. Codes bestaan uit 6 letters en cijfers, zonder 0, 1, I, L of O.',
-			'watchTogether.errors.roomNotFound' => 'Er is geen kamer met die code. Mogelijk is de kamer gesloten.',
-			'watchTogether.errors.roomFull' => 'Die kamer is vol.',
-			'watchTogether.errors.roomLocked' => 'De host heeft die kamer vergrendeld.',
-			'watchTogether.errors.relayFull' => 'Samen kijken is momenteel druk. Probeer het later opnieuw.',
-			'watchTogether.errors.unreachable' => 'Kan de relay voor Samen kijken niet bereiken. Controleer je verbinding.',
-			'watchTogether.errors.rateLimited' => 'Te veel pogingen. Wacht even en probeer het opnieuw.',
-			'watchTogether.errors.clientBlocked' => 'Deze versie van Plebeian kan de relay niet gebruiken. Werk de app bij.',
-			'watchTogether.errors.forbidden' => 'Alleen de host kan dat doen.',
-			'watchTogether.errors.notInRoom' => 'Je zit niet in een kamer.',
-			'watchTogether.errors.alreadyInRoom' => 'Je zit al in een kamer.',
-			'watchTogether.errors.resumeFailed' => 'Kan niet opnieuw deelnemen aan de kamer.',
-			'watchTogether.errors.unsupported' => 'De relay ondersteunt dit niet.',
-			'watchTogether.errors.generic' => 'Er is iets misgegaan. Probeer het opnieuw.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => 'Aflevering ${number}',
 			'downloads.title' => 'Downloads',
 			'downloads.manage' => 'Beheren',
 			'downloads.tvShows' => 'Series',
@@ -5398,8 +5053,6 @@ extension on TranslationsNl {
 			'metadataEdit.summary' => 'Samenvatting',
 			'metadataEdit.poster' => 'Poster',
 			'metadataEdit.background' => 'Achtergrond',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'Logo',
 			'metadataEdit.squareArt' => 'Vierkante afbeelding',
 			'metadataEdit.selectPoster' => 'Poster selecteren',
@@ -5551,6 +5204,8 @@ extension on TranslationsNl {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Simkl opnieuw verbinden',
 			'services.simklReconnect.subtitle' => 'Simkl stopt met de aanmeldmethode die deze verbinding gebruikt. Bij opnieuw verbinden wordt simkl.com geopend om Plebeian goed te keuren — Plebeian ziet je wachtwoord nooit. Je kijkgeschiedenis blijft op Simkl.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => 'Plebeian activeren op ${service}',
 			'services.deviceCode.instructions' => 'Scan de QR-code of ga naar het onderstaande adres en voer deze code in:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => 'Open ${service} om te activeren',

@@ -23,6 +23,7 @@ import 'package:provider/provider.dart';
 
 import '../test_helpers/multi_server_fixtures.dart';
 import '../test_helpers/prefs.dart';
+import '../test_helpers/legacy_profile_fixture_provider.dart';
 
 void main() {
   setUp(resetSharedPreferencesForTest);
@@ -194,7 +195,7 @@ class _Harness {
       profileConnections: profileConnections,
       storage: storage,
     );
-    final active = ActiveProfileProvider(
+    final active = LegacyProfileFixtureProvider(
       registry: profiles,
       plexHome: plexHome,
       connections: connections,

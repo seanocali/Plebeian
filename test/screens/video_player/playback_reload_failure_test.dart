@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:openwatchparty/openwatchparty.dart' as owp;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plebeian/database/app_database.dart';
 import 'package:plebeian/i18n/strings.g.dart';
@@ -16,14 +15,12 @@ import 'package:plebeian/media/media_server_client.dart';
 import 'package:plebeian/media/play_queue.dart';
 import 'package:plebeian/media/server_capabilities.dart';
 import 'package:plebeian/models/transcode_quality_preset.dart';
-import 'package:plebeian/models/livetv_channel.dart';
 import 'package:plebeian/mpv/mpv.dart';
 import 'package:plebeian/providers/account_preferences_controller.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/providers/companion_remote_provider.dart';
 import 'package:plebeian/providers/playback_state_provider.dart';
 import 'package:plebeian/screens/video_player_screen.dart';
-import 'package:plebeian/screens/video_player/live_tv_session_args.dart';
 import 'package:plebeian/services/download_storage_service.dart';
 import 'package:plebeian/services/episode_navigation_service.dart';
 import 'package:plebeian/services/offline_watch_sync_service.dart';
@@ -38,11 +35,8 @@ import 'package:plebeian/utils/active_client_scope.dart';
 import 'package:plebeian/utils/external_ids.dart';
 import 'package:plebeian/utils/video_player_navigation.dart';
 import 'package:plebeian/widgets/video_controls/video_controls.dart';
-import 'package:plebeian/watch_together/models/watch_notice.dart';
-import 'package:plebeian/watch_together/providers/watch_together_provider.dart';
 import 'package:provider/provider.dart';
 
-import '../../test_helpers/fake_owp_relay.dart';
 import '../../test_helpers/io_fakes.dart';
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/mock_player_channels.dart';
@@ -83,243 +77,6 @@ void main() {
       await tmpRoot.delete(recursive: true);
     }
   });
-
-  /// This user hosts a room on an in-process relay where everyone controls;
-  /// the files it shares come from [client].
-  Future<({WatchTogetherProvider watchTogether, FakeOwpRelay relay})> hostRoom(
-    WidgetTester tester,
-    MediaServerClient client,
-  ) async {
-    final relay = FakeOwpRelay();
-    final watchTogether = WatchTogetherProvider(
-      clientFor: (serverId) => serverId == client.serverId ? client : null,
-      partyFactory: relay.party,
-      clientName: () async => 'Plebeian/1.0',
-      displayName: () => 'Anna',
-    );
-    final created = watchTogether.createRoom();
-    await tester.pump(const Duration(milliseconds: 50));
-    await tester.pump(const Duration(milliseconds: 50));
-    expect(await created, FakeOwpRelay.code);
-    watchTogether.setControl(owp.Control.everyone);
-    await tester.pump(const Duration(milliseconds: 50));
-    return (watchTogether: watchTogether, relay: relay);
-  }
-
-  /// Unmounts every screen, then leaves the room so no party timer outlives
-  /// the test.
-  Future<void> closeRooms(WidgetTester tester, List<WatchTogetherProvider> rooms) async {
-    await tester.pumpWidget(const SizedBox.shrink());
-    for (final room in rooms) {
-      room.dispose();
-    }
-    await tester.pump(const Duration(milliseconds: 500));
-  }
-
-  for (final opens in [false, true]) {
-    testWidgets(
-      opens
-          ? 'successful local next selects only at open and binds the committed item'
-          : 'failed next preserves room state and EOF seek reload retains the new intentional target',
-      (tester) async {
-        final priorItem = testMediaItem(
-          id: 'movie-prior',
-          serverId: 'srv-1',
-          title: 'Prior movie',
-          backend: MediaBackend.jellyfin,
-        );
-        final targetItem = testMediaItem(
-          id: 'movie-next',
-          serverId: 'srv-1',
-          title: 'Next movie',
-          backend: MediaBackend.jellyfin,
-        );
-
-        final client = _ReloadClient();
-        final (:watchTogether, :relay) = await hostRoom(tester, client);
-        final multi = testMultiServer(clients: [client]);
-        final offlineWatch = OfflineWatchSyncService(database: db, serverManager: multi.manager);
-        final accountPreferences = AccountPreferencesController();
-        addTearDown(() {
-          offlineWatch.dispose();
-          accountPreferences.dispose();
-        });
-
-        final initializationHold = Completer<void>();
-        Future<void> holdInitialization() => initializationHold.future;
-        PlaybackCoordinator.instance.registerMusicSession(stopAndDispose: holdInitialization);
-        addTearDown(() async {
-          await tester.pumpWidget(const SizedBox.shrink());
-          PlaybackCoordinator.instance.unregisterMusicSession(holdInitialization);
-          if (!initializationHold.isCompleted) initializationHold.complete();
-          await tester.pump();
-        });
-        await withMockPlayerChannels(
-          methodChannelName: 'com.plebeian/mpv_player',
-          eventChannelName: 'com.plebeian/mpv_player/events',
-          testBody: () async {
-            final key = GlobalKey<VideoPlayerScreenState>();
-            await tester.pumpWidget(
-              MultiProvider(
-                providers: [
-                  ChangeNotifierProvider(create: (_) => PlaybackStateProvider()),
-                  ChangeNotifierProvider<MultiServerProvider>.value(value: multi.provider),
-                  ChangeNotifierProvider<OfflineWatchSyncService>.value(value: offlineWatch),
-                  ChangeNotifierProvider<AccountPreferencesController>.value(value: accountPreferences),
-                  ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogether),
-                  Provider<AppDatabase>.value(value: db),
-                ],
-                child: MaterialApp(
-                  home: VideoPlayerScreen(
-                    key: key,
-                    metadata: priorItem,
-                    selectedQualityPreset: TranscodeQualityPreset.original,
-                  ),
-                ),
-              ),
-            );
-            expect(key.currentState, isNotNull);
-
-            final fakePlayer = _ReloadPlayer(opens: opens);
-            addTearDown(fakePlayer.dispose);
-            key.currentState!.player = fakePlayer;
-            key.currentState!.debugBindWatchTogetherForTesting();
-            fakePlayer.emitPlaybackRestart();
-            await tester.pump();
-            await tester.pump(const Duration(seconds: 1));
-            // The host shared the file where it played, and the room drives it.
-            expect(relay.sent('setMedia').single['positionMs'], 121000);
-            expect(watchTogether.media?.title, priorItem.title);
-            expect(watchTogether.isFollowing, isTrue);
-            // The viewer pauses the room, which then pauses the player.
-            expect(watchTogether.pause(), isTrue);
-            await tester.pump(const Duration(milliseconds: 300));
-            expect(relay.phase, 'paused');
-            expect(fakePlayer.state.playing, isFalse);
-            final roomAdapter = key.currentState!.debugWatchTogetherAdapter;
-
-            var navDone = false;
-            final nav = key.currentState!.navigateToQueueItem(targetItem).whenComplete(() => navDone = true);
-            // Drift/database work needs real-event-loop yields.
-            for (var i = 0; i < 400 && !navDone; i++) {
-              await tester.pump(const Duration(milliseconds: 50));
-              if (!navDone) {
-                await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
-              }
-            }
-            expect(navDone, isTrue, reason: 'the in-place reload must settle');
-            await nav;
-
-            expect(fakePlayer.openCalls, 1);
-
-            await tester.pump(const Duration(milliseconds: 300));
-            expect(relay.sent('clearMedia'), isEmpty, reason: 'the room keeps media between items');
-            expect(watchTogether.isFollowing, isTrue);
-            if (opens) {
-              // The next item is the room's, from its start.
-              expect(relay.sent('setMedia'), hasLength(2));
-              expect(relay.sent('setMedia').last['positionMs'] ?? 0, 0);
-              expect(watchTogether.media?.title, targetItem.title);
-              expect(key.currentState!.debugWatchTogetherAdapter?.copy.itemId, targetItem.id);
-            } else {
-              expect(relay.sent('setMedia'), hasLength(1), reason: 'a failed next leaves the room its media');
-              expect(watchTogether.media?.title, priorItem.title);
-              expect(key.currentState!.debugWatchTogetherAdapter, same(roomAdapter));
-              expect(relay.phase, 'paused');
-              fakePlayer.setCompleted(true);
-              expect(await key.currentState!.debugInterceptEofForTesting(), isTrue);
-              for (var i = 0; i < 400 && !key.currentState!.debugPlaybackParkedForTesting; i++) {
-                await tester.pump(const Duration(milliseconds: 50));
-                await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
-              }
-              expect(key.currentState!.debugPlaybackParkedForTesting, isTrue);
-              expect(fakePlayer.openCalls, 2);
-              fakePlayer.opens = true;
-              // The viewer's seek goes to the room; the room's seek of the
-              // parked player reloads the source at the target.
-              await key.currentState!.debugSeekPlaybackForTesting(const Duration(seconds: 90));
-              for (
-                var i = 0;
-                i < 400 && (fakePlayer.openCalls < 3 || key.currentState!.debugPlaybackParkedForTesting);
-                i++
-              ) {
-                await tester.pump(const Duration(milliseconds: 50));
-                await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
-              }
-              await tester.pump(const Duration(milliseconds: 200));
-              expect(fakePlayer.openCalls, 3, reason: 'parked EOF seek uses the actual source reload, not native seek');
-              expect(relay.sent('seek').last['positionMs'], 90000);
-              expect(relay.phase, 'paused');
-              expect(watchTogether.media?.title, priorItem.title);
-              expect(relay.sent('setMedia'), hasLength(1), reason: 'the reload is the same file');
-
-              final pendingNativeSeek = Completer<void>();
-              fakePlayer.nextCommandFuture = pendingNativeSeek.future;
-              await key.currentState!.debugSeekPlaybackForTesting(const Duration(seconds: 60));
-              await key.currentState!.debugSeekPlaybackForTesting(const Duration(seconds: 70));
-              await tester.pump(const Duration(milliseconds: 100));
-              pendingNativeSeek.complete();
-              await pumpUntil(tester, () => fakePlayer.currentPosition == const Duration(seconds: 70));
-              await tester.pump(const Duration(milliseconds: 200));
-              expect(relay.sent('seek').map((seek) => seek['positionMs']), containsAllInOrder([60000, 70000]));
-              expect(fakePlayer.currentPosition, const Duration(seconds: 70), reason: 'the later seek wins');
-              expect(relay.phase, 'paused');
-            }
-
-            // Exit after a committed reload must report the item actually
-            // loaded, not the route's original metadata or native stop's
-            // reset clock. Exercise both playing and paused exits.
-            // Startup is held before production stream wiring. Bind the real
-            // listeners now so the fake renderer event reaches reporting
-            // readiness rather than only the room's independent observer.
-            await key.currentState!.debugWirePlayerStreamsForTesting();
-            fakePlayer.emitPlaying(opens);
-            fakePlayer.emitPlaybackRestart();
-            await tester.pump();
-            // The room's initial alignment may seek on renderer readiness.
-            // Advance the playhead only after that alignment has settled.
-            fakePlayer.setPosition(const Duration(seconds: 137));
-            final terminalGate = Completer<void>();
-            client.stopGate = terminalGate;
-            var shutdownDone = false;
-            final shutdown = PlaybackCoordinator.instance.shutdownVideo().whenComplete(() => shutdownDone = true);
-            final repeatedShutdown = PlaybackCoordinator.instance.shutdownVideo();
-            await tester.pump();
-            final terminal = client.reports.last;
-            expect(terminal.kind, PlaybackReportKind.stopped);
-            expect(terminal.itemId, opens ? targetItem.id : priorItem.id);
-            expect(terminal.position, const Duration(seconds: 137));
-            expect(terminal.duration, const Duration(minutes: 40));
-            expect(fakePlayer.currentPosition, Duration.zero);
-            expect(fakePlayer.stopCalls, 1);
-            expect(shutdownDone, isFalse, reason: 'native stop alone must not release application teardown');
-            final reportCount = client.reports.length;
-            final openCount = fakePlayer.openCalls;
-            // Neither a lifecycle resume nor a pending startup released by
-            // music arbitration may reopen after the shutdown latch.
-            key.currentState!.didChangeAppLifecycleState(AppLifecycleState.resumed);
-            initializationHold.complete();
-            await tester.pump(const Duration(seconds: 30));
-            expect(fakePlayer.openCalls, openCount);
-            expect(client.reports.length, reportCount);
-            terminalGate.complete();
-            await pumpUntil(tester, () => shutdownDone);
-            await Future.wait([shutdown, repeatedShutdown]);
-            expect(shutdownDone, isTrue);
-            expect(fakePlayer.stopCalls, 1);
-            expect(relay.sent('clearMedia'), hasLength(1), reason: 'the host left the player, so its media stopped');
-
-            // Let the rollback's failure snackbar run its display timer down so
-            // nothing is pending when the tree unmounts.
-            await tester.pump(const Duration(seconds: 5));
-            await tester.pump(const Duration(seconds: 1));
-
-            await closeRooms(tester, [watchTogether]);
-          },
-        );
-      },
-    );
-  }
 
   for (final blocked in ['pause', 'visibility', 'started', 'stopped', 'system UI', 'orientation']) {
     testWidgets('accepted Back leaves a committed reload while $blocked remains pending', (tester) async {
@@ -443,84 +200,6 @@ void main() {
     });
   }
 
-  for (final target in ['same room', 'download', 'live', 'superseded before build']) {
-    testWidgets('replacement by $target only keeps the room media for a player in the room', (tester) async {
-      final client = _ReloadClient();
-      final (:watchTogether, :relay) = await hostRoom(tester, client);
-      final oldPlayer = _ExitPlayer();
-      await withMockPlayerChannels(
-        methodChannelName: 'com.plebeian/mpv_player',
-        eventChannelName: 'com.plebeian/mpv_player/events',
-        testBody: () async {
-          final screen = await _pushExitScreen(
-            tester,
-            db: db,
-            client: client,
-            fakePlayer: oldPlayer,
-            watchTogether: watchTogether,
-          );
-          screen.key.currentState!.debugBindWatchTogetherForTesting();
-          oldPlayer.emitPlaybackRestart();
-          await tester.pump(const Duration(milliseconds: 300));
-          expect(watchTogether.isFollowing, isTrue);
-          expect(relay.sent('setMedia'), hasLength(1));
-          final continuesRoom = target == 'same room' || target == 'download';
-          // Only Live TV stays out of the room.
-          final live = !continuesRoom;
-          final successorKey = GlobalKey<VideoPlayerScreenState>();
-          final successorPlayer = _ExitPlayer();
-          if (target == 'superseded before build') {
-            unawaited(
-              VideoPlayerRoute(
-                joinsWatchTogether: true,
-                builder: (_) => VideoPlayerScreen(
-                  metadata: testMediaItem(id: 'intermediate', serverId: 'srv-1'),
-                ),
-              ).push(screen.navigator.currentState!),
-            );
-          }
-          unawaited(
-            VideoPlayerRoute(
-              joinsWatchTogether: continuesRoom,
-              builder: (_) => VideoPlayerScreen(
-                key: successorKey,
-                metadata: testMediaItem(id: 'successor', serverId: 'srv-1', backend: MediaBackend.jellyfin),
-                isOffline: target == 'download',
-                selectedQualityPreset: TranscodeQualityPreset.original,
-                live: live
-                    ? LiveTvSessionArgs(
-                        channel: LiveTvChannel(key: 'channel', serverId: 'srv-1'),
-                      )
-                    : null,
-              ),
-            ).push(screen.navigator.currentState!),
-          );
-          await tester.pump();
-          successorKey.currentState!.player = successorPlayer;
-          await pumpUntil(tester, () => screen.key.currentState == null && oldPlayer.disposed);
-          await tester.pump(const Duration(milliseconds: 300));
-          // A player that takes part in the room keeps the host's media until
-          // it shares its own; anything else stops it for everyone.
-          expect(relay.sent('clearMedia'), hasLength(continuesRoom ? 0 : 1));
-          expect(watchTogether.hasMedia, continuesRoom);
-          expect(watchTogether.isFollowing, isFalse);
-          // The disposed screen drops its own registration, never the one its
-          // successor made in its place.
-          expect(watchTogether.debugPlayerOwner, continuesRoom ? same(successorKey.currentState) : isNull);
-          if (continuesRoom) {
-            successorKey.currentState!.debugBindWatchTogetherForTesting();
-            successorPlayer.emitPlaybackRestart();
-            await tester.pump(const Duration(milliseconds: 300));
-            expect(watchTogether.isFollowing, isTrue);
-            expect(relay.sent('setMedia'), hasLength(2), reason: 'the successor shares its own file');
-            expect(relay.sent('clearMedia'), isEmpty, reason: 'the media never stopped between the players');
-          }
-          await closeRooms(tester, [watchTogether]);
-        },
-      );
-    });
-  }
-
   testWidgets('end-of-video sleep pauses the successor after real screen replacement', (tester) async {
     final timer = SleepTimerService();
     timer.cancelTimer();
@@ -561,115 +240,8 @@ void main() {
     );
   });
 
-  for (final transferred in [false, true]) {
-    testWidgets(
-      transferred
-          ? 'Back after handing the host on leaves the player and keeps the room its media'
-          : "Back as host leaves the player and stops the room's media, without asking",
-      (tester) async {
-        final client = _ReloadClient();
-        final (:watchTogether, :relay) = await hostRoom(tester, client);
-        final guest = WatchTogetherProvider(
-          partyFactory: relay.party,
-          clientName: () async => 'Plebeian/1.0',
-          displayName: () => 'Ben',
-        );
-        final joining = guest.joinRoom(FakeOwpRelay.code);
-        await tester.pump(const Duration(milliseconds: 100));
-        await joining;
-        final fakePlayer = _ExitPlayer();
-        await withMockPlayerChannels(
-          methodChannelName: 'com.plebeian/mpv_player',
-          eventChannelName: 'com.plebeian/mpv_player/events',
-          testBody: () async {
-            final screen = await _pushExitScreen(
-              tester,
-              db: db,
-              client: client,
-              fakePlayer: fakePlayer,
-              watchTogether: watchTogether,
-            );
-            screen.key.currentState!.debugBindWatchTogetherForTesting();
-            fakePlayer.emitPlaybackRestart();
-            await tester.pump(const Duration(milliseconds: 300));
-            expect(watchTogether.isFollowing, isTrue);
-            expect(guest.hasMedia, isTrue);
-            if (transferred) {
-              watchTogether.transferHost(guest.myPeerId!);
-              await tester.pump(const Duration(milliseconds: 300));
-              expect(watchTogether.isHost, isFalse);
-              expect(guest.isHost, isTrue);
-            }
-
-            await tester.binding.handlePopRoute();
-            await tester.pump();
-            expect(find.byType(AlertDialog), findsNothing, reason: 'leaving the player never asks');
-            await tester.pump(const Duration(seconds: 1));
-            await tester.pump();
-            expect(screen.key.currentState, isNull);
-            expect(find.text('Browse'), findsOneWidget);
-            expect(watchTogether.isInSession, isTrue, reason: 'leaving the player is not leaving the room');
-            expect(relay.sent('leave'), isEmpty);
-            expect(relay.sent('clearMedia'), hasLength(transferred ? 0 : 1));
-            expect(guest.hasMedia, transferred);
-            await closeRooms(tester, [watchTogether, guest]);
-          },
-        );
-      },
-    );
-  }
-
-  testWidgets('a file that fails for good leaves the room, which keeps its media and stops commanding it', (
-    tester,
-  ) async {
-    final client = _ReloadClient();
-    final (:watchTogether, :relay) = await hostRoom(tester, client);
-    final guest = WatchTogetherProvider(
-      partyFactory: relay.party,
-      clientName: () async => 'Plebeian/1.0',
-      displayName: () => 'Ben',
-    );
-    final joining = guest.joinRoom(FakeOwpRelay.code);
-    await tester.pump(const Duration(milliseconds: 100));
-    await joining;
-    final fakePlayer = _ExitPlayer();
-    await withMockPlayerChannels(
-      methodChannelName: 'com.plebeian/mpv_player',
-      eventChannelName: 'com.plebeian/mpv_player/events',
-      testBody: () async {
-        final screen = await _pushExitScreen(
-          tester,
-          db: db,
-          client: client,
-          fakePlayer: fakePlayer,
-          watchTogether: watchTogether,
-        );
-        final state = screen.key.currentState!;
-        await state.debugWirePlayerStreamsForTesting();
-        state.debugBindWatchTogetherForTesting();
-        fakePlayer.emitPlaybackRestart();
-        await tester.pump(const Duration(milliseconds: 300));
-        expect(watchTogether.isFollowing, isTrue);
-        expect(guest.hasMedia, isTrue);
-
-        fakePlayer.emitError(const PlayerError('the stream died'));
-        await tester.pump(const Duration(milliseconds: 300));
-        expect(watchTogether.isFollowing, isFalse, reason: 'the room no longer counts on the dead file');
-        expect(watchTogether.canJoinPlayback, isTrue, reason: 'the user can join again');
-        expect(relay.sent('clearMedia'), isEmpty, reason: 'the room keeps its media');
-        expect(guest.hasMedia, isTrue);
-
-        final commands = fakePlayer.commandLog.length;
-        await tester.pump(const Duration(seconds: 3));
-        expect(fakePlayer.commandLog.skip(commands), isEmpty, reason: 'the room commands nothing on the dead file');
-        await closeRooms(tester, [watchTogether, guest]);
-      },
-    );
-  });
-
   Future<({GlobalKey<VideoPlayerScreenState> key, _ReloadPlayer player})> pumpReloadScreen(
     WidgetTester tester, {
-    WatchTogetherProvider? watchTogether,
     _ReloadClient? client,
     bool isOffline = false,
     bool serverOnline = true,
@@ -698,7 +270,6 @@ void main() {
           ChangeNotifierProvider<MultiServerProvider>.value(value: multi.provider),
           ChangeNotifierProvider<OfflineWatchSyncService>.value(value: offlineWatch),
           ChangeNotifierProvider<AccountPreferencesController>.value(value: accountPreferences),
-          ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogether ?? WatchTogetherProvider()),
           Provider<AppDatabase>.value(value: db),
           ChangeNotifierProvider(create: (_) => CompanionRemoteProvider()),
         ],
@@ -954,197 +525,6 @@ void main() {
       );
     });
   }
-
-  group('Windows display-switch hold', () {
-    testWidgets('the hold does not reach the Watch Together room', (tester) async {
-      final client = _ReloadClient();
-      final (:watchTogether, :relay) = await hostRoom(tester, client);
-
-      await withMockPlayerChannels(
-        methodChannelName: 'com.plebeian/mpv_player',
-        eventChannelName: 'com.plebeian/mpv_player/events',
-        testBody: () async {
-          final screen = await pumpReloadScreen(tester, watchTogether: watchTogether, client: client);
-          final fakePlayer = screen.player;
-          screen.key.currentState!.debugBindWatchTogetherForTesting();
-          fakePlayer.emitPlaybackRestart();
-          await tester.pump();
-          await tester.pump(const Duration(seconds: 1));
-          // The room plays the host's file once everyone is ready.
-          expect(relay.phase, 'playing');
-          expect(fakePlayer.state.playing, isTrue);
-          final adapter = screen.key.currentState!.debugWatchTogetherAdapter;
-
-          var held = false;
-          final hold = screen.key.currentState!
-              .debugHoldPlaybackForDisplaySwitchForTesting(const Duration(seconds: 2))
-              .whenComplete(() => held = true);
-          await tester.pump();
-          expect(fakePlayer.state.playing, isFalse, reason: 'playback is held through the delay');
-          await tester.pump(const Duration(seconds: 3));
-          await pumpUntil(tester, () => held);
-          await hold;
-          await tester.pump(const Duration(milliseconds: 300));
-
-          expect(fakePlayer.state.playing, isTrue);
-          expect(relay.sent('pause'), isEmpty, reason: 'the internal hold must not pause the room');
-          expect(relay.phase, 'playing');
-          expect(screen.key.currentState!.debugWatchTogetherAdapter, same(adapter));
-          expect(watchTogether.isFollowing, isTrue, reason: 'the room drives the player again once the hold ends');
-          await closeRooms(tester, [watchTogether]);
-        },
-      );
-    });
-
-    testWidgets('a hold outlasted by a room source reload leaves the room waiting for the reload', (tester) async {
-      final client = _ReloadClient();
-      final (:watchTogether, :relay) = await hostRoom(tester, client);
-
-      await withMockPlayerChannels(
-        methodChannelName: 'com.plebeian/mpv_player',
-        eventChannelName: 'com.plebeian/mpv_player/events',
-        testBody: () async {
-          final screen = await pumpReloadScreen(tester, watchTogether: watchTogether, client: client);
-          final fakePlayer = screen.player;
-          screen.key.currentState!.debugBindWatchTogetherForTesting();
-          fakePlayer.emitPlaybackRestart();
-          await tester.pump();
-          await tester.pump(const Duration(seconds: 1));
-          expect(watchTogether.isFollowing, isTrue);
-          final adapter = screen.key.currentState!.debugWatchTogetherAdapter;
-
-          var held = false;
-          final hold = screen.key.currentState!
-              .debugHoldPlaybackForDisplaySwitchForTesting(const Duration(seconds: 2))
-              .whenComplete(() => held = true);
-          await tester.pump();
-
-          // The replacement's open is held past the display delay: the reload
-          // is still in flight when the hold's delay runs out.
-          final openGate = Completer<void>();
-          fakePlayer.openGate = openGate;
-          PlaybackSourceChangeOutcome? outcome;
-          final switching = screen.key.currentState!
-              .debugSwitchPlaybackSourceForTesting(newPreset: TranscodeQualityPreset.p720_2mbps)
-              .then((value) => outcome = value);
-          for (var i = 0; i < 400 && fakePlayer.openCalls == 0; i++) {
-            await tester.pump(const Duration(milliseconds: 50));
-            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
-          }
-          expect(fakePlayer.openCalls, 1, reason: 'the reload reached its open');
-          await tester.pump(const Duration(seconds: 3));
-
-          expect(outcome, isNull);
-          expect(held, isFalse, reason: 'the hold waits out the reload in flight');
-          expect(watchTogether.state.me?.player, owp.PlayerState.loading, reason: 'the room waits for the reload');
-
-          openGate.complete();
-          for (var i = 0; i < 400 && (outcome == null || !held); i++) {
-            await tester.pump(const Duration(milliseconds: 50));
-            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
-          }
-          await switching;
-          await hold;
-          await tester.pump(const Duration(milliseconds: 300));
-
-          expect(outcome, PlaybackSourceChangeOutcome.applied);
-          // Another quality of the same file stays the room's file.
-          expect(screen.key.currentState!.debugWatchTogetherAdapter, same(adapter));
-          expect(watchTogether.isFollowing, isTrue);
-          expect(relay.sent('setMedia'), hasLength(1));
-          expect(relay.sent('pause'), isEmpty);
-          await closeRooms(tester, [watchTogether]);
-        },
-      );
-    });
-
-    testWidgets("a source reload during the hold owns the replacement's play state", (tester) async {
-      await withMockPlayerChannels(
-        methodChannelName: 'com.plebeian/mpv_player',
-        eventChannelName: 'com.plebeian/mpv_player/events',
-        testBody: () async {
-          final screen = await pumpReloadScreen(tester);
-          final fakePlayer = screen.player;
-          fakePlayer.emitPlaybackRestart();
-          await tester.pump();
-
-          var held = false;
-          final hold = screen.key.currentState!
-              .debugHoldPlaybackForDisplaySwitchForTesting(const Duration(seconds: 2))
-              .whenComplete(() => held = true);
-          await tester.pump();
-          expect(fakePlayer.commandLog, ['pause']);
-
-          // A quality change during the delay reuses the player and keeps the
-          // play intent, so only the playback generation tells the hold its
-          // player now carries another open.
-          PlaybackSourceChangeOutcome? outcome;
-          final switching = screen.key.currentState!
-              .debugSwitchPlaybackSourceForTesting(newPreset: TranscodeQualityPreset.p720_2mbps)
-              .then((value) => outcome = value);
-          for (var i = 0; i < 400 && (outcome == null || !held); i++) {
-            await tester.pump(const Duration(milliseconds: 50));
-            await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
-          }
-          await switching;
-          await hold;
-
-          expect(fakePlayer.openCalls, 1, reason: 'the reload opened a replacement');
-          expect(
-            fakePlayer.commandLog.where((command) => command == 'play'),
-            isEmpty,
-            reason: 'the superseded hold must not resume the replacement',
-          );
-        },
-      );
-    });
-  });
-
-  group('a download in the room', () {
-    for (final serverOnline in [true, false]) {
-      testWidgets(
-        serverOnline
-            ? 'a host playing from the offline library shares the download while its server is online'
-            : "a host's download stays out of the room while its server is offline",
-        (tester) async {
-          final client = _ReloadClient();
-          final (:watchTogether, :relay) = await hostRoom(tester, client);
-          final notices = <WatchNotice>[];
-          final noticesSubscription = watchTogether.notices.listen(notices.add);
-          addTearDown(noticesSubscription.cancel);
-
-          await withMockPlayerChannels(
-            methodChannelName: 'com.plebeian/mpv_player',
-            eventChannelName: 'com.plebeian/mpv_player/events',
-            testBody: () async {
-              final screen = await pumpReloadScreen(
-                tester,
-                watchTogether: watchTogether,
-                client: client,
-                isOffline: true,
-                serverOnline: serverOnline,
-              );
-              screen.key.currentState!.debugBindWatchTogetherForTesting();
-              screen.player.emitPlaybackRestart();
-              await tester.pump();
-              await tester.pump(const Duration(seconds: 1));
-
-              if (serverOnline) {
-                expect(relay.sent('setMedia'), hasLength(1), reason: 'the room gets the server copy of the download');
-                expect(watchTogether.isFollowing, isTrue);
-                expect(notices.whereType<NotSharedNotice>(), isEmpty);
-              } else {
-                expect(relay.sent('setMedia'), isEmpty);
-                expect(watchTogether.isFollowing, isFalse, reason: 'the download plays on its own');
-                expect(notices.whereType<NotSharedNotice>(), hasLength(1));
-              }
-              await closeRooms(tester, [watchTogether]);
-            },
-          );
-        },
-      );
-    }
-  });
 
   // The Plex part's stream selection is a persistence write, not how a source
   // switch is delivered: the reload carries the audio id itself. With
@@ -1402,7 +782,6 @@ _pushExitScreen(
   required AppDatabase db,
   required _ReloadClient client,
   required _ExitPlayer fakePlayer,
-  WatchTogetherProvider? watchTogether,
 }) async {
   final multi = testMultiServer(clients: [client]);
   final offlineWatch = OfflineWatchSyncService(database: db, serverManager: multi.manager);
@@ -1428,7 +807,6 @@ _pushExitScreen(
         ChangeNotifierProvider<MultiServerProvider>.value(value: multi.provider),
         ChangeNotifierProvider<OfflineWatchSyncService>.value(value: offlineWatch),
         ChangeNotifierProvider<AccountPreferencesController>.value(value: accountPreferences),
-        if (watchTogether != null) ChangeNotifierProvider<WatchTogetherProvider>.value(value: watchTogether),
         Provider<AppDatabase>.value(value: db),
       ],
       child: MaterialApp(
@@ -1441,7 +819,6 @@ _pushExitScreen(
   );
   unawaited(
     VideoPlayerRoute(
-      joinsWatchTogether: true,
       builder: (_) => VideoPlayerScreen(
         key: key,
         metadata: testMediaItem(id: 'exit-original', serverId: 'srv-1', backend: MediaBackend.jellyfin),
@@ -1451,19 +828,17 @@ _pushExitScreen(
   );
   await tester.pump();
   key.currentState!.player = fakePlayer;
-  if (watchTogether == null) {
-    var committed = false;
-    final reload = key.currentState!
-        .navigateToQueueItem(testMediaItem(id: 'exit-committed', serverId: 'srv-1', backend: MediaBackend.jellyfin))
-        .whenComplete(() => committed = true);
-    await pumpUntil(tester, () => committed);
-    await reload;
-    expect(fakePlayer.openCalls, 1);
-    await key.currentState!.debugWirePlayerStreamsForTesting();
-    fakePlayer.emitPlaying(true);
-    fakePlayer.emitPlaybackRestart();
-    await tester.pump();
-  }
+  var committed = false;
+  final reload = key.currentState!
+      .navigateToQueueItem(testMediaItem(id: 'exit-committed', serverId: 'srv-1', backend: MediaBackend.jellyfin))
+      .whenComplete(() => committed = true);
+  await pumpUntil(tester, () => committed);
+  await reload;
+  expect(fakePlayer.openCalls, 1);
+  await key.currentState!.debugWirePlayerStreamsForTesting();
+  fakePlayer.emitPlaying(true);
+  fakePlayer.emitPlaybackRestart();
+  await tester.pump();
   return (key: key, navigator: navigator, browseTaps: () => browseTaps);
 }
 

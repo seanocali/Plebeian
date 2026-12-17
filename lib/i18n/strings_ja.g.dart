@@ -78,7 +78,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$ja collections = _Translations$collections$ja._(_root);
 	@override late final _Translations$playlists$ja playlists = _Translations$playlists$ja._(_root);
 	@override late final _Translations$music$ja music = _Translations$music$ja._(_root);
-	@override late final _Translations$watchTogether$ja watchTogether = _Translations$watchTogether$ja._(_root);
 	@override late final _Translations$downloads$ja downloads = _Translations$downloads$ja._(_root);
 	@override late final _Translations$shaders$ja shaders = _Translations$shaders$ja._(_root);
 	@override late final _Translations$companionRemote$ja companionRemote = _Translations$companionRemote$ja._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => 'キーボードショートカットをカスタマイズ';
 	@override String get videoPlayerNavigation => '動画プレーヤーナビゲーション';
 	@override String get videoPlayerNavigationDescription => '矢印キーで動画プレーヤーコントロールを操作';
-	@override String get watchTogetherRelay => '一緒に視聴リレーサーバー';
-	@override String get watchTogetherRelayDescription => '独自のリレーサーバーを設定しない限り、公開のOpen Watch Partyリレーサーバーを使用します';
-	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
-	@override String get watchTogetherRelayInvalid => '有効なHTTPまたはHTTPSのリレーサーバーURLを入力してください。';
 	@override String get crashReporting => 'クラッシュレポート';
 	@override String get crashReportingDescription => 'アプリの改善に役立つクラッシュレポートを送信';
 	@override String get debugLogging => 'デバッグログ';
@@ -1764,123 +1759,6 @@ class _Translations$music$ja extends Translations$music$en {
 	@override late final _Translations$music$discography$ja discography = _Translations$music$discography$ja._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$ja extends Translations$watchTogether$en {
-	_Translations$watchTogether$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '一緒に見る';
-	@override String get description => '友達や家族と同期してコンテンツを視聴';
-	@override String get createRoom => 'ルームを作成';
-	@override String get creatingRoom => 'ルームを作成中…';
-	@override String get joinRoom => 'ルームに参加';
-	@override String get joiningRoom => 'ルームに参加中…';
-	@override String get connecting => '接続中…';
-	@override String get relayPublic => 'ルームは公開のOpen Watch Partyリレーサーバーを使用します。';
-	@override String relayCustom({required Object url}) => 'ルームは${url}のリレーサーバーを使用します。';
-	@override String get recentRooms => '最近のルーム';
-	@override String get roomActions => 'ルームの操作';
-	@override String get renameRoom => 'ルーム名を変更';
-	@override String get removeRoom => '削除';
-	@override String get enterRoomCode => 'ホストから共有された6文字のコードを入力してください。';
-	@override String get roomCode => 'ルームコード';
-	@override String get paste => '貼り付け';
-	@override String get noCodeInClipboard => 'クリップボードにルームコードがありません';
-	@override String get copyCode => 'コードをコピー';
-	@override String get codeCopied => 'ルームコードをコピーしました';
-	@override String get shareInvite => '招待を共有';
-	@override String get inviteCopied => '招待をコピーしました。メッセージに貼り付けてください。';
-	@override String inviteMessage({required Object code}) => 'Plebeianの「一緒に見る」ルームに参加しませんか？「一緒に見る」を開いて「ルームに参加」を選び、${code}を入力してください。';
-	@override String get openSessionControls => '「一緒に見る」セッションのコントロールを開く';
-	@override String get reconnecting => '再接続中…';
-	@override String get reconnectingDescription => '接続が切断されました。自動的にルームに再参加します。';
-	@override String get connected => '接続済み';
-	@override String get disconnected => '切断されました';
-	@override String get youAreHost => 'あなたはホストです';
-	@override String hostedBy({required Object name}) => 'ホスト: ${name}';
-	@override String get hostControlsPlayback => 'ホストが再生を制御';
-	@override String get anyoneCanControl => '全員が再生を制御可能';
-	@override String get roomLocked => 'ルームはロック中';
-	@override String get nowPlaying => '再生中';
-	@override String get nothingPlaying => '再生中のコンテンツはありません';
-	@override String get nothingPlayingHost => 'いずれかのライブラリから再生すると、ルームで共有されます。';
-	@override String get nothingPlayingGuest => 'ホストが再生を始めると、ここに表示されます。';
-	@override String get notShareable => 'この動画はカタログ情報と一致しないため、同じサーバーにアクセスできる人しか再生できません。';
-	@override String get searching => 'ライブラリでこの動画を探しています…';
-	@override String get yourCopy => 'あなたのコピー';
-	@override String get sharingYourCopy => 'あなたのコピーを共有しています';
-	@override String playingOtherLength({required Object difference}) => 'あなたのコピーを再生中（${difference}）';
-	@override String get mismatchTitle => 'コピーの長さが異なります';
-	@override String mismatchDescription({required Object difference}) => '最も近いコピーはルームの動画より${difference}です。別の編集版やバージョンの可能性があります。';
-	@override String get playAnyway => 'このまま再生';
-	@override String get chooseAnotherCopy => '別のコピーを選択';
-	@override String get dontPlay => '再生しない';
-	@override String get unavailableTitle => 'この動画がありません';
-	@override String get unavailableDescription => 'Plebeianはライブラリでこの動画を見つけられませんでした。自分でコピーを選ぶか、もう一度検索してください。';
-	@override String get chooseCopy => 'コピーを選択';
-	@override String get searchAgain => '再検索';
-	@override String get noCandidates => 'ライブラリにコピーが見つかりません。';
-	@override String get choiceFailed => 'このコピーをルームで再生できませんでした';
-	@override String lengthLonger({required Object duration}) => '${duration}長い';
-	@override String lengthShorter({required Object duration}) => '${duration}短い';
-	@override String get lengthSame => '同じ長さ';
-	@override String get lengthUnknown => '長さ不明';
-	@override String get joinCurrentPlayback => '現在の再生に参加';
-	@override String get joinCurrentPlaybackDescription => 'ホストが現在視聴中のコンテンツに戻る';
-	@override String get stopMedia => '全員の動画を停止';
-	@override String get syncOffset => '同期オフセット';
-	@override String get syncOffsetDescription => '動画がルームより進んでいる、または遅れている場合にずらします。';
-	@override String offsetHint({required Object difference}) => 'あなたのコピーはルームの動画より${difference}です。';
-	@override String applyDifference({required Object offset}) => '${offset}を適用';
-	@override String get offsetMinusSecond => '-1秒';
-	@override String get offsetMinusTenth => '-100ms';
-	@override String get offsetPlusTenth => '+100ms';
-	@override String get offsetPlusSecond => '+1秒';
-	@override String get participants => '参加者';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
-		other: '参加者${n}人',
-	);
-	@override String get hostBadge => 'ホスト';
-	@override String nameYou({required Object name}) => '${name}（あなた）';
-	@override String get playerIdle => '待機中';
-	@override String get playerLoading => '読み込み中';
-	@override String get playerReady => '準備完了';
-	@override String get playerBuffering => 'バッファリング中';
-	@override String get matchSearching => '検索中';
-	@override String get matchMatched => '動画あり';
-	@override String get matchMismatched => '長さが異なる';
-	@override String get matchUnavailable => '動画なし';
-	@override String participantOffset({required Object offset}) => 'オフセット ${offset}';
-	@override String get makeHost => 'ホストにする';
-	@override String get makeHostQuestion => 'ホストを移譲しますか？';
-	@override String makeHostConfirm({required Object name}) => '${name}が再生を制御し、全員のセッションを主導します。';
-	@override String get transfer => '移譲';
-	@override String get removeParticipant => 'ルームから削除';
-	@override String removeParticipantQuestion({required Object name}) => '${name}を削除しますか？';
-	@override String removeParticipantConfirm({required Object name}) => '${name}をルームから退出させます。ルームをロックしない限り、コードを使って再度参加できます。';
-	@override String get remove => '削除';
-	@override String get roomSettings => 'ルーム設定';
-	@override String get letEveryoneControl => '全員に再生の操作を許可';
-	@override String get lockRoom => 'ルームをロック';
-	@override String get lockRoomDescription => '新しい参加者は参加できなくなります';
-	@override String get leaveRoom => 'ルームを退出';
-	@override String get leaveRoomQuestion => 'ルームを退出しますか？';
-	@override String get leaveRoomConfirm => 'ルームコードを使って再度参加できます。';
-	@override String get leave => '退出';
-	@override String get endRoom => 'ルームを終了';
-	@override String get endRoomQuestion => 'ルームを終了しますか？';
-	@override String get endRoomConfirm => '参加者全員のルームが終了します。';
-	@override String get end => '終了';
-	@override String get playBlockedTitle => '再生が開始されませんでした';
-	@override String get playBlockedDescription => '再生を押して、ルームのみんなと一緒に視聴を始めてください。';
-	@override late final _Translations$watchTogether$notices$ja notices = _Translations$watchTogether$notices$ja._(_root);
-	@override late final _Translations$watchTogether$ended$ja ended = _Translations$watchTogether$ended$ja._(_root);
-	@override late final _Translations$watchTogether$errors$ja errors = _Translations$watchTogether$errors$ja._(_root);
-	@override String untitledEpisode({required Object number}) => 'エピソード${number}';
-}
-
 // Path: downloads
 class _Translations$downloads$ja extends Translations$downloads$en {
 	_Translations$downloads$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3025,77 +2903,6 @@ class _Translations$music$discography$ja extends Translations$music$discography$
 	@override String get compilations => 'コンピレーション';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$ja extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name}が再生しました';
-	@override String get playbackStarted => '再生が開始されました';
-	@override String paused({required Object name}) => '${name}が一時停止しました';
-	@override String get playbackPaused => '再生が一時停止されました';
-	@override String jumpedTo({required Object name, required Object position}) => '${name}が${position}にジャンプしました';
-	@override String roomJumpedTo({required Object position}) => '${position}にジャンプしました';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name}が速度を${speed}に設定しました';
-	@override String speedChanged({required Object speed}) => '速度が${speed}に設定されました';
-	@override String startedMedia({required Object name, required Object title}) => '${name}が${title}を再生しました';
-	@override String mediaStarted({required Object title}) => '${title}を再生中';
-	@override String stoppedMedia({required Object name}) => '${name}が動画を停止しました';
-	@override String get mediaStopped => '動画が停止しました';
-	@override String waitingFor({required Object name}) => '${name}を待っています…';
-	@override String get waitingForSomeone => '他の参加者が追いつくのを待っています…';
-	@override String get finished => '再生終了';
-	@override String hostChangedTo({required Object name}) => '${name}がホストになりました';
-	@override String get youAreNowHost => 'あなたがホストになりました';
-	@override String joined({required Object name}) => '${name}が参加しました';
-	@override String left({required Object name}) => '${name}が退出しました';
-	@override String get controlRefused => '再生を操作できるのはホストのみです';
-	@override String get searchFailed => '一部のサーバーでルームの動画を検索できませんでした';
-	@override String get playBlocked => '再生を押して開始してください';
-	@override String get shareFailed => 'この動画をルームと共有できませんでした';
-	@override String get downloadNotShared => 'サーバーがオフラインの間、ダウンロードはルームと共有されません';
-	@override String get openFailed => 'ルームの動画を開けませんでした';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$ja extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => 'ホストがルームを終了しました';
-	@override String get kicked => 'ルームから削除されました';
-	@override String get expired => 'ルームの有効期限が切れました';
-	@override String get replaced => '別のデバイスでこのルームに参加しました';
-	@override String get lost => 'ルームとの接続が切れました';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$ja extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => 'ルームコードではありません。コードは0、1、I、L、Oを含まない6文字の英数字です。';
-	@override String get roomNotFound => 'そのコードのルームはありません。終了した可能性があります。';
-	@override String get roomFull => 'そのルームは満員です。';
-	@override String get roomLocked => 'ホストがそのルームをロックしています。';
-	@override String get relayFull => '「一緒に見る」は現在混み合っています。しばらくしてからもう一度お試しください。';
-	@override String get unreachable => '「一緒に見る」のリレーサーバーに接続できませんでした。接続を確認してください。';
-	@override String get rateLimited => '試行回数が多すぎます。しばらく待ってからもう一度お試しください。';
-	@override String get clientBlocked => 'このバージョンのPlebeianではリレーサーバーを使用できません。アプリをアップデートしてください。';
-	@override String get forbidden => 'その操作はホストのみ可能です。';
-	@override String get notInRoom => 'ルームに参加していません。';
-	@override String get alreadyInRoom => 'すでにルームに参加しています。';
-	@override String get resumeFailed => 'ルームに再参加できませんでした。';
-	@override String get unsupported => 'リレーサーバーがこの操作に対応していません。';
-	@override String get generic => '問題が発生しました。もう一度お試しください。';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$ja extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3580,10 +3387,6 @@ extension on TranslationsJa {
 			'settings.keyboardShortcutsDescription' => 'キーボードショートカットをカスタマイズ',
 			'settings.videoPlayerNavigation' => '動画プレーヤーナビゲーション',
 			'settings.videoPlayerNavigationDescription' => '矢印キーで動画プレーヤーコントロールを操作',
-			'settings.watchTogetherRelay' => '一緒に視聴リレーサーバー',
-			'settings.watchTogetherRelayDescription' => '独自のリレーサーバーを設定しない限り、公開のOpen Watch Partyリレーサーバーを使用します',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => '有効なHTTPまたはHTTPSのリレーサーバーURLを入力してください。',
 			'settings.crashReporting' => 'クラッシュレポート',
 			'settings.crashReportingDescription' => 'アプリの改善に役立つクラッシュレポートを送信',
 			'settings.debugLogging' => 'デバッグログ',
@@ -3844,12 +3647,12 @@ extension on TranslationsJa {
 			'hotkeys.actions.playPause' => '再生/一時停止',
 			'hotkeys.actions.volumeUp' => '音量を上げる',
 			'hotkeys.actions.volumeDown' => '音量を下げる',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => '早送り（${seconds}秒）',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '巻き戻し（${seconds}秒）',
 			'hotkeys.actions.fullscreenToggle' => 'フルスクリーン切替',
 			'hotkeys.actions.muteToggle' => 'ミュート切替',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => '字幕切替',
 			'hotkeys.actions.audioTrackNext' => '次の音声トラック',
 			'hotkeys.actions.subtitleTrackNext' => '次の字幕トラック',
@@ -4358,12 +4161,12 @@ extension on TranslationsJa {
 			'accountPreferences.subtitleModes.defaultMode' => 'トラックのフラグに従う',
 			'accountPreferences.subtitleModes.defaultModeDescription' => '各字幕トラックに保存されたデフォルトと強制のフラグを使用します。',
 			'accountPreferences.subtitleModes.always' => '常に有効',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => '優先言語の字幕トラックがあれば、常にオンにします。',
 			'accountPreferences.subtitleModes.onlyForced' => '強制字幕のみ',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '強制とマークされたトラックのみ読み込みます。',
 			'accountPreferences.subtitleModes.smart' => '外国語音声時に表示',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => '音声が別の言語の場合にのみ字幕をオンにします。',
 			'accountPreferences.subtitleAccessibility' => 'SDH字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => '非SDH字幕を優先',
@@ -4872,12 +4675,12 @@ extension on TranslationsJa {
 			'playlists.create' => 'プレイリストを作成',
 			'playlists.playlistName' => 'プレイリスト名',
 			'playlists.enterPlaylistName' => 'プレイリスト名を入力',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => 'プレイリストを削除',
 			'playlists.removeItem' => 'プレイリストから削除',
 			'playlists.smartPlaylist' => 'スマートプレイリスト',
 			'playlists.itemCount' => ({required Object count}) => '${count}件',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1件',
 			'playlists.emptyPlaylist' => 'このプレイリストは空です',
 			'playlists.deleteConfirm' => 'プレイリストを削除しますか？',
@@ -4923,153 +4726,6 @@ extension on TranslationsJa {
 			'music.discography.singlesAndEps' => 'シングル・EP',
 			'music.discography.live' => 'ライブ',
 			'music.discography.compilations' => 'コンピレーション',
-			'watchTogether.title' => '一緒に見る',
-			'watchTogether.description' => '友達や家族と同期してコンテンツを視聴',
-			'watchTogether.createRoom' => 'ルームを作成',
-			'watchTogether.creatingRoom' => 'ルームを作成中…',
-			'watchTogether.joinRoom' => 'ルームに参加',
-			'watchTogether.joiningRoom' => 'ルームに参加中…',
-			'watchTogether.connecting' => '接続中…',
-			'watchTogether.relayPublic' => 'ルームは公開のOpen Watch Partyリレーサーバーを使用します。',
-			'watchTogether.relayCustom' => ({required Object url}) => 'ルームは${url}のリレーサーバーを使用します。',
-			'watchTogether.recentRooms' => '最近のルーム',
-			'watchTogether.roomActions' => 'ルームの操作',
-			'watchTogether.renameRoom' => 'ルーム名を変更',
-			'watchTogether.removeRoom' => '削除',
-			'watchTogether.enterRoomCode' => 'ホストから共有された6文字のコードを入力してください。',
-			'watchTogether.roomCode' => 'ルームコード',
-			'watchTogether.paste' => '貼り付け',
-			'watchTogether.noCodeInClipboard' => 'クリップボードにルームコードがありません',
-			'watchTogether.copyCode' => 'コードをコピー',
-			'watchTogether.codeCopied' => 'ルームコードをコピーしました',
-			'watchTogether.shareInvite' => '招待を共有',
-			'watchTogether.inviteCopied' => '招待をコピーしました。メッセージに貼り付けてください。',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Plebeianの「一緒に見る」ルームに参加しませんか？「一緒に見る」を開いて「ルームに参加」を選び、${code}を入力してください。',
-			'watchTogether.openSessionControls' => '「一緒に見る」セッションのコントロールを開く',
-			'watchTogether.reconnecting' => '再接続中…',
-			'watchTogether.reconnectingDescription' => '接続が切断されました。自動的にルームに再参加します。',
-			'watchTogether.connected' => '接続済み',
-			'watchTogether.disconnected' => '切断されました',
-			'watchTogether.youAreHost' => 'あなたはホストです',
-			'watchTogether.hostedBy' => ({required Object name}) => 'ホスト: ${name}',
-			'watchTogether.hostControlsPlayback' => 'ホストが再生を制御',
-			'watchTogether.anyoneCanControl' => '全員が再生を制御可能',
-			'watchTogether.roomLocked' => 'ルームはロック中',
-			'watchTogether.nowPlaying' => '再生中',
-			'watchTogether.nothingPlaying' => '再生中のコンテンツはありません',
-			'watchTogether.nothingPlayingHost' => 'いずれかのライブラリから再生すると、ルームで共有されます。',
-			'watchTogether.nothingPlayingGuest' => 'ホストが再生を始めると、ここに表示されます。',
-			'watchTogether.notShareable' => 'この動画はカタログ情報と一致しないため、同じサーバーにアクセスできる人しか再生できません。',
-			'watchTogether.searching' => 'ライブラリでこの動画を探しています…',
-			'watchTogether.yourCopy' => 'あなたのコピー',
-			'watchTogether.sharingYourCopy' => 'あなたのコピーを共有しています',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => 'あなたのコピーを再生中（${difference}）',
-			'watchTogether.mismatchTitle' => 'コピーの長さが異なります',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => '最も近いコピーはルームの動画より${difference}です。別の編集版やバージョンの可能性があります。',
-			'watchTogether.playAnyway' => 'このまま再生',
-			'watchTogether.chooseAnotherCopy' => '別のコピーを選択',
-			'watchTogether.dontPlay' => '再生しない',
-			'watchTogether.unavailableTitle' => 'この動画がありません',
-			'watchTogether.unavailableDescription' => 'Plebeianはライブラリでこの動画を見つけられませんでした。自分でコピーを選ぶか、もう一度検索してください。',
-			'watchTogether.chooseCopy' => 'コピーを選択',
-			'watchTogether.searchAgain' => '再検索',
-			'watchTogether.noCandidates' => 'ライブラリにコピーが見つかりません。',
-			'watchTogether.choiceFailed' => 'このコピーをルームで再生できませんでした',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration}長い',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration}短い',
-			'watchTogether.lengthSame' => '同じ長さ',
-			'watchTogether.lengthUnknown' => '長さ不明',
-			'watchTogether.joinCurrentPlayback' => '現在の再生に参加',
-			'watchTogether.joinCurrentPlaybackDescription' => 'ホストが現在視聴中のコンテンツに戻る',
-			'watchTogether.stopMedia' => '全員の動画を停止',
-			'watchTogether.syncOffset' => '同期オフセット',
-			'watchTogether.syncOffsetDescription' => '動画がルームより進んでいる、または遅れている場合にずらします。',
-			'watchTogether.offsetHint' => ({required Object difference}) => 'あなたのコピーはルームの動画より${difference}です。',
-			'watchTogether.applyDifference' => ({required Object offset}) => '${offset}を適用',
-			'watchTogether.offsetMinusSecond' => '-1秒',
-			'watchTogether.offsetMinusTenth' => '-100ms',
-			'watchTogether.offsetPlusTenth' => '+100ms',
-			'watchTogether.offsetPlusSecond' => '+1秒',
-			'watchTogether.participants' => '参加者',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '参加者${n}人', ), 
-			'watchTogether.hostBadge' => 'ホスト',
-			'watchTogether.nameYou' => ({required Object name}) => '${name}（あなた）',
-			'watchTogether.playerIdle' => '待機中',
-			'watchTogether.playerLoading' => '読み込み中',
-			'watchTogether.playerReady' => '準備完了',
-			'watchTogether.playerBuffering' => 'バッファリング中',
-			'watchTogether.matchSearching' => '検索中',
-			'watchTogether.matchMatched' => '動画あり',
-			'watchTogether.matchMismatched' => '長さが異なる',
-			'watchTogether.matchUnavailable' => '動画なし',
-			'watchTogether.participantOffset' => ({required Object offset}) => 'オフセット ${offset}',
-			'watchTogether.makeHost' => 'ホストにする',
-			'watchTogether.makeHostQuestion' => 'ホストを移譲しますか？',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name}が再生を制御し、全員のセッションを主導します。',
-			'watchTogether.transfer' => '移譲',
-			'watchTogether.removeParticipant' => 'ルームから削除',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '${name}を削除しますか？',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name}をルームから退出させます。ルームをロックしない限り、コードを使って再度参加できます。',
-			'watchTogether.remove' => '削除',
-			'watchTogether.roomSettings' => 'ルーム設定',
-			'watchTogether.letEveryoneControl' => '全員に再生の操作を許可',
-			'watchTogether.lockRoom' => 'ルームをロック',
-			'watchTogether.lockRoomDescription' => '新しい参加者は参加できなくなります',
-			'watchTogether.leaveRoom' => 'ルームを退出',
-			'watchTogether.leaveRoomQuestion' => 'ルームを退出しますか？',
-			'watchTogether.leaveRoomConfirm' => 'ルームコードを使って再度参加できます。',
-			'watchTogether.leave' => '退出',
-			'watchTogether.endRoom' => 'ルームを終了',
-			'watchTogether.endRoomQuestion' => 'ルームを終了しますか？',
-			'watchTogether.endRoomConfirm' => '参加者全員のルームが終了します。',
-			'watchTogether.end' => '終了',
-			'watchTogether.playBlockedTitle' => '再生が開始されませんでした',
-			'watchTogether.playBlockedDescription' => '再生を押して、ルームのみんなと一緒に視聴を始めてください。',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name}が再生しました',
-			'watchTogether.notices.playbackStarted' => '再生が開始されました',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name}が一時停止しました',
-			'watchTogether.notices.playbackPaused' => '再生が一時停止されました',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name}が${position}にジャンプしました',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => '${position}にジャンプしました',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name}が速度を${speed}に設定しました',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => '速度が${speed}に設定されました',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name}が${title}を再生しました',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => '${title}を再生中',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name}が動画を停止しました',
-			'watchTogether.notices.mediaStopped' => '動画が停止しました',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => '${name}を待っています…',
-			'watchTogether.notices.waitingForSomeone' => '他の参加者が追いつくのを待っています…',
-			'watchTogether.notices.finished' => '再生終了',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name}がホストになりました',
-			'watchTogether.notices.youAreNowHost' => 'あなたがホストになりました',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name}が参加しました',
-			'watchTogether.notices.left' => ({required Object name}) => '${name}が退出しました',
-			'watchTogether.notices.controlRefused' => '再生を操作できるのはホストのみです',
-			'watchTogether.notices.searchFailed' => '一部のサーバーでルームの動画を検索できませんでした',
-			'watchTogether.notices.playBlocked' => '再生を押して開始してください',
-			'watchTogether.notices.shareFailed' => 'この動画をルームと共有できませんでした',
-			'watchTogether.notices.downloadNotShared' => 'サーバーがオフラインの間、ダウンロードはルームと共有されません',
-			'watchTogether.notices.openFailed' => 'ルームの動画を開けませんでした',
-			'watchTogether.ended.ended' => 'ホストがルームを終了しました',
-			'watchTogether.ended.kicked' => 'ルームから削除されました',
-			'watchTogether.ended.expired' => 'ルームの有効期限が切れました',
-			'watchTogether.ended.replaced' => '別のデバイスでこのルームに参加しました',
-			'watchTogether.ended.lost' => 'ルームとの接続が切れました',
-			'watchTogether.errors.invalidCode' => 'ルームコードではありません。コードは0、1、I、L、Oを含まない6文字の英数字です。',
-			'watchTogether.errors.roomNotFound' => 'そのコードのルームはありません。終了した可能性があります。',
-			'watchTogether.errors.roomFull' => 'そのルームは満員です。',
-			'watchTogether.errors.roomLocked' => 'ホストがそのルームをロックしています。',
-			'watchTogether.errors.relayFull' => '「一緒に見る」は現在混み合っています。しばらくしてからもう一度お試しください。',
-			'watchTogether.errors.unreachable' => '「一緒に見る」のリレーサーバーに接続できませんでした。接続を確認してください。',
-			'watchTogether.errors.rateLimited' => '試行回数が多すぎます。しばらく待ってからもう一度お試しください。',
-			'watchTogether.errors.clientBlocked' => 'このバージョンのPlebeianではリレーサーバーを使用できません。アプリをアップデートしてください。',
-			'watchTogether.errors.forbidden' => 'その操作はホストのみ可能です。',
-			'watchTogether.errors.notInRoom' => 'ルームに参加していません。',
-			'watchTogether.errors.alreadyInRoom' => 'すでにルームに参加しています。',
-			'watchTogether.errors.resumeFailed' => 'ルームに再参加できませんでした。',
-			'watchTogether.errors.unsupported' => 'リレーサーバーがこの操作に対応していません。',
-			'watchTogether.errors.generic' => '問題が発生しました。もう一度お試しください。',
-			'watchTogether.untitledEpisode' => ({required Object number}) => 'エピソード${number}',
 			'downloads.title' => 'ダウンロード',
 			'downloads.manage' => '管理',
 			'downloads.tvShows' => 'テレビ番組',
@@ -5386,8 +5042,6 @@ extension on TranslationsJa {
 			'metadataEdit.summary' => 'あらすじ',
 			'metadataEdit.poster' => 'ポスター',
 			'metadataEdit.background' => '背景',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => 'ロゴ',
 			'metadataEdit.squareArt' => '正方形アート',
 			'metadataEdit.selectPoster' => 'ポスターを選択',
@@ -5539,6 +5193,8 @@ extension on TranslationsJa {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Simklに再接続',
 			'services.simklReconnect.subtitle' => 'Simklはこの接続で使用しているサインイン方法を廃止します。再接続するとsimkl.comが開き、Plebeianを承認できます。Plebeianがパスワードを知ることはありません。視聴履歴はSimklに残ります。',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => '${service} で Plebeian を有効化',
 			'services.deviceCode.instructions' => 'QRコードをスキャンするか、以下のアドレスにアクセスしてこのコードを入力してください:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => '${service} を開いて有効化',

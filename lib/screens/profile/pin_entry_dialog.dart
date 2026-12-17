@@ -697,22 +697,3 @@ Future<String?> showPinEntryDialog(BuildContext context, String userName, {Strin
 PlexHomeSwitchPinPrompt dialogPinPrompt(BuildContext context, String displayName) =>
     ({String? errorMessage}) async =>
         context.mounted ? showPinEntryDialog(context, displayName, errorMessage: errorMessage) : null;
-
-/// Two-step "set + confirm" PIN entry. Returns the matching PIN, or null
-/// when the user cancels. On mismatch, surfaces a snackbar via [onMismatch]
-/// (or no-op if not provided) and returns null — the helper keeps the UX
-/// in one place so multiple call sites don't drift.
-Future<String?> captureAndConfirmPin(
-  BuildContext context, {
-  String? setLabel,
-  String? confirmLabel,
-  void Function(BuildContext)? onMismatch,
-}) async {
-  final pin = await showPinEntryDialog(context, setLabel ?? t.profiles.setPinTitle);
-  if (pin == null || !context.mounted) return null;
-  final confirm = await showPinEntryDialog(context, confirmLabel ?? t.profiles.confirmPinTitle);
-  if (confirm == null || !context.mounted) return null;
-  if (pin == confirm) return pin;
-  onMismatch?.call(context);
-  return null;
-}

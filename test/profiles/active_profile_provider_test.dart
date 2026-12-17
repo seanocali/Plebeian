@@ -1,23 +1,38 @@
 import 'dart:async';
 
-import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/connection/connection.dart';
 import 'package:plebeian/connection/connection_registry.dart';
 import 'package:plebeian/database/app_database.dart';
+import 'package:plebeian/media/ids.dart';
+import 'package:plebeian/media/media_browser_dialect.dart';
 import 'package:plebeian/models/plex/plex_home_user.dart';
+import 'package:plebeian/profiles/active_profile_binder.dart';
 import 'package:plebeian/profiles/active_profile_provider.dart';
 import 'package:plebeian/profiles/plex_home_service.dart';
 import 'package:plebeian/profiles/profile.dart';
 import 'package:plebeian/profiles/profile_connection.dart';
 import 'package:plebeian/profiles/profile_connection_registry.dart';
 import 'package:plebeian/profiles/profile_registry.dart';
+import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/storage_service.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/types.dart';
 
 import '../test_helpers/prefs.dart';
+import '../test_helpers/multi_server_fixtures.dart';
+
+class _RecordingServerManager extends MultiServerManager {
+  final List<JellyfinConnection> selected = [];
+
+  @override
+  Future<bool> addJellyfinConnection(JellyfinConnection connection) async {
+    selected.add(connection);
+    updateServerStatus(ServerId(connection.serverMachineId), true);
+    return true;
+  }
+}
 
 final class _RecordingPreferencesPlatform extends SharedPreferencesAsyncPlatform {
   _RecordingPreferencesPlatform(this.delegate);
@@ -131,6 +146,12 @@ void main() {
   late _RecordingPreferencesPlatform preferencesPlatform;
   late List<PlexHomeUser> fetchedHomeUsers;
 
+  Future<void> saveServerAccount(String id, {MediaBrowserDialect dialect = MediaBrowserDialect.jellyfin}) async {
+    await connections.upsert(
+      _jellyfin(id, createdAt: DateTime(2026), primaryImageTag: 'avatar').copyWith(dialect: dialect),
+    );
+  }
+
   setUp(() async {
     resetSharedPreferencesForTest();
     preferencesPlatform = _RecordingPreferencesPlatform(SharedPreferencesAsyncPlatform.instance!);
@@ -183,7 +204,7 @@ void main() {
       // Fresh state: no auto-fallback to the first profile so the UI can
       // force the picker. The binder skips its rebind while active is null,
       // which is what avoids the surprise PIN prompt at first sign-in.
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
+      await saveServerAccount('p1');
       await provider.initialize();
       expect(provider.profiles, hasLength(1));
       expect(provider.activeId, isNull);
@@ -240,19 +261,14 @@ void main() {
     });
 
     group('avatarUrlFor', () {
-      test('returns the linked Jellyfin user picture after initialize', () async {
-        final profile = Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1));
+      test('returns the Jellyfin account picture after initialize', () async {
         final connection = _jellyfin('first', createdAt: DateTime(2025, 1, 1), primaryImageTag: 'avatar-tag');
-        await registry.upsert(profile);
         await connections.upsert(connection);
-        await profileConnections.upsert(
-          const ProfileConnection(profileId: 'p1', connectionId: 'first', userIdentifier: 'user-first'),
-        );
 
         await provider.initialize();
 
         expect(
-          provider.avatarUrlFor(profile.id),
+          provider.avatarUrlFor(serverAccountScopeId(connection.id)),
           'https://jellyfin.example/Users/user-first/Images/Primary'
           '?tag=avatar-tag&maxWidth=240&maxHeight=240',
         );
@@ -280,82 +296,26 @@ void main() {
         expect(provider.avatarUrlFor(profileId), 'https://images.example/home.jpg');
       });
 
-      test('linking an older connection updates the selected picture', () async {
-        final profile = Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1));
-        final newer = _jellyfin('newer', createdAt: DateTime(2026, 1, 2), primaryImageTag: 'newer-tag');
-        final older = _jellyfin('older', createdAt: DateTime(2025, 12, 31), primaryImageTag: 'older-tag');
-        await registry.upsert(profile);
-        await connections.upsert(newer);
-        await connections.upsert(older);
-        await profileConnections.upsert(
-          const ProfileConnection(profileId: 'p1', connectionId: 'newer', userIdentifier: 'user-newer'),
-        );
+      test('refreshing an account picture updates that account', () async {
+        final connection = _jellyfin('sam', createdAt: DateTime(2026), primaryImageTag: 'old');
+        await connections.upsert(connection);
+        await saveServerAccount('alex', dialect: MediaBrowserDialect.emby);
         await provider.initialize();
-        expect(
-          provider.avatarUrlFor(profile.id),
-          'https://jellyfin.example/Users/user-newer/Images/Primary'
-          '?tag=newer-tag&maxWidth=240&maxHeight=240',
-        );
+        final sam = serverAccountScopeId(connection.id);
+        final alex = serverAccountScopeId('alex');
+        final alexAvatar = provider.avatarUrlFor(alex);
+        expect(provider.avatarUrlFor(sam), contains('tag=old'));
 
         final changed = Completer<void>();
         void listener() {
-          if (provider.avatarUrlFor(profile.id)?.contains('older-tag') ?? false) {
-            if (!changed.isCompleted) changed.complete();
-          }
+          if (provider.avatarUrlFor(sam)?.contains('tag=new') == true && !changed.isCompleted) changed.complete();
         }
 
         provider.addListener(listener);
         addTearDown(() => provider.removeListener(listener));
-
-        await profileConnections.upsert(
-          const ProfileConnection(profileId: 'p1', connectionId: 'older', userIdentifier: 'user-older'),
-        );
+        await connections.upsert(connection.copyWith(primaryImageTag: 'new'));
         await changed.future.timeout(const Duration(seconds: 2));
-
-        expect(
-          provider.avatarUrlFor(profile.id),
-          'https://jellyfin.example/Users/user-older/Images/Primary'
-          '?tag=older-tag&maxWidth=240&maxHeight=240',
-        );
-      });
-
-      test('a corrected connection creation time re-picks the avatar without a restart', () async {
-        // createdAt is a real column, not part of toConfigJson, so the
-        // connection diff guard has to compare it explicitly. Nothing in
-        // normal operation rewrites it — ConnectionRegistry pins creation
-        // order across re-auth — but a restore or a backfill can, and
-        // swallowing that would leave a stale avatar until the next launch.
-        final profile = Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1));
-        await registry.upsert(profile);
-        await connections.upsert(_jellyfin('a', createdAt: DateTime(2025, 1, 1), primaryImageTag: 'a-tag'));
-        await connections.upsert(_jellyfin('b', createdAt: DateTime(2026, 1, 1), primaryImageTag: 'b-tag'));
-        await profileConnections.upsert(
-          const ProfileConnection(profileId: 'p1', connectionId: 'a', userIdentifier: 'user-a'),
-        );
-        await profileConnections.upsert(
-          const ProfileConnection(profileId: 'p1', connectionId: 'b', userIdentifier: 'user-b'),
-        );
-        await provider.initialize();
-        expect(provider.avatarUrlFor(profile.id), contains('tag=a-tag'));
-
-        final changed = Completer<void>();
-        void listener() {
-          if ((provider.avatarUrlFor(profile.id)?.contains('b-tag') ?? false) && !changed.isCompleted) {
-            changed.complete();
-          }
-        }
-
-        provider.addListener(listener);
-        addTearDown(() => provider.removeListener(listener));
-
-        // Straight to the table: the registry deliberately refuses to restamp
-        // an existing row, so this stands in for an out-of-band correction.
-        await (db.update(db.connections)..where((t) => t.id.equals('a'))).write(
-          ConnectionsCompanion(createdAt: Value(DateTime(2027, 1, 1).millisecondsSinceEpoch)),
-        );
-        await changed.future.timeout(const Duration(seconds: 2));
-
-        expect(provider.avatarUrlFor(profile.id), contains('tag=b-tag'));
+        expect(provider.avatarUrlFor(alex), alexAvatar);
       });
 
       test('token and timestamp churn on a link does not notify listeners', () async {
@@ -392,122 +352,138 @@ void main() {
         expect(notifications, 0);
       });
 
-      test('changing a Plex link user changes the picture and notifies listeners', () async {
-        final profile = Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1));
+      test('Plex Home users carry their own avatars in the account list', () async {
         final account = _account('plex.acct');
-        final firstUser = _homeUser('home-1', thumb: 'https://images.example/first.jpg');
-        final secondUser = _homeUser('home-2', id: 2, thumb: 'https://images.example/second.jpg');
-        fetchedHomeUsers = [firstUser, secondUser];
-        await registry.upsert(profile);
+        final first = _homeUser('home-1', thumb: 'https://images.example/first.jpg');
+        final second = _homeUser('home-2', id: 2, thumb: 'https://images.example/second.jpg');
+        fetchedHomeUsers = [first, second];
         await connections.upsert(account);
-        await profileConnections.upsert(
-          const ProfileConnection(profileId: 'p1', connectionId: 'plex.acct', userIdentifier: 'home-1'),
-        );
         expect(await plexHome.refresh(account), isTrue);
         await provider.initialize();
-        expect(provider.avatarUrlFor(profile.id), firstUser.thumb);
-
-        var notifications = 0;
-        final changed = Completer<void>();
-        void listener() {
-          notifications++;
-          if (provider.avatarUrlFor(profile.id) == secondUser.thumb && !changed.isCompleted) {
-            changed.complete();
-          }
+        for (final user in [first, second]) {
+          final id = plexHomeProfileId(accountConnectionId: account.id, homeUserUuid: user.uuid);
+          expect(provider.avatarUrlFor(id), user.thumb);
         }
-
-        provider.addListener(listener);
-        addTearDown(() => provider.removeListener(listener));
-
-        await profileConnections.upsert(
-          const ProfileConnection(profileId: 'p1', connectionId: 'plex.acct', userIdentifier: 'home-2'),
-        );
-        await changed.future.timeout(const Duration(seconds: 2));
-
-        expect(provider.avatarUrlFor(profile.id), secondUser.thumb);
-        expect(notifications, greaterThan(0));
       });
     });
 
     test('initialize resolves the stored active profile id', () async {
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
-      await registry.upsert(Profile.local(id: 'p2', displayName: 'Kids', createdAt: DateTime(2026, 1, 2)));
-      await storage.setActiveProfileId('p2');
+      await saveServerAccount('p1');
+      await saveServerAccount('p2', dialect: MediaBrowserDialect.emby);
+      await storage.setActiveProfileId(serverAccountScopeId('p2'));
       await provider.initialize();
-      expect(provider.activeId, 'p2');
+      expect(provider.activeId, serverAccountScopeId('p2'));
     });
 
     test('activate without PIN switches a non-protected profile', () async {
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
-      await registry.upsert(Profile.local(id: 'p2', displayName: 'Kids', createdAt: DateTime(2026, 1, 2)));
+      await saveServerAccount('p1');
+      await saveServerAccount('p2', dialect: MediaBrowserDialect.emby);
       await provider.initialize();
-      final p2 = provider.profiles.firstWhere((p) => p.id == 'p2');
+      final p2 = provider.profiles.firstWhere((p) => p.id == serverAccountScopeId('p2'));
       final ok = await provider.activate(p2);
       expect(ok, isTrue);
-      expect(provider.activeId, 'p2');
+      expect(provider.activeId, serverAccountScopeId('p2'));
+    });
+
+    test('switching users on one server binds the selected credentials without creating a local profile', () async {
+      final manager = _RecordingServerManager();
+      final servers = testMultiServerProvider(manager);
+      final binder = ActiveProfileBinder(
+        activeProfile: provider,
+        connections: connections,
+        profileConnections: profileConnections,
+        serverManager: manager,
+        multiServerProvider: servers,
+        pinPrompt: (_, {String? errorMessage}) async => null,
+      );
+      addTearDown(() {
+        binder.dispose();
+        servers.dispose();
+        manager.dispose();
+      });
+      final first = _jellyfin('sam', createdAt: DateTime(2026), primaryImageTag: 'sam');
+      final second = first.copyWith(id: 'alex', userId: 'user-alex', userName: 'Alex', accessToken: 'token-alex');
+      await connections.upsert(first);
+      await connections.upsert(second);
+      await provider.initialize();
+
+      for (final connection in [first, second, first]) {
+        final accountId = serverAccountScopeId(connection.id);
+        final account = provider.profiles.singleWhere((item) => item.id == accountId);
+        expect(await provider.activate(account), isTrue);
+        await binder.rebindActive();
+        expect(provider.activeId, accountId);
+        expect(manager.selected.last.userId, connection.userId);
+        expect(manager.selected.last.accessToken, connection.accessToken);
+      }
+      expect(await registry.list(), isEmpty);
+      expect(await profileConnections.listAll(), isEmpty);
     });
 
     test('recency failure leaves stored and in-memory active identity unchanged', () async {
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
-      await registry.upsert(Profile.local(id: 'p2', displayName: 'Kids', createdAt: DateTime(2026, 1, 2)));
-      await storage.setActiveProfileId('p1');
+      await saveServerAccount('p1');
+      await saveServerAccount('p2', dialect: MediaBrowserDialect.emby);
+      await storage.setActiveProfileId(serverAccountScopeId('p1'));
       await provider.initialize();
       preferencesPlatform.writes.clear();
-      preferencesPlatform.failIntKey = 'profile_last_used_p2';
+      preferencesPlatform.failIntKey = 'profile_last_used_${serverAccountScopeId('p2')}';
 
-      final p2 = provider.profiles.firstWhere((profile) => profile.id == 'p2');
+      final p2 = provider.profiles.firstWhere((profile) => profile.id == serverAccountScopeId('p2'));
       await expectLater(provider.activate(p2), throwsA(isA<StateError>()));
       await storage.prefs.reloadCache();
 
-      expect(preferencesPlatform.writes, ['int:profile_last_used_p2']);
-      expect(storage.getProfileLastUsed('p2'), isNull);
-      expect(storage.getActiveProfileId(), 'p1');
-      expect(provider.activeId, 'p1');
+      expect(preferencesPlatform.writes, ['int:profile_last_used_${serverAccountScopeId('p2')}']);
+      expect(storage.getProfileLastUsed(serverAccountScopeId('p2')), isNull);
+      expect(storage.getActiveProfileId(), serverAccountScopeId('p1'));
+      expect(provider.activeId, serverAccountScopeId('p1'));
     });
 
     test('activation persists recency then marker before notifying listeners', () async {
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
-      await registry.upsert(Profile.local(id: 'p2', displayName: 'Kids', createdAt: DateTime(2026, 1, 2)));
-      await storage.setActiveProfileId('p1');
+      await saveServerAccount('p1');
+      await saveServerAccount('p2', dialect: MediaBrowserDialect.emby);
+      await storage.setActiveProfileId(serverAccountScopeId('p1'));
       await provider.initialize();
       preferencesPlatform.writes.clear();
       var notifiedAfterCommit = false;
       void listener() {
-        if (provider.activeId != 'p2') return;
+        if (provider.activeId != serverAccountScopeId('p2')) return;
         notifiedAfterCommit =
-            storage.getProfileLastUsed('p2') != null &&
-            storage.getActiveProfileId() == 'p2' &&
+            storage.getProfileLastUsed(serverAccountScopeId('p2')) != null &&
+            storage.getActiveProfileId() == serverAccountScopeId('p2') &&
             preferencesPlatform.writes.length >= 2 &&
-            preferencesPlatform.writes[0] == 'int:profile_last_used_p2' &&
+            preferencesPlatform.writes[0] == 'int:profile_last_used_${serverAccountScopeId('p2')}' &&
             preferencesPlatform.writes[1] == 'string:active_app_profile_id';
       }
 
       provider.addListener(listener);
       addTearDown(() => provider.removeListener(listener));
-      final p2 = provider.profiles.firstWhere((profile) => profile.id == 'p2');
+      final p2 = provider.profiles.firstWhere((profile) => profile.id == serverAccountScopeId('p2'));
 
       expect(await provider.activate(p2), isTrue);
 
-      expect(preferencesPlatform.writes.take(2), ['int:profile_last_used_p2', 'string:active_app_profile_id']);
+      expect(preferencesPlatform.writes.take(2), [
+        'int:profile_last_used_${serverAccountScopeId('p2')}',
+        'string:active_app_profile_id',
+      ]);
       expect(notifiedAfterCommit, isTrue);
     });
 
     test('activate moves the selected profile to the front by recent usage', () async {
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
-      await registry.upsert(Profile.local(id: 'p2', displayName: 'Kids', createdAt: DateTime(2026, 1, 2)));
+      await saveServerAccount('p1');
+      await saveServerAccount('p2', dialect: MediaBrowserDialect.emby);
       await provider.initialize();
-      expect(provider.profiles.map((p) => p.id).toList(), ['p1', 'p2']);
+      expect(provider.profiles.map((p) => p.id).toList(), [serverAccountScopeId('p1'), serverAccountScopeId('p2')]);
 
-      final p2 = provider.profiles.firstWhere((p) => p.id == 'p2');
+      final p2 = provider.profiles.firstWhere((p) => p.id == serverAccountScopeId('p2'));
       final ok = await provider.activate(p2);
 
       expect(ok, isTrue);
-      expect(provider.profiles.map((p) => p.id).toList(), ['p2', 'p1']);
-      expect(storage.getProfileLastUsed('p2'), isNotNull);
+      expect(provider.profiles.map((p) => p.id).toList(), [serverAccountScopeId('p2'), serverAccountScopeId('p1')]);
+      expect(storage.getProfileLastUsed(serverAccountScopeId('p2')), isNotNull);
     });
 
     test('clearActiveProfile clears storage and in-memory active profile', () async {
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
+      await saveServerAccount('p1');
       await provider.initialize();
       await provider.activate(provider.profiles.single);
 
@@ -517,18 +493,17 @@ void main() {
       expect(provider.active, isNull);
     });
 
-    test('activate rejects wrong PIN for a protected local profile', () async {
-      await registry.upsert(
-        Profile.local(id: 'p1', displayName: 'Kids', pinHash: computePinHash('1234'), createdAt: DateTime(2026, 1, 1)),
-      );
+    test('old local records are absent from the account list', () async {
+      await registry.upsert(Profile.local(id: 'old', displayName: 'Old', createdAt: DateTime(2026)));
+      await storage.setActiveProfileId('old');
+      await saveServerAccount('p1');
       await provider.initialize();
-      final p1 = provider.profiles.first;
-      expect(await provider.activate(p1, pin: 'wrong'), isFalse);
-      expect(await provider.activate(p1, pin: '1234'), isTrue);
+      expect(provider.profiles.map((account) => account.id), [serverAccountScopeId('p1')]);
+      expect(provider.active, isNull);
     });
 
     test('hasMultipleProfiles reflects the registry size', () async {
-      await registry.upsert(Profile.local(id: 'p1', displayName: 'Owner', createdAt: DateTime(2026, 1, 1)));
+      await saveServerAccount('p1');
       await provider.initialize();
       expect(provider.hasMultipleProfiles, isFalse);
       // Latch onto the next provider notification that flips the flag,
@@ -544,7 +519,7 @@ void main() {
 
       provider.addListener(listener);
       addTearDown(() => provider.removeListener(listener));
-      await registry.upsert(Profile.local(id: 'p2', displayName: 'Kids', createdAt: DateTime(2026, 1, 2)));
+      await saveServerAccount('p2', dialect: MediaBrowserDialect.emby);
       await flipped.future.timeout(const Duration(seconds: 2));
       expect(provider.hasMultipleProfiles, isTrue);
     });

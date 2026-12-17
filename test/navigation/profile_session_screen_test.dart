@@ -30,6 +30,7 @@ import 'package:provider/provider.dart';
 import '../test_helpers/io_fakes.dart';
 import '../test_helpers/multi_server_fixtures.dart';
 import '../test_helpers/prefs.dart';
+import '../test_helpers/legacy_profile_fixture_provider.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -475,7 +476,7 @@ class _SessionGraph {
       profileConnectionRegistry: profileConnectionRegistry,
       storage: storage,
       plexHome: plexHome,
-      activeProfile: ActiveProfileProvider(
+      activeProfile: LegacyProfileFixtureProvider(
         registry: profileRegistry,
         plexHome: plexHome,
         connections: connectionRegistry,

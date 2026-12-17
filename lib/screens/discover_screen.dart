@@ -4,7 +4,6 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:plebeian/widgets/app_icon.dart';
-import '../widgets/server_activities_button.dart';
 import 'package:provider/provider.dart';
 import '../focus/covered_route_focus_boundary.dart';
 import '../focus/focusable_action_bar.dart';
@@ -17,17 +16,10 @@ import '../media/media_hub.dart';
 import '../widgets/toolbar_scrim.dart';
 import '../widgets/system_clock.dart';
 import '../providers/discover_provider.dart';
-import '../providers/multi_server_provider.dart';
-import '../widgets/hub_section.dart';
-import '../widgets/app_menu.dart';
-import '../widgets/loading_indicator_box.dart';
-import '../widgets/profile_switching_overlay.dart';
-import 'profile/profile_switch_screen.dart';
-import 'profile/profile_teardown.dart';
 import '../profiles/active_profile_provider.dart';
-import '../profiles/profile.dart';
-import '../profiles/profile_activation.dart';
 import '../profiles/profile_avatar.dart';
+import '../widgets/hub_section.dart';
+import '../widgets/loading_indicator_box.dart';
 import '../services/settings_service.dart';
 import '../widgets/settings_builder.dart';
 import '../widgets/tv_browse_rail.dart';
@@ -38,7 +30,6 @@ import '../mixins/refreshable.dart';
 import '../mixins/tab_visibility_aware.dart';
 import '../i18n/strings.g.dart';
 import '../utils/app_logger.dart';
-import '../utils/dialogs.dart';
 import '../utils/hub_icons.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/platform_detector.dart';
@@ -48,14 +39,14 @@ import '../theme/mono_tokens.dart';
 import 'libraries/content_state_builder.dart';
 import 'libraries/state_messages.dart';
 import 'main_screen.dart';
-import '../navigation/settings_shortcut.dart';
-import '../watch_together/watch_together.dart';
 import '../providers/companion_remote_provider.dart';
 import '../widgets/companion_remote/remote_session_dialog.dart';
 import 'companion_remote/mobile_remote_screen.dart';
 
 class DiscoverScreen extends StatefulWidget {
-  const DiscoverScreen({super.key});
+  const DiscoverScreen({super.key, this.onOpenProfileMenu});
+
+  final Future<void> Function(BuildContext)? onOpenProfileMenu;
 
   @override
   State<DiscoverScreen> createState() => _DiscoverScreenState();
@@ -76,7 +67,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   bool get _areHubsLoading => _discover.areHubsLoading;
   String? get _errorMessage => _discover.errorMessage == null ? null : t.errors.unableToLoad(context: t.common.home);
 
-  bool _switchingProfile = false;
   final ScrollController _scrollController = ScrollController();
   bool _isTabVisible = true;
 
@@ -100,8 +90,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   final _hubFocusMemory = HubFocusMemory();
 
   final _actionBarKey = GlobalKey<FocusableActionBarState>();
-  final _serverActivitiesButtonKey = GlobalKey<ServerActivitiesButtonState>();
-  final _userMenuKey = GlobalKey<AppMenuButtonState<String>>();
 
   /// The TV error state's Retry action, focusable by the rail claim and the
   /// toolbar's Down handoff.
@@ -449,9 +437,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   }
 
   @override
-  void manualRefresh() => unawaited(_refreshFromToolbar());
+  void manualRefresh() => unawaited(_refreshManually());
 
-  Future<void> _refreshFromToolbar() async {
+  Future<void> _refreshManually() async {
     final outcome = await _discover.refreshNow();
     if (!mounted) return;
     switch (outcome) {
@@ -499,137 +487,36 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return serverIds.length > 1;
   }
 
-  Future<void> _handleLogout() async {
-    final confirm = await showConfirmDialog(
-      context,
-      title: t.common.logout,
-      message: t.messages.logoutConfirm,
-      confirmText: t.common.logout,
-      isDestructive: true,
-    );
-
-    if (confirm && mounted) {
-      await logoutAllProfiles(context);
-    }
-  }
-
-  void _handleSwitchProfile(BuildContext context) {
-    Navigator.of(
-      context,
-      rootNavigator: true,
-    ).push(MaterialPageRoute(builder: (context) => const ProfileSwitchScreen()));
-  }
-
-  void _handleOpenSettings(BuildContext context) {
-    final mainScope = MainScreenFocusScope.of(context, listen: false);
-    if (mainScope != null) {
-      mainScope.openSettings?.call();
-      return;
-    }
-
-    Navigator.push(context, buildSettingsRoute());
-  }
-
-  /// Build the [FocusableAction] wrapping the user menu.
-  /// Pulls live state from [ActiveProfileProvider]; the menu reuses
-  /// [_userMenuItems] for the menu contents so d-pad and tap paths
-  /// stay in sync.
-  FocusableAction _buildUserMenuAction(BuildContext context) {
-    final activeProvider = context.watch<ActiveProfileProvider>();
-    final active = activeProvider.active;
-    final profiles = activeProvider.profiles;
-
-    return FocusableAction(
-      onPressed: _switchingProfile ? null : () => _userMenuKey.currentState?.showButtonMenu(focusFirstItem: true),
-      child: AppMenuButton<String>(
-        key: _userMenuKey,
-        enabled: !_switchingProfile,
-        icon: active != null
-            ? ProfileAvatar(profile: active, size: 32, avatarUrl: activeProvider.avatarUrlFor(active.id))
-            : const AppIcon(Icons.account_circle, fill: 1, size: 32, color: Colors.white),
-        tooltip: t.profiles.sectionTitle,
-        adaptiveSheet: true,
-        anchorAlignment: AppMenuAnchorAlignment.end,
-        onSelected: (value) => unawaited(_handleUserMenuAction(context, value)),
-        entriesBuilder: (context) =>
-            _userMenuItems(context, activeProfile: active, profiles: profiles, activeProvider: activeProvider),
-      ),
-    );
-  }
-
-  List<AppMenuEntry<String>> _userMenuItems(
-    BuildContext context, {
-    required Profile? activeProfile,
-    required List<Profile> profiles,
-    required ActiveProfileProvider activeProvider,
-  }) {
-    final theme = Theme.of(context);
-    final switchable = profiles.where((p) => p.id != activeProfile?.id).toList();
-
-    return [
-      for (final p in switchable)
-        AppMenuItem<String>(
-          value: 'profile:${p.id}',
-          leading: ProfileAvatar(profile: p, size: 24, avatarUrl: activeProvider.avatarUrlFor(p.id)),
-          label: p.displayName,
-          trailing: p.isPinProtected
-              ? AppIcon(Icons.lock, fill: 1, size: 14, color: theme.colorScheme.onSurfaceVariant)
-              : null,
-        ),
-      if (switchable.isNotEmpty) const AppMenuDivider(),
-      AppMenuItem<String>(value: 'manage_profiles', icon: Icons.group, label: t.profiles.sectionTitle),
-      AppMenuItem<String>(value: 'settings', icon: Icons.settings, label: t.common.settings),
-      AppMenuItem<String>(value: 'logout', icon: Icons.logout, label: t.common.logout),
-    ];
-  }
-
-  Future<void> _handleUserMenuAction(BuildContext context, String value) async {
-    if (_switchingProfile) return;
-    if (value == 'logout') {
-      unawaited(_handleLogout());
-      return;
-    }
-    if (value == 'manage_profiles') {
-      _handleSwitchProfile(context);
-      return;
-    }
-    if (value == 'settings') {
-      _handleOpenSettings(context);
-      return;
-    }
-    if (value.startsWith('profile:')) {
-      final id = value.substring('profile:'.length);
-      final active = context.read<ActiveProfileProvider>();
-      final target = active.profiles.where((p) => p.id == id).firstOrNull;
-      if (target == null) return;
-      await _switchProfileFromMenu(target);
-    }
-  }
-
-  Future<void> _switchProfileFromMenu(Profile profile) async {
-    if (_switchingProfile) return;
-    setState(() => _switchingProfile = true);
-    try {
-      await switchProfileFromUi(context, profile);
-    } finally {
-      if (mounted) {
-        setState(() => _switchingProfile = false);
-      }
-    }
-  }
-
   Widget _buildOverlaidAppBar() {
     final colorScheme = Theme.of(context).colorScheme;
     final foregroundColor = colorScheme.onSurface;
     return ToolbarScrim(
       child: Row(
         children: [
-          if (PlatformDetector.isMobile(context))
-            Text(
-              t.discover.title,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(color: foregroundColor, fontWeight: .bold),
+          if (PlatformDetector.isMobile(context)) ...[
+            if (widget.onOpenProfileMenu case final openProfileMenu?)
+              Builder(
+                builder: (context) {
+                  final profiles = context.watch<ActiveProfileProvider>();
+                  final active = profiles.active;
+                  if (active == null || profiles.profiles.length < 2) return const SizedBox.shrink();
+                  return IconButton(
+                    icon: ProfileAvatar(profile: active, avatarUrl: profiles.avatarUrlFor(active.id), size: 28),
+                    tooltip: t.connections.switchAccount,
+                    onPressed: () => unawaited(openProfileMenu(context)),
+                  );
+                },
+              ),
+            Expanded(
+              child: Text(
+                t.discover.title,
+                maxLines: 1,
+                overflow: .ellipsis,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: foregroundColor, fontWeight: .bold),
+              ),
             ),
-          const Spacer(),
+          ] else
+            const Spacer(),
           // TV only: a fullscreen leanback app hides the system clock, while a
           // phone status bar and a desktop menu bar already show one.
           if (PlatformDetector.isTV()) ...[
@@ -638,11 +525,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
             ),
             const SizedBox(width: 12),
           ],
-          Consumer2<WatchTogetherProvider, CompanionRemoteProvider>(
-            builder: (context, watchTogether, companionRemote, _) {
+          Consumer<CompanionRemoteProvider>(
+            builder: (context, companionRemote, _) {
               final isDesktop = PlatformDetector.shouldActAsRemoteHost(context);
-              void openWatchTogether() =>
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const WatchTogetherScreen()));
               void openCompanionRemote() {
                 if (isDesktop) {
                   RemoteSessionDialog.show(context);
@@ -656,44 +541,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                 onNavigateLeft: _navigateToSidebar,
                 onNavigateDown: _focusContentFromAppBar,
                 actions: [
-                  FocusableAction(icon: Icons.refresh, iconColor: foregroundColor, onPressed: manualRefresh),
-                  // Watch Together
-                  FocusableAction(
-                    onPressed: openWatchTogether,
-                    child: Stack(
-                      children: [
-                        IconButton(
-                          icon: AppIcon(
-                            Icons.group,
-                            fill: watchTogether.isInSession ? 1 : 0,
-                            color: watchTogether.isInSession ? colorScheme.primary : foregroundColor,
-                          ),
-                          onPressed: openWatchTogether,
-                          tooltip: t.watchTogether.title,
-                        ),
-                        // Badges sit over the button they label, so they must
-                        // not swallow its hover and clicks (#2846).
-                        if (watchTogether.isInSession && watchTogether.participantCount > 1)
-                          Positioned(
-                            top: 6,
-                            right: 6,
-                            child: IgnorePointer(
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                                decoration: BoxDecoration(
-                                  color: colorScheme.primary,
-                                  borderRadius: const BorderRadius.all(Radius.circular(8)),
-                                ),
-                                child: Text(
-                                  '${watchTogether.participantCount}',
-                                  style: TextStyle(color: colorScheme.onPrimary, fontSize: 10, fontWeight: .bold),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
                   // Companion Remote
                   FocusableAction(
                     onPressed: openCompanionRemote,
@@ -727,18 +574,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       ],
                     ),
                   ),
-                  // Server Tasks — Plex-only (`/activities` API has no
-                  // Jellyfin equivalent), hide the button entirely on
-                  // Jellyfin-only profiles so the chrome doesn't show
-                  // a permanently empty popover.
-                  if (PlatformDetector.isDesktop(context) &&
-                      context.select<MultiServerProvider, bool>((p) => p.hasOnlinePlexServers))
-                    FocusableAction(
-                      onPressed: () => _serverActivitiesButtonKey.currentState?.togglePanel(),
-                      child: ServerActivitiesButton(key: _serverActivitiesButtonKey),
-                    ),
-                  // User menu — profiles + sign out
-                  _buildUserMenuAction(context),
                 ],
               );
             },
@@ -919,7 +754,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               // initial/tab-switch focus lands on content (hero/hubs), not the toolbar.
               // Toolbar buttons are still reachable via explicit UP from hero section.
               Positioned(top: 0, left: 0, right: 0, child: ExcludeFocusTraversal(child: _buildOverlaidAppBar())),
-              if (_switchingProfile) const ProfileSwitchingOverlay(),
             ],
           );
         },
@@ -1002,13 +836,13 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   // Cached for the same reason: every provider notification (Continue
   // Watching refreshes on return from Detail or the player) rebuilds this
   // screen, and the toolbar was most of that rebuild. Its own content reads
-  // only the theme, translations and _switchingProfile; the providers and
-  // clock inside it rebuild themselves.
+  // only the theme and translations; the providers and clock inside it
+  // rebuild themselves.
   Widget? _tvToolbarOverlayWidget;
-  (ThemeData, Translations, bool)? _tvToolbarOverlayWidgetKey;
+  (ThemeData, Translations)? _tvToolbarOverlayWidgetKey;
 
   Widget _cachedTvToolbarOverlay() {
-    final key = (Theme.of(context), t, _switchingProfile);
+    final key = (Theme.of(context), t);
     if (_tvToolbarOverlayWidget != null && key == _tvToolbarOverlayWidgetKey) return _tvToolbarOverlayWidget!;
     _tvToolbarOverlayWidgetKey = key;
     return _tvToolbarOverlayWidget = TvToolbarOverlay(child: _buildOverlaidAppBar());
@@ -1052,7 +886,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               child: _cachedTvBrowseRail(browseHubs, showServerName: showServerNameOnHubs || hubsSpanMultipleServers),
             ),
           _cachedTvToolbarOverlay(),
-          if (_switchingProfile) const ProfileSwitchingOverlay(),
         ],
       ),
     );

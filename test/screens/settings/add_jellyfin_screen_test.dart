@@ -16,7 +16,6 @@ import 'package:plebeian/profiles/active_profile_binder.dart';
 import 'package:plebeian/profiles/active_profile_provider.dart';
 import 'package:plebeian/profiles/plex_home_service.dart';
 import 'package:plebeian/profiles/profile.dart';
-import 'package:plebeian/profiles/profile_connection.dart';
 import 'package:plebeian/profiles/profile_connection_registry.dart';
 import 'package:plebeian/profiles/profile_registry.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
@@ -32,9 +31,6 @@ import 'package:provider/provider.dart';
 
 import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/prefs.dart';
-
-Profile _profile(String id) =>
-    Profile.local(id: id, displayName: id, sortOrder: 0, createdAt: DateTime.fromMillisecondsSinceEpoch(0));
 
 Widget _testApp(Widget home) => MaterialApp(theme: monoTheme(MonoPalette.dark), home: home);
 
@@ -159,10 +155,6 @@ class _CountingJellyfinManager extends MultiServerManager {
   }
 }
 
-class _RouteJoinFailure implements Exception {
-  const _RouteJoinFailure();
-}
-
 class _NoWatchActiveProfileProvider extends ActiveProfileProvider {
   _NoWatchActiveProfileProvider({
     required super.registry,
@@ -189,18 +181,22 @@ class _CountingActiveProfileBinder extends ActiveProfileBinder {
   int calls = 0;
 
   @override
+  void start({bool allowInitialPinPrompt = true}) {
+    calls++;
+  }
+
+  @override
   Future<void> rebindIfActive(String profileId) async {
     calls++;
   }
 }
 
-class _FailingRouteJoinRegistry extends ProfileConnectionRegistry {
-  _FailingRouteJoinRegistry(super.db);
+class _FailingConnectionRegistry extends ConnectionRegistry {
+  _FailingConnectionRegistry(super.db);
 
   @override
-  Future<void> upsert(ProfileConnection connection, {bool makeDefault = false}) async {
-    await super.upsert(connection, makeDefault: makeDefault);
-    throw const _RouteJoinFailure();
+  Future<void> upsert(Connection connection, {Connection? expected, void Function()? checkCurrent}) async {
+    throw StateError('Failed to save account');
   }
 }
 
@@ -228,12 +224,12 @@ class _RouteHarness {
   final _CountingJellyfinManager manager;
   final MultiServerProvider multiServerProvider;
   final _CountingActiveProfileBinder binder;
-  static Future<_RouteHarness> create({bool failJoin = false}) async {
+  static Future<_RouteHarness> create({bool failSave = false}) async {
     final db = AppDatabase.forTesting(NativeDatabase.memory());
     final storage = await StorageService.getInstance();
     final profiles = ProfileRegistry(db);
-    final connections = ConnectionRegistry(db);
-    final profileConnections = failJoin ? _FailingRouteJoinRegistry(db) : ProfileConnectionRegistry(db);
+    final connections = failSave ? _FailingConnectionRegistry(db) : ConnectionRegistry(db);
+    final profileConnections = ProfileConnectionRegistry(db);
     final plexHome = _NoTimerPlexHomeService(
       connections: connections,
       profileConnections: profileConnections,
@@ -807,7 +803,7 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:Discovered:srv-2');
   });
 
-  testWidgets('password sign-in commits one complete bundle and binds once', (tester) async {
+  testWidgets('password sign-in saves the account and binds once', (tester) async {
     resetSharedPreferencesForTest();
     CredentialVault.resetKeyForTesting();
     final harness = await _RouteHarness.create();
@@ -839,20 +835,19 @@ void main() {
         joins: await harness.profileConnections.listAll(),
       );
     });
-    expect(bundle!.profiles, hasLength(1));
+    expect(bundle!.profiles, isEmpty);
     expect(bundle.connections, hasLength(1));
-    expect(bundle.joins, hasLength(1));
-    expect(bundle.joins.single.profileId, bundle.profiles.single.id);
-    expect(bundle.joins.single.connectionId, bundle.connections.single.id);
-    expect(harness.storage.getActiveProfileId(), bundle.profiles.single.id);
-    expect(harness.activeProfiles.activeId, bundle.profiles.single.id);
+    expect(bundle.joins, isEmpty);
+    final id = serverAccountScopeId(bundle.connections.single.id);
+    expect(harness.storage.getActiveProfileId(), id);
+    expect(harness.activeProfiles.activeId, id);
     expect(harness.binder.calls, 1);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await harness.dispose();
   });
 
-  testWidgets('Quick Connect commits one complete bundle and binds once', (tester) async {
+  testWidgets('Quick Connect saves the account and binds once', (tester) async {
     resetSharedPreferencesForTest();
     CredentialVault.resetKeyForTesting();
     final harness = await _RouteHarness.create();
@@ -882,23 +877,22 @@ void main() {
         joins: await harness.profileConnections.listAll(),
       );
     });
-    expect(bundle!.profiles, hasLength(1));
+    expect(bundle!.profiles, isEmpty);
     expect(bundle.connections, hasLength(1));
-    expect(bundle.joins, hasLength(1));
-    expect(bundle.joins.single.profileId, bundle.profiles.single.id);
-    expect(bundle.joins.single.connectionId, bundle.connections.single.id);
-    expect(harness.storage.getActiveProfileId(), bundle.profiles.single.id);
-    expect(harness.activeProfiles.activeId, bundle.profiles.single.id);
+    expect(bundle.joins, isEmpty);
+    final id = serverAccountScopeId(bundle.connections.single.id);
+    expect(harness.storage.getActiveProfileId(), id);
+    expect(harness.activeProfiles.activeId, id);
     expect(harness.binder.calls, 1);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await harness.dispose();
   });
 
-  testWidgets('join failure leaves route open, state unchanged, and never binds', (tester) async {
+  testWidgets('failure to save an account leaves sign-in open and never binds', (tester) async {
     resetSharedPreferencesForTest();
     CredentialVault.resetKeyForTesting();
-    final harness = await _RouteHarness.create(failJoin: true);
+    final harness = await _RouteHarness.create(failSave: true);
     await tester.runAsync(() => CredentialVault.protect('opaque-vault-warmup'));
     var routeCompleted = false;
     late Future<bool?> routeResult;
@@ -941,41 +935,5 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     routeResult.ignore();
     await harness.dispose();
-  });
-
-  group('Jellyfin profile binding decisions', () {
-    test('creates a local profile only on true first-run with no profiles', () {
-      expect(shouldCreateLocalJellyfinProfile(targetProfile: null, activeProfile: null, hasProfiles: false), isTrue);
-      expect(
-        shouldPromptForJellyfinProfileSelection(targetProfile: null, activeProfile: null, hasProfiles: false),
-        isFalse,
-      );
-    });
-
-    test('uses existing active profile without prompting or creating', () {
-      final active = _profile('active');
-      expect(shouldCreateLocalJellyfinProfile(targetProfile: null, activeProfile: active, hasProfiles: true), isFalse);
-      expect(
-        shouldPromptForJellyfinProfileSelection(targetProfile: null, activeProfile: active, hasProfiles: true),
-        isFalse,
-      );
-    });
-
-    test('prompts when profiles exist but no profile is active', () {
-      expect(shouldCreateLocalJellyfinProfile(targetProfile: null, activeProfile: null, hasProfiles: true), isFalse);
-      expect(
-        shouldPromptForJellyfinProfileSelection(targetProfile: null, activeProfile: null, hasProfiles: true),
-        isTrue,
-      );
-    });
-
-    test('explicit target profile never creates or prompts', () {
-      final target = _profile('target');
-      expect(shouldCreateLocalJellyfinProfile(targetProfile: target, activeProfile: null, hasProfiles: true), isFalse);
-      expect(
-        shouldPromptForJellyfinProfileSelection(targetProfile: target, activeProfile: null, hasProfiles: true),
-        isFalse,
-      );
-    });
   });
 }

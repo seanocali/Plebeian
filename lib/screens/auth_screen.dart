@@ -31,7 +31,7 @@ import '../utils/navigation_transitions.dart';
 import '../widgets/backend_badge.dart';
 import '../widgets/dialog_action_button.dart';
 import 'auth/plex_pin_auth_flow.dart';
-import 'profile/profile_switch_screen.dart';
+import 'profile/account_switch_screen.dart';
 import 'settings/add_jellyfin_screen.dart';
 
 class AuthScreen extends StatefulWidget {
@@ -205,7 +205,7 @@ class _AuthScreenState extends State<AuthScreen> {
       if (promptHandled) {
         final selected = await Navigator.of(
           context,
-        ).push<bool>(MaterialPageRoute(builder: (_) => const ProfileSwitchScreen(requireSelection: true)));
+        ).push<bool>(MaterialPageRoute(builder: (_) => const AccountSwitchScreen(requireSelection: true)));
         if (!mounted) return;
         if (selected != true || activeProfiles.active == null) {
           setState(() => _isAuthenticating = false);

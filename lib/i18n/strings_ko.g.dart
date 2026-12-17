@@ -78,7 +78,6 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$collections$ko collections = _Translations$collections$ko._(_root);
 	@override late final _Translations$playlists$ko playlists = _Translations$playlists$ko._(_root);
 	@override late final _Translations$music$ko music = _Translations$music$ko._(_root);
-	@override late final _Translations$watchTogether$ko watchTogether = _Translations$watchTogether$ko._(_root);
 	@override late final _Translations$downloads$ko downloads = _Translations$downloads$ko._(_root);
 	@override late final _Translations$shaders$ko shaders = _Translations$shaders$ko._(_root);
 	@override late final _Translations$companionRemote$ko companionRemote = _Translations$companionRemote$ko._(_root);
@@ -375,10 +374,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get keyboardShortcutsDescription => '키보드 단축키를 사용자 지정합니다';
 	@override String get videoPlayerNavigation => '비디오 플레이어 탐색';
 	@override String get videoPlayerNavigationDescription => '방향 키로 비디오 플레이어 컨트롤을 탐색합니다';
-	@override String get watchTogetherRelay => '함께 보기 릴레이';
-	@override String get watchTogetherRelayDescription => '직접 설정하지 않으면 공개 Open Watch Party 릴레이를 사용합니다';
-	@override String get watchTogetherRelayHint => 'https://my-relay.example.com';
-	@override String get watchTogetherRelayInvalid => '올바른 HTTP 또는 HTTPS 릴레이 기본 URL을 입력하세요.';
 	@override String get crashReporting => '충돌 보고';
 	@override String get crashReportingDescription => '앱 개선을 위해 충돌 보고서 전송';
 	@override String get debugLogging => '디버그 로깅';
@@ -1764,123 +1759,6 @@ class _Translations$music$ko extends Translations$music$en {
 	@override late final _Translations$music$discography$ko discography = _Translations$music$discography$ko._(_root);
 }
 
-// Path: watchTogether
-class _Translations$watchTogether$ko extends Translations$watchTogether$en {
-	_Translations$watchTogether$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '함께 보기';
-	@override String get description => '친구 및 가족과 콘텐츠를 동시에 시청하세요';
-	@override String get createRoom => '방 만들기';
-	@override String get creatingRoom => '방 만드는 중...';
-	@override String get joinRoom => '방 참여';
-	@override String get joiningRoom => '방에 참여하는 중...';
-	@override String get connecting => '연결 중...';
-	@override String get relayPublic => '방은 공개 Open Watch Party 릴레이를 사용합니다.';
-	@override String relayCustom({required Object url}) => '방은 ${url}에 있는 내 릴레이를 사용합니다.';
-	@override String get recentRooms => '최근 참여한 방';
-	@override String get roomActions => '방 작업';
-	@override String get renameRoom => '방 이름 변경';
-	@override String get removeRoom => '제거';
-	@override String get enterRoomCode => '호스트에게 받은 6자리 코드를 입력하세요.';
-	@override String get roomCode => '방 코드';
-	@override String get paste => '붙여넣기';
-	@override String get noCodeInClipboard => '클립보드에 방 코드가 없습니다';
-	@override String get copyCode => '코드 복사';
-	@override String get codeCopied => '방 코드가 복사되었습니다';
-	@override String get shareInvite => '초대 공유';
-	@override String get inviteCopied => '초대 메시지가 복사되었습니다. 메시지에 붙여넣으세요.';
-	@override String inviteMessage({required Object code}) => 'Plebeian 함께 보기 방에 초대합니다. \'함께 보기\'를 열고 \'방 참여\'를 선택한 다음 ${code} 코드를 입력하세요.';
-	@override String get openSessionControls => '함께 보기 세션 제어 열기';
-	@override String get reconnecting => '재연결 중...';
-	@override String get reconnectingDescription => '연결이 끊어졌습니다. 자동으로 방에 다시 참여합니다.';
-	@override String get connected => '연결됨';
-	@override String get disconnected => '연결 끊김';
-	@override String get youAreHost => '호스트입니다';
-	@override String hostedBy({required Object name}) => '호스트: ${name}';
-	@override String get hostControlsPlayback => '호스트 재생 제어';
-	@override String get anyoneCanControl => '누구나 재생 제어 가능';
-	@override String get roomLocked => '방 잠김';
-	@override String get nowPlaying => '지금 재생 중';
-	@override String get nothingPlaying => '재생 중인 항목 없음';
-	@override String get nothingPlayingHost => '라이브러리에서 아무 콘텐츠나 재생하면 방에 공유됩니다.';
-	@override String get nothingPlayingGuest => '호스트가 콘텐츠를 재생하면 여기에서 열립니다.';
-	@override String get notShareable => '이 비디오는 카탈로그와 일치하는 항목이 없어 같은 서버에 접근할 수 있는 사람만 재생할 수 있습니다.';
-	@override String get searching => '라이브러리에서 이 비디오를 찾는 중...';
-	@override String get yourCopy => '내 사본';
-	@override String get sharingYourCopy => '내 사본을 공유하는 중';
-	@override String playingOtherLength({required Object difference}) => '내 사본 재생 중(${difference})';
-	@override String get mismatchTitle => '내 사본의 길이가 다릅니다';
-	@override String mismatchDescription({required Object difference}) => '가장 근접한 내 사본이 방의 비디오와 길이가 다릅니다(${difference}). 다른 편집본이나 버전일 수 있습니다.';
-	@override String get playAnyway => '그래도 재생';
-	@override String get chooseAnotherCopy => '다른 사본 선택';
-	@override String get dontPlay => '재생 안 함';
-	@override String get unavailableTitle => '이 비디오가 없습니다';
-	@override String get unavailableDescription => 'Plebeian가 라이브러리에서 이 비디오를 찾지 못했습니다. 직접 사본을 선택하거나 다시 검색하세요.';
-	@override String get chooseCopy => '사본 선택';
-	@override String get searchAgain => '다시 검색';
-	@override String get noCandidates => '라이브러리에서 사본을 찾을 수 없습니다.';
-	@override String get choiceFailed => '방에서 이 사본을 재생할 수 없습니다';
-	@override String lengthLonger({required Object duration}) => '${duration} 더 김';
-	@override String lengthShorter({required Object duration}) => '${duration} 더 짧음';
-	@override String get lengthSame => '길이 같음';
-	@override String get lengthUnknown => '길이 알 수 없음';
-	@override String get joinCurrentPlayback => '현재 재생 참여';
-	@override String get joinCurrentPlaybackDescription => '호스트가 현재 시청 중인 콘텐츠로 이동합니다';
-	@override String get stopMedia => '모든 참가자의 비디오 중지';
-	@override String get syncOffset => '동기화 오프셋';
-	@override String get syncOffsetDescription => '비디오가 방보다 앞서거나 뒤처지면 시간을 조정하세요.';
-	@override String offsetHint({required Object difference}) => '내 사본이 방의 비디오와 길이가 다릅니다(${difference}).';
-	@override String applyDifference({required Object offset}) => '${offset} 적용';
-	@override String get offsetMinusSecond => '-1초';
-	@override String get offsetMinusTenth => '-100ms';
-	@override String get offsetPlusTenth => '+100ms';
-	@override String get offsetPlusSecond => '+1초';
-	@override String get participants => '참가자';
-	@override String participantCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
-		other: '참가자 ${n}명',
-	);
-	@override String get hostBadge => '호스트';
-	@override String nameYou({required Object name}) => '${name}(나)';
-	@override String get playerIdle => '대기 중';
-	@override String get playerLoading => '로딩 중';
-	@override String get playerReady => '준비됨';
-	@override String get playerBuffering => '버퍼링 중';
-	@override String get matchSearching => '찾는 중';
-	@override String get matchMatched => '비디오 있음';
-	@override String get matchMismatched => '길이 다름';
-	@override String get matchUnavailable => '비디오 없음';
-	@override String participantOffset({required Object offset}) => '오프셋 ${offset}';
-	@override String get makeHost => '호스트로 지정';
-	@override String get makeHostQuestion => '호스트를 이전하시겠습니까?';
-	@override String makeHostConfirm({required Object name}) => '${name}님이 재생을 제어하고 모든 참가자의 세션을 이끕니다.';
-	@override String get transfer => '이전';
-	@override String get removeParticipant => '방에서 내보내기';
-	@override String removeParticipantQuestion({required Object name}) => '${name}님을 내보내시겠습니까?';
-	@override String removeParticipantConfirm({required Object name}) => '${name}님이 방에서 나가게 됩니다. 방을 잠그지 않으면 코드로 다시 참여할 수 있습니다.';
-	@override String get remove => '내보내기';
-	@override String get roomSettings => '방 설정';
-	@override String get letEveryoneControl => '모든 참가자에게 재생 제어 허용';
-	@override String get lockRoom => '방 잠그기';
-	@override String get lockRoomDescription => '새 참가자가 참여할 수 없습니다';
-	@override String get leaveRoom => '방 나가기';
-	@override String get leaveRoomQuestion => '방에서 나가시겠습니까?';
-	@override String get leaveRoomConfirm => '방 코드로 다시 참여할 수 있습니다.';
-	@override String get leave => '나가기';
-	@override String get endRoom => '방 종료';
-	@override String get endRoomQuestion => '방을 종료하시겠습니까?';
-	@override String get endRoomConfirm => '모든 참가자에게 방이 종료됩니다.';
-	@override String get end => '종료';
-	@override String get playBlockedTitle => '재생이 시작되지 않았습니다';
-	@override String get playBlockedDescription => '재생을 눌러 방 참가자들과 함께 시청을 시작하세요.';
-	@override late final _Translations$watchTogether$notices$ko notices = _Translations$watchTogether$notices$ko._(_root);
-	@override late final _Translations$watchTogether$ended$ko ended = _Translations$watchTogether$ended$ko._(_root);
-	@override late final _Translations$watchTogether$errors$ko errors = _Translations$watchTogether$errors$ko._(_root);
-	@override String untitledEpisode({required Object number}) => '${number}화';
-}
-
 // Path: downloads
 class _Translations$downloads$ko extends Translations$downloads$en {
 	_Translations$downloads$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3025,77 +2903,6 @@ class _Translations$music$discography$ko extends Translations$music$discography$
 	@override String get compilations => '컴필레이션';
 }
 
-// Path: watchTogether.notices
-class _Translations$watchTogether$notices$ko extends Translations$watchTogether$notices$en {
-	_Translations$watchTogether$notices$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String pressedPlay({required Object name}) => '${name}님이 재생을 눌렀습니다';
-	@override String get playbackStarted => '재생이 시작되었습니다';
-	@override String paused({required Object name}) => '${name}님이 일시정지했습니다';
-	@override String get playbackPaused => '재생이 일시정지되었습니다';
-	@override String jumpedTo({required Object name, required Object position}) => '${name}님이 ${position}(으)로 이동했습니다';
-	@override String roomJumpedTo({required Object position}) => '${position}(으)로 이동했습니다';
-	@override String changedSpeed({required Object name, required Object speed}) => '${name}님이 속도를 ${speed}(으)로 설정했습니다';
-	@override String speedChanged({required Object speed}) => '속도가 ${speed}(으)로 설정되었습니다';
-	@override String startedMedia({required Object name, required Object title}) => '${name}님이 ${title} 재생을 시작했습니다';
-	@override String mediaStarted({required Object title}) => '지금 재생 중: ${title}';
-	@override String stoppedMedia({required Object name}) => '${name}님이 비디오를 중지했습니다';
-	@override String get mediaStopped => '비디오가 중지되었습니다';
-	@override String waitingFor({required Object name}) => '${name}님을 기다리는 중...';
-	@override String get waitingForSomeone => '다른 참가자를 기다리는 중...';
-	@override String get finished => '재생 완료';
-	@override String hostChangedTo({required Object name}) => '${name}님이 호스트가 되었습니다';
-	@override String get youAreNowHost => '이제 호스트입니다';
-	@override String joined({required Object name}) => '${name}님이 참여했습니다';
-	@override String left({required Object name}) => '${name}님이 나갔습니다';
-	@override String get controlRefused => '호스트만 재생을 제어할 수 있습니다';
-	@override String get searchFailed => '일부 서버에서 방의 비디오를 검색하지 못했습니다';
-	@override String get playBlocked => '재생을 눌러 시작하세요';
-	@override String get shareFailed => '이 비디오를 방에 공유하지 못했습니다';
-	@override String get downloadNotShared => '서버가 오프라인인 동안에는 다운로드한 항목이 방에 공유되지 않습니다';
-	@override String get openFailed => '방의 비디오를 열지 못했습니다';
-}
-
-// Path: watchTogether.ended
-class _Translations$watchTogether$ended$ko extends Translations$watchTogether$ended$en {
-	_Translations$watchTogether$ended$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get ended => '호스트가 방을 종료했습니다';
-	@override String get kicked => '방에서 내보내졌습니다';
-	@override String get expired => '방이 만료되었습니다';
-	@override String get replaced => '다른 기기에서 이 방에 참여했습니다';
-	@override String get lost => '방과의 연결이 끊어졌습니다';
-}
-
-// Path: watchTogether.errors
-class _Translations$watchTogether$errors$ko extends Translations$watchTogether$errors$en {
-	_Translations$watchTogether$errors$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get invalidCode => '방 코드가 아닙니다. 코드는 0, 1, I, L 또는 O를 제외한 영문자와 숫자 6자리입니다.';
-	@override String get roomNotFound => '해당 코드의 방이 없습니다. 종료되었을 수 있습니다.';
-	@override String get roomFull => '방이 가득 찼습니다.';
-	@override String get roomLocked => '호스트가 방을 잠갔습니다.';
-	@override String get relayFull => '지금은 함께 보기 이용자가 많습니다. 나중에 다시 시도하세요.';
-	@override String get unreachable => '함께 보기 릴레이에 연결할 수 없습니다. 연결을 확인하세요.';
-	@override String get rateLimited => '시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.';
-	@override String get clientBlocked => '이 버전의 Plebeian는 릴레이를 사용할 수 없습니다. 앱을 업데이트하세요.';
-	@override String get forbidden => '호스트만 이 작업을 할 수 있습니다.';
-	@override String get notInRoom => '방에 참여하고 있지 않습니다.';
-	@override String get alreadyInRoom => '이미 방에 참여하고 있습니다.';
-	@override String get resumeFailed => '방에 다시 참여하지 못했습니다.';
-	@override String get unsupported => '릴레이에서 지원하지 않는 기능입니다.';
-	@override String get generic => '문제가 발생했습니다. 다시 시도하세요.';
-}
-
 // Path: downloads.backgroundWarning
 class _Translations$downloads$backgroundWarning$ko extends Translations$downloads$backgroundWarning$en {
 	_Translations$downloads$backgroundWarning$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3580,10 +3387,6 @@ extension on TranslationsKo {
 			'settings.keyboardShortcutsDescription' => '키보드 단축키를 사용자 지정합니다',
 			'settings.videoPlayerNavigation' => '비디오 플레이어 탐색',
 			'settings.videoPlayerNavigationDescription' => '방향 키로 비디오 플레이어 컨트롤을 탐색합니다',
-			'settings.watchTogetherRelay' => '함께 보기 릴레이',
-			'settings.watchTogetherRelayDescription' => '직접 설정하지 않으면 공개 Open Watch Party 릴레이를 사용합니다',
-			'settings.watchTogetherRelayHint' => 'https://my-relay.example.com',
-			'settings.watchTogetherRelayInvalid' => '올바른 HTTP 또는 HTTPS 릴레이 기본 URL을 입력하세요.',
 			'settings.crashReporting' => '충돌 보고',
 			'settings.crashReportingDescription' => '앱 개선을 위해 충돌 보고서 전송',
 			'settings.debugLogging' => '디버그 로깅',
@@ -3844,12 +3647,12 @@ extension on TranslationsKo {
 			'hotkeys.actions.playPause' => '재생/일시정지',
 			'hotkeys.actions.volumeUp' => '볼륨 높이기',
 			'hotkeys.actions.volumeDown' => '볼륨 낮추기',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => '앞으로 이동 (${seconds}초)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '뒤로 이동 (${seconds}초)',
 			'hotkeys.actions.fullscreenToggle' => '전체 화면 전환',
 			'hotkeys.actions.muteToggle' => '음소거 전환',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => '자막 전환',
 			'hotkeys.actions.audioTrackNext' => '다음 오디오 트랙',
 			'hotkeys.actions.subtitleTrackNext' => '다음 자막 트랙',
@@ -4358,12 +4161,12 @@ extension on TranslationsKo {
 			'accountPreferences.subtitleModes.defaultMode' => '트랙 플래그 따르기',
 			'accountPreferences.subtitleModes.defaultModeDescription' => '각 자막 트랙에 저장된 기본 및 강제 플래그를 사용합니다.',
 			'accountPreferences.subtitleModes.always' => '항상 활성화',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.alwaysDescription' => '선호 언어의 자막 트랙이 있으면 항상 켭니다.',
 			'accountPreferences.subtitleModes.onlyForced' => '강제 자막만',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '강제로 표시된 트랙만 로드합니다.',
 			'accountPreferences.subtitleModes.smart' => '외국어 오디오 시 표시',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => '오디오가 다른 언어일 때만 자막을 켭니다.',
 			'accountPreferences.subtitleAccessibility' => 'SDH 자막',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH가 아닌 자막 선호',
@@ -4872,12 +4675,12 @@ extension on TranslationsKo {
 			'playlists.create' => '재생 목록 생성',
 			'playlists.playlistName' => '재생 목록 이름',
 			'playlists.enterPlaylistName' => '재생 목록 이름 입력',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.delete' => '재생 목록 삭제',
 			'playlists.removeItem' => '재생 목록에서 항목 제거',
 			'playlists.smartPlaylist' => '스마트 재생 목록',
 			'playlists.itemCount' => ({required Object count}) => '${count}개 항목',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.oneItem' => '1개 항목',
 			'playlists.emptyPlaylist' => '이 재생 목록은 비어 있습니다',
 			'playlists.deleteConfirm' => '재생 목록을 삭제하시겠습니까?',
@@ -4923,153 +4726,6 @@ extension on TranslationsKo {
 			'music.discography.singlesAndEps' => '싱글 및 EP',
 			'music.discography.live' => '라이브',
 			'music.discography.compilations' => '컴필레이션',
-			'watchTogether.title' => '함께 보기',
-			'watchTogether.description' => '친구 및 가족과 콘텐츠를 동시에 시청하세요',
-			'watchTogether.createRoom' => '방 만들기',
-			'watchTogether.creatingRoom' => '방 만드는 중...',
-			'watchTogether.joinRoom' => '방 참여',
-			'watchTogether.joiningRoom' => '방에 참여하는 중...',
-			'watchTogether.connecting' => '연결 중...',
-			'watchTogether.relayPublic' => '방은 공개 Open Watch Party 릴레이를 사용합니다.',
-			'watchTogether.relayCustom' => ({required Object url}) => '방은 ${url}에 있는 내 릴레이를 사용합니다.',
-			'watchTogether.recentRooms' => '최근 참여한 방',
-			'watchTogether.roomActions' => '방 작업',
-			'watchTogether.renameRoom' => '방 이름 변경',
-			'watchTogether.removeRoom' => '제거',
-			'watchTogether.enterRoomCode' => '호스트에게 받은 6자리 코드를 입력하세요.',
-			'watchTogether.roomCode' => '방 코드',
-			'watchTogether.paste' => '붙여넣기',
-			'watchTogether.noCodeInClipboard' => '클립보드에 방 코드가 없습니다',
-			'watchTogether.copyCode' => '코드 복사',
-			'watchTogether.codeCopied' => '방 코드가 복사되었습니다',
-			'watchTogether.shareInvite' => '초대 공유',
-			'watchTogether.inviteCopied' => '초대 메시지가 복사되었습니다. 메시지에 붙여넣으세요.',
-			'watchTogether.inviteMessage' => ({required Object code}) => 'Plebeian 함께 보기 방에 초대합니다. \'함께 보기\'를 열고 \'방 참여\'를 선택한 다음 ${code} 코드를 입력하세요.',
-			'watchTogether.openSessionControls' => '함께 보기 세션 제어 열기',
-			'watchTogether.reconnecting' => '재연결 중...',
-			'watchTogether.reconnectingDescription' => '연결이 끊어졌습니다. 자동으로 방에 다시 참여합니다.',
-			'watchTogether.connected' => '연결됨',
-			'watchTogether.disconnected' => '연결 끊김',
-			'watchTogether.youAreHost' => '호스트입니다',
-			'watchTogether.hostedBy' => ({required Object name}) => '호스트: ${name}',
-			'watchTogether.hostControlsPlayback' => '호스트 재생 제어',
-			'watchTogether.anyoneCanControl' => '누구나 재생 제어 가능',
-			'watchTogether.roomLocked' => '방 잠김',
-			'watchTogether.nowPlaying' => '지금 재생 중',
-			'watchTogether.nothingPlaying' => '재생 중인 항목 없음',
-			'watchTogether.nothingPlayingHost' => '라이브러리에서 아무 콘텐츠나 재생하면 방에 공유됩니다.',
-			'watchTogether.nothingPlayingGuest' => '호스트가 콘텐츠를 재생하면 여기에서 열립니다.',
-			'watchTogether.notShareable' => '이 비디오는 카탈로그와 일치하는 항목이 없어 같은 서버에 접근할 수 있는 사람만 재생할 수 있습니다.',
-			'watchTogether.searching' => '라이브러리에서 이 비디오를 찾는 중...',
-			'watchTogether.yourCopy' => '내 사본',
-			'watchTogether.sharingYourCopy' => '내 사본을 공유하는 중',
-			'watchTogether.playingOtherLength' => ({required Object difference}) => '내 사본 재생 중(${difference})',
-			'watchTogether.mismatchTitle' => '내 사본의 길이가 다릅니다',
-			'watchTogether.mismatchDescription' => ({required Object difference}) => '가장 근접한 내 사본이 방의 비디오와 길이가 다릅니다(${difference}). 다른 편집본이나 버전일 수 있습니다.',
-			'watchTogether.playAnyway' => '그래도 재생',
-			'watchTogether.chooseAnotherCopy' => '다른 사본 선택',
-			'watchTogether.dontPlay' => '재생 안 함',
-			'watchTogether.unavailableTitle' => '이 비디오가 없습니다',
-			'watchTogether.unavailableDescription' => 'Plebeian가 라이브러리에서 이 비디오를 찾지 못했습니다. 직접 사본을 선택하거나 다시 검색하세요.',
-			'watchTogether.chooseCopy' => '사본 선택',
-			'watchTogether.searchAgain' => '다시 검색',
-			'watchTogether.noCandidates' => '라이브러리에서 사본을 찾을 수 없습니다.',
-			'watchTogether.choiceFailed' => '방에서 이 사본을 재생할 수 없습니다',
-			'watchTogether.lengthLonger' => ({required Object duration}) => '${duration} 더 김',
-			'watchTogether.lengthShorter' => ({required Object duration}) => '${duration} 더 짧음',
-			'watchTogether.lengthSame' => '길이 같음',
-			'watchTogether.lengthUnknown' => '길이 알 수 없음',
-			'watchTogether.joinCurrentPlayback' => '현재 재생 참여',
-			'watchTogether.joinCurrentPlaybackDescription' => '호스트가 현재 시청 중인 콘텐츠로 이동합니다',
-			'watchTogether.stopMedia' => '모든 참가자의 비디오 중지',
-			'watchTogether.syncOffset' => '동기화 오프셋',
-			'watchTogether.syncOffsetDescription' => '비디오가 방보다 앞서거나 뒤처지면 시간을 조정하세요.',
-			'watchTogether.offsetHint' => ({required Object difference}) => '내 사본이 방의 비디오와 길이가 다릅니다(${difference}).',
-			'watchTogether.applyDifference' => ({required Object offset}) => '${offset} 적용',
-			'watchTogether.offsetMinusSecond' => '-1초',
-			'watchTogether.offsetMinusTenth' => '-100ms',
-			'watchTogether.offsetPlusTenth' => '+100ms',
-			'watchTogether.offsetPlusSecond' => '+1초',
-			'watchTogether.participants' => '참가자',
-			'watchTogether.participantCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '참가자 ${n}명', ), 
-			'watchTogether.hostBadge' => '호스트',
-			'watchTogether.nameYou' => ({required Object name}) => '${name}(나)',
-			'watchTogether.playerIdle' => '대기 중',
-			'watchTogether.playerLoading' => '로딩 중',
-			'watchTogether.playerReady' => '준비됨',
-			'watchTogether.playerBuffering' => '버퍼링 중',
-			'watchTogether.matchSearching' => '찾는 중',
-			'watchTogether.matchMatched' => '비디오 있음',
-			'watchTogether.matchMismatched' => '길이 다름',
-			'watchTogether.matchUnavailable' => '비디오 없음',
-			'watchTogether.participantOffset' => ({required Object offset}) => '오프셋 ${offset}',
-			'watchTogether.makeHost' => '호스트로 지정',
-			'watchTogether.makeHostQuestion' => '호스트를 이전하시겠습니까?',
-			'watchTogether.makeHostConfirm' => ({required Object name}) => '${name}님이 재생을 제어하고 모든 참가자의 세션을 이끕니다.',
-			'watchTogether.transfer' => '이전',
-			'watchTogether.removeParticipant' => '방에서 내보내기',
-			'watchTogether.removeParticipantQuestion' => ({required Object name}) => '${name}님을 내보내시겠습니까?',
-			'watchTogether.removeParticipantConfirm' => ({required Object name}) => '${name}님이 방에서 나가게 됩니다. 방을 잠그지 않으면 코드로 다시 참여할 수 있습니다.',
-			'watchTogether.remove' => '내보내기',
-			'watchTogether.roomSettings' => '방 설정',
-			'watchTogether.letEveryoneControl' => '모든 참가자에게 재생 제어 허용',
-			'watchTogether.lockRoom' => '방 잠그기',
-			'watchTogether.lockRoomDescription' => '새 참가자가 참여할 수 없습니다',
-			'watchTogether.leaveRoom' => '방 나가기',
-			'watchTogether.leaveRoomQuestion' => '방에서 나가시겠습니까?',
-			'watchTogether.leaveRoomConfirm' => '방 코드로 다시 참여할 수 있습니다.',
-			'watchTogether.leave' => '나가기',
-			'watchTogether.endRoom' => '방 종료',
-			'watchTogether.endRoomQuestion' => '방을 종료하시겠습니까?',
-			'watchTogether.endRoomConfirm' => '모든 참가자에게 방이 종료됩니다.',
-			'watchTogether.end' => '종료',
-			'watchTogether.playBlockedTitle' => '재생이 시작되지 않았습니다',
-			'watchTogether.playBlockedDescription' => '재생을 눌러 방 참가자들과 함께 시청을 시작하세요.',
-			'watchTogether.notices.pressedPlay' => ({required Object name}) => '${name}님이 재생을 눌렀습니다',
-			'watchTogether.notices.playbackStarted' => '재생이 시작되었습니다',
-			'watchTogether.notices.paused' => ({required Object name}) => '${name}님이 일시정지했습니다',
-			'watchTogether.notices.playbackPaused' => '재생이 일시정지되었습니다',
-			'watchTogether.notices.jumpedTo' => ({required Object name, required Object position}) => '${name}님이 ${position}(으)로 이동했습니다',
-			'watchTogether.notices.roomJumpedTo' => ({required Object position}) => '${position}(으)로 이동했습니다',
-			'watchTogether.notices.changedSpeed' => ({required Object name, required Object speed}) => '${name}님이 속도를 ${speed}(으)로 설정했습니다',
-			'watchTogether.notices.speedChanged' => ({required Object speed}) => '속도가 ${speed}(으)로 설정되었습니다',
-			'watchTogether.notices.startedMedia' => ({required Object name, required Object title}) => '${name}님이 ${title} 재생을 시작했습니다',
-			'watchTogether.notices.mediaStarted' => ({required Object title}) => '지금 재생 중: ${title}',
-			'watchTogether.notices.stoppedMedia' => ({required Object name}) => '${name}님이 비디오를 중지했습니다',
-			'watchTogether.notices.mediaStopped' => '비디오가 중지되었습니다',
-			'watchTogether.notices.waitingFor' => ({required Object name}) => '${name}님을 기다리는 중...',
-			'watchTogether.notices.waitingForSomeone' => '다른 참가자를 기다리는 중...',
-			'watchTogether.notices.finished' => '재생 완료',
-			'watchTogether.notices.hostChangedTo' => ({required Object name}) => '${name}님이 호스트가 되었습니다',
-			'watchTogether.notices.youAreNowHost' => '이제 호스트입니다',
-			'watchTogether.notices.joined' => ({required Object name}) => '${name}님이 참여했습니다',
-			'watchTogether.notices.left' => ({required Object name}) => '${name}님이 나갔습니다',
-			'watchTogether.notices.controlRefused' => '호스트만 재생을 제어할 수 있습니다',
-			'watchTogether.notices.searchFailed' => '일부 서버에서 방의 비디오를 검색하지 못했습니다',
-			'watchTogether.notices.playBlocked' => '재생을 눌러 시작하세요',
-			'watchTogether.notices.shareFailed' => '이 비디오를 방에 공유하지 못했습니다',
-			'watchTogether.notices.downloadNotShared' => '서버가 오프라인인 동안에는 다운로드한 항목이 방에 공유되지 않습니다',
-			'watchTogether.notices.openFailed' => '방의 비디오를 열지 못했습니다',
-			'watchTogether.ended.ended' => '호스트가 방을 종료했습니다',
-			'watchTogether.ended.kicked' => '방에서 내보내졌습니다',
-			'watchTogether.ended.expired' => '방이 만료되었습니다',
-			'watchTogether.ended.replaced' => '다른 기기에서 이 방에 참여했습니다',
-			'watchTogether.ended.lost' => '방과의 연결이 끊어졌습니다',
-			'watchTogether.errors.invalidCode' => '방 코드가 아닙니다. 코드는 0, 1, I, L 또는 O를 제외한 영문자와 숫자 6자리입니다.',
-			'watchTogether.errors.roomNotFound' => '해당 코드의 방이 없습니다. 종료되었을 수 있습니다.',
-			'watchTogether.errors.roomFull' => '방이 가득 찼습니다.',
-			'watchTogether.errors.roomLocked' => '호스트가 방을 잠갔습니다.',
-			'watchTogether.errors.relayFull' => '지금은 함께 보기 이용자가 많습니다. 나중에 다시 시도하세요.',
-			'watchTogether.errors.unreachable' => '함께 보기 릴레이에 연결할 수 없습니다. 연결을 확인하세요.',
-			'watchTogether.errors.rateLimited' => '시도 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.',
-			'watchTogether.errors.clientBlocked' => '이 버전의 Plebeian는 릴레이를 사용할 수 없습니다. 앱을 업데이트하세요.',
-			'watchTogether.errors.forbidden' => '호스트만 이 작업을 할 수 있습니다.',
-			'watchTogether.errors.notInRoom' => '방에 참여하고 있지 않습니다.',
-			'watchTogether.errors.alreadyInRoom' => '이미 방에 참여하고 있습니다.',
-			'watchTogether.errors.resumeFailed' => '방에 다시 참여하지 못했습니다.',
-			'watchTogether.errors.unsupported' => '릴레이에서 지원하지 않는 기능입니다.',
-			'watchTogether.errors.generic' => '문제가 발생했습니다. 다시 시도하세요.',
-			'watchTogether.untitledEpisode' => ({required Object number}) => '${number}화',
 			'downloads.title' => '다운로드',
 			'downloads.manage' => '관리',
 			'downloads.tvShows' => 'TV 프로그램',
@@ -5386,8 +5042,6 @@ extension on TranslationsKo {
 			'metadataEdit.summary' => '줄거리',
 			'metadataEdit.poster' => '포스터',
 			'metadataEdit.background' => '배경',
-			_ => null,
-		} ?? switch (path) {
 			'metadataEdit.logo' => '로고',
 			'metadataEdit.squareArt' => '정사각형 아트',
 			'metadataEdit.selectPoster' => '포스터 선택',
@@ -5539,6 +5193,8 @@ extension on TranslationsKo {
 			'services.names.mdblist' => 'MDBList',
 			'services.simklReconnect.title' => 'Simkl 다시 연결',
 			'services.simklReconnect.subtitle' => 'Simkl이 이 연결에 사용되는 로그인 방식을 종료합니다. 다시 연결하면 simkl.com이 열리고 그곳에서 Plebeian를 승인합니다 — Plebeian는 비밀번호를 볼 수 없습니다. 시청 기록은 Simkl에 그대로 유지됩니다.',
+			_ => null,
+		} ?? switch (path) {
 			'services.deviceCode.title' => ({required Object service}) => '${service}에서 Plebeian 활성화',
 			'services.deviceCode.instructions' => 'QR 코드를 스캔하거나 아래 주소로 이동하여 이 코드를 입력하세요:',
 			'services.deviceCode.openToActivate' => ({required Object service}) => '활성화하려면 ${service} 열기',
