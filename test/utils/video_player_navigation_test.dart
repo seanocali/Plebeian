@@ -382,7 +382,6 @@ void main() {
       expect(client.resolvedMediaIndexes, [0]);
     });
   });
-
 }
 
 /// A route-owned real Dart player: native calls are mocked, but ownership

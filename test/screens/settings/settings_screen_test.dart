@@ -22,9 +22,7 @@ import 'package:plebeian/providers/account_preferences_controller.dart';
 import 'package:plebeian/providers/hidden_libraries_provider.dart';
 import 'package:plebeian/providers/libraries_provider.dart';
 import 'package:plebeian/providers/download_provider.dart';
-import 'package:plebeian/providers/seerr_account_provider.dart';
 import 'package:plebeian/providers/theme_provider.dart';
-import 'package:plebeian/providers/trackers_provider.dart';
 import 'package:plebeian/screens/settings/settings_screen.dart';
 import 'package:plebeian/services/background_work_diagnostics_service.dart';
 import 'package:plebeian/services/donation_service.dart';
@@ -115,7 +113,7 @@ void main() {
     await _pumpUi(tester);
 
     expect(find.text('Maestro Movies'), findsNothing, reason: 'system back dismisses the sheet');
-    expect(find.text(t.settings.services), findsOneWidget, reason: 'the settings route remains current');
+    expect(find.text(t.settings.general), findsOneWidget, reason: 'the settings route remains current');
     expect(find.text('Settings launcher'), findsNothing, reason: 'system back must not pop the settings route');
   });
 
@@ -579,9 +577,6 @@ class _SettingsHarness {
     required this.libraries,
     required this.hiddenLibraries,
     required this.theme,
-    required this.trackers,
-    required this.trackerHttpClients,
-    required this.seerr,
     required this.downloadManager,
     required this.downloadProvider,
     required this.locationEvents,
@@ -594,9 +589,6 @@ class _SettingsHarness {
   final LibrariesProvider libraries;
   final HiddenLibrariesProvider hiddenLibraries;
   final ThemeProvider theme;
-  final TrackersProvider trackers;
-  final List<FakeHttpClient> trackerHttpClients;
-  final SeerrAccountProvider seerr;
   final DownloadManagerService downloadManager;
   final DownloadProvider downloadProvider;
   final List<String> locationEvents;
@@ -610,17 +602,10 @@ class _SettingsHarness {
     hiddenLibraries.dispose();
     libraries.dispose();
     theme.dispose();
-    trackers.dispose();
-    seerr.dispose();
     activeProfile.dispose();
     accountPreferences.dispose();
     await plexHome.dispose();
     await database.close();
-    expect(trackerHttpClients, hasLength(6));
-    expect(trackerHttpClients.toSet(), hasLength(6));
-    for (final client in trackerHttpClients) {
-      expect(client.closeCount, 1);
-    }
   }
 }
 
@@ -660,15 +645,6 @@ Future<_SettingsHarness> _pumpSettingsScreen(
   final supporter = SupporterService.forTesting(availability: SupporterAvailability.hidden);
   addTearDown(supporter.dispose);
   final theme = ThemeProvider(supporter: supporter);
-  final trackerHttpClients = <FakeHttpClient>[];
-  FakeHttpClient trackerHttpClientFactory() {
-    final client = FakeHttpClient(HttpStatus.ok, const <int>[]);
-    trackerHttpClients.add(client);
-    return client;
-  }
-
-  final trackers = TrackersProvider(httpClientFactory: trackerHttpClientFactory);
-  final seerr = SeerrAccountProvider();
   // Left unattached: with no registries wired it resolves no accounts, so the
   // Account preferences row stays hidden and these tests keep their existing
   // section list.
@@ -707,9 +683,6 @@ Future<_SettingsHarness> _pumpSettingsScreen(
     libraries: libraries,
     hiddenLibraries: hiddenLibraries,
     theme: theme,
-    trackers: trackers,
-    trackerHttpClients: trackerHttpClients,
-    seerr: seerr,
     downloadManager: downloadManager,
     downloadProvider: downloadProvider,
     locationEvents: locationEvents,
@@ -724,8 +697,6 @@ Future<_SettingsHarness> _pumpSettingsScreen(
           ChangeNotifierProvider<LibrariesProvider>.value(value: libraries),
           ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibraries),
           ChangeNotifierProvider<ThemeProvider>.value(value: theme),
-          ChangeNotifierProvider<TrackersProvider>.value(value: trackers),
-          ChangeNotifierProvider<SeerrAccountProvider>.value(value: seerr),
           ChangeNotifierProvider<DownloadProvider>.value(value: downloadProvider),
           ChangeNotifierProvider<AccountPreferencesController>.value(value: accountPreferences),
         ],

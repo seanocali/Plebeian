@@ -35,16 +35,10 @@ abstract final class CertificateTrust {
   static const Set<String> fixedEndpointDomains = {
     'plex.tv',
     'example.com',
-    'trakt.tv',
-    'myanimelist.net',
-    'anilist.co',
-    'simkl.com',
-    'simkl.in',
     'jsdelivr.net',
     'github.com',
     // Redirect target of github.com release asset downloads, never written in source.
     'githubusercontent.com',
-    'image.tmdb.org',
   };
 
   static SecurityContext? _userAuthorities;

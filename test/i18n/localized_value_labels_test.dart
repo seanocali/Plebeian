@@ -10,8 +10,7 @@ void main() {
         'hotkeys.recordingShortcut': translations.hotkeys.recordingShortcut,
         'accessibility.expandText': translations.accessibility.expandText,
         'accessibility.collapseText': translations.accessibility.collapseText,
-        'services.deviceCode.copyCode': translations.services.deviceCode.copyCode,
-        'services.pendingAuth.copyUrl': translations.services.pendingAuth.copyUrl,
+        'pendingAuth.copyUrl': translations.pendingAuth.copyUrl,
       };
 
       for (final MapEntry(key: key, value: value) in labels.entries) {

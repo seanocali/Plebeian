@@ -1767,7 +1767,7 @@ void main() {
 
   group('watchlist entry', () {
     testWidgets('cold open offers Add and adds to the single capable source', (tester) async {
-      final source = _MenuWatchlistSource(CatalogSourceId.trakt, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'));
+      final source = _MenuWatchlistSource(CatalogSourceId.plex, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'));
       final harness = await _pumpWatchlistMenu(tester, sources: [source], guids: ['imdb://tt1']);
 
       harness.menuKey.currentState!.showContextMenu(tester.element(find.text('watchlist target')));
@@ -1787,7 +1787,7 @@ void main() {
     });
 
     testWidgets('offers Remove once cached membership is known, and removes', (tester) async {
-      final source = _MenuWatchlistSource(CatalogSourceId.trakt, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'))
+      final source = _MenuWatchlistSource(CatalogSourceId.plex, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'))
         ..membership = true;
       final harness = await _pumpWatchlistMenu(tester, sources: [source]);
       await harness.catalogSources.watchlistCandidatesFor(
@@ -1808,7 +1808,7 @@ void main() {
     });
 
     testWidgets('hides the entry when the item resolved in no capable source', (tester) async {
-      final source = _MenuWatchlistSource(CatalogSourceId.mal, 'MAL'); // resolves null: out of domain
+      final source = _MenuWatchlistSource(CatalogSourceId.plex, 'MAL'); // resolves null: out of domain
       final harness = await _pumpWatchlistMenu(tester, sources: [source]);
       await harness.catalogSources.watchlistCandidatesFor(
         harness.item,
@@ -1824,7 +1824,7 @@ void main() {
     });
 
     testWidgets('reports when the tapped item matches no watchlist', (tester) async {
-      final source = _MenuWatchlistSource(CatalogSourceId.trakt, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'));
+      final source = _MenuWatchlistSource(CatalogSourceId.plex, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'));
       // The metadata answer carries no Guid entries: no external ids.
       final harness = await _pumpWatchlistMenu(tester, sources: [source]);
 
@@ -1839,8 +1839,8 @@ void main() {
     });
 
     testWidgets('several capable sources open a per-source chooser', (tester) async {
-      final trakt = _MenuWatchlistSource(CatalogSourceId.trakt, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'));
-      final simkl = _MenuWatchlistSource(CatalogSourceId.simkl, 'Simkl', resolveTo: const CatalogItemIds(imdb: 'tt1'))
+      final trakt = _MenuWatchlistSource(CatalogSourceId.plex, 'Trakt', resolveTo: const CatalogItemIds(imdb: 'tt1'));
+      final simkl = _MenuWatchlistSource(CatalogSourceId.plex, 'Simkl', resolveTo: const CatalogItemIds(imdb: 'tt1'))
         ..membership = true;
       final harness = await _pumpWatchlistMenu(tester, sources: [trakt, simkl]);
       await harness.catalogSources.watchlistCandidatesFor(

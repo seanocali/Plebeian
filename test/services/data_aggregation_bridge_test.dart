@@ -326,7 +326,7 @@ void main() {
         multiServer.dispose();
       });
       const item = CatalogItem(
-        source: CatalogSourceId.trakt,
+        source: CatalogSourceId.plex,
         kind: MediaKind.movie,
         title: 'Recovered Movie',
         ids: CatalogItemIds(tmdb: 42),

@@ -386,12 +386,9 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
 
     if (progressTracker != null) {
       try {
-        await Future.wait<void>([
-          DiscordRPCService.instance.stopPlayback(),
-          TrackerCoordinator.instance.stopPlayback(),
-        ]);
+        await DiscordRPCService.instance.stopPlayback();
       } catch (e, st) {
-        appLogger.w('Failed to stop scrobblers during initialization rollback', error: e, stackTrace: st);
+        appLogger.w('Failed to stop Discord presence during initialization rollback', error: e, stackTrace: st);
       }
     }
     if (!mounted || _shuttingDown) return;
@@ -407,7 +404,7 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
   /// Wire the per-item playback services that need to (re)bind whenever
   /// the active media item changes: [PlaybackProgressTracker],
   /// [MediaControlsManager.updateMetadata], and the
-  /// Discord/Trakt/Tracker scrobblers. Both [_initializeServices] and
+  /// Discord Rich Presence. Both [_initializeServices] and
   /// [_reloadMediaInPlace] call this so the two flows can't drift.
   ///
   /// The caller is responsible for ensuring `player != null` and (if the
@@ -442,16 +439,12 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
 
     _publishMediaControlsMetadata(metadata, mediaClient);
 
-    // Scrobblers — Discord RPC plus the tracker coordinator, which fans out to
-    // every connected service. Both accept the neutral [MediaServerClient]; null
-    // short-circuits cleanly.
+    // Discord RPC accepts the neutral [MediaServerClient].
     if (mediaClient != null) {
-      // Discord renders a timeline the live placeholder does not have; the
-      // tracker coordinator takes the live decision itself.
+      // Discord renders a timeline the live placeholder does not have.
       if (!widget.isLive) {
         unawaited(DiscordRPCService.instance.startPlayback(metadata, mediaClient));
       }
-      unawaited(TrackerCoordinator.instance.startPlayback(metadata, mediaClient, isLive: widget.isLive));
     }
   }
 
@@ -525,14 +518,11 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
           // Other episodes of a Plex multi-episode file share this item's
           // part — watching the file watched them too (#1500). Reusing
           // markWatchedFromPlaybackStop keeps the local watched-event
-          // emission and the Jellyfin double-scrobble guard (#1287); the
-          // trackers hear about a sibling the same way any other watched mark
-          // reaches them, since no playback session was ever opened for it.
+          // emission and the Jellyfin double-scrobble guard (#1287).
           final siblings = playbackState.sameFileSiblings(metadata, playedPartId: mediaInfo?.partId?.toString());
           for (final sibling in siblings) {
             if (sibling.isWatched) continue;
             await mediaClient.markWatchedFromPlaybackStop(sibling);
-            await TrackerCoordinator.instance.markWatched(sibling, mediaClient);
             appLogger.d('Scrobbled same-file sibling ${sibling.id} of ${metadata.id}');
           }
         },
@@ -645,15 +635,10 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
           position: position,
           speed: currentPlayer.state.rate,
         );
-        // Live reports through [_sendLiveTimeline] alone; Discord and the
-        // trackers were never started for it.
+        // Live reports through [_sendLiveTimeline] alone; Discord was never
+        // started for it.
         if (widget.isLive) return;
         DiscordRPCService.instance.updatePosition(position);
-        TrackerCoordinator.instance.updatePosition(position);
-        // Keep the trackers' known duration current — mpv only emits on the
-        // duration stream once per load, but this is cheap and avoids an extra
-        // listener.
-        TrackerCoordinator.instance.updateDuration(currentPlayer.state.duration);
       }),
     );
 
@@ -829,13 +814,11 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     // Update OS media controls playback state
     _mediaControls.pushPlaybackState();
 
-    // Update Discord Rich Presence + real-time trackers
+    // Update Discord Rich Presence
     if (isPlaying) {
       DiscordRPCService.instance.resumePlayback();
-      TrackerCoordinator.instance.resumePlayback();
     } else {
       DiscordRPCService.instance.pausePlayback();
-      TrackerCoordinator.instance.pausePlayback();
     }
 
     // Update auto-PiP readiness

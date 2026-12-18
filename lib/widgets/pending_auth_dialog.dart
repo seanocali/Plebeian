@@ -65,7 +65,7 @@ class PendingAuthDialog extends StatelessWidget {
   Future<void> _copyUrl(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: url));
     if (!context.mounted) return;
-    showAppSnackBar(context, t.services.pendingAuth.urlCopied);
+    showAppSnackBar(context, t.pendingAuth.urlCopied);
   }
 
   String get _urlDisplayText {
@@ -95,7 +95,7 @@ class PendingAuthDialog extends StatelessWidget {
     );
     Widget urlChip({required TextAlign textAlign}) => CopyTapRegion(
       onCopy: () => _copyUrl(context),
-      semanticLabel: t.services.pendingAuth.copyUrl,
+      semanticLabel: t.pendingAuth.copyUrl,
       semanticValue: url,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -127,7 +127,7 @@ class PendingAuthDialog extends StatelessWidget {
       children: [
         const LoadingIndicatorBox(size: 16),
         const SizedBox(width: 12),
-        Expanded(child: Text(t.services.deviceCode.waitingForAuthorization, style: theme.textTheme.bodySmall)),
+        Expanded(child: Text(t.pendingAuth.waitingForAuthorization, style: theme.textTheme.bodySmall)),
       ],
     );
 

@@ -87,9 +87,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$metadataEdit$az metadataEdit = _Translations$metadataEdit$az._(_root);
 	@override late final _Translations$matchScreen$az matchScreen = _Translations$matchScreen$az._(_root);
 	@override late final _Translations$serverTasks$az serverTasks = _Translations$serverTasks$az._(_root);
-	@override late final _Translations$trakt$az trakt = _Translations$trakt$az._(_root);
-	@override late final _Translations$seerr$az seerr = _Translations$seerr$az._(_root);
-	@override late final _Translations$services$az services = _Translations$services$az._(_root);
+	@override late final _Translations$pendingAuth$az pendingAuth = _Translations$pendingAuth$az._(_root);
 	@override late final _Translations$addServer$az addServer = _Translations$addServer$az._(_root);
 }
 
@@ -119,7 +117,6 @@ class _Translations$auth$az extends Translations$auth$en {
 	@override String get useBrowser => 'Səyahətçini istifadə et';
 	@override String get or => 'və ya';
 	@override String connectToMediaBrowser({required Object product}) => '${product}-a qoşul';
-	@override String get quickConnect => 'Sürətli Qoşulma';
 	@override String get useQuickConnect => 'Sürətli Qoşulmanı istifadə et';
 	@override String get quickConnectInstructions => 'Jellyfin-də Sürətli Qoşulmanı açın və bu kodu daxil edin.';
 	@override String get quickConnectWaiting => 'Təsdiq gözlənilir…';
@@ -459,8 +456,7 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String maxVolumePercent({required Object percent}) => '%${percent}';
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Discord-da nəyə baxdığınızı göstərin';
-	@override String get services => 'Xidmətlər';
-	@override String get servicesDescription => 'Trakt, MyAnimeList, Seerr və daha çoxunu qoşun';
+	@override String get integrations => 'İnteqrasiyalar';
 	@override String get manageLibrariesDescription => 'Kitabxanaları yenidən sıralayın və gizlədin';
 	@override String get companionRemoteServer => 'Köməkçi pult serveri';
 	@override String get companionRemoteServerDescription => 'Şəbəkənizdəki mobil cihazların bu tətbiqi idarə etməsinə icazə verin';
@@ -837,8 +833,6 @@ class _Translations$rateSheet$az extends Translations$rateSheet$en {
 	@override String get favorite => 'Sevimli';
 	@override String get favorited => 'Sevimlilərə əlavə edildi';
 	@override String get saved => 'Yadda saxlanıldı';
-	@override String get notAvailable => 'Uyğunluq tapılmadı';
-	@override String get noConnectedServices => 'Orada qiymətləndirmək üçün Tənzimləmələrdən xidmət qoşun.';
 }
 
 // Path: accessibility
@@ -1476,7 +1470,6 @@ class _Translations$startup$az extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Bir saxlanmış daxil olma məlumatı zədələnib və oxuna bilmir. Təmir yalnız onu silir; digər tənzimləmələrinizə toxunulmur.';
 	@override String get repairBodySignInsKept => 'Serverləriniz və profilləriniz daxil olmuş vəziyyətdə qalmalıdır.';
 	@override String get repairBodySignInsLost => 'Saxlanmış daxil olmalarınızı qoruyan açar bu fayldan bərpa edilə bilmir, ona görə də hər serverə və profilə yenidən daxil olmalı olacaqsınız. Media serverinizdə heç nəyə təsir olunmur.';
-	@override String get repairBodySessionsUncertain => 'İzləyicilər (MAL, AniList, Simkl, Trakt) və Seerr ayrıca saxlanılır və qalıb-qalmayacaqları bəlli deyil. Plebeian sizə nəyi saxladığını dəqiq bildirəcək.';
 	@override String get repairConfirm => 'Təmir et';
 	@override String get repairSucceeded => 'Yaddaş təmir edildi';
 	@override String get repairNeedsRestart => 'Yaddaş təmir edildi — yenidən başlatma tələb olunur';
@@ -1485,7 +1478,6 @@ class _Translations$startup$az extends Translations$startup$en {
 	@override String get repairFailed => 'Təmir uğursuz oldu';
 	@override String get repairKeptSignIns => 'Serverləriniz və profilləriniz hələ də daxil olub.';
 	@override String get repairLostSignIns => 'Saxlanmış daxil olmalarınızı qoruyan açar bərpa edilə bilmədi. Hər serverə və profilə yenidən daxil olmalı olacaqsınız.';
-	@override String get repairLostSessions => 'Ən azı bir izləyici və ya Seerr əlaqəsi itirildi və yenidən qoşulmalıdır.';
 	@override String get backupTitle => 'Zədələnmiş faylın nüsxəsi saxlanıldı';
 	@override String get backupWarning => 'O, daxil olma məlumatlarınızı ehtiva edir. Onu yükləməyin və ya paylaşmayın.';
 	@override String get deleteBackup => 'Nüsxəni sil';
@@ -1535,7 +1527,6 @@ class _Translations$explore$az extends Translations$explore$en {
 		other: '${n} seriya',
 	);
 	@override String get cast => 'Aktyorlar';
-	@override String get characters => 'Personajlar';
 	@override String get addToWatchlist => 'İzləmə siyahısına əlavə et';
 	@override String get removeFromWatchlist => 'İzləmə siyahısından sil';
 	@override String get addedToWatchlist => 'Baxış siyahısına əlavə edildi';
@@ -2156,106 +2147,16 @@ class _Translations$serverTasks$az extends Translations$serverTasks$en {
 	@override String get noTasks => 'İcra olunan tapşırıq yoxdur';
 }
 
-// Path: trakt
-class _Translations$trakt$az extends Translations$trakt$en {
-	_Translations$trakt$az._(TranslationsAz root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$az extends Translations$pendingAuth$en {
+	_Translations$pendingAuth$az._(TranslationsAz root) : this._root = root, super.internal(root);
 
 	final TranslationsAz _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Qoşuldu';
-	@override String connectedAs({required Object username}) => '@${username} olaraq qoşuldu';
-	@override String get disconnectConfirm => 'Trakt hesabı ayırılsın?';
-	@override String get disconnectConfirmBody => 'Plebeian Trakt-a məlumat göndərməyi dayandıracaq.';
-	@override String get scrobble => 'Real vaxt rejimində izləmə';
-	@override String get scrobbleDescription => 'Oynatma zamanı Trakt-a məlumat göndər.';
-	@override String get watchedSync => 'Baxış statusunu eyniləşdir';
-	@override String get watchedSyncDescription => 'Plebeian-də baxıldı işarələdikdə Trakt-da da işarələnsin.';
-}
-
-// Path: seerr
-class _Translations$seerr$az extends Translations$seerr$en {
-	_Translations$seerr$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => 'Seerr qoş';
-	@override String get serverUrl => 'Server URL-i';
-	@override String get serverUrlHelper => 'Seerr ünvanınız';
-	@override String get checkServer => 'Davam et';
-	@override String get signInWithJellyfin => 'Jellyfin ilə daxil ol';
-	@override String get signInWithEmby => 'Emby ilə daxil ol';
-	@override String get signInWithLocal => 'Yerli hesab istifadə et';
-	@override String get email => 'E-poçt';
-	@override String get noSignInMethods => 'Bu Seerr dəstəklənən daxil olma üsulu təklif etmir.';
-	@override String get instance => 'Nüsxə';
-	@override String get disconnectConfirm => 'Seerr ayırılsın?';
-	@override String get disconnectConfirmBody => 'Plebeian bu Seerr serverini unudacaq. İstənilən vaxt yenidən qoşula bilərsiniz.';
-	@override String get request => 'Sorğu göndər';
-	@override String get request4k => '4K sorğu göndər';
-	@override String get seasons => 'Mövsümlər';
-	@override String get allSeasons => 'Bütün mövsümlər';
-	@override String get advancedOptions => 'Təkmilləşdirilmiş';
-	@override String get destinationServer => 'Hədəf server';
-	@override String get qualityProfile => 'Keyfiyyət profili';
-	@override String get rootFolder => 'Kök qovluq';
-	@override String get languageProfile => 'Dil profili';
-	@override String get tags => 'Teqlər';
-	@override String get noTags => 'Teq yoxdur';
-	@override String defaultOption({required Object name}) => '${name} (Defolt)';
-	@override String get animeNote => 'Bu serial animedir.';
-	@override String get requestSubmitted => 'Sorğu göndərildi';
-	@override String requestFailed({required Object error}) => 'Sorğu uğursuz oldu: ${error}';
-	@override String get requestsLoadFailed => 'Seçimlər yüklənə bilmədi';
-	@override String get nothingToRequest => 'Hər şey artıq var və ya sorğu göndərilib.';
-	@override String get statusAvailable => 'Əlçatandır';
-	@override String get statusPartiallyAvailable => 'Hissəvi əlçatandır';
-	@override String get statusRequested => 'Sorğu göndərildi';
-	@override String get statusProcessing => 'Emal edilir';
-	@override String get statusBlocklisted => 'Bloklanmış';
-	@override String couldNotReach({required Object url, required Object error}) => '${url} ünvanına çatmaq olmadı: ${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => '${url} ünvanında Seerr instansiyası yoxdur (HTTP ${status})';
-	@override String get behindAuthProxy => 'Seerr əvəzinə autentifikasiya edən tərs proksi (SSO və ya HTTP auth) cavab verdi. Plebeian onun vasitəsilə daxil ola bilmir: bu tətbiq üçün Seerr-in /api/v1 yolunun proksini yan keçməsinə icazə verin və ya Seerr-ə birbaşa çatan ünvan istifadə edin.';
-	@override String get invalidUrl => 'https://seerr.example.com kimi server ünvanı daxil edin';
-	@override String get quickConnectUnsupported => 'Bu Seerr nüsxəsi Sürətli Qoşulmanı dəstəkləmir. Seerr 3.4 və ya daha yeni versiya tələb olunur.';
-	@override String get notInitialized => 'Bu Seerr instansiyasının ilkin quraşdırılması tamamlanmayıb';
-	@override String get noPlexTokenForReauth => 'Yenidən daxil olmaq üçün Plex tokeni mövcud deyil';
-	@override String get noStoredCredentials => 'Yenidən daxil olmaq üçün yadda saxlanmış giriş məlumatları mövcud deyil';
-	@override String get signInRejected => 'Daxil olma rədd edildi';
-	@override String get noSessionCookie => 'Seerr sessiya kukisi yaratmadı';
-	@override String get freshCookieRejected => 'Seerr yeni sessiya kukisini rədd etdi';
-	@override String get noUserInformation => 'Seerr istifadəçi məlumatlarını qaytarmadı';
-	@override String get sessionRejectedAfterReauth => 'Yenidən daxil olduqdan sonra sessiya rədd edildi';
-	@override String get permissionDenied => 'Seerr bu əməliyyatı rədd etdi: hesabınızda artıq tələb olunan icazə yoxdur';
-	@override String get permissionRevoked => 'Bunu sorğulamaq üçün artıq icazəniz yoxdur';
-}
-
-// Path: services
-class _Translations$services$az extends Translations$services$en {
-	_Translations$services$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Xidmətlər';
-	@override String get hubSubtitle => 'İzləmə tərəqqisini eyniləşdirin və yeni başlıqlar sorğulayın.';
-	@override String get integrations => 'İnteqrasiyalar';
-	@override String get notConnected => 'Qoşulmayıb';
-	@override String connectedAs({required Object username}) => '@${username} olaraq qoşuldu';
-	@override String get scrobble => 'Tərəqqini avtomatik izlə';
-	@override String get scrobbleDescription => 'Bir epizodu və ya filmi bitirdikdə siyahınızı yeniləyin.';
-	@override String disconnectConfirm({required Object service}) => '${service} ayırılsın?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian ${service} yeniləməyi dayandıracaq. İstənilən vaxt yenidən qoşula bilərsiniz.';
-	@override String connectFailed({required Object service}) => '${service} qoşula bilmədi. Təzədən cəhd edin.';
-	@override late final _Translations$services$names$az names = _Translations$services$names$az._(_root);
-	@override late final _Translations$services$simklReconnect$az simklReconnect = _Translations$services$simklReconnect$az._(_root);
-	@override late final _Translations$services$deviceCode$az deviceCode = _Translations$services$deviceCode$az._(_root);
-	@override late final _Translations$services$oauthProxy$az oauthProxy = _Translations$services$oauthProxy$az._(_root);
-	@override late final _Translations$services$pendingAuth$az pendingAuth = _Translations$services$pendingAuth$az._(_root);
-	@override late final _Translations$services$libraryFilter$az libraryFilter = _Translations$services$libraryFilter$az._(_root);
+	@override String get copyUrl => 'Daxil olma URL-ini kopyala';
+	@override String get urlCopied => 'URL kopyalandı';
+	@override String get waitingForAuthorization => 'Səlahiyyət gözlənilir…';
 }
 
 // Path: addServer
@@ -3058,90 +2959,6 @@ class _Translations$companionRemote$errors$az extends Translations$companionRemo
 	@override String get connectionLost => 'Əlaqə kəsildi';
 }
 
-// Path: services.names
-class _Translations$services$names$az extends Translations$services$names$en {
-	_Translations$services$names$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$az extends Translations$services$simklReconnect$en {
-	_Translations$services$simklReconnect$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Simkl-ə yenidən qoşul';
-	@override String get subtitle => 'Simkl bu bağlantının istifadə etdiyi daxil olma üsulunu ləğv edir. Yenidən qoşulduqda Plebeian-ni təsdiqləmək üçün simkl.com açılır — Plebeian parolunuzu heç vaxt görmür. Baxış tarixçəniz Simkl-də qalır.';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$az extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plebeian-ni ${service} üzərində aktivləşdirin';
-	@override String get instructions => 'QR kodunu skan edin və ya aşağıdakı ünvana keçib bu kodu daxil edin:';
-	@override String openToActivate({required Object service}) => 'Aktivləşdirmək üçün ${service} açın';
-	@override String get copyCode => 'Aktivləşdirmə kodunu kopyala';
-	@override String get waitingForAuthorization => 'Səlahiyyət gözlənilir…';
-	@override String get codeCopied => 'Kod kopyalandı';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$az extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service} xidmətinə daxil olun';
-	@override String get body => 'Bu QR kodu skan edin və ya URL-i açın.';
-	@override String openToSignIn({required Object service}) => 'Daxil olmaq üçün ${service} açın';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$az extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Daxil olma URL-ini kopyala';
-	@override String get urlCopied => 'URL kopyalandı';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$az extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Kitabxana filtri';
-	@override String get subtitleAllSyncing => 'Bütün kitabxanalar eyniləşdirilir';
-	@override String get subtitleNoneSyncing => 'Heç nə eyniləşdirilmir';
-	@override String subtitleBlocked({required Object count}) => '${count} bloklandı';
-	@override String subtitleAllowed({required Object count}) => '${count} icazə verildi';
-	@override String get mode => 'Filtr rejimi';
-	@override String get modeBlacklist => 'Qara siyahı';
-	@override String get modeWhitelist => 'Ağ siyahı';
-	@override String get modeHintBlacklist => 'Aşağıda seçilənlərdən başqa bütün kitabxanaları eyniləşdir.';
-	@override String get modeHintWhitelist => 'Yalnız aşağıda seçilən kitabxanaları eyniləşdir.';
-	@override String get libraries => 'Kitabxanalar';
-	@override String get noLibraries => 'Kitabxana yoxdur';
-}
-
 /// The flat map containing all translations for locale <az>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3160,7 +2977,6 @@ extension on TranslationsAz {
 			'auth.useBrowser' => 'Səyahətçini istifadə et',
 			'auth.or' => 'və ya',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}-a qoşul',
-			'auth.quickConnect' => 'Sürətli Qoşulma',
 			'auth.useQuickConnect' => 'Sürətli Qoşulmanı istifadə et',
 			'auth.quickConnectInstructions' => 'Jellyfin-də Sürətli Qoşulmanı açın və bu kodu daxil edin.',
 			'auth.quickConnectWaiting' => 'Təsdiq gözlənilir…',
@@ -3483,8 +3299,7 @@ extension on TranslationsAz {
 			'settings.maxVolumePercent' => ({required Object percent}) => '%${percent}',
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Discord-da nəyə baxdığınızı göstərin',
-			'settings.services' => 'Xidmətlər',
-			'settings.servicesDescription' => 'Trakt, MyAnimeList, Seerr və daha çoxunu qoşun',
+			'settings.integrations' => 'İnteqrasiyalar',
 			'settings.manageLibrariesDescription' => 'Kitabxanaları yenidən sıralayın və gizlədin',
 			'settings.companionRemoteServer' => 'Köməkçi pult serveri',
 			'settings.companionRemoteServerDescription' => 'Şəbəkənizdəki mobil cihazların bu tətbiqi idarə etməsinə icazə verin',
@@ -3662,10 +3477,10 @@ extension on TranslationsAz {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Geri sar (${seconds}san)',
 			'hotkeys.actions.fullscreenToggle' => 'Tam ekranı dəyişdir',
 			'hotkeys.actions.muteToggle' => 'Səsi aç/bağla',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Altyazını aç/bağla',
 			'hotkeys.actions.audioTrackNext' => 'Növbəti səs zolağı',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Növbəti altyazı zolağı',
 			'hotkeys.actions.chapterNext' => 'Növbəti hissə',
 			'hotkeys.actions.chapterPrevious' => 'Əvvəlki hissə',
@@ -3835,8 +3650,6 @@ extension on TranslationsAz {
 			'rateSheet.favorite' => 'Sevimli',
 			'rateSheet.favorited' => 'Sevimlilərə əlavə edildi',
 			'rateSheet.saved' => 'Yadda saxlanıldı',
-			'rateSheet.notAvailable' => 'Uyğunluq tapılmadı',
-			'rateSheet.noConnectedServices' => 'Orada qiymətləndirmək üçün Tənzimləmələrdən xidmət qoşun.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, kino',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV şou',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4176,12 +3989,12 @@ extension on TranslationsAz {
 			'accountPreferences.subtitleModes.onlyForced' => 'Yalnız məcburi altyazılar',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Yalnız məcburi işarələnmiş trekləri yüklə.',
 			'accountPreferences.subtitleModes.smart' => 'Xarici səs olduqda göstərilən',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Altyazıları yalnız səs başqa dildə olduqda aç.',
 			'accountPreferences.subtitleAccessibility' => 'SDH altyazıları',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH olmayan altyazılara üstünlük ver',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH altyazılarına üstünlük ver',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Yalnız SDH altyazıları',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Yalnız SDH olmayan altyazılar',
 			'accountPreferences.forcedSubtitles' => 'Məcburi altyazılar',
@@ -4399,7 +4212,6 @@ extension on TranslationsAz {
 			'startup.repairBodyOneCredential' => 'Bir saxlanmış daxil olma məlumatı zədələnib və oxuna bilmir. Təmir yalnız onu silir; digər tənzimləmələrinizə toxunulmur.',
 			'startup.repairBodySignInsKept' => 'Serverləriniz və profilləriniz daxil olmuş vəziyyətdə qalmalıdır.',
 			'startup.repairBodySignInsLost' => 'Saxlanmış daxil olmalarınızı qoruyan açar bu fayldan bərpa edilə bilmir, ona görə də hər serverə və profilə yenidən daxil olmalı olacaqsınız. Media serverinizdə heç nəyə təsir olunmur.',
-			'startup.repairBodySessionsUncertain' => 'İzləyicilər (MAL, AniList, Simkl, Trakt) və Seerr ayrıca saxlanılır və qalıb-qalmayacaqları bəlli deyil. Plebeian sizə nəyi saxladığını dəqiq bildirəcək.',
 			'startup.repairConfirm' => 'Təmir et',
 			'startup.repairSucceeded' => 'Yaddaş təmir edildi',
 			'startup.repairNeedsRestart' => 'Yaddaş təmir edildi — yenidən başlatma tələb olunur',
@@ -4408,7 +4220,6 @@ extension on TranslationsAz {
 			'startup.repairFailed' => 'Təmir uğursuz oldu',
 			'startup.repairKeptSignIns' => 'Serverləriniz və profilləriniz hələ də daxil olub.',
 			'startup.repairLostSignIns' => 'Saxlanmış daxil olmalarınızı qoruyan açar bərpa edilə bilmədi. Hər serverə və profilə yenidən daxil olmalı olacaqsınız.',
-			'startup.repairLostSessions' => 'Ən azı bir izləyici və ya Seerr əlaqəsi itirildi və yenidən qoşulmalıdır.',
 			'startup.backupTitle' => 'Zədələnmiş faylın nüsxəsi saxlanıldı',
 			'startup.backupWarning' => 'O, daxil olma məlumatlarınızı ehtiva edir. Onu yükləməyin və ya paylaşmayın.',
 			'startup.deleteBackup' => 'Nüsxəni sil',
@@ -4444,7 +4255,6 @@ extension on TranslationsAz {
 			'explore.status.upcoming' => 'Gələcək',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('az'))(n, one: '${n} seriya', other: '${n} seriya', ), 
 			'explore.cast' => 'Aktyorlar',
-			'explore.characters' => 'Personajlar',
 			'explore.addToWatchlist' => 'İzləmə siyahısına əlavə et',
 			'explore.removeFromWatchlist' => 'İzləmə siyahısından sil',
 			'explore.addedToWatchlist' => 'Baxış siyahısına əlavə edildi',
@@ -4690,8 +4500,6 @@ extension on TranslationsAz {
 			'playlists.removeItem' => 'Oynatma siyahısından sil',
 			'playlists.smartPlaylist' => 'Ağıllı oynatma siyahısı',
 			'playlists.itemCount' => ({required Object count}) => '${count} element',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Bu oynatma siyahısı boşdur',
 			'playlists.deleteConfirm' => 'Oynatma siyahısı silinsin?',
@@ -4699,6 +4507,8 @@ extension on TranslationsAz {
 			'playlists.created' => 'Oynatma siyahısı yaradıldı',
 			'playlists.deleted' => 'Oynatma siyahısı silindi',
 			'playlists.itemAdded' => 'Oynatma siyahısına əlavə edildi',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Oynatma siyahısından silindi',
 			'playlists.selectPlaylist' => 'Oynatma siyahısı seç',
 			'playlists.searchPlaylists' => 'Oynatma siyahılarında axtar...',
@@ -5128,107 +4938,9 @@ extension on TranslationsAz {
 			'serverTasks.title' => 'Server tapşırıqları',
 			'serverTasks.failedToLoad' => 'Tapşırıqlar yüklənə bilmədi',
 			'serverTasks.noTasks' => 'İcra olunan tapşırıq yoxdur',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Qoşuldu',
-			'trakt.connectedAs' => ({required Object username}) => '@${username} olaraq qoşuldu',
-			'trakt.disconnectConfirm' => 'Trakt hesabı ayırılsın?',
-			'trakt.disconnectConfirmBody' => 'Plebeian Trakt-a məlumat göndərməyi dayandıracaq.',
-			'trakt.scrobble' => 'Real vaxt rejimində izləmə',
-			'trakt.scrobbleDescription' => 'Oynatma zamanı Trakt-a məlumat göndər.',
-			'trakt.watchedSync' => 'Baxış statusunu eyniləşdir',
-			'trakt.watchedSyncDescription' => 'Plebeian-də baxıldı işarələdikdə Trakt-da da işarələnsin.',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => 'Seerr qoş',
-			'seerr.serverUrl' => 'Server URL-i',
-			'seerr.serverUrlHelper' => 'Seerr ünvanınız',
-			'seerr.checkServer' => 'Davam et',
-			'seerr.signInWithJellyfin' => 'Jellyfin ilə daxil ol',
-			'seerr.signInWithEmby' => 'Emby ilə daxil ol',
-			'seerr.signInWithLocal' => 'Yerli hesab istifadə et',
-			'seerr.email' => 'E-poçt',
-			'seerr.noSignInMethods' => 'Bu Seerr dəstəklənən daxil olma üsulu təklif etmir.',
-			'seerr.instance' => 'Nüsxə',
-			'seerr.disconnectConfirm' => 'Seerr ayırılsın?',
-			'seerr.disconnectConfirmBody' => 'Plebeian bu Seerr serverini unudacaq. İstənilən vaxt yenidən qoşula bilərsiniz.',
-			'seerr.request' => 'Sorğu göndər',
-			'seerr.request4k' => '4K sorğu göndər',
-			'seerr.seasons' => 'Mövsümlər',
-			'seerr.allSeasons' => 'Bütün mövsümlər',
-			'seerr.advancedOptions' => 'Təkmilləşdirilmiş',
-			'seerr.destinationServer' => 'Hədəf server',
-			'seerr.qualityProfile' => 'Keyfiyyət profili',
-			'seerr.rootFolder' => 'Kök qovluq',
-			'seerr.languageProfile' => 'Dil profili',
-			'seerr.tags' => 'Teqlər',
-			'seerr.noTags' => 'Teq yoxdur',
-			'seerr.defaultOption' => ({required Object name}) => '${name} (Defolt)',
-			'seerr.animeNote' => 'Bu serial animedir.',
-			'seerr.requestSubmitted' => 'Sorğu göndərildi',
-			'seerr.requestFailed' => ({required Object error}) => 'Sorğu uğursuz oldu: ${error}',
-			'seerr.requestsLoadFailed' => 'Seçimlər yüklənə bilmədi',
-			'seerr.nothingToRequest' => 'Hər şey artıq var və ya sorğu göndərilib.',
-			'seerr.statusAvailable' => 'Əlçatandır',
-			'seerr.statusPartiallyAvailable' => 'Hissəvi əlçatandır',
-			'seerr.statusRequested' => 'Sorğu göndərildi',
-			'seerr.statusProcessing' => 'Emal edilir',
-			'seerr.statusBlocklisted' => 'Bloklanmış',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => '${url} ünvanına çatmaq olmadı: ${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => '${url} ünvanında Seerr instansiyası yoxdur (HTTP ${status})',
-			'seerr.behindAuthProxy' => 'Seerr əvəzinə autentifikasiya edən tərs proksi (SSO və ya HTTP auth) cavab verdi. Plebeian onun vasitəsilə daxil ola bilmir: bu tətbiq üçün Seerr-in /api/v1 yolunun proksini yan keçməsinə icazə verin və ya Seerr-ə birbaşa çatan ünvan istifadə edin.',
-			'seerr.invalidUrl' => 'https://seerr.example.com kimi server ünvanı daxil edin',
-			'seerr.quickConnectUnsupported' => 'Bu Seerr nüsxəsi Sürətli Qoşulmanı dəstəkləmir. Seerr 3.4 və ya daha yeni versiya tələb olunur.',
-			'seerr.notInitialized' => 'Bu Seerr instansiyasının ilkin quraşdırılması tamamlanmayıb',
-			'seerr.noPlexTokenForReauth' => 'Yenidən daxil olmaq üçün Plex tokeni mövcud deyil',
-			'seerr.noStoredCredentials' => 'Yenidən daxil olmaq üçün yadda saxlanmış giriş məlumatları mövcud deyil',
-			'seerr.signInRejected' => 'Daxil olma rədd edildi',
-			'seerr.noSessionCookie' => 'Seerr sessiya kukisi yaratmadı',
-			'seerr.freshCookieRejected' => 'Seerr yeni sessiya kukisini rədd etdi',
-			'seerr.noUserInformation' => 'Seerr istifadəçi məlumatlarını qaytarmadı',
-			'seerr.sessionRejectedAfterReauth' => 'Yenidən daxil olduqdan sonra sessiya rədd edildi',
-			'seerr.permissionDenied' => 'Seerr bu əməliyyatı rədd etdi: hesabınızda artıq tələb olunan icazə yoxdur',
-			'seerr.permissionRevoked' => 'Bunu sorğulamaq üçün artıq icazəniz yoxdur',
-			'services.title' => 'Xidmətlər',
-			'services.hubSubtitle' => 'İzləmə tərəqqisini eyniləşdirin və yeni başlıqlar sorğulayın.',
-			'services.integrations' => 'İnteqrasiyalar',
-			'services.notConnected' => 'Qoşulmayıb',
-			'services.connectedAs' => ({required Object username}) => '@${username} olaraq qoşuldu',
-			'services.scrobble' => 'Tərəqqini avtomatik izlə',
-			'services.scrobbleDescription' => 'Bir epizodu və ya filmi bitirdikdə siyahınızı yeniləyin.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} ayırılsın?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian ${service} yeniləməyi dayandıracaq. İstənilən vaxt yenidən qoşula bilərsiniz.',
-			'services.connectFailed' => ({required Object service}) => '${service} qoşula bilmədi. Təzədən cəhd edin.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => 'Simkl-ə yenidən qoşul',
-			'services.simklReconnect.subtitle' => 'Simkl bu bağlantının istifadə etdiyi daxil olma üsulunu ləğv edir. Yenidən qoşulduqda Plebeian-ni təsdiqləmək üçün simkl.com açılır — Plebeian parolunuzu heç vaxt görmür. Baxış tarixçəniz Simkl-də qalır.',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => 'Plebeian-ni ${service} üzərində aktivləşdirin',
-			'services.deviceCode.instructions' => 'QR kodunu skan edin və ya aşağıdakı ünvana keçib bu kodu daxil edin:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Aktivləşdirmək üçün ${service} açın',
-			'services.deviceCode.copyCode' => 'Aktivləşdirmə kodunu kopyala',
-			'services.deviceCode.waitingForAuthorization' => 'Səlahiyyət gözlənilir…',
-			'services.deviceCode.codeCopied' => 'Kod kopyalandı',
-			'services.oauthProxy.title' => ({required Object service}) => '${service} xidmətinə daxil olun',
-			'services.oauthProxy.body' => 'Bu QR kodu skan edin və ya URL-i açın.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Daxil olmaq üçün ${service} açın',
-			'services.pendingAuth.copyUrl' => 'Daxil olma URL-ini kopyala',
-			'services.pendingAuth.urlCopied' => 'URL kopyalandı',
-			'services.libraryFilter.title' => 'Kitabxana filtri',
-			'services.libraryFilter.subtitleAllSyncing' => 'Bütün kitabxanalar eyniləşdirilir',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Heç nə eyniləşdirilmir',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} bloklandı',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} icazə verildi',
-			'services.libraryFilter.mode' => 'Filtr rejimi',
-			'services.libraryFilter.modeBlacklist' => 'Qara siyahı',
-			'services.libraryFilter.modeWhitelist' => 'Ağ siyahı',
-			'services.libraryFilter.modeHintBlacklist' => 'Aşağıda seçilənlərdən başqa bütün kitabxanaları eyniləşdir.',
-			'services.libraryFilter.modeHintWhitelist' => 'Yalnız aşağıda seçilən kitabxanaları eyniləşdir.',
-			'services.libraryFilter.libraries' => 'Kitabxanalar',
-			'services.libraryFilter.noLibraries' => 'Kitabxana yoxdur',
+			'pendingAuth.copyUrl' => 'Daxil olma URL-ini kopyala',
+			'pendingAuth.urlCopied' => 'URL kopyalandı',
+			'pendingAuth.waitingForAuthorization' => 'Səlahiyyət gözlənilir…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product} serveri əlavə et',
 			'addServer.serverUrls' => 'Server URL-ləri',
 			'addServer.serverUrlsHelper' => 'Vergüllə ayrılmış bir neçə URL-ə icazə verilir.',

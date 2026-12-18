@@ -87,9 +87,7 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$metadataEdit$it metadataEdit = _Translations$metadataEdit$it._(_root);
 	@override late final _Translations$matchScreen$it matchScreen = _Translations$matchScreen$it._(_root);
 	@override late final _Translations$serverTasks$it serverTasks = _Translations$serverTasks$it._(_root);
-	@override late final _Translations$trakt$it trakt = _Translations$trakt$it._(_root);
-	@override late final _Translations$seerr$it seerr = _Translations$seerr$it._(_root);
-	@override late final _Translations$services$it services = _Translations$services$it._(_root);
+	@override late final _Translations$pendingAuth$it pendingAuth = _Translations$pendingAuth$it._(_root);
 	@override late final _Translations$addServer$it addServer = _Translations$addServer$it._(_root);
 }
 
@@ -119,7 +117,6 @@ class _Translations$auth$it extends Translations$auth$en {
 	@override String get useBrowser => 'Usa il browser';
 	@override String get or => 'o';
 	@override String connectToMediaBrowser({required Object product}) => 'Connettiti a ${product}';
-	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Usa Quick Connect';
 	@override String get quickConnectInstructions => 'Apri Quick Connect in Jellyfin e inserisci questo codice.';
 	@override String get quickConnectWaiting => 'In attesa di approvazione…';
@@ -459,8 +456,7 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String maxVolumePercent({required Object percent}) => '${percent}%';
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Mostra su Discord cosa stai guardando';
-	@override String get services => 'Servizi';
-	@override String get servicesDescription => 'Connetti Trakt, MyAnimeList, Seerr e altro';
+	@override String get integrations => 'Integrazioni';
 	@override String get manageLibrariesDescription => 'Riordina e nascondi le librerie';
 	@override String get companionRemoteServer => 'Server del telecomando';
 	@override String get companionRemoteServerDescription => 'Consenti ai dispositivi mobili della tua rete di controllare questa app';
@@ -837,8 +833,6 @@ class _Translations$rateSheet$it extends Translations$rateSheet$en {
 	@override String get favorite => 'Preferito';
 	@override String get favorited => 'Aggiunto ai preferiti';
 	@override String get saved => 'Salvato';
-	@override String get notAvailable => 'Nessuna corrispondenza trovata';
-	@override String get noConnectedServices => 'Collega un servizio nelle Impostazioni per assegnare valutazioni anche su quel servizio.';
 }
 
 // Path: accessibility
@@ -1476,7 +1470,6 @@ class _Translations$startup$it extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Un accesso salvato è danneggiato e non può essere letto. La riparazione rimuove solo quello; le altre impostazioni restano intatte.';
 	@override String get repairBodySignInsKept => 'I tuoi server e profili dovrebbero rimanere con accesso effettuato.';
 	@override String get repairBodySignInsLost => 'La chiave che protegge i tuoi accessi salvati non può essere recuperata da questo file, quindi dovrai effettuare di nuovo l\'accesso a ogni server e profilo. Nulla sul tuo server multimediale è interessato.';
-	@override String get repairBodySessionsUncertain => 'I tracker (MAL, AniList, Simkl, Trakt) e Seerr sono archiviati separatamente e potrebbero sopravvivere o meno. Plebeian ti dirà esattamente cosa ha conservato.';
 	@override String get repairConfirm => 'Ripara';
 	@override String get repairSucceeded => 'Storage riparato';
 	@override String get repairNeedsRestart => 'Storage riparato — riavvio richiesto';
@@ -1485,7 +1478,6 @@ class _Translations$startup$it extends Translations$startup$en {
 	@override String get repairFailed => 'Riparazione non riuscita';
 	@override String get repairKeptSignIns => 'I tuoi server e profili hanno ancora l\'accesso effettuato.';
 	@override String get repairLostSignIns => 'La chiave che protegge i tuoi accessi salvati non ha potuto essere recuperata. Dovrai effettuare di nuovo l\'accesso a ogni server e profilo.';
-	@override String get repairLostSessions => 'Almeno una connessione a un tracker o a Seerr è andata persa e deve essere riconnessa.';
 	@override String get backupTitle => 'È stata conservata una copia del file danneggiato';
 	@override String get backupWarning => 'Contiene le tue credenziali di accesso. Non caricarla né condividerla.';
 	@override String get deleteBackup => 'Elimina copia';
@@ -1535,7 +1527,6 @@ class _Translations$explore$it extends Translations$explore$en {
 		other: '${n} episodi',
 	);
 	@override String get cast => 'Attori';
-	@override String get characters => 'Personaggi';
 	@override String get addToWatchlist => 'Aggiungi alla lista da guardare';
 	@override String get removeFromWatchlist => 'Rimuovi dalla lista da guardare';
 	@override String get addedToWatchlist => 'Aggiunto alla lista titoli';
@@ -2156,106 +2147,16 @@ class _Translations$serverTasks$it extends Translations$serverTasks$en {
 	@override String get noTasks => 'Nessuna attività in corso';
 }
 
-// Path: trakt
-class _Translations$trakt$it extends Translations$trakt$en {
-	_Translations$trakt$it._(TranslationsIt root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$it extends Translations$pendingAuth$en {
+	_Translations$pendingAuth$it._(TranslationsIt root) : this._root = root, super.internal(root);
 
 	final TranslationsIt _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Connesso';
-	@override String connectedAs({required Object username}) => 'Connesso come @${username}';
-	@override String get disconnectConfirm => 'Disconnettere l\'account Trakt?';
-	@override String get disconnectConfirmBody => 'Plebeian smetterà di inviare eventi a Trakt. Puoi riconnetterti quando vuoi.';
-	@override String get scrobble => 'Scrobbling in tempo reale';
-	@override String get scrobbleDescription => 'Invia eventi di riproduzione, pausa e arresto a Trakt durante la riproduzione.';
-	@override String get watchedSync => 'Sincronizza lo stato di visione';
-	@override String get watchedSyncDescription => 'Quando contrassegni un elemento come visto in Plebeian, viene contrassegnato come visto anche su Trakt.';
-}
-
-// Path: seerr
-class _Translations$seerr$it extends Translations$seerr$en {
-	_Translations$seerr$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => 'Connetti Seerr';
-	@override String get serverUrl => 'URL del server';
-	@override String get serverUrlHelper => 'L\'indirizzo della tua istanza Seerr';
-	@override String get checkServer => 'Continua';
-	@override String get signInWithJellyfin => 'Accedi con Jellyfin';
-	@override String get signInWithEmby => 'Accedi con Emby';
-	@override String get signInWithLocal => 'Usa un account locale';
-	@override String get email => 'Email';
-	@override String get noSignInMethods => 'Questa istanza Seerr non offre alcun metodo di accesso supportato da Plebeian.';
-	@override String get instance => 'Istanza';
-	@override String get disconnectConfirm => 'Disconnettere Seerr?';
-	@override String get disconnectConfirmBody => 'Plebeian rimuoverà questa istanza Seerr. Potrai riconnetterla in qualsiasi momento.';
-	@override String get request => 'Richiedi';
-	@override String get request4k => 'Richiedi in 4K';
-	@override String get seasons => 'Stagioni';
-	@override String get allSeasons => 'Tutte le stagioni';
-	@override String get advancedOptions => 'Avanzate';
-	@override String get destinationServer => 'Server di destinazione';
-	@override String get qualityProfile => 'Profilo di qualità';
-	@override String get rootFolder => 'Cartella radice';
-	@override String get languageProfile => 'Profilo della lingua';
-	@override String get tags => 'Tag';
-	@override String get noTags => 'Nessun tag';
-	@override String defaultOption({required Object name}) => '${name} (predefinito)';
-	@override String get animeNote => 'Questa serie è un anime.';
-	@override String get requestSubmitted => 'Richiesta inviata';
-	@override String requestFailed({required Object error}) => 'Richiesta non riuscita: ${error}';
-	@override String get requestsLoadFailed => 'Impossibile caricare le opzioni di richiesta';
-	@override String get nothingToRequest => 'Tutto è già disponibile o richiesto.';
-	@override String get statusAvailable => 'Disponibile';
-	@override String get statusPartiallyAvailable => 'Disponibile in parte';
-	@override String get statusRequested => 'Richiesto';
-	@override String get statusProcessing => 'In elaborazione';
-	@override String get statusBlocklisted => 'Nella lista di blocco';
-	@override String couldNotReach({required Object url, required Object error}) => 'Impossibile raggiungere ${url}: ${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => 'Nessuna istanza Seerr all\'indirizzo ${url} (HTTP ${status})';
-	@override String get behindAuthProxy => 'Un reverse proxy con autenticazione (SSO o autenticazione HTTP) ha risposto al posto di Seerr. Plebeian non può accedere attraverso di esso: consenti al percorso /api/v1 di Seerr di bypassare il proxy per questa app, oppure usa un indirizzo che raggiunga Seerr direttamente.';
-	@override String get invalidUrl => 'Inserisci un indirizzo del server come https://seerr.example.com';
-	@override String get quickConnectUnsupported => 'Questa istanza Seerr non supporta Quick Connect. È necessaria la versione 3.4 o successiva di Seerr.';
-	@override String get notInitialized => 'Questa istanza Seerr non ha completato la configurazione iniziale';
-	@override String get noPlexTokenForReauth => 'Nessun token Plex disponibile per effettuare nuovamente l\'accesso';
-	@override String get noStoredCredentials => 'Nessuna credenziale salvata disponibile per effettuare nuovamente l\'accesso';
-	@override String get signInRejected => 'L\'accesso è stato rifiutato';
-	@override String get noSessionCookie => 'Seerr non ha generato un cookie di sessione';
-	@override String get freshCookieRejected => 'Seerr ha rifiutato il nuovo cookie di sessione';
-	@override String get noUserInformation => 'Seerr non ha restituito le informazioni sull\'utente';
-	@override String get sessionRejectedAfterReauth => 'La sessione è stata rifiutata dopo aver effettuato nuovamente l\'accesso';
-	@override String get permissionDenied => 'Seerr ha negato questa azione: il tuo account non dispone più dell\'autorizzazione richiesta';
-	@override String get permissionRevoked => 'Non hai più l\'autorizzazione per richiederlo';
-}
-
-// Path: services
-class _Translations$services$it extends Translations$services$en {
-	_Translations$services$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Servizi';
-	@override String get hubSubtitle => 'Sincronizza i progressi di visione e richiedi nuovi titoli.';
-	@override String get integrations => 'Integrazioni';
-	@override String get notConnected => 'Non connesso';
-	@override String connectedAs({required Object username}) => 'Connesso come @${username}';
-	@override String get scrobble => 'Registra automaticamente i progressi';
-	@override String get scrobbleDescription => 'Aggiorna la tua lista quando termini un episodio o un film.';
-	@override String disconnectConfirm({required Object service}) => 'Disconnettere ${service}?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian smetterà di aggiornare ${service}. Riconnetti quando vuoi.';
-	@override String connectFailed({required Object service}) => 'Impossibile connettersi a ${service}. Riprova.';
-	@override late final _Translations$services$names$it names = _Translations$services$names$it._(_root);
-	@override late final _Translations$services$simklReconnect$it simklReconnect = _Translations$services$simklReconnect$it._(_root);
-	@override late final _Translations$services$deviceCode$it deviceCode = _Translations$services$deviceCode$it._(_root);
-	@override late final _Translations$services$oauthProxy$it oauthProxy = _Translations$services$oauthProxy$it._(_root);
-	@override late final _Translations$services$pendingAuth$it pendingAuth = _Translations$services$pendingAuth$it._(_root);
-	@override late final _Translations$services$libraryFilter$it libraryFilter = _Translations$services$libraryFilter$it._(_root);
+	@override String get copyUrl => 'Copia l\'URL di accesso';
+	@override String get urlCopied => 'URL copiato';
+	@override String get waitingForAuthorization => 'In attesa di autorizzazione…';
 }
 
 // Path: addServer
@@ -3058,90 +2959,6 @@ class _Translations$companionRemote$errors$it extends Translations$companionRemo
 	@override String get connectionLost => 'Connessione persa';
 }
 
-// Path: services.names
-class _Translations$services$names$it extends Translations$services$names$en {
-	_Translations$services$names$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$it extends Translations$services$simklReconnect$en {
-	_Translations$services$simklReconnect$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Riconnetti Simkl';
-	@override String get subtitle => 'Simkl sta dismettendo il metodo di accesso usato da questa connessione. La riconnessione apre simkl.com per autorizzare Plebeian — Plebeian non vede mai la tua password. La tua cronologia di visione resta su Simkl.';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$it extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Attiva Plebeian su ${service}';
-	@override String get instructions => 'Scansiona il codice QR oppure visita l\'indirizzo qui sotto e inserisci questo codice:';
-	@override String openToActivate({required Object service}) => 'Apri ${service} per attivare';
-	@override String get copyCode => 'Copia il codice di attivazione';
-	@override String get waitingForAuthorization => 'In attesa di autorizzazione…';
-	@override String get codeCopied => 'Codice copiato';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$it extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Accedi a ${service}';
-	@override String get body => 'Scansiona questo codice QR o apri l\'URL su qualsiasi dispositivo.';
-	@override String openToSignIn({required Object service}) => 'Apri ${service} per accedere';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$it extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Copia l\'URL di accesso';
-	@override String get urlCopied => 'URL copiato';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$it extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$it._(TranslationsIt root) : this._root = root, super.internal(root);
-
-	final TranslationsIt _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Filtro delle librerie';
-	@override String get subtitleAllSyncing => 'Sincronizzazione di tutte le librerie';
-	@override String get subtitleNoneSyncing => 'Nessuna sincronizzazione';
-	@override String subtitleBlocked({required Object count}) => '${count} bloccate';
-	@override String subtitleAllowed({required Object count}) => '${count} consentite';
-	@override String get mode => 'Modalità filtro';
-	@override String get modeBlacklist => 'Lista nera';
-	@override String get modeWhitelist => 'Lista bianca';
-	@override String get modeHintBlacklist => 'Sincronizza tutte le librerie tranne quelle selezionate qui sotto.';
-	@override String get modeHintWhitelist => 'Sincronizza solo le librerie selezionate qui sotto.';
-	@override String get libraries => 'Librerie';
-	@override String get noLibraries => 'Nessuna libreria disponibile';
-}
-
 /// The flat map containing all translations for locale <it>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3160,7 +2977,6 @@ extension on TranslationsIt {
 			'auth.useBrowser' => 'Usa il browser',
 			'auth.or' => 'o',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Connettiti a ${product}',
-			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Usa Quick Connect',
 			'auth.quickConnectInstructions' => 'Apri Quick Connect in Jellyfin e inserisci questo codice.',
 			'auth.quickConnectWaiting' => 'In attesa di approvazione…',
@@ -3483,8 +3299,7 @@ extension on TranslationsIt {
 			'settings.maxVolumePercent' => ({required Object percent}) => '${percent}%',
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Mostra su Discord cosa stai guardando',
-			'settings.services' => 'Servizi',
-			'settings.servicesDescription' => 'Connetti Trakt, MyAnimeList, Seerr e altro',
+			'settings.integrations' => 'Integrazioni',
 			'settings.manageLibrariesDescription' => 'Riordina e nascondi le librerie',
 			'settings.companionRemoteServer' => 'Server del telecomando',
 			'settings.companionRemoteServerDescription' => 'Consenti ai dispositivi mobili della tua rete di controllare questa app',
@@ -3662,10 +3477,10 @@ extension on TranslationsIt {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Indietro (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Attiva/disattiva schermo intero',
 			'hotkeys.actions.muteToggle' => 'Attiva/disattiva audio',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Attiva/disattiva sottotitoli',
 			'hotkeys.actions.audioTrackNext' => 'Traccia audio successiva',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Sottotitoli successivi',
 			'hotkeys.actions.chapterNext' => 'Capitolo successivo',
 			'hotkeys.actions.chapterPrevious' => 'Capitolo precedente',
@@ -3835,8 +3650,6 @@ extension on TranslationsIt {
 			'rateSheet.favorite' => 'Preferito',
 			'rateSheet.favorited' => 'Aggiunto ai preferiti',
 			'rateSheet.saved' => 'Salvato',
-			'rateSheet.notAvailable' => 'Nessuna corrispondenza trovata',
-			'rateSheet.noConnectedServices' => 'Collega un servizio nelle Impostazioni per assegnare valutazioni anche su quel servizio.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, film',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, serie TV',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4176,12 +3989,12 @@ extension on TranslationsIt {
 			'accountPreferences.subtitleModes.onlyForced' => 'Solo sottotitoli forzati',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Carica solo le tracce contrassegnate come forzate.',
 			'accountPreferences.subtitleModes.smart' => 'Mostrati con audio straniero',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Attiva i sottotitoli solo quando l\'audio è in un\'altra lingua.',
 			'accountPreferences.subtitleAccessibility' => 'Sottotitoli SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Preferisci i sottotitoli non SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Preferisci i sottotitoli SDH',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Solo sottotitoli SDH',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Solo sottotitoli non SDH',
 			'accountPreferences.forcedSubtitles' => 'Sottotitoli forzati',
@@ -4399,7 +4212,6 @@ extension on TranslationsIt {
 			'startup.repairBodyOneCredential' => 'Un accesso salvato è danneggiato e non può essere letto. La riparazione rimuove solo quello; le altre impostazioni restano intatte.',
 			'startup.repairBodySignInsKept' => 'I tuoi server e profili dovrebbero rimanere con accesso effettuato.',
 			'startup.repairBodySignInsLost' => 'La chiave che protegge i tuoi accessi salvati non può essere recuperata da questo file, quindi dovrai effettuare di nuovo l\'accesso a ogni server e profilo. Nulla sul tuo server multimediale è interessato.',
-			'startup.repairBodySessionsUncertain' => 'I tracker (MAL, AniList, Simkl, Trakt) e Seerr sono archiviati separatamente e potrebbero sopravvivere o meno. Plebeian ti dirà esattamente cosa ha conservato.',
 			'startup.repairConfirm' => 'Ripara',
 			'startup.repairSucceeded' => 'Storage riparato',
 			'startup.repairNeedsRestart' => 'Storage riparato — riavvio richiesto',
@@ -4408,7 +4220,6 @@ extension on TranslationsIt {
 			'startup.repairFailed' => 'Riparazione non riuscita',
 			'startup.repairKeptSignIns' => 'I tuoi server e profili hanno ancora l\'accesso effettuato.',
 			'startup.repairLostSignIns' => 'La chiave che protegge i tuoi accessi salvati non ha potuto essere recuperata. Dovrai effettuare di nuovo l\'accesso a ogni server e profilo.',
-			'startup.repairLostSessions' => 'Almeno una connessione a un tracker o a Seerr è andata persa e deve essere riconnessa.',
 			'startup.backupTitle' => 'È stata conservata una copia del file danneggiato',
 			'startup.backupWarning' => 'Contiene le tue credenziali di accesso. Non caricarla né condividerla.',
 			'startup.deleteBackup' => 'Elimina copia',
@@ -4444,7 +4255,6 @@ extension on TranslationsIt {
 			'explore.status.upcoming' => 'In arrivo',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} episodio', other: '${n} episodi', ), 
 			'explore.cast' => 'Attori',
-			'explore.characters' => 'Personaggi',
 			'explore.addToWatchlist' => 'Aggiungi alla lista da guardare',
 			'explore.removeFromWatchlist' => 'Rimuovi dalla lista da guardare',
 			'explore.addedToWatchlist' => 'Aggiunto alla lista titoli',
@@ -4690,8 +4500,6 @@ extension on TranslationsIt {
 			'playlists.removeItem' => 'Rimuovi dalla playlist',
 			'playlists.smartPlaylist' => 'Playlist intelligente',
 			'playlists.itemCount' => ({required Object count}) => '${count} elementi',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 elemento',
 			'playlists.emptyPlaylist' => 'Questa playlist è vuota',
 			'playlists.deleteConfirm' => 'Eliminare playlist?',
@@ -4699,6 +4507,8 @@ extension on TranslationsIt {
 			'playlists.created' => 'Playlist creata',
 			'playlists.deleted' => 'Playlist eliminata',
 			'playlists.itemAdded' => 'Aggiunto alla playlist',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Rimosso dalla playlist',
 			'playlists.selectPlaylist' => 'Seleziona playlist',
 			'playlists.searchPlaylists' => 'Cerca playlist...',
@@ -5128,107 +4938,9 @@ extension on TranslationsIt {
 			'serverTasks.title' => 'Attività del server',
 			'serverTasks.failedToLoad' => 'Impossibile caricare le attività',
 			'serverTasks.noTasks' => 'Nessuna attività in corso',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Connesso',
-			'trakt.connectedAs' => ({required Object username}) => 'Connesso come @${username}',
-			'trakt.disconnectConfirm' => 'Disconnettere l\'account Trakt?',
-			'trakt.disconnectConfirmBody' => 'Plebeian smetterà di inviare eventi a Trakt. Puoi riconnetterti quando vuoi.',
-			'trakt.scrobble' => 'Scrobbling in tempo reale',
-			'trakt.scrobbleDescription' => 'Invia eventi di riproduzione, pausa e arresto a Trakt durante la riproduzione.',
-			'trakt.watchedSync' => 'Sincronizza lo stato di visione',
-			'trakt.watchedSyncDescription' => 'Quando contrassegni un elemento come visto in Plebeian, viene contrassegnato come visto anche su Trakt.',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => 'Connetti Seerr',
-			'seerr.serverUrl' => 'URL del server',
-			'seerr.serverUrlHelper' => 'L\'indirizzo della tua istanza Seerr',
-			'seerr.checkServer' => 'Continua',
-			'seerr.signInWithJellyfin' => 'Accedi con Jellyfin',
-			'seerr.signInWithEmby' => 'Accedi con Emby',
-			'seerr.signInWithLocal' => 'Usa un account locale',
-			'seerr.email' => 'Email',
-			'seerr.noSignInMethods' => 'Questa istanza Seerr non offre alcun metodo di accesso supportato da Plebeian.',
-			'seerr.instance' => 'Istanza',
-			'seerr.disconnectConfirm' => 'Disconnettere Seerr?',
-			'seerr.disconnectConfirmBody' => 'Plebeian rimuoverà questa istanza Seerr. Potrai riconnetterla in qualsiasi momento.',
-			'seerr.request' => 'Richiedi',
-			'seerr.request4k' => 'Richiedi in 4K',
-			'seerr.seasons' => 'Stagioni',
-			'seerr.allSeasons' => 'Tutte le stagioni',
-			'seerr.advancedOptions' => 'Avanzate',
-			'seerr.destinationServer' => 'Server di destinazione',
-			'seerr.qualityProfile' => 'Profilo di qualità',
-			'seerr.rootFolder' => 'Cartella radice',
-			'seerr.languageProfile' => 'Profilo della lingua',
-			'seerr.tags' => 'Tag',
-			'seerr.noTags' => 'Nessun tag',
-			'seerr.defaultOption' => ({required Object name}) => '${name} (predefinito)',
-			'seerr.animeNote' => 'Questa serie è un anime.',
-			'seerr.requestSubmitted' => 'Richiesta inviata',
-			'seerr.requestFailed' => ({required Object error}) => 'Richiesta non riuscita: ${error}',
-			'seerr.requestsLoadFailed' => 'Impossibile caricare le opzioni di richiesta',
-			'seerr.nothingToRequest' => 'Tutto è già disponibile o richiesto.',
-			'seerr.statusAvailable' => 'Disponibile',
-			'seerr.statusPartiallyAvailable' => 'Disponibile in parte',
-			'seerr.statusRequested' => 'Richiesto',
-			'seerr.statusProcessing' => 'In elaborazione',
-			'seerr.statusBlocklisted' => 'Nella lista di blocco',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => 'Impossibile raggiungere ${url}: ${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => 'Nessuna istanza Seerr all\'indirizzo ${url} (HTTP ${status})',
-			'seerr.behindAuthProxy' => 'Un reverse proxy con autenticazione (SSO o autenticazione HTTP) ha risposto al posto di Seerr. Plebeian non può accedere attraverso di esso: consenti al percorso /api/v1 di Seerr di bypassare il proxy per questa app, oppure usa un indirizzo che raggiunga Seerr direttamente.',
-			'seerr.invalidUrl' => 'Inserisci un indirizzo del server come https://seerr.example.com',
-			'seerr.quickConnectUnsupported' => 'Questa istanza Seerr non supporta Quick Connect. È necessaria la versione 3.4 o successiva di Seerr.',
-			'seerr.notInitialized' => 'Questa istanza Seerr non ha completato la configurazione iniziale',
-			'seerr.noPlexTokenForReauth' => 'Nessun token Plex disponibile per effettuare nuovamente l\'accesso',
-			'seerr.noStoredCredentials' => 'Nessuna credenziale salvata disponibile per effettuare nuovamente l\'accesso',
-			'seerr.signInRejected' => 'L\'accesso è stato rifiutato',
-			'seerr.noSessionCookie' => 'Seerr non ha generato un cookie di sessione',
-			'seerr.freshCookieRejected' => 'Seerr ha rifiutato il nuovo cookie di sessione',
-			'seerr.noUserInformation' => 'Seerr non ha restituito le informazioni sull\'utente',
-			'seerr.sessionRejectedAfterReauth' => 'La sessione è stata rifiutata dopo aver effettuato nuovamente l\'accesso',
-			'seerr.permissionDenied' => 'Seerr ha negato questa azione: il tuo account non dispone più dell\'autorizzazione richiesta',
-			'seerr.permissionRevoked' => 'Non hai più l\'autorizzazione per richiederlo',
-			'services.title' => 'Servizi',
-			'services.hubSubtitle' => 'Sincronizza i progressi di visione e richiedi nuovi titoli.',
-			'services.integrations' => 'Integrazioni',
-			'services.notConnected' => 'Non connesso',
-			'services.connectedAs' => ({required Object username}) => 'Connesso come @${username}',
-			'services.scrobble' => 'Registra automaticamente i progressi',
-			'services.scrobbleDescription' => 'Aggiorna la tua lista quando termini un episodio o un film.',
-			'services.disconnectConfirm' => ({required Object service}) => 'Disconnettere ${service}?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian smetterà di aggiornare ${service}. Riconnetti quando vuoi.',
-			'services.connectFailed' => ({required Object service}) => 'Impossibile connettersi a ${service}. Riprova.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => 'Riconnetti Simkl',
-			'services.simklReconnect.subtitle' => 'Simkl sta dismettendo il metodo di accesso usato da questa connessione. La riconnessione apre simkl.com per autorizzare Plebeian — Plebeian non vede mai la tua password. La tua cronologia di visione resta su Simkl.',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => 'Attiva Plebeian su ${service}',
-			'services.deviceCode.instructions' => 'Scansiona il codice QR oppure visita l\'indirizzo qui sotto e inserisci questo codice:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Apri ${service} per attivare',
-			'services.deviceCode.copyCode' => 'Copia il codice di attivazione',
-			'services.deviceCode.waitingForAuthorization' => 'In attesa di autorizzazione…',
-			'services.deviceCode.codeCopied' => 'Codice copiato',
-			'services.oauthProxy.title' => ({required Object service}) => 'Accedi a ${service}',
-			'services.oauthProxy.body' => 'Scansiona questo codice QR o apri l\'URL su qualsiasi dispositivo.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Apri ${service} per accedere',
-			'services.pendingAuth.copyUrl' => 'Copia l\'URL di accesso',
-			'services.pendingAuth.urlCopied' => 'URL copiato',
-			'services.libraryFilter.title' => 'Filtro delle librerie',
-			'services.libraryFilter.subtitleAllSyncing' => 'Sincronizzazione di tutte le librerie',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Nessuna sincronizzazione',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} bloccate',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} consentite',
-			'services.libraryFilter.mode' => 'Modalità filtro',
-			'services.libraryFilter.modeBlacklist' => 'Lista nera',
-			'services.libraryFilter.modeWhitelist' => 'Lista bianca',
-			'services.libraryFilter.modeHintBlacklist' => 'Sincronizza tutte le librerie tranne quelle selezionate qui sotto.',
-			'services.libraryFilter.modeHintWhitelist' => 'Sincronizza solo le librerie selezionate qui sotto.',
-			'services.libraryFilter.libraries' => 'Librerie',
-			'services.libraryFilter.noLibraries' => 'Nessuna libreria disponibile',
+			'pendingAuth.copyUrl' => 'Copia l\'URL di accesso',
+			'pendingAuth.urlCopied' => 'URL copiato',
+			'pendingAuth.waitingForAuthorization' => 'In attesa di autorizzazione…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => 'Aggiungi server ${product}',
 			'addServer.serverUrls' => 'URL del server',
 			'addServer.serverUrlsHelper' => 'Sono consentiti più URL, separati da virgole.',

@@ -1,7 +1,5 @@
-import 'dart:ui' show SemanticsAction;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/i18n/strings.g.dart';
@@ -15,7 +13,6 @@ import 'package:plebeian/services/catalog/catalog_source.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/theme/mono_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
-import 'package:plebeian/widgets/catalog_source_logo.dart';
 import 'package:plebeian/widgets/search_input_field.dart';
 import 'package:plebeian/widgets/fitting_title_text.dart';
 import 'package:plebeian/widgets/optimized_media_image.dart' show ClearLogoImage;
@@ -164,6 +161,7 @@ Future<_FakeCatalogSourcesProvider> _pumpExplore(
   CatalogItem? traktItem,
   int? traktTotalResults,
   CatalogHubStyle? plexHubStyle,
+  bool plexOnly = false,
 }) async {
   if (tv != null) TvDetectionService.debugSetAppleTVOverride(tv);
   tester.view.devicePixelRatio = 1;
@@ -172,16 +170,16 @@ Future<_FakeCatalogSourcesProvider> _pumpExplore(
   addTearDown(tester.view.resetPhysicalSize);
 
   final trakt = _FakeCatalogSource(
-    CatalogSourceId.trakt,
+    CatalogSourceId.plex,
     'Trakt',
     traktItemId,
     rowItem: traktItem,
     rowTotalResults: traktTotalResults,
   );
-  final mal = _FakeCatalogSource(CatalogSourceId.mal, 'MyAnimeList', malItemId);
-  final anilist = _FakeCatalogSource(CatalogSourceId.anilist, 'AniList', 3);
-  final simkl = _FakeCatalogSource(CatalogSourceId.simkl, 'Simkl', 4);
-  final mdblist = _FakeCatalogSource(CatalogSourceId.mdblist, 'MDBList', 5);
+  final mal = _FakeCatalogSource(CatalogSourceId.plex, 'MyAnimeList', malItemId);
+  final anilist = _FakeCatalogSource(CatalogSourceId.plex, 'AniList', 3);
+  final simkl = _FakeCatalogSource(CatalogSourceId.plex, 'Simkl', 4);
+  final mdblist = _FakeCatalogSource(CatalogSourceId.plex, 'MDBList', 5);
   final plex = _FakeCatalogSource(
     CatalogSourceId.plex,
     'Plex',
@@ -189,8 +187,8 @@ Future<_FakeCatalogSourcesProvider> _pumpExplore(
     providerHubTitle: 'Trending on Plex',
     providerHubStyle: plexHubStyle,
   );
-  final seerr = _FakeCatalogSource(CatalogSourceId.seerr, 'Seerr', 7);
-  final sources = _FakeCatalogSourcesProvider([trakt, mal, anilist, simkl, mdblist, plex, seerr]);
+  final seerr = _FakeCatalogSource(CatalogSourceId.plex, 'Seerr', 7);
+  final sources = _FakeCatalogSourcesProvider(plexOnly ? [plex] : [trakt, mal, anilist, simkl, mdblist, plex, seerr]);
   final explore = ExploreProvider(sources);
   addTearDown(explore.dispose);
   addTearDown(sources.dispose);
@@ -240,82 +238,8 @@ void main() {
     TvDetectionService.debugSetAppleTVOverride(null);
   });
 
-  testWidgets('TV source switcher is reachable from the browse rail and changes source', (tester) async {
-    final sources = await _pumpExplore(tester);
-    tester.state<ExploreScreenState>(find.byType(ExploreScreen)).focusActiveTabIfReady();
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
-    expect(find.byTooltip(t.explore.selectSource), findsOneWidget);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ExploreSourceSwitcher');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-    expect(find.text('MyAnimeList'), findsOneWidget);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-
-    expect(sources.activeSource?.id, CatalogSourceId.mal);
-    expect(find.text('MyAnimeList'), findsOneWidget);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
-  });
-
-  testWidgets('source switcher announces the active source as its value', (tester) async {
-    TvDetectionService.debugSetAppleTVOverride(false);
-    final semantics = tester.ensureSemantics();
-    final sources = await _pumpExplore(tester);
-
-    var finder = find.bySemanticsLabel(t.explore.selectSource);
-    expect(finder, findsOneWidget);
-    final node = tester.getSemantics(finder);
-    var data = node.getSemanticsData();
-    expect(data.value, 'Trakt');
-    expect(data.flagsCollection.isButton, isTrue);
-    expect(data.hasAction(SemanticsAction.tap), isTrue);
-
-    node.owner!.performAction(node.id, SemanticsAction.tap);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('MyAnimeList'));
-    await tester.pumpAndSettle();
-
-    expect(sources.activeSource?.id, CatalogSourceId.mal);
-    finder = find.bySemanticsLabel(t.explore.selectSource);
-    expect(finder, findsOneWidget);
-    data = tester.getSemantics(finder).getSemanticsData();
-    expect(data.value, 'MyAnimeList');
-    expect(data.hasAction(SemanticsAction.tap), isTrue);
-    semantics.dispose();
-  });
-
-  testWidgets('source switcher exposes every catalog source with its brand logo', (tester) async {
-    final sources = await _pumpExplore(tester);
-    tester.state<ExploreScreenState>(find.byType(ExploreScreen)).focusActiveTabIfReady();
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-
-    for (final name in ['Trakt', 'MyAnimeList', 'AniList', 'Simkl', 'MDBList', 'Plex', 'Seerr']) {
-      expect(find.text(name), findsAtLeast(1));
-    }
-    expect(find.byType(CatalogSourceLogo), findsAtLeast(7));
-
-    await tester.tap(find.text('MDBList'));
-    await tester.pumpAndSettle();
-    expect(sources.activeSource?.id, CatalogSourceId.mdblist);
-    expect(find.text('MDBList'), findsOneWidget);
-    expect(find.text('MDBList Movie'), findsAtLeast(1));
-  });
-
   testWidgets('a null-style Plex provider hub keeps the existing Explore shelf', (tester) async {
-    final sources = await _pumpExplore(tester);
+    final sources = await _pumpExplore(tester, plexOnly: true);
 
     await sources.setActiveSource(CatalogSourceId.plex);
     await tester.pump();
@@ -326,7 +250,7 @@ void main() {
   });
 
   testWidgets('an explicit shelf-style Plex hub keeps the existing Explore shelf', (tester) async {
-    final sources = await _pumpExplore(tester, plexHubStyle: CatalogHubStyle.shelf);
+    final sources = await _pumpExplore(tester, plexHubStyle: CatalogHubStyle.shelf, plexOnly: true);
 
     await sources.setActiveSource(CatalogSourceId.plex);
     await tester.pumpAndSettle();
@@ -336,7 +260,7 @@ void main() {
   });
 
   testWidgets('an availability-platforms hub is not rendered as a title shelf', (tester) async {
-    final sources = await _pumpExplore(tester, tv: false, plexHubStyle: CatalogHubStyle.availabilityPlatforms);
+    final sources = await _pumpExplore(tester, tv: false, plexHubStyle: CatalogHubStyle.availabilityPlatforms, plexOnly: true);
 
     await sources.setActiveSource(CatalogSourceId.plex);
     await tester.pumpAndSettle();
@@ -355,7 +279,7 @@ void main() {
   group('TV catalog spotlight', () {
     testWidgets('prefers logo and banner art, applies the accent tint, and shows the next episode', (tester) async {
       final item = CatalogItem(
-        source: CatalogSourceId.trakt,
+        source: CatalogSourceId.plex,
         kind: MediaKind.show,
         title: 'Logo Series',
         ids: const CatalogItemIds(tmdb: 101),
@@ -393,7 +317,7 @@ void main() {
 
     testWidgets('falls back to the plain text title when a catalog logo is absent', (tester) async {
       final item = CatalogItem(
-        source: CatalogSourceId.trakt,
+        source: CatalogSourceId.plex,
         kind: MediaKind.movie,
         title: 'Plain Title',
         ids: const CatalogItemIds(tmdb: 102),
@@ -411,7 +335,7 @@ void main() {
 
     testWidgets('selects backdrop variants from logical width and device pixel ratio', (tester) async {
       final item = CatalogItem(
-        source: CatalogSourceId.trakt,
+        source: CatalogSourceId.plex,
         kind: MediaKind.movie,
         title: 'Variant Movie',
         ids: const CatalogItemIds(tmdb: 103),
@@ -442,30 +366,10 @@ void main() {
     });
   });
 
-  testWidgets('TV source switcher remains focused when the active source has no rows', (tester) async {
-    final sources = await _pumpExplore(tester, traktItemId: null);
-
-    tester.state<ExploreScreenState>(find.byType(ExploreScreen)).focusActiveTabIfReady();
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ExploreSourceSwitcher');
-    expect(find.byTooltip(t.explore.selectSource), findsOneWidget);
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-
-    expect(sources.activeSource?.id, CatalogSourceId.mal);
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
-  });
-
   group('inline search', () {
     testWidgets('results replace the shelves while the query is live and the shelves return on clear', (tester) async {
       final sources = await _pumpExplore(tester, tv: false);
-      final trakt = _fakeSource(sources, CatalogSourceId.trakt);
+      final trakt = _fakeSource(sources, CatalogSourceId.plex);
 
       expect(find.text(t.explore.searchHint(source: 'Trakt')), findsOneWidget);
       // The pushed search route is TV-only now; the inline field replaces it.
@@ -489,7 +393,7 @@ void main() {
 
     testWidgets('a query with no hits keeps the shelves hidden behind the empty state', (tester) async {
       final sources = await _pumpExplore(tester, tv: false);
-      _fakeSource(sources, CatalogSourceId.trakt).searchTitles = const [];
+      _fakeSource(sources, CatalogSourceId.plex).searchTitles = const [];
 
       await tester.enterText(find.byType(TextField), 'zzz');
       await tester.pump(const Duration(milliseconds: 600));
@@ -501,7 +405,7 @@ void main() {
 
     testWidgets('a failed search shows the failure state and recovers on the next query', (tester) async {
       final sources = await _pumpExplore(tester, tv: false);
-      final trakt = _fakeSource(sources, CatalogSourceId.trakt)..searchFails = true;
+      final trakt = _fakeSource(sources, CatalogSourceId.plex)..searchFails = true;
 
       await tester.enterText(find.byType(TextField), 'abc');
       await tester.pump(const Duration(milliseconds: 600));
@@ -515,22 +419,6 @@ void main() {
 
       expect(find.text(t.explore.searchFailed), findsNothing);
       expect(find.text('Trakt search: abcd'), findsOneWidget);
-    });
-
-    testWidgets('switching source re-runs the live query against the new source', (tester) async {
-      final sources = await _pumpExplore(tester, tv: false);
-
-      await tester.enterText(find.byType(TextField), 'abc');
-      await tester.pump(const Duration(milliseconds: 600));
-      await tester.pumpAndSettle();
-      expect(find.text('Trakt search: abc'), findsOneWidget);
-
-      await sources.setActiveSource(CatalogSourceId.mal);
-      await tester.pumpAndSettle();
-
-      expect(_fakeSource(sources, CatalogSourceId.mal).searchQueries, ['abc']);
-      expect(find.text('MyAnimeList search: abc'), findsOneWidget);
-      expect(find.text('Trakt search: abc'), findsNothing);
     });
 
     testWidgets('the field sits between the app bar and the first shelf at phone width', (tester) async {

@@ -7,6 +7,7 @@ import '../../i18n/app_locale_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../navigation/navigation_tabs.dart';
 import '../../profiles/active_profile_provider.dart';
+import '../../services/discord_rpc_service.dart';
 import '../../services/settings_service.dart';
 import '../../services/settings_mutation_service.dart';
 import '../../utils/platform_detector.dart';
@@ -18,7 +19,7 @@ import '../../widgets/settings_section.dart';
 import 'settings_utils.dart';
 
 /// App-level preferences that are not about looks or playback: language,
-/// what happens at startup, and desktop window behavior.
+/// what happens at startup, desktop window behavior, and Discord presence.
 class GeneralSettingsScreen extends StatelessWidget {
   const GeneralSettingsScreen({super.key});
 
@@ -62,6 +63,18 @@ class GeneralSettingsScreen extends StatelessWidget {
                 icon: Icons.fullscreen,
                 title: t.settings.startInFullscreen,
                 subtitle: t.settings.startInFullscreenDescription,
+              ),
+            ],
+          ),
+        if (DiscordRPCService.isAvailable)
+          SettingsGroup(
+            title: t.settings.integrations,
+            children: [
+              SettingSwitchTile(
+                pref: SettingsService.enableDiscordRPC,
+                icon: Icons.chat,
+                title: t.settings.discordRichPresence,
+                subtitle: t.settings.discordRichPresenceDescription,
               ),
             ],
           ),

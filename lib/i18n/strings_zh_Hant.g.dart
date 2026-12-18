@@ -88,9 +88,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$metadataEdit$zh_Hant metadataEdit = _Translations$metadataEdit$zh_Hant._(_root);
 	@override late final _Translations$matchScreen$zh_Hant matchScreen = _Translations$matchScreen$zh_Hant._(_root);
 	@override late final _Translations$serverTasks$zh_Hant serverTasks = _Translations$serverTasks$zh_Hant._(_root);
-	@override late final _Translations$trakt$zh_Hant trakt = _Translations$trakt$zh_Hant._(_root);
-	@override late final _Translations$seerr$zh_Hant seerr = _Translations$seerr$zh_Hant._(_root);
-	@override late final _Translations$services$zh_Hant services = _Translations$services$zh_Hant._(_root);
+	@override late final _Translations$pendingAuth$zh_Hant pendingAuth = _Translations$pendingAuth$zh_Hant._(_root);
 	@override late final _Translations$addServer$zh_Hant addServer = _Translations$addServer$zh_Hant._(_root);
 }
 
@@ -120,7 +118,6 @@ class _Translations$auth$zh_Hant extends Translations$auth$zh {
 	@override String get useBrowser => '使用瀏覽器';
 	@override String get or => '或';
 	@override String connectToMediaBrowser({required Object product}) => '連線至 ${product}';
-	@override String get quickConnect => '快速連線（Quick Connect）';
 	@override String get useQuickConnect => '使用快速連線（Quick Connect）';
 	@override String get quickConnectInstructions => '在 Jellyfin 中開啟快速連線並輸入此代碼。';
 	@override String get quickConnectWaiting => '等待核准…';
@@ -460,8 +457,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String maxVolumePercent({required Object percent}) => '${percent}%';
 	@override String get discordRichPresence => 'Discord 狀態整合（Rich Presence）';
 	@override String get discordRichPresenceDescription => '在 Discord 上顯示您正在觀看的內容';
-	@override String get services => '外部服務';
-	@override String get servicesDescription => '連結 Trakt、MyAnimeList、Seerr 等服務';
+	@override String get integrations => '整合';
 	@override String get manageLibrariesDescription => '重新排序與隱藏媒體庫';
 	@override String get companionRemoteServer => '隨身遙控器伺服器';
 	@override String get companionRemoteServerDescription => '允許區域網路中的行動裝置控制此應用程式';
@@ -835,8 +831,6 @@ class _Translations$rateSheet$zh_Hant extends Translations$rateSheet$zh {
 	@override String get favorite => '最愛';
 	@override String get favorited => '已加入最愛';
 	@override String get saved => '已儲存';
-	@override String get notAvailable => '找不到相符項目';
-	@override String get noConnectedServices => '在設定中連結外部服務後，即可在此評分。';
 }
 
 // Path: accessibility
@@ -1472,7 +1466,6 @@ class _Translations$startup$zh_Hant extends Translations$startup$zh {
 	@override String get repairBodyOneCredential => '有一筆已儲存的登入資訊損壞且無法讀取。修復僅會移除該筆資訊，其他設定將保持不變。';
 	@override String get repairBodySignInsKept => '您的伺服器與使用者設定檔應可保持登入狀態。';
 	@override String get repairBodySignInsLost => '保護已儲存登入資訊的金鑰無法從此檔案中復原，因此您必須重新登入每個伺服器與使用者設定檔。您媒體伺服器上的內容不受影響。';
-	@override String get repairBodySessionsUncertain => '追蹤服務（MAL、AniList、Simkl、Trakt）與 Seerr 分別儲存，可能保留也可能遺失。Plebeian 會明確告知保留了哪些項目。';
 	@override String get repairConfirm => '修復';
 	@override String get repairSucceeded => '儲存空間已修復';
 	@override String get repairNeedsRestart => '儲存空間已修復 — 需要重新啟動';
@@ -1481,7 +1474,6 @@ class _Translations$startup$zh_Hant extends Translations$startup$zh {
 	@override String get repairFailed => '修復失敗';
 	@override String get repairKeptSignIns => '您的伺服器與使用者設定檔仍保持登入狀態。';
 	@override String get repairLostSignIns => '保護已儲存登入資訊的金鑰無法復原。您必須重新登入每個伺服器與使用者設定檔。';
-	@override String get repairLostSessions => '至少一個追蹤服務或 Seerr 連線已遺失，必須重新連線。';
 	@override String get backupTitle => '已保留損壞檔案的副本';
 	@override String get backupWarning => '其中包含您的登入憑證。請勿上傳或分享。';
 	@override String get deleteBackup => '刪除副本';
@@ -1530,7 +1522,6 @@ class _Translations$explore$zh_Hant extends Translations$explore$zh {
 		other: '${n} 集',
 	);
 	@override String get cast => '演員陣容';
-	@override String get characters => '角色';
 	@override String get addToWatchlist => '新增至待看清單';
 	@override String get removeFromWatchlist => '從待看清單移除';
 	@override String get addedToWatchlist => '已加入待看清單';
@@ -2148,106 +2139,16 @@ class _Translations$serverTasks$zh_Hant extends Translations$serverTasks$zh {
 	@override String get noTasks => '目前沒有執行中的工作';
 }
 
-// Path: trakt
-class _Translations$trakt$zh_Hant extends Translations$trakt$zh {
-	_Translations$trakt$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$zh_Hant extends Translations$pendingAuth$zh {
+	_Translations$pendingAuth$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
 
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => '已連線';
-	@override String connectedAs({required Object username}) => '已以 @${username} 身分連線';
-	@override String get disconnectConfirm => '中斷與 Trakt 帳戶的連結？';
-	@override String get disconnectConfirmBody => 'Plebeian 將停止向 Trakt 傳送事件。您可以隨時重新連線。';
-	@override String get scrobble => '即時同步記錄（Scrobble）';
-	@override String get scrobbleDescription => '在播放時向 Trakt 傳送播放、暫停和停止等狀態。';
-	@override String get watchedSync => '同步已觀看狀態';
-	@override String get watchedSyncDescription => '在 Plebeian 中將項目標記為已觀看時，也會在 Trakt 上標記為已觀看。';
-}
-
-// Path: seerr
-class _Translations$seerr$zh_Hant extends Translations$seerr$zh {
-	_Translations$seerr$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => '連線至 Seerr';
-	@override String get serverUrl => '伺服器 URL';
-	@override String get serverUrlHelper => '您的 Seerr 執行個體的連線位址';
-	@override String get checkServer => '繼續';
-	@override String get signInWithJellyfin => '使用 Jellyfin 登入';
-	@override String get signInWithEmby => '使用 Emby 登入';
-	@override String get signInWithLocal => '使用本地帳戶';
-	@override String get email => '電子郵件';
-	@override String get noSignInMethods => '此 Seerr 執行個體未提供 Plebeian 支援的登入方式。';
-	@override String get instance => '執行個體';
-	@override String get disconnectConfirm => '中斷與 Seerr 的連線？';
-	@override String get disconnectConfirmBody => 'Plebeian 將忘記此 Seerr 連線資訊。您可以隨時重新連線。';
-	@override String get request => '請求';
-	@override String get request4k => '請求 4K 版本';
-	@override String get seasons => '季';
-	@override String get allSeasons => '所有季數';
-	@override String get advancedOptions => '進階設定';
-	@override String get destinationServer => '目標伺服器';
-	@override String get qualityProfile => '畫質設定檔（Quality Profile）';
-	@override String get rootFolder => '根目錄資料夾';
-	@override String get languageProfile => '語言設定檔（Language Profile）';
-	@override String get tags => '標籤';
-	@override String get noTags => '沒有標籤';
-	@override String defaultOption({required Object name}) => '${name}（預設）';
-	@override String get animeNote => '此影集為動畫。';
-	@override String get requestSubmitted => '請求已送出';
-	@override String requestFailed({required Object error}) => '請求失敗：${error}';
-	@override String get requestsLoadFailed => '無法載入請求選項';
-	@override String get nothingToRequest => '所有內容皆已可用或已提出請求。';
-	@override String get statusAvailable => '可用';
-	@override String get statusPartiallyAvailable => '部分可用';
-	@override String get statusRequested => '已請求';
-	@override String get statusProcessing => '處理中';
-	@override String get statusBlocklisted => '已加入封鎖清單';
-	@override String couldNotReach({required Object url, required Object error}) => '無法連線至 ${url}：${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => '在 ${url} 找不到 Seerr 執行個體（HTTP ${status}）';
-	@override String get behindAuthProxy => '回應來自需要驗證的反向代理（SSO 或 HTTP 驗證），而非 Seerr。Plebeian 無法透過它登入：請讓 Seerr 的 /api/v1 路徑為此應用程式繞過代理，或使用可直接連線至 Seerr 的位址。';
-	@override String get invalidUrl => '請輸入伺服器位址，例如 https://seerr.example.com';
-	@override String get quickConnectUnsupported => '此 Seerr 執行個體不支援 Quick Connect。需要 Seerr 3.4 或更新版本。';
-	@override String get notInitialized => '此 Seerr 執行個體尚未完成首次執行設定';
-	@override String get noPlexTokenForReauth => '沒有可用於重新登入的 Plex 權杖';
-	@override String get noStoredCredentials => '沒有可用於重新登入的已儲存認證資訊';
-	@override String get signInRejected => '登入遭到拒絕';
-	@override String get noSessionCookie => 'Seerr 未發出工作階段 Cookie';
-	@override String get freshCookieRejected => 'Seerr 拒絕了新的工作階段 Cookie';
-	@override String get noUserInformation => 'Seerr 未傳回使用者資訊';
-	@override String get sessionRejectedAfterReauth => '重新登入後，工作階段遭到拒絕';
-	@override String get permissionDenied => 'Seerr 拒絕了此操作：您的帳戶不再具備所需權限';
-	@override String get permissionRevoked => '您不再具有請求此內容的權限';
-}
-
-// Path: services
-class _Translations$services$zh_Hant extends Translations$services$zh {
-	_Translations$services$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '外部服務';
-	@override String get hubSubtitle => '同步觀看進度並請求新內容。';
-	@override String get integrations => '整合';
-	@override String get notConnected => '未連線';
-	@override String connectedAs({required Object username}) => '已以 @${username} 身分連線';
-	@override String get scrobble => '自動同步播放進度';
-	@override String get scrobbleDescription => '觀賞完一集或一部電影後自動更新您的外部列表。';
-	@override String disconnectConfirm({required Object service}) => '中斷與 ${service} 的連線？';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian 將停止更新 ${service}。您可以隨時重新連線。';
-	@override String connectFailed({required Object service}) => '無法連線至 ${service}。請重試。';
-	@override late final _Translations$services$names$zh_Hant names = _Translations$services$names$zh_Hant._(_root);
-	@override late final _Translations$services$simklReconnect$zh_Hant simklReconnect = _Translations$services$simklReconnect$zh_Hant._(_root);
-	@override late final _Translations$services$deviceCode$zh_Hant deviceCode = _Translations$services$deviceCode$zh_Hant._(_root);
-	@override late final _Translations$services$oauthProxy$zh_Hant oauthProxy = _Translations$services$oauthProxy$zh_Hant._(_root);
-	@override late final _Translations$services$pendingAuth$zh_Hant pendingAuth = _Translations$services$pendingAuth$zh_Hant._(_root);
-	@override late final _Translations$services$libraryFilter$zh_Hant libraryFilter = _Translations$services$libraryFilter$zh_Hant._(_root);
+	@override String get copyUrl => '複製登入 URL';
+	@override String get urlCopied => 'URL 已複製';
+	@override String get waitingForAuthorization => '等待授權中…';
 }
 
 // Path: addServer
@@ -3048,90 +2949,6 @@ class _Translations$companionRemote$errors$zh_Hant extends Translations$companio
 	@override String get connectionLost => '連線已中斷';
 }
 
-// Path: services.names
-class _Translations$services$names$zh_Hant extends Translations$services$names$zh {
-	_Translations$services$names$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$zh_Hant extends Translations$services$simklReconnect$zh {
-	_Translations$services$simklReconnect$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '重新連線 Simkl';
-	@override String get subtitle => 'Simkl 即將停用此連線所使用的登入方式。重新連線會開啟 simkl.com 以核准 Plebeian — Plebeian 絕不會看到您的密碼。您的觀看紀錄仍會保留在 Simkl 上。';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$zh_Hant extends Translations$services$deviceCode$zh {
-	_Translations$services$deviceCode$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '在 ${service} 啟用 Plebeian';
-	@override String get instructions => '掃描 QR 碼，或前往下方網址並輸入此代碼：';
-	@override String openToActivate({required Object service}) => '開啟 ${service} 進行啟用';
-	@override String get copyCode => '複製啟用代碼';
-	@override String get waitingForAuthorization => '等待授權中…';
-	@override String get codeCopied => '代碼已複製';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$zh_Hant extends Translations$services$oauthProxy$zh {
-	_Translations$services$oauthProxy$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '登入 ${service}';
-	@override String get body => '掃描 QR 碼，或在任何裝置上開啟該網址。';
-	@override String openToSignIn({required Object service}) => '開啟 ${service} 進行登入';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$zh_Hant extends Translations$services$pendingAuth$zh {
-	_Translations$services$pendingAuth$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => '複製登入 URL';
-	@override String get urlCopied => 'URL 已複製';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$zh_Hant extends Translations$services$libraryFilter$zh {
-	_Translations$services$libraryFilter$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '媒體庫篩選';
-	@override String get subtitleAllSyncing => '同步所有媒體庫';
-	@override String get subtitleNoneSyncing => '不同步任何內容';
-	@override String subtitleBlocked({required Object count}) => '已封鎖 ${count} 個';
-	@override String subtitleAllowed({required Object count}) => '已允許 ${count} 個';
-	@override String get mode => '篩選模式';
-	@override String get modeBlacklist => '黑名單（排除）';
-	@override String get modeWhitelist => '白名單（僅限）';
-	@override String get modeHintBlacklist => '同步下方未勾選的所有媒體庫。';
-	@override String get modeHintWhitelist => '僅同步下方已勾選的媒體庫。';
-	@override String get libraries => '媒體庫';
-	@override String get noLibraries => '沒有可用的媒體庫';
-}
-
 /// The flat map containing all translations for locale <zh-Hant>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3150,7 +2967,6 @@ extension on TranslationsZhHant {
 			'auth.useBrowser' => '使用瀏覽器',
 			'auth.or' => '或',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '連線至 ${product}',
-			'auth.quickConnect' => '快速連線（Quick Connect）',
 			'auth.useQuickConnect' => '使用快速連線（Quick Connect）',
 			'auth.quickConnectInstructions' => '在 Jellyfin 中開啟快速連線並輸入此代碼。',
 			'auth.quickConnectWaiting' => '等待核准…',
@@ -3473,8 +3289,7 @@ extension on TranslationsZhHant {
 			'settings.maxVolumePercent' => ({required Object percent}) => '${percent}%',
 			'settings.discordRichPresence' => 'Discord 狀態整合（Rich Presence）',
 			'settings.discordRichPresenceDescription' => '在 Discord 上顯示您正在觀看的內容',
-			'settings.services' => '外部服務',
-			'settings.servicesDescription' => '連結 Trakt、MyAnimeList、Seerr 等服務',
+			'settings.integrations' => '整合',
 			'settings.manageLibrariesDescription' => '重新排序與隱藏媒體庫',
 			'settings.companionRemoteServer' => '隨身遙控器伺服器',
 			'settings.companionRemoteServerDescription' => '允許區域網路中的行動裝置控制此應用程式',
@@ -3652,10 +3467,10 @@ extension on TranslationsZhHant {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => '快退（${seconds} 秒）',
 			'hotkeys.actions.fullscreenToggle' => '切換全螢幕',
 			'hotkeys.actions.muteToggle' => '切換靜音',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => '切換字幕',
 			'hotkeys.actions.audioTrackNext' => '下一個音軌',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => '下一個字幕軌',
 			'hotkeys.actions.chapterNext' => '下一個章節',
 			'hotkeys.actions.chapterPrevious' => '上一個章節',
@@ -3825,8 +3640,6 @@ extension on TranslationsZhHant {
 			'rateSheet.favorite' => '最愛',
 			'rateSheet.favorited' => '已加入最愛',
 			'rateSheet.saved' => '已儲存',
-			'rateSheet.notAvailable' => '找不到相符項目',
-			'rateSheet.noConnectedServices' => '在設定中連結外部服務後，即可在此評分。',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, 電影',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, 影集',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4166,12 +3979,12 @@ extension on TranslationsZhHant {
 			'accountPreferences.subtitleModes.onlyForced' => '僅強制字幕',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => '僅載入標記為強制的軌道。',
 			'accountPreferences.subtitleModes.smart' => '外語配音時顯示',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => '僅在音訊為其他語言時開啟字幕。',
 			'accountPreferences.subtitleAccessibility' => 'SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => '偏好非 SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => '偏好 SDH 字幕',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => '僅 SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => '僅非 SDH 字幕',
 			'accountPreferences.forcedSubtitles' => '強制字幕',
@@ -4389,7 +4202,6 @@ extension on TranslationsZhHant {
 			'startup.repairBodyOneCredential' => '有一筆已儲存的登入資訊損壞且無法讀取。修復僅會移除該筆資訊，其他設定將保持不變。',
 			'startup.repairBodySignInsKept' => '您的伺服器與使用者設定檔應可保持登入狀態。',
 			'startup.repairBodySignInsLost' => '保護已儲存登入資訊的金鑰無法從此檔案中復原，因此您必須重新登入每個伺服器與使用者設定檔。您媒體伺服器上的內容不受影響。',
-			'startup.repairBodySessionsUncertain' => '追蹤服務（MAL、AniList、Simkl、Trakt）與 Seerr 分別儲存，可能保留也可能遺失。Plebeian 會明確告知保留了哪些項目。',
 			'startup.repairConfirm' => '修復',
 			'startup.repairSucceeded' => '儲存空間已修復',
 			'startup.repairNeedsRestart' => '儲存空間已修復 — 需要重新啟動',
@@ -4398,7 +4210,6 @@ extension on TranslationsZhHant {
 			'startup.repairFailed' => '修復失敗',
 			'startup.repairKeptSignIns' => '您的伺服器與使用者設定檔仍保持登入狀態。',
 			'startup.repairLostSignIns' => '保護已儲存登入資訊的金鑰無法復原。您必須重新登入每個伺服器與使用者設定檔。',
-			'startup.repairLostSessions' => '至少一個追蹤服務或 Seerr 連線已遺失，必須重新連線。',
 			'startup.backupTitle' => '已保留損壞檔案的副本',
 			'startup.backupWarning' => '其中包含您的登入憑證。請勿上傳或分享。',
 			'startup.deleteBackup' => '刪除副本',
@@ -4434,7 +4245,6 @@ extension on TranslationsZhHant {
 			'explore.status.upcoming' => '即將上線',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 集', ), 
 			'explore.cast' => '演員陣容',
-			'explore.characters' => '角色',
 			'explore.addToWatchlist' => '新增至待看清單',
 			'explore.removeFromWatchlist' => '從待看清單移除',
 			'explore.addedToWatchlist' => '已加入待看清單',
@@ -4680,8 +4490,6 @@ extension on TranslationsZhHant {
 			'playlists.removeItem' => '從播放清單中移除',
 			'playlists.smartPlaylist' => '智慧播放清單',
 			'playlists.itemCount' => ({required Object count}) => '${count} 個項目',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 個項目',
 			'playlists.emptyPlaylist' => '此播放清單為空',
 			'playlists.deleteConfirm' => '刪除播放清單？',
@@ -4689,6 +4497,8 @@ extension on TranslationsZhHant {
 			'playlists.created' => '播放清單已建立',
 			'playlists.deleted' => '播放清單已刪除',
 			'playlists.itemAdded' => '已新增至播放清單',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => '已從播放清單移除',
 			'playlists.selectPlaylist' => '選擇播放清單',
 			'playlists.searchPlaylists' => '搜尋播放清單…',
@@ -5118,107 +4928,9 @@ extension on TranslationsZhHant {
 			'serverTasks.title' => '伺服器工作',
 			'serverTasks.failedToLoad' => '載入工作失敗',
 			'serverTasks.noTasks' => '目前沒有執行中的工作',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => '已連線',
-			'trakt.connectedAs' => ({required Object username}) => '已以 @${username} 身分連線',
-			'trakt.disconnectConfirm' => '中斷與 Trakt 帳戶的連結？',
-			'trakt.disconnectConfirmBody' => 'Plebeian 將停止向 Trakt 傳送事件。您可以隨時重新連線。',
-			'trakt.scrobble' => '即時同步記錄（Scrobble）',
-			'trakt.scrobbleDescription' => '在播放時向 Trakt 傳送播放、暫停和停止等狀態。',
-			'trakt.watchedSync' => '同步已觀看狀態',
-			'trakt.watchedSyncDescription' => '在 Plebeian 中將項目標記為已觀看時，也會在 Trakt 上標記為已觀看。',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => '連線至 Seerr',
-			'seerr.serverUrl' => '伺服器 URL',
-			'seerr.serverUrlHelper' => '您的 Seerr 執行個體的連線位址',
-			'seerr.checkServer' => '繼續',
-			'seerr.signInWithJellyfin' => '使用 Jellyfin 登入',
-			'seerr.signInWithEmby' => '使用 Emby 登入',
-			'seerr.signInWithLocal' => '使用本地帳戶',
-			'seerr.email' => '電子郵件',
-			'seerr.noSignInMethods' => '此 Seerr 執行個體未提供 Plebeian 支援的登入方式。',
-			'seerr.instance' => '執行個體',
-			'seerr.disconnectConfirm' => '中斷與 Seerr 的連線？',
-			'seerr.disconnectConfirmBody' => 'Plebeian 將忘記此 Seerr 連線資訊。您可以隨時重新連線。',
-			'seerr.request' => '請求',
-			'seerr.request4k' => '請求 4K 版本',
-			'seerr.seasons' => '季',
-			'seerr.allSeasons' => '所有季數',
-			'seerr.advancedOptions' => '進階設定',
-			'seerr.destinationServer' => '目標伺服器',
-			'seerr.qualityProfile' => '畫質設定檔（Quality Profile）',
-			'seerr.rootFolder' => '根目錄資料夾',
-			'seerr.languageProfile' => '語言設定檔（Language Profile）',
-			'seerr.tags' => '標籤',
-			'seerr.noTags' => '沒有標籤',
-			'seerr.defaultOption' => ({required Object name}) => '${name}（預設）',
-			'seerr.animeNote' => '此影集為動畫。',
-			'seerr.requestSubmitted' => '請求已送出',
-			'seerr.requestFailed' => ({required Object error}) => '請求失敗：${error}',
-			'seerr.requestsLoadFailed' => '無法載入請求選項',
-			'seerr.nothingToRequest' => '所有內容皆已可用或已提出請求。',
-			'seerr.statusAvailable' => '可用',
-			'seerr.statusPartiallyAvailable' => '部分可用',
-			'seerr.statusRequested' => '已請求',
-			'seerr.statusProcessing' => '處理中',
-			'seerr.statusBlocklisted' => '已加入封鎖清單',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => '無法連線至 ${url}：${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => '在 ${url} 找不到 Seerr 執行個體（HTTP ${status}）',
-			'seerr.behindAuthProxy' => '回應來自需要驗證的反向代理（SSO 或 HTTP 驗證），而非 Seerr。Plebeian 無法透過它登入：請讓 Seerr 的 /api/v1 路徑為此應用程式繞過代理，或使用可直接連線至 Seerr 的位址。',
-			'seerr.invalidUrl' => '請輸入伺服器位址，例如 https://seerr.example.com',
-			'seerr.quickConnectUnsupported' => '此 Seerr 執行個體不支援 Quick Connect。需要 Seerr 3.4 或更新版本。',
-			'seerr.notInitialized' => '此 Seerr 執行個體尚未完成首次執行設定',
-			'seerr.noPlexTokenForReauth' => '沒有可用於重新登入的 Plex 權杖',
-			'seerr.noStoredCredentials' => '沒有可用於重新登入的已儲存認證資訊',
-			'seerr.signInRejected' => '登入遭到拒絕',
-			'seerr.noSessionCookie' => 'Seerr 未發出工作階段 Cookie',
-			'seerr.freshCookieRejected' => 'Seerr 拒絕了新的工作階段 Cookie',
-			'seerr.noUserInformation' => 'Seerr 未傳回使用者資訊',
-			'seerr.sessionRejectedAfterReauth' => '重新登入後，工作階段遭到拒絕',
-			'seerr.permissionDenied' => 'Seerr 拒絕了此操作：您的帳戶不再具備所需權限',
-			'seerr.permissionRevoked' => '您不再具有請求此內容的權限',
-			'services.title' => '外部服務',
-			'services.hubSubtitle' => '同步觀看進度並請求新內容。',
-			'services.integrations' => '整合',
-			'services.notConnected' => '未連線',
-			'services.connectedAs' => ({required Object username}) => '已以 @${username} 身分連線',
-			'services.scrobble' => '自動同步播放進度',
-			'services.scrobbleDescription' => '觀賞完一集或一部電影後自動更新您的外部列表。',
-			'services.disconnectConfirm' => ({required Object service}) => '中斷與 ${service} 的連線？',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian 將停止更新 ${service}。您可以隨時重新連線。',
-			'services.connectFailed' => ({required Object service}) => '無法連線至 ${service}。請重試。',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => '重新連線 Simkl',
-			'services.simklReconnect.subtitle' => 'Simkl 即將停用此連線所使用的登入方式。重新連線會開啟 simkl.com 以核准 Plebeian — Plebeian 絕不會看到您的密碼。您的觀看紀錄仍會保留在 Simkl 上。',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => '在 ${service} 啟用 Plebeian',
-			'services.deviceCode.instructions' => '掃描 QR 碼，或前往下方網址並輸入此代碼：',
-			'services.deviceCode.openToActivate' => ({required Object service}) => '開啟 ${service} 進行啟用',
-			'services.deviceCode.copyCode' => '複製啟用代碼',
-			'services.deviceCode.waitingForAuthorization' => '等待授權中…',
-			'services.deviceCode.codeCopied' => '代碼已複製',
-			'services.oauthProxy.title' => ({required Object service}) => '登入 ${service}',
-			'services.oauthProxy.body' => '掃描 QR 碼，或在任何裝置上開啟該網址。',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => '開啟 ${service} 進行登入',
-			'services.pendingAuth.copyUrl' => '複製登入 URL',
-			'services.pendingAuth.urlCopied' => 'URL 已複製',
-			'services.libraryFilter.title' => '媒體庫篩選',
-			'services.libraryFilter.subtitleAllSyncing' => '同步所有媒體庫',
-			'services.libraryFilter.subtitleNoneSyncing' => '不同步任何內容',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '已封鎖 ${count} 個',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '已允許 ${count} 個',
-			'services.libraryFilter.mode' => '篩選模式',
-			'services.libraryFilter.modeBlacklist' => '黑名單（排除）',
-			'services.libraryFilter.modeWhitelist' => '白名單（僅限）',
-			'services.libraryFilter.modeHintBlacklist' => '同步下方未勾選的所有媒體庫。',
-			'services.libraryFilter.modeHintWhitelist' => '僅同步下方已勾選的媒體庫。',
-			'services.libraryFilter.libraries' => '媒體庫',
-			'services.libraryFilter.noLibraries' => '沒有可用的媒體庫',
+			'pendingAuth.copyUrl' => '複製登入 URL',
+			'pendingAuth.urlCopied' => 'URL 已複製',
+			'pendingAuth.waitingForAuthorization' => '等待授權中…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '新增 ${product} 伺服器',
 			'addServer.serverUrls' => '伺服器 URL',
 			'addServer.serverUrlsHelper' => '可輸入多個連線網址，以逗號區隔。',

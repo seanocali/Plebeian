@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
 import '../connection/connection_registry.dart';
@@ -21,8 +20,6 @@ import '../providers/hidden_libraries_provider.dart';
 import '../providers/libraries_provider.dart';
 import '../providers/multi_server_provider.dart';
 import '../providers/playback_state_provider.dart';
-import '../providers/seerr_account_provider.dart';
-import '../providers/trackers_provider.dart';
 import '../providers/watch_state_store.dart';
 import '../database/app_database.dart';
 import '../screens/main_screen.dart';
@@ -68,8 +65,7 @@ CatalogSourcesProvider _createCatalogSourcesProvider(BuildContext context) {
 /// self-heals would otherwise pull the remote behind the covering route.
 class ProfileSessionScreen extends StatefulWidget {
   const ProfileSessionScreen({super.key, this.isOfflineMode = false, this.initialPromptHandled = false})
-    : profileShellBuilder = null,
-      trackerHttpClientFactory = null;
+    : profileShellBuilder = null;
 
   @visibleForTesting
   const ProfileSessionScreen.forTesting({
@@ -77,13 +73,11 @@ class ProfileSessionScreen extends StatefulWidget {
     this.isOfflineMode = false,
     this.initialPromptHandled = false,
     required this.profileShellBuilder,
-    required http.Client Function() httpClientFactory,
-  }) : trackerHttpClientFactory = httpClientFactory;
+  });
 
   final bool isOfflineMode;
   final bool initialPromptHandled;
   final WidgetBuilder? profileShellBuilder;
-  final http.Client Function()? trackerHttpClientFactory;
 
   @override
   State<ProfileSessionScreen> createState() => _ProfileSessionScreenState();
@@ -187,41 +181,7 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                   return provider;
                 },
               ),
-              ChangeNotifierProvider(
-                create: (context) {
-                  final provider = TrackersProvider(httpClientFactory: widget.trackerHttpClientFactory);
-                  unawaited(
-                    provider.onActiveProfileChanged(activeId).catchError((Object e, StackTrace s) {
-                      appLogger.w('Trackers profile hydrate failed', error: e, stackTrace: s);
-                    }),
-                  );
-                  return provider;
-                },
-              ),
-              ChangeNotifierProvider(
-                create: (context) {
-                  final provider = SeerrAccountProvider();
-                  provider.bindPlexTokenSupplier(
-                    buildSeerrPlexTokenSupplier(
-                      activeProfile: context.read<ActiveProfileProvider>(),
-                      connections: context.read<ConnectionRegistry>(),
-                      profileConnections: context.read<ProfileConnectionRegistry>(),
-                    ),
-                  );
-                  unawaited(
-                    provider.onActiveProfileChanged(activeId).catchError((Object e, StackTrace s) {
-                      appLogger.w('Seerr profile hydrate failed', error: e, stackTrace: s);
-                    }),
-                  );
-                  return provider;
-                },
-              ),
-              ChangeNotifierProxyProvider3<
-                TrackersProvider,
-                SeerrAccountProvider,
-                ActiveProfileProvider,
-                CatalogSourcesProvider
-              >(
+              ChangeNotifierProxyProvider<ActiveProfileProvider, CatalogSourcesProvider>(
                 create: (context) {
                   final provider = _createCatalogSourcesProvider(context);
                   unawaited(
@@ -231,9 +191,8 @@ class _ProfileSessionScreenState extends State<ProfileSessionScreen> {
                   );
                   return provider;
                 },
-                update: (context, trackers, seerr, activeProfile, previous) {
+                update: (context, activeProfile, previous) {
                   final provider = previous ?? _createCatalogSourcesProvider(context);
-                  provider.update(trackers, seerr);
                   unawaited(provider.onProfileBindingStateChanged(activeProfile.isBinding));
                   return provider;
                 },

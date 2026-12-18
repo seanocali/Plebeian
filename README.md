@@ -116,12 +116,11 @@ sudo moss pad plebeian
 - Favorites and unwatched library filters[^mb]
 - Extras — trailers, deleted scenes, behind-the-scenes
 
-### <img src="assets/readme_icons/explore.svg" height="20" alt="" align="center" /> Explore & Requests
-- Explore tab — watchlist, trending, popular, and recommendation rows from Plex Discover[^plex], Trakt, MyAnimeList, AniList, Simkl, and Seerr[^connect]
+### <img src="assets/readme_icons/explore.svg" height="20" alt="" align="center" /> Explore
+- Explore tab — watchlist, trending, popular, and recommendation rows from Plex Discover[^plex]
 - Search any connected catalog source
 - Catalog titles matched back to your own libraries by external ID
-- Seerr — request movies and shows with per-season, 4K, and advanced destination options, and see request status inline
-- Watchlist sync — add and remove titles on Plex, Trakt, MyAnimeList, AniList, and Simkl from anywhere in the app
+- Watchlist sync — add and remove titles on your Plex watchlist from anywhere in the app
 
 ### <img src="assets/readme_icons/playback.svg" height="20" alt="" align="center" /> Playback
 - Wide codec support (HEVC, AV1, VP9, and more)
@@ -172,8 +171,6 @@ sudo moss pad plebeian
 
 ### <img src="assets/readme_icons/integrations.svg" height="20" alt="" align="center" /> Integrations
 - Discord Rich Presence[^desktop]
-- Trakt, MyAnimeList, AniList, and Simkl — ratings, watched sync, and real-time scrobbling[^rt]
-- Scores from connected trackers on detail pages — Trakt, Simkl, MyAnimeList, and AniList, plus Rotten Tomatoes, Metacritic, Letterboxd, IMDb, and TMDB through MDBList
 - Plebeian Remote — control desktop and TV from mobile
 - Watch Next row and tvOS Top Shelf[^shelf]
 - [`plebeian://` links](#plebeian-links) to open a profile, play a title, or tune a channel from Home Assistant, launchers, or an NFC tag; any movie, show, or episode menu shows its link[^links]
@@ -192,7 +189,6 @@ sudo moss pad plebeian
 [^jf]: Jellyfin only.
 [^mb]: Jellyfin and Emby only.
 [^plex]: Plex only.
-[^connect]: Requires connecting the service under Settings > Services.
 [^hdr]: In-app HDR toggle on Windows, macOS, iOS, tvOS, and Linux — Linux needs a colour-managed Wayland compositor. Dolby Vision on Android, macOS, and Apple TV.
 [^pass]: Desktop, Android TV, and Apple TV.
 [^mpv]: Requires the mpv player backend — Android defaults to ExoPlayer. Not applied to Dolby Vision on Apple platforms.
@@ -203,7 +199,6 @@ sudo moss pad plebeian
 [^bgaudio]: tvOS pauses music when the app is backgrounded.
 [^dl]: Not available on tvOS.
 [^desktop]: Desktop only.
-[^rt]: Real-time scrobbling on Trakt and Simkl; MyAnimeList and AniList update on completion.
 [^shelf]: Android TV / Fire TV and tvOS.
 [^links]: Android, iOS, macOS, and tvOS.
 

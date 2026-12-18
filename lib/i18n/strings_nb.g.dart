@@ -87,9 +87,7 @@ class TranslationsNb extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$metadataEdit$nb metadataEdit = _Translations$metadataEdit$nb._(_root);
 	@override late final _Translations$matchScreen$nb matchScreen = _Translations$matchScreen$nb._(_root);
 	@override late final _Translations$serverTasks$nb serverTasks = _Translations$serverTasks$nb._(_root);
-	@override late final _Translations$trakt$nb trakt = _Translations$trakt$nb._(_root);
-	@override late final _Translations$seerr$nb seerr = _Translations$seerr$nb._(_root);
-	@override late final _Translations$services$nb services = _Translations$services$nb._(_root);
+	@override late final _Translations$pendingAuth$nb pendingAuth = _Translations$pendingAuth$nb._(_root);
 	@override late final _Translations$addServer$nb addServer = _Translations$addServer$nb._(_root);
 }
 
@@ -119,7 +117,6 @@ class _Translations$auth$nb extends Translations$auth$en {
 	@override String get useBrowser => 'Bruk nettleser';
 	@override String get or => 'eller';
 	@override String connectToMediaBrowser({required Object product}) => 'Koble til ${product}';
-	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Bruk Quick Connect';
 	@override String get quickConnectInstructions => 'Åpne Quick Connect i Jellyfin og skriv inn denne koden.';
 	@override String get quickConnectWaiting => 'Venter på godkjenning…';
@@ -459,8 +456,7 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String maxVolumePercent({required Object percent}) => '${percent} %';
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Vis hva du ser på Discord';
-	@override String get services => 'Tjenester';
-	@override String get servicesDescription => 'Koble til Trakt, MyAnimeList, Seerr og mer';
+	@override String get integrations => 'Integrasjoner';
 	@override String get manageLibrariesDescription => 'Omorganiser og skjul biblioteker';
 	@override String get companionRemoteServer => 'Fjernkontrollserver';
 	@override String get companionRemoteServerDescription => 'La mobilenheter på nettverket styre denne appen';
@@ -837,8 +833,6 @@ class _Translations$rateSheet$nb extends Translations$rateSheet$en {
 	@override String get favorite => 'Favoritt';
 	@override String get favorited => 'Lagt til i favoritter';
 	@override String get saved => 'Lagret';
-	@override String get notAvailable => 'Ingen treff';
-	@override String get noConnectedServices => 'Koble til en tjeneste i Innstillinger for å vurdere her.';
 }
 
 // Path: accessibility
@@ -1476,7 +1470,6 @@ class _Translations$startup$nb extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Én lagret pålogging er skadet og kan ikke leses. Reparasjon fjerner bare den; de andre innstillingene dine blir urørt.';
 	@override String get repairBodySignInsKept => 'Serverne og profilene dine skal forbli pålogget.';
 	@override String get repairBodySignInsLost => 'Nøkkelen som beskytter de lagrede påloggingene dine kan ikke gjenvinnes fra denne filen, så du må logge på alle servere og profiler på nytt. Ingenting på medieserveren din påvirkes.';
-	@override String get repairBodySessionsUncertain => 'Trackere (MAL, AniList, Simkl, Trakt) og Seerr lagres separat og kan overleve eller ikke. Plebeian vil fortelle deg nøyaktig hva det beholdt.';
 	@override String get repairConfirm => 'Reparer';
 	@override String get repairSucceeded => 'Lagring reparert';
 	@override String get repairNeedsRestart => 'Lagring reparert – omstart kreves';
@@ -1485,7 +1478,6 @@ class _Translations$startup$nb extends Translations$startup$en {
 	@override String get repairFailed => 'Reparasjon mislyktes';
 	@override String get repairKeptSignIns => 'Serverne og profilene dine er fortsatt pålogget.';
 	@override String get repairLostSignIns => 'Nøkkelen som beskytter de lagrede påloggingene dine kunne ikke gjenvinnes. Du må logge på alle servere og profiler på nytt.';
-	@override String get repairLostSessions => 'Minst én tracker- eller Seerr-tilkobling gikk tapt og må kobles til på nytt.';
 	@override String get backupTitle => 'En kopi av den skadede filen ble beholdt';
 	@override String get backupWarning => 'Den inneholder påloggingsinformasjonen din. Ikke last den opp eller del den.';
 	@override String get deleteBackup => 'Slett kopi';
@@ -1535,7 +1527,6 @@ class _Translations$explore$nb extends Translations$explore$en {
 		other: '${n} episoder',
 	);
 	@override String get cast => 'Skuespillere';
-	@override String get characters => 'Figurer';
 	@override String get addToWatchlist => 'Legg til i ønskeliste';
 	@override String get removeFromWatchlist => 'Fjern fra ønskeliste';
 	@override String get addedToWatchlist => 'Lagt til i overvåkningslisten';
@@ -2156,106 +2147,16 @@ class _Translations$serverTasks$nb extends Translations$serverTasks$en {
 	@override String get noTasks => 'Ingen oppgaver kjører';
 }
 
-// Path: trakt
-class _Translations$trakt$nb extends Translations$trakt$en {
-	_Translations$trakt$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$nb extends Translations$pendingAuth$en {
+	_Translations$pendingAuth$nb._(TranslationsNb root) : this._root = root, super.internal(root);
 
 	final TranslationsNb _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Tilkoblet';
-	@override String connectedAs({required Object username}) => 'Tilkoblet som @${username}';
-	@override String get disconnectConfirm => 'Koble fra Trakt-konto?';
-	@override String get disconnectConfirmBody => 'Plebeian slutter å sende hendelser til Trakt. Du kan koble til igjen når som helst.';
-	@override String get scrobble => 'Sanntids-scrobbling';
-	@override String get scrobbleDescription => 'Send avspillings-, pause- og stopphendelser til Trakt under avspilling.';
-	@override String get watchedSync => 'Synkroniser settstatus';
-	@override String get watchedSyncDescription => 'Når du markerer elementer som sett i Plebeian, markeres de også som sett på Trakt.';
-}
-
-// Path: seerr
-class _Translations$seerr$nb extends Translations$seerr$en {
-	_Translations$seerr$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => 'Koble til Seerr';
-	@override String get serverUrl => 'Server-URL';
-	@override String get serverUrlHelper => 'Adressen til Seerr-instansen din';
-	@override String get checkServer => 'Fortsett';
-	@override String get signInWithJellyfin => 'Logg inn med Jellyfin';
-	@override String get signInWithEmby => 'Logg inn med Emby';
-	@override String get signInWithLocal => 'Bruk en lokal konto';
-	@override String get email => 'E-post';
-	@override String get noSignInMethods => 'Denne Seerr-instansen tilbyr ingen innloggingsmetode som Plebeian støtter.';
-	@override String get instance => 'Instans';
-	@override String get disconnectConfirm => 'Koble fra Seerr?';
-	@override String get disconnectConfirmBody => 'Plebeian glemmer denne Seerr-instansen. Koble til igjen når som helst.';
-	@override String get request => 'Be om';
-	@override String get request4k => 'Be om i 4K';
-	@override String get seasons => 'Sesonger';
-	@override String get allSeasons => 'Alle sesonger';
-	@override String get advancedOptions => 'Avansert';
-	@override String get destinationServer => 'Målserver';
-	@override String get qualityProfile => 'Kvalitetsprofil';
-	@override String get rootFolder => 'Rotmappe';
-	@override String get languageProfile => 'Språkprofil';
-	@override String get tags => 'Tagger';
-	@override String get noTags => 'Ingen tagger';
-	@override String defaultOption({required Object name}) => '${name} (standard)';
-	@override String get animeNote => 'Denne serien er en anime.';
-	@override String get requestSubmitted => 'Forespørsel sendt';
-	@override String requestFailed({required Object error}) => 'Forespørsel mislyktes: ${error}';
-	@override String get requestsLoadFailed => 'Kunne ikke laste forespørselsalternativer';
-	@override String get nothingToRequest => 'Alt er allerede tilgjengelig eller forespurt.';
-	@override String get statusAvailable => 'Tilgjengelig';
-	@override String get statusPartiallyAvailable => 'Delvis tilgjengelig';
-	@override String get statusRequested => 'Forespurt';
-	@override String get statusProcessing => 'Behandler';
-	@override String get statusBlocklisted => 'På blokkeringslisten';
-	@override String couldNotReach({required Object url, required Object error}) => 'Kunne ikke nå ${url}: ${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => 'Ingen Seerr-instans på ${url} (HTTP ${status})';
-	@override String get behindAuthProxy => 'En autentiserende omvendt proxy (SSO eller HTTP-autentisering) svarte i stedet for Seerr. Plebeian kan ikke logge inn gjennom den: La Seerrs /api/v1-sti omgå proxyen for denne appen, eller bruk en adresse som når Seerr direkte.';
-	@override String get invalidUrl => 'Skriv inn en serveradresse som https://seerr.example.com';
-	@override String get quickConnectUnsupported => 'Denne Seerr-instansen støtter ikke Quick Connect. Den krever Seerr 3.4 eller nyere.';
-	@override String get notInitialized => 'Denne Seerr-instansen har ikke fullført førstegangsoppsettet';
-	@override String get noPlexTokenForReauth => 'Ingen Plex-token er tilgjengelig for å logge inn på nytt';
-	@override String get noStoredCredentials => 'Ingen lagret påloggingsinformasjon er tilgjengelig for å logge inn på nytt';
-	@override String get signInRejected => 'Innloggingen ble avvist';
-	@override String get noSessionCookie => 'Seerr utstedte ingen øktinformasjonskapsel';
-	@override String get freshCookieRejected => 'Seerr avviste den nye øktinformasjonskapselen';
-	@override String get noUserInformation => 'Seerr returnerte ingen brukerinformasjon';
-	@override String get sessionRejectedAfterReauth => 'Økten ble avvist etter ny innlogging';
-	@override String get permissionDenied => 'Seerr avviste denne handlingen: kontoen din har ikke lenger den nødvendige tillatelsen';
-	@override String get permissionRevoked => 'Du har ikke lenger tillatelse til å be om dette';
-}
-
-// Path: services
-class _Translations$services$nb extends Translations$services$en {
-	_Translations$services$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Tjenester';
-	@override String get hubSubtitle => 'Synkroniser fremdrift og forespør nye titler.';
-	@override String get integrations => 'Integrasjoner';
-	@override String get notConnected => 'Ikke tilkoblet';
-	@override String connectedAs({required Object username}) => 'Tilkoblet som @${username}';
-	@override String get scrobble => 'Registrer fremdrift automatisk';
-	@override String get scrobbleDescription => 'Oppdater listen din når du er ferdig med en episode eller film.';
-	@override String disconnectConfirm({required Object service}) => 'Koble fra ${service}?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian slutter å oppdatere ${service}. Koble til igjen når som helst.';
-	@override String connectFailed({required Object service}) => 'Kunne ikke koble til ${service}. Prøv igjen.';
-	@override late final _Translations$services$names$nb names = _Translations$services$names$nb._(_root);
-	@override late final _Translations$services$simklReconnect$nb simklReconnect = _Translations$services$simklReconnect$nb._(_root);
-	@override late final _Translations$services$deviceCode$nb deviceCode = _Translations$services$deviceCode$nb._(_root);
-	@override late final _Translations$services$oauthProxy$nb oauthProxy = _Translations$services$oauthProxy$nb._(_root);
-	@override late final _Translations$services$pendingAuth$nb pendingAuth = _Translations$services$pendingAuth$nb._(_root);
-	@override late final _Translations$services$libraryFilter$nb libraryFilter = _Translations$services$libraryFilter$nb._(_root);
+	@override String get copyUrl => 'Kopier URL for pålogging';
+	@override String get urlCopied => 'URL kopiert';
+	@override String get waitingForAuthorization => 'Venter på godkjenning…';
 }
 
 // Path: addServer
@@ -3058,90 +2959,6 @@ class _Translations$companionRemote$errors$nb extends Translations$companionRemo
 	@override String get connectionLost => 'Tilkobling mistet';
 }
 
-// Path: services.names
-class _Translations$services$names$nb extends Translations$services$names$en {
-	_Translations$services$names$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$nb extends Translations$services$simklReconnect$en {
-	_Translations$services$simklReconnect$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Koble til Simkl på nytt';
-	@override String get subtitle => 'Simkl avvikler påloggingsmetoden som denne tilkoblingen bruker. Når du kobler til på nytt, åpnes simkl.com slik at du kan godkjenne Plebeian – Plebeian ser aldri passordet ditt. Visningshistorikken din blir liggende på Simkl.';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$nb extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Aktiver Plebeian på ${service}';
-	@override String get instructions => 'Skann QR-koden, eller gå til adressen nedenfor og skriv inn denne koden:';
-	@override String openToActivate({required Object service}) => 'Åpne ${service} for å aktivere';
-	@override String get copyCode => 'Kopier aktiveringskode';
-	@override String get waitingForAuthorization => 'Venter på godkjenning…';
-	@override String get codeCopied => 'Kode kopiert';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$nb extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Logg inn på ${service}';
-	@override String get body => 'Skann denne QR-koden eller åpne URL-en på en enhet.';
-	@override String openToSignIn({required Object service}) => 'Åpne ${service} for å logge inn';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$nb extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Kopier URL for pålogging';
-	@override String get urlCopied => 'URL kopiert';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$nb extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$nb._(TranslationsNb root) : this._root = root, super.internal(root);
-
-	final TranslationsNb _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Biblioteksfilter';
-	@override String get subtitleAllSyncing => 'Synkroniserer alle biblioteker';
-	@override String get subtitleNoneSyncing => 'Ingenting synkroniseres';
-	@override String subtitleBlocked({required Object count}) => '${count} blokkert';
-	@override String subtitleAllowed({required Object count}) => '${count} tillatt';
-	@override String get mode => 'Filtermodus';
-	@override String get modeBlacklist => 'Blokkeringsliste';
-	@override String get modeWhitelist => 'Tillatelsesliste';
-	@override String get modeHintBlacklist => 'Synkroniser alle biblioteker bortsett fra dem du markerer nedenfor.';
-	@override String get modeHintWhitelist => 'Synkroniser kun bibliotekene du markerer nedenfor.';
-	@override String get libraries => 'Biblioteker';
-	@override String get noLibraries => 'Ingen biblioteker tilgjengelige';
-}
-
 /// The flat map containing all translations for locale <nb>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3160,7 +2977,6 @@ extension on TranslationsNb {
 			'auth.useBrowser' => 'Bruk nettleser',
 			'auth.or' => 'eller',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Koble til ${product}',
-			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Bruk Quick Connect',
 			'auth.quickConnectInstructions' => 'Åpne Quick Connect i Jellyfin og skriv inn denne koden.',
 			'auth.quickConnectWaiting' => 'Venter på godkjenning…',
@@ -3483,8 +3299,7 @@ extension on TranslationsNb {
 			'settings.maxVolumePercent' => ({required Object percent}) => '${percent} %',
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Vis hva du ser på Discord',
-			'settings.services' => 'Tjenester',
-			'settings.servicesDescription' => 'Koble til Trakt, MyAnimeList, Seerr og mer',
+			'settings.integrations' => 'Integrasjoner',
 			'settings.manageLibrariesDescription' => 'Omorganiser og skjul biblioteker',
 			'settings.companionRemoteServer' => 'Fjernkontrollserver',
 			'settings.companionRemoteServerDescription' => 'La mobilenheter på nettverket styre denne appen',
@@ -3662,10 +3477,10 @@ extension on TranslationsNb {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Spol bakover (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Slå fullskjerm av/på',
 			'hotkeys.actions.muteToggle' => 'Slå lyddemping av/på',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Slå undertekster av/på',
 			'hotkeys.actions.audioTrackNext' => 'Neste lydspor',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Neste undertekstspor',
 			'hotkeys.actions.chapterNext' => 'Neste kapittel',
 			'hotkeys.actions.chapterPrevious' => 'Forrige kapittel',
@@ -3835,8 +3650,6 @@ extension on TranslationsNb {
 			'rateSheet.favorite' => 'Favoritt',
 			'rateSheet.favorited' => 'Lagt til i favoritter',
 			'rateSheet.saved' => 'Lagret',
-			'rateSheet.notAvailable' => 'Ingen treff',
-			'rateSheet.noConnectedServices' => 'Koble til en tjeneste i Innstillinger for å vurdere her.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, film',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV-serie',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4176,12 +3989,12 @@ extension on TranslationsNb {
 			'accountPreferences.subtitleModes.onlyForced' => 'Kun tvungne undertekster',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Last inn bare sporene som er merket som tvungne.',
 			'accountPreferences.subtitleModes.smart' => 'Vist med fremmedspråklig lyd',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Slå på undertekster bare når lyden er på et annet språk.',
 			'accountPreferences.subtitleAccessibility' => 'SDH-undertekster',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Foretrekk ikke-SDH-undertekster',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Foretrekk SDH-undertekster',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Kun SDH-undertekster',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Kun ikke-SDH-undertekster',
 			'accountPreferences.forcedSubtitles' => 'Tvungne undertekster',
@@ -4399,7 +4212,6 @@ extension on TranslationsNb {
 			'startup.repairBodyOneCredential' => 'Én lagret pålogging er skadet og kan ikke leses. Reparasjon fjerner bare den; de andre innstillingene dine blir urørt.',
 			'startup.repairBodySignInsKept' => 'Serverne og profilene dine skal forbli pålogget.',
 			'startup.repairBodySignInsLost' => 'Nøkkelen som beskytter de lagrede påloggingene dine kan ikke gjenvinnes fra denne filen, så du må logge på alle servere og profiler på nytt. Ingenting på medieserveren din påvirkes.',
-			'startup.repairBodySessionsUncertain' => 'Trackere (MAL, AniList, Simkl, Trakt) og Seerr lagres separat og kan overleve eller ikke. Plebeian vil fortelle deg nøyaktig hva det beholdt.',
 			'startup.repairConfirm' => 'Reparer',
 			'startup.repairSucceeded' => 'Lagring reparert',
 			'startup.repairNeedsRestart' => 'Lagring reparert – omstart kreves',
@@ -4408,7 +4220,6 @@ extension on TranslationsNb {
 			'startup.repairFailed' => 'Reparasjon mislyktes',
 			'startup.repairKeptSignIns' => 'Serverne og profilene dine er fortsatt pålogget.',
 			'startup.repairLostSignIns' => 'Nøkkelen som beskytter de lagrede påloggingene dine kunne ikke gjenvinnes. Du må logge på alle servere og profiler på nytt.',
-			'startup.repairLostSessions' => 'Minst én tracker- eller Seerr-tilkobling gikk tapt og må kobles til på nytt.',
 			'startup.backupTitle' => 'En kopi av den skadede filen ble beholdt',
 			'startup.backupWarning' => 'Den inneholder påloggingsinformasjonen din. Ikke last den opp eller del den.',
 			'startup.deleteBackup' => 'Slett kopi',
@@ -4444,7 +4255,6 @@ extension on TranslationsNb {
 			'explore.status.upcoming' => 'Kommende',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} episode', other: '${n} episoder', ), 
 			'explore.cast' => 'Skuespillere',
-			'explore.characters' => 'Figurer',
 			'explore.addToWatchlist' => 'Legg til i ønskeliste',
 			'explore.removeFromWatchlist' => 'Fjern fra ønskeliste',
 			'explore.addedToWatchlist' => 'Lagt til i overvåkningslisten',
@@ -4690,8 +4500,6 @@ extension on TranslationsNb {
 			'playlists.removeItem' => 'Fjern fra spilleliste',
 			'playlists.smartPlaylist' => 'Smart spilleliste',
 			'playlists.itemCount' => ({required Object count}) => '${count} elementer',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Denne spillelisten er tom',
 			'playlists.deleteConfirm' => 'Slett spilleliste?',
@@ -4699,6 +4507,8 @@ extension on TranslationsNb {
 			'playlists.created' => 'Spilleliste opprettet',
 			'playlists.deleted' => 'Spilleliste slettet',
 			'playlists.itemAdded' => 'Lagt til i spilleliste',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Fjernet fra spilleliste',
 			'playlists.selectPlaylist' => 'Velg spilleliste',
 			'playlists.searchPlaylists' => 'Søk i spillelister...',
@@ -5128,107 +4938,9 @@ extension on TranslationsNb {
 			'serverTasks.title' => 'Serveroppgaver',
 			'serverTasks.failedToLoad' => 'Kunne ikke laste oppgaver',
 			'serverTasks.noTasks' => 'Ingen oppgaver kjører',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Tilkoblet',
-			'trakt.connectedAs' => ({required Object username}) => 'Tilkoblet som @${username}',
-			'trakt.disconnectConfirm' => 'Koble fra Trakt-konto?',
-			'trakt.disconnectConfirmBody' => 'Plebeian slutter å sende hendelser til Trakt. Du kan koble til igjen når som helst.',
-			'trakt.scrobble' => 'Sanntids-scrobbling',
-			'trakt.scrobbleDescription' => 'Send avspillings-, pause- og stopphendelser til Trakt under avspilling.',
-			'trakt.watchedSync' => 'Synkroniser settstatus',
-			'trakt.watchedSyncDescription' => 'Når du markerer elementer som sett i Plebeian, markeres de også som sett på Trakt.',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => 'Koble til Seerr',
-			'seerr.serverUrl' => 'Server-URL',
-			'seerr.serverUrlHelper' => 'Adressen til Seerr-instansen din',
-			'seerr.checkServer' => 'Fortsett',
-			'seerr.signInWithJellyfin' => 'Logg inn med Jellyfin',
-			'seerr.signInWithEmby' => 'Logg inn med Emby',
-			'seerr.signInWithLocal' => 'Bruk en lokal konto',
-			'seerr.email' => 'E-post',
-			'seerr.noSignInMethods' => 'Denne Seerr-instansen tilbyr ingen innloggingsmetode som Plebeian støtter.',
-			'seerr.instance' => 'Instans',
-			'seerr.disconnectConfirm' => 'Koble fra Seerr?',
-			'seerr.disconnectConfirmBody' => 'Plebeian glemmer denne Seerr-instansen. Koble til igjen når som helst.',
-			'seerr.request' => 'Be om',
-			'seerr.request4k' => 'Be om i 4K',
-			'seerr.seasons' => 'Sesonger',
-			'seerr.allSeasons' => 'Alle sesonger',
-			'seerr.advancedOptions' => 'Avansert',
-			'seerr.destinationServer' => 'Målserver',
-			'seerr.qualityProfile' => 'Kvalitetsprofil',
-			'seerr.rootFolder' => 'Rotmappe',
-			'seerr.languageProfile' => 'Språkprofil',
-			'seerr.tags' => 'Tagger',
-			'seerr.noTags' => 'Ingen tagger',
-			'seerr.defaultOption' => ({required Object name}) => '${name} (standard)',
-			'seerr.animeNote' => 'Denne serien er en anime.',
-			'seerr.requestSubmitted' => 'Forespørsel sendt',
-			'seerr.requestFailed' => ({required Object error}) => 'Forespørsel mislyktes: ${error}',
-			'seerr.requestsLoadFailed' => 'Kunne ikke laste forespørselsalternativer',
-			'seerr.nothingToRequest' => 'Alt er allerede tilgjengelig eller forespurt.',
-			'seerr.statusAvailable' => 'Tilgjengelig',
-			'seerr.statusPartiallyAvailable' => 'Delvis tilgjengelig',
-			'seerr.statusRequested' => 'Forespurt',
-			'seerr.statusProcessing' => 'Behandler',
-			'seerr.statusBlocklisted' => 'På blokkeringslisten',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => 'Kunne ikke nå ${url}: ${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => 'Ingen Seerr-instans på ${url} (HTTP ${status})',
-			'seerr.behindAuthProxy' => 'En autentiserende omvendt proxy (SSO eller HTTP-autentisering) svarte i stedet for Seerr. Plebeian kan ikke logge inn gjennom den: La Seerrs /api/v1-sti omgå proxyen for denne appen, eller bruk en adresse som når Seerr direkte.',
-			'seerr.invalidUrl' => 'Skriv inn en serveradresse som https://seerr.example.com',
-			'seerr.quickConnectUnsupported' => 'Denne Seerr-instansen støtter ikke Quick Connect. Den krever Seerr 3.4 eller nyere.',
-			'seerr.notInitialized' => 'Denne Seerr-instansen har ikke fullført førstegangsoppsettet',
-			'seerr.noPlexTokenForReauth' => 'Ingen Plex-token er tilgjengelig for å logge inn på nytt',
-			'seerr.noStoredCredentials' => 'Ingen lagret påloggingsinformasjon er tilgjengelig for å logge inn på nytt',
-			'seerr.signInRejected' => 'Innloggingen ble avvist',
-			'seerr.noSessionCookie' => 'Seerr utstedte ingen øktinformasjonskapsel',
-			'seerr.freshCookieRejected' => 'Seerr avviste den nye øktinformasjonskapselen',
-			'seerr.noUserInformation' => 'Seerr returnerte ingen brukerinformasjon',
-			'seerr.sessionRejectedAfterReauth' => 'Økten ble avvist etter ny innlogging',
-			'seerr.permissionDenied' => 'Seerr avviste denne handlingen: kontoen din har ikke lenger den nødvendige tillatelsen',
-			'seerr.permissionRevoked' => 'Du har ikke lenger tillatelse til å be om dette',
-			'services.title' => 'Tjenester',
-			'services.hubSubtitle' => 'Synkroniser fremdrift og forespør nye titler.',
-			'services.integrations' => 'Integrasjoner',
-			'services.notConnected' => 'Ikke tilkoblet',
-			'services.connectedAs' => ({required Object username}) => 'Tilkoblet som @${username}',
-			'services.scrobble' => 'Registrer fremdrift automatisk',
-			'services.scrobbleDescription' => 'Oppdater listen din når du er ferdig med en episode eller film.',
-			'services.disconnectConfirm' => ({required Object service}) => 'Koble fra ${service}?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian slutter å oppdatere ${service}. Koble til igjen når som helst.',
-			'services.connectFailed' => ({required Object service}) => 'Kunne ikke koble til ${service}. Prøv igjen.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => 'Koble til Simkl på nytt',
-			'services.simklReconnect.subtitle' => 'Simkl avvikler påloggingsmetoden som denne tilkoblingen bruker. Når du kobler til på nytt, åpnes simkl.com slik at du kan godkjenne Plebeian – Plebeian ser aldri passordet ditt. Visningshistorikken din blir liggende på Simkl.',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => 'Aktiver Plebeian på ${service}',
-			'services.deviceCode.instructions' => 'Skann QR-koden, eller gå til adressen nedenfor og skriv inn denne koden:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Åpne ${service} for å aktivere',
-			'services.deviceCode.copyCode' => 'Kopier aktiveringskode',
-			'services.deviceCode.waitingForAuthorization' => 'Venter på godkjenning…',
-			'services.deviceCode.codeCopied' => 'Kode kopiert',
-			'services.oauthProxy.title' => ({required Object service}) => 'Logg inn på ${service}',
-			'services.oauthProxy.body' => 'Skann denne QR-koden eller åpne URL-en på en enhet.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Åpne ${service} for å logge inn',
-			'services.pendingAuth.copyUrl' => 'Kopier URL for pålogging',
-			'services.pendingAuth.urlCopied' => 'URL kopiert',
-			'services.libraryFilter.title' => 'Biblioteksfilter',
-			'services.libraryFilter.subtitleAllSyncing' => 'Synkroniserer alle biblioteker',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Ingenting synkroniseres',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} blokkert',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} tillatt',
-			'services.libraryFilter.mode' => 'Filtermodus',
-			'services.libraryFilter.modeBlacklist' => 'Blokkeringsliste',
-			'services.libraryFilter.modeWhitelist' => 'Tillatelsesliste',
-			'services.libraryFilter.modeHintBlacklist' => 'Synkroniser alle biblioteker bortsett fra dem du markerer nedenfor.',
-			'services.libraryFilter.modeHintWhitelist' => 'Synkroniser kun bibliotekene du markerer nedenfor.',
-			'services.libraryFilter.libraries' => 'Biblioteker',
-			'services.libraryFilter.noLibraries' => 'Ingen biblioteker tilgjengelige',
+			'pendingAuth.copyUrl' => 'Kopier URL for pålogging',
+			'pendingAuth.urlCopied' => 'URL kopiert',
+			'pendingAuth.waitingForAuthorization' => 'Venter på godkjenning…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => 'Legg til ${product}-server',
 			'addServer.serverUrls' => 'Server-URL-er',
 			'addServer.serverUrlsHelper' => 'Flere URL-er er tillatt, atskilt med komma.',

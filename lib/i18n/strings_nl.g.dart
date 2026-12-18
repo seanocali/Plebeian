@@ -87,9 +87,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$metadataEdit$nl metadataEdit = _Translations$metadataEdit$nl._(_root);
 	@override late final _Translations$matchScreen$nl matchScreen = _Translations$matchScreen$nl._(_root);
 	@override late final _Translations$serverTasks$nl serverTasks = _Translations$serverTasks$nl._(_root);
-	@override late final _Translations$trakt$nl trakt = _Translations$trakt$nl._(_root);
-	@override late final _Translations$seerr$nl seerr = _Translations$seerr$nl._(_root);
-	@override late final _Translations$services$nl services = _Translations$services$nl._(_root);
+	@override late final _Translations$pendingAuth$nl pendingAuth = _Translations$pendingAuth$nl._(_root);
 	@override late final _Translations$addServer$nl addServer = _Translations$addServer$nl._(_root);
 }
 
@@ -119,7 +117,6 @@ class _Translations$auth$nl extends Translations$auth$en {
 	@override String get useBrowser => 'Gebruik browser';
 	@override String get or => 'of';
 	@override String connectToMediaBrowser({required Object product}) => 'Verbinding maken met ${product}';
-	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Quick Connect gebruiken';
 	@override String get quickConnectInstructions => 'Open Quick Connect in Jellyfin en voer deze code in.';
 	@override String get quickConnectWaiting => 'Wachten op goedkeuring…';
@@ -459,8 +456,7 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String maxVolumePercent({required Object percent}) => '${percent}%';
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Toon op Discord wat je aan het kijken bent';
-	@override String get services => 'Diensten';
-	@override String get servicesDescription => 'Koppel Trakt, MyAnimeList, Seerr en meer';
+	@override String get integrations => 'Integraties';
 	@override String get manageLibrariesDescription => 'Bibliotheken herordenen en verbergen';
 	@override String get companionRemoteServer => 'Companion Remote-server';
 	@override String get companionRemoteServerDescription => 'Sta mobiele apparaten op je netwerk toe om deze app te bedienen';
@@ -837,8 +833,6 @@ class _Translations$rateSheet$nl extends Translations$rateSheet$en {
 	@override String get favorite => 'Favoriet';
 	@override String get favorited => 'Toegevoegd aan favorieten';
 	@override String get saved => 'Opgeslagen';
-	@override String get notAvailable => 'Geen overeenkomst gevonden';
-	@override String get noConnectedServices => 'Koppel een dienst in Instellingen om daar een beoordeling te geven.';
 }
 
 // Path: accessibility
@@ -1476,7 +1470,6 @@ class _Translations$startup$nl extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Eén opgeslagen aanmelding is beschadigd en kan niet worden gelezen. Door te repareren wordt alleen die ene verwijderd; je andere instellingen blijven onaangetast.';
 	@override String get repairBodySignInsKept => 'Je servers en profielen blijven naar verwachting aangemeld.';
 	@override String get repairBodySignInsLost => 'De sleutel die je opgeslagen aanmeldingen beschermt, kan niet uit dit bestand worden hersteld. Je moet je daarom opnieuw aanmelden bij elke server en elk profiel. Er wordt niets op je mediaserver gewijzigd.';
-	@override String get repairBodySessionsUncertain => 'Trackers (MAL, AniList, Simkl, Trakt) en Seerr worden apart opgeslagen en blijven mogelijk wel of niet bewaard. Plebeian vertelt je precies wat het heeft bewaard.';
 	@override String get repairConfirm => 'Repareren';
 	@override String get repairSucceeded => 'Opslag gerepareerd';
 	@override String get repairNeedsRestart => 'Opslag gerepareerd — herstart vereist';
@@ -1485,7 +1478,6 @@ class _Translations$startup$nl extends Translations$startup$en {
 	@override String get repairFailed => 'Repareren mislukt';
 	@override String get repairKeptSignIns => 'Je servers en profielen zijn nog steeds aangemeld.';
 	@override String get repairLostSignIns => 'De sleutel die je opgeslagen aanmeldingen beschermt, kon niet worden hersteld. Je moet je opnieuw aanmelden bij elke server en elk profiel.';
-	@override String get repairLostSessions => 'Er is minstens één tracker- of Seerr-verbinding verloren gegaan en die moet opnieuw worden verbonden.';
 	@override String get backupTitle => 'Er is een kopie van het beschadigde bestand bewaard';
 	@override String get backupWarning => 'Het bevat je aanmeldgegevens. Upload of deel het niet.';
 	@override String get deleteBackup => 'Kopie verwijderen';
@@ -1535,7 +1527,6 @@ class _Translations$explore$nl extends Translations$explore$en {
 		other: '${n} afleveringen',
 	);
 	@override String get cast => 'Acteurs';
-	@override String get characters => 'Personages';
 	@override String get addToWatchlist => 'Toevoegen aan kijklijst';
 	@override String get removeFromWatchlist => 'Verwijderen uit kijklijst';
 	@override String get addedToWatchlist => 'Aan kijklijst toegevoegd';
@@ -2156,106 +2147,16 @@ class _Translations$serverTasks$nl extends Translations$serverTasks$en {
 	@override String get noTasks => 'Geen actieve taken';
 }
 
-// Path: trakt
-class _Translations$trakt$nl extends Translations$trakt$en {
-	_Translations$trakt$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$nl extends Translations$pendingAuth$en {
+	_Translations$pendingAuth$nl._(TranslationsNl root) : this._root = root, super.internal(root);
 
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Verbonden';
-	@override String connectedAs({required Object username}) => 'Verbonden als @${username}';
-	@override String get disconnectConfirm => 'Trakt-account loskoppelen?';
-	@override String get disconnectConfirmBody => 'Plebeian stuurt geen gebeurtenissen meer naar Trakt. Je kunt op elk moment opnieuw verbinding maken.';
-	@override String get scrobble => 'Realtime scrobblen';
-	@override String get scrobbleDescription => 'Stuur tijdens het afspelen gebeurtenissen voor afspelen, pauzeren en stoppen naar Trakt.';
-	@override String get watchedSync => 'Kijkstatus synchroniseren';
-	@override String get watchedSyncDescription => 'Wanneer je items in Plebeian als bekeken markeert, worden ze op Trakt ook als bekeken gemarkeerd.';
-}
-
-// Path: seerr
-class _Translations$seerr$nl extends Translations$seerr$en {
-	_Translations$seerr$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => 'Verbinden met Seerr';
-	@override String get serverUrl => 'Server-URL';
-	@override String get serverUrlHelper => 'Het adres van je Seerr-instantie';
-	@override String get checkServer => 'Doorgaan';
-	@override String get signInWithJellyfin => 'Inloggen met Jellyfin';
-	@override String get signInWithEmby => 'Inloggen met Emby';
-	@override String get signInWithLocal => 'Een lokaal account gebruiken';
-	@override String get email => 'E-mail';
-	@override String get noSignInMethods => 'Deze Seerr-instantie biedt geen inlogmethode die Plebeian ondersteunt.';
-	@override String get instance => 'Instantie';
-	@override String get disconnectConfirm => 'Seerr loskoppelen?';
-	@override String get disconnectConfirmBody => 'Plebeian vergeet deze Seerr-instantie. Je kunt altijd opnieuw verbinden.';
-	@override String get request => 'Aanvragen';
-	@override String get request4k => 'Aanvragen in 4K';
-	@override String get seasons => 'Seizoenen';
-	@override String get allSeasons => 'Alle seizoenen';
-	@override String get advancedOptions => 'Geavanceerd';
-	@override String get destinationServer => 'Doelserver';
-	@override String get qualityProfile => 'Kwaliteitsprofiel';
-	@override String get rootFolder => 'Hoofdmap';
-	@override String get languageProfile => 'Taalprofiel';
-	@override String get tags => 'Tags';
-	@override String get noTags => 'Geen tags';
-	@override String defaultOption({required Object name}) => '${name} (standaard)';
-	@override String get animeNote => 'Deze serie is een anime.';
-	@override String get requestSubmitted => 'Aanvraag verzonden';
-	@override String requestFailed({required Object error}) => 'Aanvraag mislukt: ${error}';
-	@override String get requestsLoadFailed => 'Aanvraagopties konden niet worden geladen';
-	@override String get nothingToRequest => 'Alles is al beschikbaar of aangevraagd.';
-	@override String get statusAvailable => 'Beschikbaar';
-	@override String get statusPartiallyAvailable => 'Gedeeltelijk beschikbaar';
-	@override String get statusRequested => 'Aangevraagd';
-	@override String get statusProcessing => 'Verwerken';
-	@override String get statusBlocklisted => 'Op de blokkeerlijst';
-	@override String couldNotReach({required Object url, required Object error}) => 'Kon ${url} niet bereiken: ${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => 'Geen Seerr-instantie op ${url} (HTTP ${status})';
-	@override String get behindAuthProxy => 'Een authenticerende reverse proxy (SSO of HTTP-auth) heeft geantwoord in plaats van Seerr. Plebeian kan hierdoor niet inloggen: laat het /api/v1-pad van Seerr de proxy omzeilen voor deze app, of gebruik een adres dat Seerr direct bereikt.';
-	@override String get invalidUrl => 'Voer een serveradres in, zoals https://seerr.example.com';
-	@override String get quickConnectUnsupported => 'Deze Seerr-instantie ondersteunt Quick Connect niet. Hiervoor is Seerr 3.4 of nieuwer nodig.';
-	@override String get notInitialized => 'De eerste configuratie van deze Seerr-instantie is niet voltooid';
-	@override String get noPlexTokenForReauth => 'Er is geen Plex-token beschikbaar om opnieuw in te loggen';
-	@override String get noStoredCredentials => 'Er zijn geen opgeslagen inloggegevens beschikbaar om opnieuw in te loggen';
-	@override String get signInRejected => 'Inloggen is geweigerd';
-	@override String get noSessionCookie => 'Seerr heeft geen sessiecookie verstrekt';
-	@override String get freshCookieRejected => 'Seerr heeft de nieuwe sessiecookie geweigerd';
-	@override String get noUserInformation => 'Seerr heeft geen gebruikersgegevens geretourneerd';
-	@override String get sessionRejectedAfterReauth => 'De sessie is na het opnieuw inloggen geweigerd';
-	@override String get permissionDenied => 'Seerr heeft deze actie geweigerd: je account heeft niet langer de vereiste machtiging';
-	@override String get permissionRevoked => 'Je hebt geen toestemming meer om dit aan te vragen';
-}
-
-// Path: services
-class _Translations$services$nl extends Translations$services$en {
-	_Translations$services$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Diensten';
-	@override String get hubSubtitle => 'Synchroniseer kijkvoortgang en vraag nieuwe titels aan.';
-	@override String get integrations => 'Integraties';
-	@override String get notConnected => 'Niet verbonden';
-	@override String connectedAs({required Object username}) => 'Verbonden als @${username}';
-	@override String get scrobble => 'Voortgang automatisch volgen';
-	@override String get scrobbleDescription => 'Werk je lijst bij wanneer je een aflevering of film afrondt.';
-	@override String disconnectConfirm({required Object service}) => '${service} loskoppelen?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian werkt ${service} niet meer bij. Je kunt op elk moment opnieuw verbinding maken.';
-	@override String connectFailed({required Object service}) => 'Verbinding maken met ${service} is mislukt. Probeer het opnieuw.';
-	@override late final _Translations$services$names$nl names = _Translations$services$names$nl._(_root);
-	@override late final _Translations$services$simklReconnect$nl simklReconnect = _Translations$services$simklReconnect$nl._(_root);
-	@override late final _Translations$services$deviceCode$nl deviceCode = _Translations$services$deviceCode$nl._(_root);
-	@override late final _Translations$services$oauthProxy$nl oauthProxy = _Translations$services$oauthProxy$nl._(_root);
-	@override late final _Translations$services$pendingAuth$nl pendingAuth = _Translations$services$pendingAuth$nl._(_root);
-	@override late final _Translations$services$libraryFilter$nl libraryFilter = _Translations$services$libraryFilter$nl._(_root);
+	@override String get copyUrl => 'Aanmeldings-URL kopiëren';
+	@override String get urlCopied => 'URL gekopieerd';
+	@override String get waitingForAuthorization => 'Wachten op autorisatie…';
 }
 
 // Path: addServer
@@ -3058,90 +2959,6 @@ class _Translations$companionRemote$errors$nl extends Translations$companionRemo
 	@override String get connectionLost => 'Verbinding verloren';
 }
 
-// Path: services.names
-class _Translations$services$names$nl extends Translations$services$names$en {
-	_Translations$services$names$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$nl extends Translations$services$simklReconnect$en {
-	_Translations$services$simklReconnect$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Simkl opnieuw verbinden';
-	@override String get subtitle => 'Simkl stopt met de aanmeldmethode die deze verbinding gebruikt. Bij opnieuw verbinden wordt simkl.com geopend om Plebeian goed te keuren — Plebeian ziet je wachtwoord nooit. Je kijkgeschiedenis blijft op Simkl.';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$nl extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plebeian activeren op ${service}';
-	@override String get instructions => 'Scan de QR-code of ga naar het onderstaande adres en voer deze code in:';
-	@override String openToActivate({required Object service}) => 'Open ${service} om te activeren';
-	@override String get copyCode => 'Activeringscode kopiëren';
-	@override String get waitingForAuthorization => 'Wachten op autorisatie…';
-	@override String get codeCopied => 'Code gekopieerd';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$nl extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Aanmelden bij ${service}';
-	@override String get body => 'Scan deze QR-code of open de URL op een apparaat.';
-	@override String openToSignIn({required Object service}) => '${service} openen om aan te melden';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$nl extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Aanmeldings-URL kopiëren';
-	@override String get urlCopied => 'URL gekopieerd';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$nl extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Bibliotheekfilter';
-	@override String get subtitleAllSyncing => 'Alle bibliotheken synchroniseren';
-	@override String get subtitleNoneSyncing => 'Niets wordt gesynchroniseerd';
-	@override String subtitleBlocked({required Object count}) => '${count} geblokkeerd';
-	@override String subtitleAllowed({required Object count}) => '${count} toegestaan';
-	@override String get mode => 'Filtermodus';
-	@override String get modeBlacklist => 'Blokkeerlijst';
-	@override String get modeWhitelist => 'Toelatingslijst';
-	@override String get modeHintBlacklist => 'Synchroniseer alle bibliotheken behalve de hieronder aangevinkte.';
-	@override String get modeHintWhitelist => 'Synchroniseer alleen de hieronder aangevinkte bibliotheken.';
-	@override String get libraries => 'Bibliotheken';
-	@override String get noLibraries => 'Geen bibliotheken beschikbaar';
-}
-
 /// The flat map containing all translations for locale <nl>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3160,7 +2977,6 @@ extension on TranslationsNl {
 			'auth.useBrowser' => 'Gebruik browser',
 			'auth.or' => 'of',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Verbinding maken met ${product}',
-			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Quick Connect gebruiken',
 			'auth.quickConnectInstructions' => 'Open Quick Connect in Jellyfin en voer deze code in.',
 			'auth.quickConnectWaiting' => 'Wachten op goedkeuring…',
@@ -3483,8 +3299,7 @@ extension on TranslationsNl {
 			'settings.maxVolumePercent' => ({required Object percent}) => '${percent}%',
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Toon op Discord wat je aan het kijken bent',
-			'settings.services' => 'Diensten',
-			'settings.servicesDescription' => 'Koppel Trakt, MyAnimeList, Seerr en meer',
+			'settings.integrations' => 'Integraties',
 			'settings.manageLibrariesDescription' => 'Bibliotheken herordenen en verbergen',
 			'settings.companionRemoteServer' => 'Companion Remote-server',
 			'settings.companionRemoteServerDescription' => 'Sta mobiele apparaten op je netwerk toe om deze app te bedienen',
@@ -3662,10 +3477,10 @@ extension on TranslationsNl {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Terugspoelen (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Volledig scherm',
 			'hotkeys.actions.muteToggle' => 'Dempen',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Ondertiteling',
 			'hotkeys.actions.audioTrackNext' => 'Volgende audiotrack',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Volgende ondertiteltrack',
 			'hotkeys.actions.chapterNext' => 'Volgend hoofdstuk',
 			'hotkeys.actions.chapterPrevious' => 'Vorig hoofdstuk',
@@ -3835,8 +3650,6 @@ extension on TranslationsNl {
 			'rateSheet.favorite' => 'Favoriet',
 			'rateSheet.favorited' => 'Toegevoegd aan favorieten',
 			'rateSheet.saved' => 'Opgeslagen',
-			'rateSheet.notAvailable' => 'Geen overeenkomst gevonden',
-			'rateSheet.noConnectedServices' => 'Koppel een dienst in Instellingen om daar een beoordeling te geven.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, film',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, tv-serie',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4176,12 +3989,12 @@ extension on TranslationsNl {
 			'accountPreferences.subtitleModes.onlyForced' => 'Alleen geforceerde ondertitels',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Laad alleen de tracks die als geforceerd zijn gemarkeerd.',
 			'accountPreferences.subtitleModes.smart' => 'Weergeven bij anderstalig geluid',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Schakel ondertitels alleen in wanneer de audio in een andere taal is.',
 			'accountPreferences.subtitleAccessibility' => 'SDH-ondertitels',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Voorkeur voor niet-SDH-ondertitels',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Voorkeur voor SDH-ondertitels',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Alleen SDH-ondertitels',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Alleen niet-SDH-ondertitels',
 			'accountPreferences.forcedSubtitles' => 'Geforceerde ondertitels',
@@ -4399,7 +4212,6 @@ extension on TranslationsNl {
 			'startup.repairBodyOneCredential' => 'Eén opgeslagen aanmelding is beschadigd en kan niet worden gelezen. Door te repareren wordt alleen die ene verwijderd; je andere instellingen blijven onaangetast.',
 			'startup.repairBodySignInsKept' => 'Je servers en profielen blijven naar verwachting aangemeld.',
 			'startup.repairBodySignInsLost' => 'De sleutel die je opgeslagen aanmeldingen beschermt, kan niet uit dit bestand worden hersteld. Je moet je daarom opnieuw aanmelden bij elke server en elk profiel. Er wordt niets op je mediaserver gewijzigd.',
-			'startup.repairBodySessionsUncertain' => 'Trackers (MAL, AniList, Simkl, Trakt) en Seerr worden apart opgeslagen en blijven mogelijk wel of niet bewaard. Plebeian vertelt je precies wat het heeft bewaard.',
 			'startup.repairConfirm' => 'Repareren',
 			'startup.repairSucceeded' => 'Opslag gerepareerd',
 			'startup.repairNeedsRestart' => 'Opslag gerepareerd — herstart vereist',
@@ -4408,7 +4220,6 @@ extension on TranslationsNl {
 			'startup.repairFailed' => 'Repareren mislukt',
 			'startup.repairKeptSignIns' => 'Je servers en profielen zijn nog steeds aangemeld.',
 			'startup.repairLostSignIns' => 'De sleutel die je opgeslagen aanmeldingen beschermt, kon niet worden hersteld. Je moet je opnieuw aanmelden bij elke server en elk profiel.',
-			'startup.repairLostSessions' => 'Er is minstens één tracker- of Seerr-verbinding verloren gegaan en die moet opnieuw worden verbonden.',
 			'startup.backupTitle' => 'Er is een kopie van het beschadigde bestand bewaard',
 			'startup.backupWarning' => 'Het bevat je aanmeldgegevens. Upload of deel het niet.',
 			'startup.deleteBackup' => 'Kopie verwijderen',
@@ -4444,7 +4255,6 @@ extension on TranslationsNl {
 			'explore.status.upcoming' => 'Binnenkort',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} aflevering', other: '${n} afleveringen', ), 
 			'explore.cast' => 'Acteurs',
-			'explore.characters' => 'Personages',
 			'explore.addToWatchlist' => 'Toevoegen aan kijklijst',
 			'explore.removeFromWatchlist' => 'Verwijderen uit kijklijst',
 			'explore.addedToWatchlist' => 'Aan kijklijst toegevoegd',
@@ -4690,8 +4500,6 @@ extension on TranslationsNl {
 			'playlists.removeItem' => 'Verwijderen uit afspeellijst',
 			'playlists.smartPlaylist' => 'Slimme afspeellijst',
 			'playlists.itemCount' => ({required Object count}) => '${count} items',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 item',
 			'playlists.emptyPlaylist' => 'Deze afspeellijst is leeg',
 			'playlists.deleteConfirm' => 'Afspeellijst verwijderen?',
@@ -4699,6 +4507,8 @@ extension on TranslationsNl {
 			'playlists.created' => 'Afspeellijst gemaakt',
 			'playlists.deleted' => 'Afspeellijst verwijderd',
 			'playlists.itemAdded' => 'Toegevoegd aan afspeellijst',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Verwijderd uit afspeellijst',
 			'playlists.selectPlaylist' => 'Afspeellijst selecteren',
 			'playlists.searchPlaylists' => 'Afspeellijsten zoeken...',
@@ -5128,107 +4938,9 @@ extension on TranslationsNl {
 			'serverTasks.title' => 'Servertaken',
 			'serverTasks.failedToLoad' => 'Taken konden niet worden geladen',
 			'serverTasks.noTasks' => 'Geen actieve taken',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Verbonden',
-			'trakt.connectedAs' => ({required Object username}) => 'Verbonden als @${username}',
-			'trakt.disconnectConfirm' => 'Trakt-account loskoppelen?',
-			'trakt.disconnectConfirmBody' => 'Plebeian stuurt geen gebeurtenissen meer naar Trakt. Je kunt op elk moment opnieuw verbinding maken.',
-			'trakt.scrobble' => 'Realtime scrobblen',
-			'trakt.scrobbleDescription' => 'Stuur tijdens het afspelen gebeurtenissen voor afspelen, pauzeren en stoppen naar Trakt.',
-			'trakt.watchedSync' => 'Kijkstatus synchroniseren',
-			'trakt.watchedSyncDescription' => 'Wanneer je items in Plebeian als bekeken markeert, worden ze op Trakt ook als bekeken gemarkeerd.',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => 'Verbinden met Seerr',
-			'seerr.serverUrl' => 'Server-URL',
-			'seerr.serverUrlHelper' => 'Het adres van je Seerr-instantie',
-			'seerr.checkServer' => 'Doorgaan',
-			'seerr.signInWithJellyfin' => 'Inloggen met Jellyfin',
-			'seerr.signInWithEmby' => 'Inloggen met Emby',
-			'seerr.signInWithLocal' => 'Een lokaal account gebruiken',
-			'seerr.email' => 'E-mail',
-			'seerr.noSignInMethods' => 'Deze Seerr-instantie biedt geen inlogmethode die Plebeian ondersteunt.',
-			'seerr.instance' => 'Instantie',
-			'seerr.disconnectConfirm' => 'Seerr loskoppelen?',
-			'seerr.disconnectConfirmBody' => 'Plebeian vergeet deze Seerr-instantie. Je kunt altijd opnieuw verbinden.',
-			'seerr.request' => 'Aanvragen',
-			'seerr.request4k' => 'Aanvragen in 4K',
-			'seerr.seasons' => 'Seizoenen',
-			'seerr.allSeasons' => 'Alle seizoenen',
-			'seerr.advancedOptions' => 'Geavanceerd',
-			'seerr.destinationServer' => 'Doelserver',
-			'seerr.qualityProfile' => 'Kwaliteitsprofiel',
-			'seerr.rootFolder' => 'Hoofdmap',
-			'seerr.languageProfile' => 'Taalprofiel',
-			'seerr.tags' => 'Tags',
-			'seerr.noTags' => 'Geen tags',
-			'seerr.defaultOption' => ({required Object name}) => '${name} (standaard)',
-			'seerr.animeNote' => 'Deze serie is een anime.',
-			'seerr.requestSubmitted' => 'Aanvraag verzonden',
-			'seerr.requestFailed' => ({required Object error}) => 'Aanvraag mislukt: ${error}',
-			'seerr.requestsLoadFailed' => 'Aanvraagopties konden niet worden geladen',
-			'seerr.nothingToRequest' => 'Alles is al beschikbaar of aangevraagd.',
-			'seerr.statusAvailable' => 'Beschikbaar',
-			'seerr.statusPartiallyAvailable' => 'Gedeeltelijk beschikbaar',
-			'seerr.statusRequested' => 'Aangevraagd',
-			'seerr.statusProcessing' => 'Verwerken',
-			'seerr.statusBlocklisted' => 'Op de blokkeerlijst',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => 'Kon ${url} niet bereiken: ${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => 'Geen Seerr-instantie op ${url} (HTTP ${status})',
-			'seerr.behindAuthProxy' => 'Een authenticerende reverse proxy (SSO of HTTP-auth) heeft geantwoord in plaats van Seerr. Plebeian kan hierdoor niet inloggen: laat het /api/v1-pad van Seerr de proxy omzeilen voor deze app, of gebruik een adres dat Seerr direct bereikt.',
-			'seerr.invalidUrl' => 'Voer een serveradres in, zoals https://seerr.example.com',
-			'seerr.quickConnectUnsupported' => 'Deze Seerr-instantie ondersteunt Quick Connect niet. Hiervoor is Seerr 3.4 of nieuwer nodig.',
-			'seerr.notInitialized' => 'De eerste configuratie van deze Seerr-instantie is niet voltooid',
-			'seerr.noPlexTokenForReauth' => 'Er is geen Plex-token beschikbaar om opnieuw in te loggen',
-			'seerr.noStoredCredentials' => 'Er zijn geen opgeslagen inloggegevens beschikbaar om opnieuw in te loggen',
-			'seerr.signInRejected' => 'Inloggen is geweigerd',
-			'seerr.noSessionCookie' => 'Seerr heeft geen sessiecookie verstrekt',
-			'seerr.freshCookieRejected' => 'Seerr heeft de nieuwe sessiecookie geweigerd',
-			'seerr.noUserInformation' => 'Seerr heeft geen gebruikersgegevens geretourneerd',
-			'seerr.sessionRejectedAfterReauth' => 'De sessie is na het opnieuw inloggen geweigerd',
-			'seerr.permissionDenied' => 'Seerr heeft deze actie geweigerd: je account heeft niet langer de vereiste machtiging',
-			'seerr.permissionRevoked' => 'Je hebt geen toestemming meer om dit aan te vragen',
-			'services.title' => 'Diensten',
-			'services.hubSubtitle' => 'Synchroniseer kijkvoortgang en vraag nieuwe titels aan.',
-			'services.integrations' => 'Integraties',
-			'services.notConnected' => 'Niet verbonden',
-			'services.connectedAs' => ({required Object username}) => 'Verbonden als @${username}',
-			'services.scrobble' => 'Voortgang automatisch volgen',
-			'services.scrobbleDescription' => 'Werk je lijst bij wanneer je een aflevering of film afrondt.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} loskoppelen?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian werkt ${service} niet meer bij. Je kunt op elk moment opnieuw verbinding maken.',
-			'services.connectFailed' => ({required Object service}) => 'Verbinding maken met ${service} is mislukt. Probeer het opnieuw.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => 'Simkl opnieuw verbinden',
-			'services.simklReconnect.subtitle' => 'Simkl stopt met de aanmeldmethode die deze verbinding gebruikt. Bij opnieuw verbinden wordt simkl.com geopend om Plebeian goed te keuren — Plebeian ziet je wachtwoord nooit. Je kijkgeschiedenis blijft op Simkl.',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => 'Plebeian activeren op ${service}',
-			'services.deviceCode.instructions' => 'Scan de QR-code of ga naar het onderstaande adres en voer deze code in:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Open ${service} om te activeren',
-			'services.deviceCode.copyCode' => 'Activeringscode kopiëren',
-			'services.deviceCode.waitingForAuthorization' => 'Wachten op autorisatie…',
-			'services.deviceCode.codeCopied' => 'Code gekopieerd',
-			'services.oauthProxy.title' => ({required Object service}) => 'Aanmelden bij ${service}',
-			'services.oauthProxy.body' => 'Scan deze QR-code of open de URL op een apparaat.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => '${service} openen om aan te melden',
-			'services.pendingAuth.copyUrl' => 'Aanmeldings-URL kopiëren',
-			'services.pendingAuth.urlCopied' => 'URL gekopieerd',
-			'services.libraryFilter.title' => 'Bibliotheekfilter',
-			'services.libraryFilter.subtitleAllSyncing' => 'Alle bibliotheken synchroniseren',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Niets wordt gesynchroniseerd',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} geblokkeerd',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} toegestaan',
-			'services.libraryFilter.mode' => 'Filtermodus',
-			'services.libraryFilter.modeBlacklist' => 'Blokkeerlijst',
-			'services.libraryFilter.modeWhitelist' => 'Toelatingslijst',
-			'services.libraryFilter.modeHintBlacklist' => 'Synchroniseer alle bibliotheken behalve de hieronder aangevinkte.',
-			'services.libraryFilter.modeHintWhitelist' => 'Synchroniseer alleen de hieronder aangevinkte bibliotheken.',
-			'services.libraryFilter.libraries' => 'Bibliotheken',
-			'services.libraryFilter.noLibraries' => 'Geen bibliotheken beschikbaar',
+			'pendingAuth.copyUrl' => 'Aanmeldings-URL kopiëren',
+			'pendingAuth.urlCopied' => 'URL gekopieerd',
+			'pendingAuth.waitingForAuthorization' => 'Wachten op autorisatie…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product}-server toevoegen',
 			'addServer.serverUrls' => 'Server-URL\'s',
 			'addServer.serverUrlsHelper' => 'Meerdere URL\'s toegestaan, gescheiden door komma\'s.',

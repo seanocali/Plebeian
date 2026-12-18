@@ -7,7 +7,6 @@ import 'package:plebeian/models/audio_quality_preset.dart';
 import 'package:plebeian/models/transcode_quality_preset.dart';
 import 'package:plebeian/services/base_shared_preferences_service.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/services/trackers/tracker_constants.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 
 import '../test_helpers/prefs.dart';
@@ -461,41 +460,6 @@ void main() {
       settings.refreshListenables();
 
       expect(crashReporting.value, isFalse);
-    });
-
-    test('resetAllSettings refreshes active dynamic tracker prefs', () async {
-      final settings = await SettingsService.getInstance();
-      final modePref = SettingsService.trackerFilterModePref(TrackerService.trakt);
-      final idsPref = SettingsService.trackerFilterIdsPref(TrackerService.trakt);
-
-      await settings.write(modePref, TrackerLibraryFilterMode.whitelist);
-      await settings.write(idsPref, ['library-1']);
-      final mode = settings.listenable(modePref);
-      final ids = settings.listenable(idsPref);
-
-      expect(mode.value, TrackerLibraryFilterMode.whitelist);
-      expect(ids.value, ['library-1']);
-
-      await settings.resetAllSettings();
-
-      expect(mode.value, TrackerLibraryFilterMode.blacklist);
-      expect(ids.value, isEmpty);
-    });
-
-    test('tracker library filter only allows unknown libraries when no filter is configured', () async {
-      final settings = await SettingsService.getInstance();
-      final modePref = SettingsService.trackerFilterModePref(TrackerService.trakt);
-      final idsPref = SettingsService.trackerFilterIdsPref(TrackerService.trakt);
-
-      expect(settings.isLibraryAllowedForTracker(TrackerService.trakt, null), isTrue);
-
-      await settings.write(idsPref, ['server:blocked']);
-      expect(settings.isLibraryAllowedForTracker(TrackerService.trakt, null), isFalse);
-
-      await settings.write(modePref, TrackerLibraryFilterMode.whitelist);
-      await settings.write(idsPref, ['server:allowed']);
-      expect(settings.isLibraryAllowedForTracker(TrackerService.trakt, null), isFalse);
-      expect(settings.isLibraryAllowedForTracker(TrackerService.trakt, 'server:allowed'), isTrue);
     });
   });
   group('BaseSharedPreferencesService initialization generations', () {

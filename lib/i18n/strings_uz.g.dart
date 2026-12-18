@@ -87,9 +87,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$metadataEdit$uz metadataEdit = _Translations$metadataEdit$uz._(_root);
 	@override late final _Translations$matchScreen$uz matchScreen = _Translations$matchScreen$uz._(_root);
 	@override late final _Translations$serverTasks$uz serverTasks = _Translations$serverTasks$uz._(_root);
-	@override late final _Translations$trakt$uz trakt = _Translations$trakt$uz._(_root);
-	@override late final _Translations$seerr$uz seerr = _Translations$seerr$uz._(_root);
-	@override late final _Translations$services$uz services = _Translations$services$uz._(_root);
+	@override late final _Translations$pendingAuth$uz pendingAuth = _Translations$pendingAuth$uz._(_root);
 	@override late final _Translations$addServer$uz addServer = _Translations$addServer$uz._(_root);
 }
 
@@ -119,7 +117,6 @@ class _Translations$auth$uz extends Translations$auth$en {
 	@override String get useBrowser => 'Brauzerdan foydalanish';
 	@override String get or => 'yoki';
 	@override String connectToMediaBrowser({required Object product}) => '${product}ga ulanish';
-	@override String get quickConnect => 'Tezkor ulanish';
 	@override String get useQuickConnect => 'Tezkor ulanishdan foydalanish';
 	@override String get quickConnectInstructions => 'Jellyfin-da Tezkor ulanishni oching va ushbu kodni kiriting.';
 	@override String get quickConnectWaiting => 'Tasdiq kutilmoqda…';
@@ -459,8 +456,7 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String maxVolumePercent({required Object percent}) => '%${percent}';
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Discord-da nima tomosha qilayotganingizni koʻrsatish';
-	@override String get services => 'Xizmatlar';
-	@override String get servicesDescription => 'Trakt, MyAnimeList, Seerr va boshqalarni ulang';
+	@override String get integrations => 'Integratsiyalar';
 	@override String get manageLibrariesDescription => 'Kutubxonalarni tartiblash va yashirish';
 	@override String get companionRemoteServer => 'Yordamchi pult serveri';
 	@override String get companionRemoteServerDescription => 'Tarmoqdagi mobil qurilmalarga ushbu ilovani boshqarishga ruxsat berish';
@@ -837,8 +833,6 @@ class _Translations$rateSheet$uz extends Translations$rateSheet$en {
 	@override String get favorite => 'Tanlangan';
 	@override String get favorited => 'Tanlanganlarga qoʻshildi';
 	@override String get saved => 'Saqlandi';
-	@override String get notAvailable => 'Moslik topilmadi';
-	@override String get noConnectedServices => 'Baho berish uchun Sozlamalardan xizmatni ulang.';
 }
 
 // Path: accessibility
@@ -1476,7 +1470,6 @@ class _Translations$startup$uz extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Bitta saqlangan kirish maʼlumoti shikastlangan va uni oʻqib boʻlmaydi. Tiklash faqat uni olib tashlaydi; boshqa sozlamalaringizga tegilmaydi.';
 	@override String get repairBodySignInsKept => 'Serverlaringiz va profillaringiz tizimga kirgan holda qoladi.';
 	@override String get repairBodySignInsLost => 'Saqlangan kirish maʼlumotlaringizni himoya qiluvchi kalitni ushbu fayldan tiklab boʻlmaydi, shuning uchun har bir server va profilga qaytadan kirishingiz kerak boʻladi. Media serveringizdagi hech narsaga taʼsir qilmaydi.';
-	@override String get repairBodySessionsUncertain => 'Trekerlar (MAL, AniList, Simkl, Trakt) va Seerr alohida saqlanadi va ular saqlanib qolishi ham, yoʻqolishi ham mumkin. Plebeian aynan nimani saqlaganini sizga xabar qiladi.';
 	@override String get repairConfirm => 'Tiklash';
 	@override String get repairSucceeded => 'Saqlash tiklandi';
 	@override String get repairNeedsRestart => 'Saqlash tiklandi — qayta ishga tushirish kerak';
@@ -1485,7 +1478,6 @@ class _Translations$startup$uz extends Translations$startup$en {
 	@override String get repairFailed => 'Tiklash amalga oshmadi';
 	@override String get repairKeptSignIns => 'Serverlaringiz va profillaringiz hali ham tizimga kirgan.';
 	@override String get repairLostSignIns => 'Saqlangan kirish maʼlumotlaringizni himoya qiluvchi kalitni tiklab boʻlmadi. Har bir server va profilga qaytadan kirishingiz kerak boʻladi.';
-	@override String get repairLostSessions => 'Kamida bitta treker yoki Seerr ulanishi yoʻqoldi va uni qayta ulash kerak.';
 	@override String get backupTitle => 'Shikastlangan faylning nusxasi saqlab qoʻyildi';
 	@override String get backupWarning => 'Unda kirish hisob maʼlumotlaringiz bor. Uni yuklamang yoki baham koʻrmang.';
 	@override String get deleteBackup => 'Nusxani oʻchirish';
@@ -1535,7 +1527,6 @@ class _Translations$explore$uz extends Translations$explore$en {
 		other: '${n} qism',
 	);
 	@override String get cast => 'Aktyorlar';
-	@override String get characters => 'Qahramonlar';
 	@override String get addToWatchlist => 'Tomosha roʻyxatiga qoʻshish';
 	@override String get removeFromWatchlist => 'Tomosha roʻyxatidan oʻchirish';
 	@override String get addedToWatchlist => 'Tomosha roʻyxatiga qoʻshildi';
@@ -2156,106 +2147,16 @@ class _Translations$serverTasks$uz extends Translations$serverTasks$en {
 	@override String get noTasks => 'Bajarilayotgan vazifalar yoʻq';
 }
 
-// Path: trakt
-class _Translations$trakt$uz extends Translations$trakt$en {
-	_Translations$trakt$uz._(TranslationsUz root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$uz extends Translations$pendingAuth$en {
+	_Translations$pendingAuth$uz._(TranslationsUz root) : this._root = root, super.internal(root);
 
 	final TranslationsUz _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Ulandi';
-	@override String connectedAs({required Object username}) => '@${username} sifatida ulandi';
-	@override String get disconnectConfirm => 'Trakt uzilsinmi?';
-	@override String get disconnectConfirmBody => 'Plebeian Trakt-ga maʼlumot yuborishni toʻxtatadi.';
-	@override String get scrobble => 'Real vaqt rejimida kuzatish';
-	@override String get scrobbleDescription => 'Ijro paytida Trakt-ga maʼlumot yuborish.';
-	@override String get watchedSync => 'Koʻrish holatini sinxronlash';
-	@override String get watchedSyncDescription => 'Plebeian-da belgilanganda Trakt-da ham belgilanadi.';
-}
-
-// Path: seerr
-class _Translations$seerr$uz extends Translations$seerr$en {
-	_Translations$seerr$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => 'Seerr ulash';
-	@override String get serverUrl => 'Server URL-i';
-	@override String get serverUrlHelper => 'Seerr manzilingiz';
-	@override String get checkServer => 'Davom ettirish';
-	@override String get signInWithJellyfin => 'Jellyfin orqali kirish';
-	@override String get signInWithEmby => 'Emby orqali kirish';
-	@override String get signInWithLocal => 'Mahalliy hisobdan foydalanish';
-	@override String get email => 'Elektron pochta';
-	@override String get noSignInMethods => 'Ushbu Seerr qoʻllab-quvvatlanadigan kirish usulini taklif qilmaydi.';
-	@override String get instance => 'Instansiya';
-	@override String get disconnectConfirm => 'Seerr uzilsinmi?';
-	@override String get disconnectConfirmBody => 'Plebeian ushbu Seerr nusxasini unutadi. Istalgan vaqtda qayta ulanishingiz mumkin.';
-	@override String get request => 'Soʻrov yuborish';
-	@override String get request4k => '4K soʻrov yuborish';
-	@override String get seasons => 'Mavsumlar';
-	@override String get allSeasons => 'Barcha mavsumlar';
-	@override String get advancedOptions => 'Kengaytirilgan';
-	@override String get destinationServer => 'Moʻljal server';
-	@override String get qualityProfile => 'Sifat profili';
-	@override String get rootFolder => 'Asosiy jild';
-	@override String get languageProfile => 'Til profili';
-	@override String get tags => 'Yorliqlar';
-	@override String get noTags => 'Yorliqlar yoʻq';
-	@override String defaultOption({required Object name}) => '${name} (Standart)';
-	@override String get animeNote => 'Bu serial anime.';
-	@override String get requestSubmitted => 'Soʻrov yuborildi';
-	@override String requestFailed({required Object error}) => 'Soʻrov xatoligi: ${error}';
-	@override String get requestsLoadFailed => 'Parametrlarni yuklab boʻlmadi';
-	@override String get nothingToRequest => 'Barchasi avvaldan bor yoki soʻralgan.';
-	@override String get statusAvailable => 'Mavjud';
-	@override String get statusPartiallyAvailable => 'Qisman mavjud';
-	@override String get statusRequested => 'Soʻraldi';
-	@override String get statusProcessing => 'Ishlanmoqda';
-	@override String get statusBlocklisted => 'Bloklangan roʻyxatda';
-	@override String couldNotReach({required Object url, required Object error}) => '${url} manziliga ulanib boʻlmadi: ${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => '${url} manzilida Seerr nusxasi yoʻq (HTTP ${status})';
-	@override String get behindAuthProxy => 'Seerr oʻrniga autentifikatsiya qiluvchi teskari proksi (SSO yoki HTTP auth) javob berdi. Plebeian uning orqali kira olmaydi: ushbu ilova uchun Seerrning /api/v1 yoʻli proksini aylanib oʻtishiga ruxsat bering yoki Seerrga toʻgʻridan-toʻgʻri yetadigan manzildan foydalaning.';
-	@override String get invalidUrl => 'Server manzilini kiriting, masalan: https://seerr.example.com';
-	@override String get quickConnectUnsupported => 'Bu Seerr nusxasi Tezkor ulanishni qoʻllab-quvvatlamaydi. Buning uchun Seerr 3.4 yoki undan yangi versiya kerak.';
-	@override String get notInitialized => 'Bu Seerr nusxasining dastlabki sozlamasi yakunlanmagan';
-	@override String get noPlexTokenForReauth => 'Qayta kirish uchun Plex tokeni mavjud emas';
-	@override String get noStoredCredentials => 'Qayta kirish uchun saqlangan kirish maʼlumotlari mavjud emas';
-	@override String get signInRejected => 'Kirish rad etildi';
-	@override String get noSessionCookie => 'Seerr seans cookie-faylini bermadi';
-	@override String get freshCookieRejected => 'Seerr yangi seans cookie-faylini rad etdi';
-	@override String get noUserInformation => 'Seerr foydalanuvchi maʼlumotlarini qaytarmadi';
-	@override String get sessionRejectedAfterReauth => 'Qayta kirilgandan keyin seans rad etildi';
-	@override String get permissionDenied => 'Seerr bu amalni rad etdi: hisobingizda endi kerakli ruxsat yoʻq';
-	@override String get permissionRevoked => 'Buni soʻrash uchun endi ruxsatingiz yoʻq';
-}
-
-// Path: services
-class _Translations$services$uz extends Translations$services$en {
-	_Translations$services$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Xizmatlar';
-	@override String get hubSubtitle => 'Koʻrish jarayonini sinxronlang va yangi kontent soʻrang.';
-	@override String get integrations => 'Integratsiyalar';
-	@override String get notConnected => 'Ulanmagan';
-	@override String connectedAs({required Object username}) => '@${username} sifatida ulandi';
-	@override String get scrobble => 'Jarayonni avtomatik kuzatish';
-	@override String get scrobbleDescription => 'Epizod yoki filmni tugatganingizda roʻyxatingizni yangilash.';
-	@override String disconnectConfirm({required Object service}) => '${service} uzilsinmi?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian ${service} yangilashni toʻxtatadi. Istalgan vaqtda qayta ulanishingiz mumkin.';
-	@override String connectFailed({required Object service}) => '${service} ulana olmadi. Qaytadan urinib koʻring.';
-	@override late final _Translations$services$names$uz names = _Translations$services$names$uz._(_root);
-	@override late final _Translations$services$simklReconnect$uz simklReconnect = _Translations$services$simklReconnect$uz._(_root);
-	@override late final _Translations$services$deviceCode$uz deviceCode = _Translations$services$deviceCode$uz._(_root);
-	@override late final _Translations$services$oauthProxy$uz oauthProxy = _Translations$services$oauthProxy$uz._(_root);
-	@override late final _Translations$services$pendingAuth$uz pendingAuth = _Translations$services$pendingAuth$uz._(_root);
-	@override late final _Translations$services$libraryFilter$uz libraryFilter = _Translations$services$libraryFilter$uz._(_root);
+	@override String get copyUrl => 'Kirish URL-ini nusxalash';
+	@override String get urlCopied => 'URL nusxalandi';
+	@override String get waitingForAuthorization => 'Avtorizatsiya kutilmoqda…';
 }
 
 // Path: addServer
@@ -3058,90 +2959,6 @@ class _Translations$companionRemote$errors$uz extends Translations$companionRemo
 	@override String get connectionLost => 'Aloqa uzildi';
 }
 
-// Path: services.names
-class _Translations$services$names$uz extends Translations$services$names$en {
-	_Translations$services$names$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$uz extends Translations$services$simklReconnect$en {
-	_Translations$services$simklReconnect$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Simkl-ni qayta ulash';
-	@override String get subtitle => 'Simkl bu ulanishda ishlatiladigan kirish usulini toʻxtatmoqda. Qayta ulanganda Plebeian-ni tasdiqlash uchun simkl.com ochiladi — Plebeian parolingizni hech qachon koʻrmaydi. Tomosha tarixingiz Simkl-da saqlanib qoladi.';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$uz extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plebeian-ni ${service} xizmatida faollashtiring';
-	@override String get instructions => 'QR-kodni skanerlang yoki quyidagi manzilga oʻtib, bu kodni kiriting:';
-	@override String openToActivate({required Object service}) => 'Faollashtirish uchun ${service} xizmatini oching';
-	@override String get copyCode => 'Faollashtirish kodini nusxalash';
-	@override String get waitingForAuthorization => 'Avtorizatsiya kutilmoqda…';
-	@override String get codeCopied => 'Kod nusxalandi';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$uz extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service} xizmatiga kiring';
-	@override String get body => 'Ushbu QR kodni skanerlang yoki URL-ni oching.';
-	@override String openToSignIn({required Object service}) => 'Kirish uchun ${service} xizmatini oching';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$uz extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Kirish URL-ini nusxalash';
-	@override String get urlCopied => 'URL nusxalandi';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$uz extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Kutubxona filtri';
-	@override String get subtitleAllSyncing => 'Barcha kutubxonalar sinxronlanmoqda';
-	@override String get subtitleNoneSyncing => 'Hech narsa sinxronlanmaydi';
-	@override String subtitleBlocked({required Object count}) => '${count} bloklandi';
-	@override String subtitleAllowed({required Object count}) => '${count} ruxsat berildi';
-	@override String get mode => 'Filtr rejimi';
-	@override String get modeBlacklist => 'Qora roʻyxat';
-	@override String get modeWhitelist => 'Oq roʻyxat';
-	@override String get modeHintBlacklist => 'Quyida tanlanganlardan tashqari barcha kutubxonalarni sinxronlash.';
-	@override String get modeHintWhitelist => 'Faqat quyida tanlangan kutubxonalarni sinxronlash.';
-	@override String get libraries => 'Kutubxonalar';
-	@override String get noLibraries => 'Kutubxonalar yoʻq';
-}
-
 /// The flat map containing all translations for locale <uz>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3160,7 +2977,6 @@ extension on TranslationsUz {
 			'auth.useBrowser' => 'Brauzerdan foydalanish',
 			'auth.or' => 'yoki',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product}ga ulanish',
-			'auth.quickConnect' => 'Tezkor ulanish',
 			'auth.useQuickConnect' => 'Tezkor ulanishdan foydalanish',
 			'auth.quickConnectInstructions' => 'Jellyfin-da Tezkor ulanishni oching va ushbu kodni kiriting.',
 			'auth.quickConnectWaiting' => 'Tasdiq kutilmoqda…',
@@ -3483,8 +3299,7 @@ extension on TranslationsUz {
 			'settings.maxVolumePercent' => ({required Object percent}) => '%${percent}',
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Discord-da nima tomosha qilayotganingizni koʻrsatish',
-			'settings.services' => 'Xizmatlar',
-			'settings.servicesDescription' => 'Trakt, MyAnimeList, Seerr va boshqalarni ulang',
+			'settings.integrations' => 'Integratsiyalar',
 			'settings.manageLibrariesDescription' => 'Kutubxonalarni tartiblash va yashirish',
 			'settings.companionRemoteServer' => 'Yordamchi pult serveri',
 			'settings.companionRemoteServerDescription' => 'Tarmoqdagi mobil qurilmalarga ushbu ilovani boshqarishga ruxsat berish',
@@ -3662,10 +3477,10 @@ extension on TranslationsUz {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Orqaga oʻtkazish (${seconds}son)',
 			'hotkeys.actions.fullscreenToggle' => 'Toʻliq ekranga oʻtish/chiqish',
 			'hotkeys.actions.muteToggle' => 'Ovozni oʻchirish/yoqish',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Subtitrni yoqish/oʻchirish',
 			'hotkeys.actions.audioTrackNext' => 'Keyingi audio yoʻlak',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Keyingi subtitr yoʻlagi',
 			'hotkeys.actions.chapterNext' => 'Keyingi boʻlim',
 			'hotkeys.actions.chapterPrevious' => 'Oldingi boʻlim',
@@ -3835,8 +3650,6 @@ extension on TranslationsUz {
 			'rateSheet.favorite' => 'Tanlangan',
 			'rateSheet.favorited' => 'Tanlanganlarga qoʻshildi',
 			'rateSheet.saved' => 'Saqlandi',
-			'rateSheet.notAvailable' => 'Moslik topilmadi',
-			'rateSheet.noConnectedServices' => 'Baho berish uchun Sozlamalardan xizmatni ulang.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, film',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV shou',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4176,12 +3989,12 @@ extension on TranslationsUz {
 			'accountPreferences.subtitleModes.onlyForced' => 'Faqat majburiy subtitrlar',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Faqat majburiy deb belgilangan treklar yuklanadi.',
 			'accountPreferences.subtitleModes.smart' => 'Chet el audiosi bilan koʻrsatiladi',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Subtitr faqat audio boshqa tilda boʻlganda yoqiladi.',
 			'accountPreferences.subtitleAccessibility' => 'SDH subtitrlar',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH boʻlmagan subtitrlarga ustunlik berish',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH subtitrlarga ustunlik berish',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Faqat SDH subtitrlar',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Faqat SDH boʻlmagan subtitrlar',
 			'accountPreferences.forcedSubtitles' => 'Majburiy subtitrlar',
@@ -4399,7 +4212,6 @@ extension on TranslationsUz {
 			'startup.repairBodyOneCredential' => 'Bitta saqlangan kirish maʼlumoti shikastlangan va uni oʻqib boʻlmaydi. Tiklash faqat uni olib tashlaydi; boshqa sozlamalaringizga tegilmaydi.',
 			'startup.repairBodySignInsKept' => 'Serverlaringiz va profillaringiz tizimga kirgan holda qoladi.',
 			'startup.repairBodySignInsLost' => 'Saqlangan kirish maʼlumotlaringizni himoya qiluvchi kalitni ushbu fayldan tiklab boʻlmaydi, shuning uchun har bir server va profilga qaytadan kirishingiz kerak boʻladi. Media serveringizdagi hech narsaga taʼsir qilmaydi.',
-			'startup.repairBodySessionsUncertain' => 'Trekerlar (MAL, AniList, Simkl, Trakt) va Seerr alohida saqlanadi va ular saqlanib qolishi ham, yoʻqolishi ham mumkin. Plebeian aynan nimani saqlaganini sizga xabar qiladi.',
 			'startup.repairConfirm' => 'Tiklash',
 			'startup.repairSucceeded' => 'Saqlash tiklandi',
 			'startup.repairNeedsRestart' => 'Saqlash tiklandi — qayta ishga tushirish kerak',
@@ -4408,7 +4220,6 @@ extension on TranslationsUz {
 			'startup.repairFailed' => 'Tiklash amalga oshmadi',
 			'startup.repairKeptSignIns' => 'Serverlaringiz va profillaringiz hali ham tizimga kirgan.',
 			'startup.repairLostSignIns' => 'Saqlangan kirish maʼlumotlaringizni himoya qiluvchi kalitni tiklab boʻlmadi. Har bir server va profilga qaytadan kirishingiz kerak boʻladi.',
-			'startup.repairLostSessions' => 'Kamida bitta treker yoki Seerr ulanishi yoʻqoldi va uni qayta ulash kerak.',
 			'startup.backupTitle' => 'Shikastlangan faylning nusxasi saqlab qoʻyildi',
 			'startup.backupWarning' => 'Unda kirish hisob maʼlumotlaringiz bor. Uni yuklamang yoki baham koʻrmang.',
 			'startup.deleteBackup' => 'Nusxani oʻchirish',
@@ -4444,7 +4255,6 @@ extension on TranslationsUz {
 			'explore.status.upcoming' => 'Kutilmoqda',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uz'))(n, one: '${n} qism', other: '${n} qism', ), 
 			'explore.cast' => 'Aktyorlar',
-			'explore.characters' => 'Qahramonlar',
 			'explore.addToWatchlist' => 'Tomosha roʻyxatiga qoʻshish',
 			'explore.removeFromWatchlist' => 'Tomosha roʻyxatidan oʻchirish',
 			'explore.addedToWatchlist' => 'Tomosha roʻyxatiga qoʻshildi',
@@ -4690,8 +4500,6 @@ extension on TranslationsUz {
 			'playlists.removeItem' => 'Roʻyxatdan oʻchirish',
 			'playlists.smartPlaylist' => 'Aqlli ijro roʻyxati',
 			'playlists.itemCount' => ({required Object count}) => '${count} element',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 element',
 			'playlists.emptyPlaylist' => 'Ushbu roʻyxat boʻsh',
 			'playlists.deleteConfirm' => 'Ijro roʻyxati oʻchirilsinmi?',
@@ -4699,6 +4507,8 @@ extension on TranslationsUz {
 			'playlists.created' => 'Ijro roʻyxati yaratildi',
 			'playlists.deleted' => 'Ijro roʻyxati oʻchirildi',
 			'playlists.itemAdded' => 'Roʻyxatga qoʻshildi',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Roʻyxatdan oʻchirildi',
 			'playlists.selectPlaylist' => 'Roʻyxatni tanlash',
 			'playlists.searchPlaylists' => 'Ijro roʻyxatlaridan qidirish...',
@@ -5128,107 +4938,9 @@ extension on TranslationsUz {
 			'serverTasks.title' => 'Server vazifalari',
 			'serverTasks.failedToLoad' => 'Vazifalarni yuklab boʻlmadi',
 			'serverTasks.noTasks' => 'Bajarilayotgan vazifalar yoʻq',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Ulandi',
-			'trakt.connectedAs' => ({required Object username}) => '@${username} sifatida ulandi',
-			'trakt.disconnectConfirm' => 'Trakt uzilsinmi?',
-			'trakt.disconnectConfirmBody' => 'Plebeian Trakt-ga maʼlumot yuborishni toʻxtatadi.',
-			'trakt.scrobble' => 'Real vaqt rejimida kuzatish',
-			'trakt.scrobbleDescription' => 'Ijro paytida Trakt-ga maʼlumot yuborish.',
-			'trakt.watchedSync' => 'Koʻrish holatini sinxronlash',
-			'trakt.watchedSyncDescription' => 'Plebeian-da belgilanganda Trakt-da ham belgilanadi.',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => 'Seerr ulash',
-			'seerr.serverUrl' => 'Server URL-i',
-			'seerr.serverUrlHelper' => 'Seerr manzilingiz',
-			'seerr.checkServer' => 'Davom ettirish',
-			'seerr.signInWithJellyfin' => 'Jellyfin orqali kirish',
-			'seerr.signInWithEmby' => 'Emby orqali kirish',
-			'seerr.signInWithLocal' => 'Mahalliy hisobdan foydalanish',
-			'seerr.email' => 'Elektron pochta',
-			'seerr.noSignInMethods' => 'Ushbu Seerr qoʻllab-quvvatlanadigan kirish usulini taklif qilmaydi.',
-			'seerr.instance' => 'Instansiya',
-			'seerr.disconnectConfirm' => 'Seerr uzilsinmi?',
-			'seerr.disconnectConfirmBody' => 'Plebeian ushbu Seerr nusxasini unutadi. Istalgan vaqtda qayta ulanishingiz mumkin.',
-			'seerr.request' => 'Soʻrov yuborish',
-			'seerr.request4k' => '4K soʻrov yuborish',
-			'seerr.seasons' => 'Mavsumlar',
-			'seerr.allSeasons' => 'Barcha mavsumlar',
-			'seerr.advancedOptions' => 'Kengaytirilgan',
-			'seerr.destinationServer' => 'Moʻljal server',
-			'seerr.qualityProfile' => 'Sifat profili',
-			'seerr.rootFolder' => 'Asosiy jild',
-			'seerr.languageProfile' => 'Til profili',
-			'seerr.tags' => 'Yorliqlar',
-			'seerr.noTags' => 'Yorliqlar yoʻq',
-			'seerr.defaultOption' => ({required Object name}) => '${name} (Standart)',
-			'seerr.animeNote' => 'Bu serial anime.',
-			'seerr.requestSubmitted' => 'Soʻrov yuborildi',
-			'seerr.requestFailed' => ({required Object error}) => 'Soʻrov xatoligi: ${error}',
-			'seerr.requestsLoadFailed' => 'Parametrlarni yuklab boʻlmadi',
-			'seerr.nothingToRequest' => 'Barchasi avvaldan bor yoki soʻralgan.',
-			'seerr.statusAvailable' => 'Mavjud',
-			'seerr.statusPartiallyAvailable' => 'Qisman mavjud',
-			'seerr.statusRequested' => 'Soʻraldi',
-			'seerr.statusProcessing' => 'Ishlanmoqda',
-			'seerr.statusBlocklisted' => 'Bloklangan roʻyxatda',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => '${url} manziliga ulanib boʻlmadi: ${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => '${url} manzilida Seerr nusxasi yoʻq (HTTP ${status})',
-			'seerr.behindAuthProxy' => 'Seerr oʻrniga autentifikatsiya qiluvchi teskari proksi (SSO yoki HTTP auth) javob berdi. Plebeian uning orqali kira olmaydi: ushbu ilova uchun Seerrning /api/v1 yoʻli proksini aylanib oʻtishiga ruxsat bering yoki Seerrga toʻgʻridan-toʻgʻri yetadigan manzildan foydalaning.',
-			'seerr.invalidUrl' => 'Server manzilini kiriting, masalan: https://seerr.example.com',
-			'seerr.quickConnectUnsupported' => 'Bu Seerr nusxasi Tezkor ulanishni qoʻllab-quvvatlamaydi. Buning uchun Seerr 3.4 yoki undan yangi versiya kerak.',
-			'seerr.notInitialized' => 'Bu Seerr nusxasining dastlabki sozlamasi yakunlanmagan',
-			'seerr.noPlexTokenForReauth' => 'Qayta kirish uchun Plex tokeni mavjud emas',
-			'seerr.noStoredCredentials' => 'Qayta kirish uchun saqlangan kirish maʼlumotlari mavjud emas',
-			'seerr.signInRejected' => 'Kirish rad etildi',
-			'seerr.noSessionCookie' => 'Seerr seans cookie-faylini bermadi',
-			'seerr.freshCookieRejected' => 'Seerr yangi seans cookie-faylini rad etdi',
-			'seerr.noUserInformation' => 'Seerr foydalanuvchi maʼlumotlarini qaytarmadi',
-			'seerr.sessionRejectedAfterReauth' => 'Qayta kirilgandan keyin seans rad etildi',
-			'seerr.permissionDenied' => 'Seerr bu amalni rad etdi: hisobingizda endi kerakli ruxsat yoʻq',
-			'seerr.permissionRevoked' => 'Buni soʻrash uchun endi ruxsatingiz yoʻq',
-			'services.title' => 'Xizmatlar',
-			'services.hubSubtitle' => 'Koʻrish jarayonini sinxronlang va yangi kontent soʻrang.',
-			'services.integrations' => 'Integratsiyalar',
-			'services.notConnected' => 'Ulanmagan',
-			'services.connectedAs' => ({required Object username}) => '@${username} sifatida ulandi',
-			'services.scrobble' => 'Jarayonni avtomatik kuzatish',
-			'services.scrobbleDescription' => 'Epizod yoki filmni tugatganingizda roʻyxatingizni yangilash.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} uzilsinmi?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian ${service} yangilashni toʻxtatadi. Istalgan vaqtda qayta ulanishingiz mumkin.',
-			'services.connectFailed' => ({required Object service}) => '${service} ulana olmadi. Qaytadan urinib koʻring.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => 'Simkl-ni qayta ulash',
-			'services.simklReconnect.subtitle' => 'Simkl bu ulanishda ishlatiladigan kirish usulini toʻxtatmoqda. Qayta ulanganda Plebeian-ni tasdiqlash uchun simkl.com ochiladi — Plebeian parolingizni hech qachon koʻrmaydi. Tomosha tarixingiz Simkl-da saqlanib qoladi.',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => 'Plebeian-ni ${service} xizmatida faollashtiring',
-			'services.deviceCode.instructions' => 'QR-kodni skanerlang yoki quyidagi manzilga oʻtib, bu kodni kiriting:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Faollashtirish uchun ${service} xizmatini oching',
-			'services.deviceCode.copyCode' => 'Faollashtirish kodini nusxalash',
-			'services.deviceCode.waitingForAuthorization' => 'Avtorizatsiya kutilmoqda…',
-			'services.deviceCode.codeCopied' => 'Kod nusxalandi',
-			'services.oauthProxy.title' => ({required Object service}) => '${service} xizmatiga kiring',
-			'services.oauthProxy.body' => 'Ushbu QR kodni skanerlang yoki URL-ni oching.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Kirish uchun ${service} xizmatini oching',
-			'services.pendingAuth.copyUrl' => 'Kirish URL-ini nusxalash',
-			'services.pendingAuth.urlCopied' => 'URL nusxalandi',
-			'services.libraryFilter.title' => 'Kutubxona filtri',
-			'services.libraryFilter.subtitleAllSyncing' => 'Barcha kutubxonalar sinxronlanmoqda',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Hech narsa sinxronlanmaydi',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} bloklandi',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} ruxsat berildi',
-			'services.libraryFilter.mode' => 'Filtr rejimi',
-			'services.libraryFilter.modeBlacklist' => 'Qora roʻyxat',
-			'services.libraryFilter.modeWhitelist' => 'Oq roʻyxat',
-			'services.libraryFilter.modeHintBlacklist' => 'Quyida tanlanganlardan tashqari barcha kutubxonalarni sinxronlash.',
-			'services.libraryFilter.modeHintWhitelist' => 'Faqat quyida tanlangan kutubxonalarni sinxronlash.',
-			'services.libraryFilter.libraries' => 'Kutubxonalar',
-			'services.libraryFilter.noLibraries' => 'Kutubxonalar yoʻq',
+			'pendingAuth.copyUrl' => 'Kirish URL-ini nusxalash',
+			'pendingAuth.urlCopied' => 'URL nusxalandi',
+			'pendingAuth.waitingForAuthorization' => 'Avtorizatsiya kutilmoqda…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product} serverini qoʻshish',
 			'addServer.serverUrls' => 'Server URL-lari',
 			'addServer.serverUrlsHelper' => 'Vergul bilan ajratilgan bir nechta URL manziliga ruxsat beriladi.',

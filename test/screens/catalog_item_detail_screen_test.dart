@@ -1,12 +1,9 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:plebeian/focus/focusable_action_bar.dart';
 import 'package:plebeian/i18n/strings.g.dart';
@@ -19,19 +16,13 @@ import 'package:plebeian/media/media_version.dart';
 import 'package:plebeian/models/catalog/catalog_cast_member.dart';
 import 'package:plebeian/models/catalog/catalog_item.dart';
 import 'package:plebeian/models/catalog/catalog_metadata.dart';
-import 'package:plebeian/models/seerr/seerr_session.dart';
 import 'package:plebeian/providers/catalog_sources_provider.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
-import 'package:plebeian/providers/seerr_account_provider.dart';
 import 'package:plebeian/screens/catalog_item_detail_screen.dart';
 import 'package:plebeian/services/catalog/catalog_source.dart';
 import 'package:plebeian/services/catalog/catalog_library_matcher.dart';
-import 'package:plebeian/services/catalog/seerr_catalog_source.dart';
 import 'package:plebeian/services/data_aggregation_service.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
-import 'package:plebeian/services/seerr/seerr_client.dart';
-import 'package:plebeian/services/seerr/seerr_auth_service.dart';
-import 'package:plebeian/services/seerr/seerr_constants.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/theme/mono_theme.dart';
 import 'package:plebeian/utils/external_url.dart';
@@ -68,7 +59,7 @@ class _FakeCatalogSource implements CatalogSource {
   final Completer<CatalogDetail>? detailCompleter;
   int fetchDetailCalls = 0;
   @override
-  CatalogSourceId get id => CatalogSourceId.trakt;
+  CatalogSourceId get id => CatalogSourceId.plex;
 
   @override
   String get displayName => 'Trakt';
@@ -95,7 +86,7 @@ class _FakeCatalogSource implements CatalogSource {
           ],
           related: const [
             CatalogItem(
-              source: CatalogSourceId.trakt,
+              source: CatalogSourceId.plex,
               kind: MediaKind.movie,
               title: 'Related Movie',
               ids: CatalogItemIds(tmdb: 2),
@@ -135,98 +126,11 @@ class _FakeCatalogSource implements CatalogSource {
 
 class _FakeCatalogSourcesProvider extends CatalogSourcesProvider {
   final CatalogSource source;
-  SeerrCatalogSource? seerr;
 
-  _FakeCatalogSourcesProvider(this.source, {this.seerr});
-
-  @override
-  List<CatalogSource> get connectedSources => [source, ?seerr];
+  _FakeCatalogSourcesProvider(this.source);
 
   @override
-  SeerrCatalogSource? get seerrSource => seerr;
-
-  /// Mirrors the proxy update production runs on every account notify: the
-  /// Seerr source follows the client's identity, so a disconnect drops it
-  /// (and notifies) while an in-place permission adoption changes nothing.
-  void followAccount(SeerrAccountProvider account) {
-    _ownsSeerr = true;
-    _bindClient(account.catalogClient);
-    account.addListener(() => _bindClient(account.catalogClient));
-  }
-
-  bool _ownsSeerr = false;
-
-  void _bindClient(SeerrClient? client) {
-    if (client == seerr?.client) return;
-    seerr?.dispose();
-    seerr = client == null ? null : SeerrCatalogSource(client);
-    notifyListeners();
-  }
-
-  @override
-  void dispose() {
-    if (_ownsSeerr) seerr?.dispose();
-    super.dispose();
-  }
-}
-
-/// A live [SeerrAccountProvider] bound to [permissions], whose client answers
-/// `/auth/me` with the current value of [permissions] so a test can land a
-/// grant or revocation through the provider's own refresh path.
-Future<SeerrAccountProvider> _seerrAccount(int Function() permissions) async {
-  final mock = MockClient((request) async {
-    if (request.url.path != '/api/v1/auth/me') return http.Response('unexpected Seerr request', 500);
-    return http.Response(
-      jsonEncode({'id': 1, 'displayName': 'Alice', 'permissions': permissions()}),
-      200,
-      headers: {'content-type': 'application/json'},
-    );
-  });
-  final account = SeerrAccountProvider(authService: SeerrAuthService(httpClientFactory: () => mock));
-  addTearDown(account.dispose);
-  await account.adoptSession(
-    SeerrSession(
-      baseUrl: 'https://seerr.example.com',
-      method: SeerrAuthMethod.local,
-      identifier: 'a@b.c',
-      secret: '',
-      cookie: 'cookie',
-      userId: 1,
-      permissions: permissions(),
-      displayName: 'Alice',
-      instanceLabel: 'Seerr',
-      createdAt: 0,
-    ),
-  );
-  return account;
-}
-
-/// A real [SeerrCatalogSource]: the Request gate reads the session's
-/// permission bitmask through [SeerrCatalogSource.canRequest]. None of these
-/// tests open the request sheet, so no Seerr HTTP is expected.
-SeerrCatalogSource _seerrSource({int permissions = SeerrPermission.request}) {
-  final client = SeerrClient(
-    SeerrSession(
-      baseUrl: 'https://seerr.example.com',
-      method: SeerrAuthMethod.local,
-      identifier: 'a@b.c',
-      secret: 'pw',
-      cookie: 'cookie',
-      userId: 1,
-      permissions: permissions,
-      displayName: 'Alice',
-      instanceLabel: 'Seerr',
-      createdAt: 0,
-    ),
-    onSessionInvalidated: () {},
-    httpClient: MockClient((request) async => http.Response('unexpected Seerr request', 500)),
-  );
-  final source = SeerrCatalogSource(client);
-  addTearDown(() {
-    source.dispose();
-    client.dispose();
-  });
-  return source;
+  List<CatalogSource> get connectedSources => [source];
 }
 
 class _FakeCatalogLibraryMatcher extends CatalogLibraryMatcher {
@@ -273,13 +177,13 @@ class _ScriptedMatcher extends CatalogLibraryMatcher {
 /// A Plex Discover row whose bare form carries only its own id; the detail
 /// body adds the external ids (#1715), which is what triggers a second pass.
 const _bareRow = CatalogItem(
-  source: CatalogSourceId.trakt,
+  source: CatalogSourceId.plex,
   kind: MediaKind.movie,
   title: 'Row-only Movie',
   ids: CatalogItemIds(trakt: 5),
 );
 const _enrichedRow = CatalogItem(
-  source: CatalogSourceId.trakt,
+  source: CatalogSourceId.plex,
   kind: MediaKind.movie,
   title: 'Row-only Movie',
   ids: CatalogItemIds(trakt: 5, tmdb: 99),
@@ -302,7 +206,7 @@ MediaItem _libraryCopy({
 );
 
 const _item = CatalogItem(
-  source: CatalogSourceId.trakt,
+  source: CatalogSourceId.plex,
   kind: MediaKind.movie,
   title: 'Catalog Movie',
   overview: 'Overview',
@@ -340,12 +244,9 @@ Future<void> _pumpDetail(
   bool pushedRoute = false,
   CatalogItem item = _item,
   CatalogLibraryMatcher Function(MultiServerProvider multiServer)? matcherBuilder,
-  SeerrCatalogSource? seerr,
-  SeerrAccountProvider? account,
   bool settle = true,
 }) async {
-  final sources = _FakeCatalogSourcesProvider(source, seerr: seerr);
-  if (account != null) sources.followAccount(account);
+  final sources = _FakeCatalogSourcesProvider(source);
   final serverManager = MultiServerManager();
   for (final client in clients) {
     serverManager.debugRegisterClientForTesting(client);
@@ -364,7 +265,6 @@ Future<void> _pumpDetail(
           Provider<CatalogLibraryMatcher>.value(value: matcher),
           ChangeNotifierProvider<CatalogSourcesProvider>.value(value: sources),
           ChangeNotifierProvider<MultiServerProvider>.value(value: multiServer),
-          if (account != null) ChangeNotifierProvider<SeerrAccountProvider>.value(value: account),
         ],
         child: MaterialApp(
           theme: monoTheme(MonoPalette.dark),
@@ -422,7 +322,7 @@ void main() {
     detailCompleter.complete(
       const CatalogDetail(
         item: CatalogItem(
-          source: CatalogSourceId.trakt,
+          source: CatalogSourceId.plex,
           kind: MediaKind.movie,
           title: 'Enriched Catalog Movie',
           overview: 'Enriched overview',
@@ -444,13 +344,13 @@ void main() {
     // ids, which must trigger a second lookup instead of leaving the screen
     // on "Not in your library".
     const bare = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Row-only Movie',
       ids: CatalogItemIds(trakt: 5),
     );
     const enriched = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Row-only Movie',
       ids: CatalogItemIds(trakt: 5, tmdb: 99),
@@ -477,13 +377,13 @@ void main() {
     // and a romaji-filed copy is reachable only through it. Same ids, so the
     // id-based trigger alone would not re-ask.
     const bare = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.show,
       title: "Frieren: Beyond Journey's End",
       ids: CatalogItemIds(trakt: 198225, tvdb: 424536),
     );
     const enriched = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.show,
       title: "Frieren: Beyond Journey's End",
       originalTitle: '葬送のフリーレン',
@@ -505,75 +405,6 @@ void main() {
     expect(matcher.calls, 2);
     expect(find.text(t.explore.notInLibrary), findsNothing);
     expect(find.text('Anime (romaji)'), findsOneWidget);
-  });
-
-  group('Seerr request action', () {
-    testWidgets('appears once the detail load supplies the tmdb id', (tester) async {
-      // #1959: Plex Discover's hub/search/related endpoints ignore
-      // includeGuids, so a row item carries no tmdb id until fetchDetail
-      // brings one. The Request gate must read the enriched item, not the
-      // row form the screen opened with.
-      final detailCompleter = Completer<CatalogDetail>();
-      final source = _FakeCatalogSource(detailCompleter: detailCompleter);
-
-      await _pumpDetail(tester, source, item: _bareRow, seerr: _seerrSource());
-      expect(find.byTooltip(t.seerr.request), findsNothing);
-
-      detailCompleter.complete(const CatalogDetail(item: _enrichedRow));
-      await tester.pumpAndSettle();
-
-      expect(find.byTooltip(t.seerr.request), findsOneWidget);
-    });
-
-    testWidgets('appears immediately when the row item already carries a tmdb id', (tester) async {
-      final source = _FakeCatalogSource();
-
-      await _pumpDetail(tester, source, seerr: _seerrSource());
-
-      expect(find.byTooltip(t.seerr.request), findsOneWidget);
-    });
-
-    testWidgets('stays hidden without the request permission', (tester) async {
-      final source = _FakeCatalogSource();
-
-      await _pumpDetail(tester, source, seerr: _seerrSource(permissions: 0));
-
-      expect(find.byTooltip(t.seerr.request), findsNothing);
-    });
-
-    testWidgets('follows a permission grant and revocation the account adopts while open', (tester) async {
-      // The account refresh used on foreground adopts a changed mask in place:
-      // the client is never replaced, so eligibility must be derived live.
-      // The provider persists every adoption, and the prefs store only
-      // completes under real async.
-      var permissions = 0;
-      final account = (await tester.runAsync(() => _seerrAccount(() => permissions)))!;
-
-      await _pumpDetail(tester, _FakeCatalogSource(), account: account);
-      expect(find.byTooltip(t.seerr.request), findsNothing);
-
-      permissions = SeerrPermission.request;
-      await tester.runAsync(account.refreshUser);
-      await tester.pump();
-      expect(find.byTooltip(t.seerr.request), findsOneWidget);
-
-      permissions = 0;
-      await tester.runAsync(account.refreshUser);
-      await tester.pump();
-      expect(find.byTooltip(t.seerr.request), findsNothing);
-    });
-
-    testWidgets('disappears when the account disconnects while open', (tester) async {
-      final account = (await tester.runAsync(() => _seerrAccount(() => SeerrPermission.request)))!;
-
-      await _pumpDetail(tester, _FakeCatalogSource(), account: account);
-      expect(find.byTooltip(t.seerr.request), findsOneWidget);
-
-      await tester.runAsync(account.disconnect);
-      await tester.pump();
-
-      expect(find.byTooltip(t.seerr.request), findsNothing);
-    });
   });
 
   testWidgets('lists every library copy of one title, best quality first', (tester) async {
@@ -726,7 +557,7 @@ void main() {
         final bare = nativeTitle ? _item : _bareRow;
         final enriched = nativeTitle
             ? const CatalogItem(
-                source: CatalogSourceId.trakt,
+                source: CatalogSourceId.plex,
                 kind: MediaKind.movie,
                 title: 'Catalog Movie',
                 originalTitle: '銀河鉄道の夜',
@@ -908,7 +739,7 @@ void main() {
 
   testWidgets('spoiler tags stay hidden until the focusable reveal action is pressed', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Tagged Movie',
       ids: CatalogItemIds(tmdb: 10),
@@ -934,7 +765,7 @@ void main() {
 
   testWidgets('ratings row labels every score source without a brand mark', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Rated Movie',
       ids: CatalogItemIds(tmdb: 11),
@@ -954,7 +785,7 @@ void main() {
 
   testWidgets('scores whose source owns a logo render the mark and that source scale', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Attributed Movie',
       ids: CatalogItemIds(tmdb: 21),
@@ -963,8 +794,6 @@ void main() {
         MediaRatingSource(source: 'rottenTomatoesAudience', value: 4.1),
         MediaRatingSource(source: 'imdb', value: 7.9, votes: 12),
         MediaRatingSource(source: 'tmdb', value: 7.5),
-        MediaRatingSource(source: 'simkl', value: 8.1, votes: 11),
-        MediaRatingSource(source: 'mal', value: 8.3, votes: 13),
       ],
     );
     final source = _FakeCatalogSource(detail: const CatalogDetail(item: item));
@@ -982,8 +811,6 @@ void main() {
         'assets/rating_icons/rt_spilled.svg',
         'assets/rating_icons/imdb.svg',
         'assets/rating_icons/tmdb.svg',
-        'assets/simkl_mark.svg',
-        'assets/mal_mark.svg',
       ]),
     );
     // The mark carries the attribution, so the chip keeps only the score, on
@@ -992,14 +819,12 @@ void main() {
     expect(find.text('41%'), findsOneWidget);
     expect(find.text('7.9 (12 votes)'), findsOneWidget);
     expect(find.text('75%'), findsOneWidget);
-    expect(find.text('8.1 (11 votes)'), findsOneWidget);
-    expect(find.text('8.30 (13 votes)'), findsOneWidget);
     expect(find.text('${t.common.ratingSource.rottenTomatoesCritic} 8.4'), findsNothing);
   });
 
   testWidgets('seasonal rank keeps its season window instead of claiming all-time rank', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.show,
       title: 'Seasonal Show',
       ids: CatalogItemIds(tmdb: 12),
@@ -1023,7 +848,7 @@ void main() {
 
   testWidgets('windowed viewers render only when their period is present', (tester) async {
     const missingPeriod = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Missing Period',
       ids: CatalogItemIds(tmdb: 13),
@@ -1036,7 +861,7 @@ void main() {
     expect(find.textContaining('42'), findsNothing);
 
     const weekly = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Weekly Viewers',
       ids: CatalogItemIds(tmdb: 14),
@@ -1062,7 +887,7 @@ void main() {
     detailCompleter.complete(
       const CatalogDetail(
         item: CatalogItem(
-          source: CatalogSourceId.trakt,
+          source: CatalogSourceId.plex,
           kind: MediaKind.movie,
           title: 'Catalog Movie',
           trailerUrl: 'https://example.com/trailer',
@@ -1086,7 +911,7 @@ void main() {
     });
     addTearDown(() => messenger.setMockMethodCallHandler(urlLauncherChannel, null));
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Linked Movie',
       ids: CatalogItemIds(tmdb: 41),
@@ -1111,7 +936,7 @@ void main() {
     messenger.setMockMethodCallHandler(urlLauncherChannel, (call) async => call.method == 'launch' ? false : null);
     addTearDown(() => messenger.setMockMethodCallHandler(urlLauncherChannel, null));
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Trailer Movie',
       ids: CatalogItemIds(tmdb: 51),
@@ -1132,7 +957,7 @@ void main() {
   group('tvOS runner', () {
     const handoffChannel = MethodChannel('com.plebeian/external_player');
     const trailerItem = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Trailer Movie',
       ids: CatalogItemIds(tmdb: 51),
@@ -1169,7 +994,7 @@ void main() {
 
     testWidgets('hides outbound links, which have no browser to open in', (tester) async {
       const item = CatalogItem(
-        source: CatalogSourceId.trakt,
+        source: CatalogSourceId.plex,
         kind: MediaKind.movie,
         title: 'Linked Movie',
         ids: CatalogItemIds(tmdb: 41),
@@ -1252,7 +1077,7 @@ void main() {
 
   testWidgets('background prose renders as its own section', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Production Movie',
       ids: CatalogItemIds(tmdb: 15),
@@ -1273,7 +1098,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
 
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Expensive Movie',
       ids: CatalogItemIds(tmdb: 22),
@@ -1298,7 +1123,7 @@ void main() {
 
   testWidgets('all-null metadata renders without an empty optional section header', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Bare Movie',
       ids: CatalogItemIds(tmdb: 15),
@@ -1322,7 +1147,7 @@ void main() {
 
   testWidgets('single-entry relations share one labelled section instead of a shelf each', (tester) async {
     const sequel = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'The Sequel',
       year: 2019,
@@ -1330,13 +1155,13 @@ void main() {
       ids: CatalogItemIds(tmdb: 17),
     );
     const spinOff = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'The Spin-off',
       ids: CatalogItemIds(tmdb: 20),
     );
     const recommendation = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'A Similar Movie',
       ids: CatalogItemIds(tmdb: 18),
@@ -1373,7 +1198,7 @@ void main() {
 
   testWidgets('a relation row opens the catalog detail screen of that title', (tester) async {
     const sequel = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'The Sequel',
       ids: CatalogItemIds(tmdb: 17),
@@ -1402,13 +1227,13 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
 
     const prequel = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'The Prequel',
       ids: CatalogItemIds(tmdb: 16),
     );
     const sequel = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'The Sequel',
       ids: CatalogItemIds(tmdb: 17),
@@ -1419,7 +1244,7 @@ void main() {
         cast: [CatalogCastMember(name: 'First Actor', secondary: 'Lead')],
         related: [
           CatalogItem(
-            source: CatalogSourceId.trakt,
+            source: CatalogSourceId.plex,
             kind: MediaKind.movie,
             title: 'Related Movie',
             ids: CatalogItemIds(tmdb: 2),
@@ -1465,7 +1290,7 @@ void main() {
 
   testWidgets('social recommendation keeps its person, reason, and note', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Social Movie',
       ids: CatalogItemIds(tmdb: 19),
@@ -1488,7 +1313,7 @@ void main() {
 
   testWidgets('extended facts render in their labelled sections with localized values', (tester) async {
     final item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.show,
       title: 'Fact-rich Show',
       ids: CatalogItemIds(tmdb: 20),
@@ -1557,7 +1382,7 @@ void main() {
 
   testWidgets('D-pad includes spoiler reveal and outbound links after the main action bar', (tester) async {
     const item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Interactive Movie',
       ids: CatalogItemIds(tmdb: 21),
@@ -1687,7 +1512,7 @@ void main() {
     // #2199: down from the action bar used to be thrown straight to the next
     // button, scrolling long prose past unread.
     final item = CatalogItem(
-      source: CatalogSourceId.trakt,
+      source: CatalogSourceId.plex,
       kind: MediaKind.movie,
       title: 'Wordy Movie',
       overview: '${'A very long establishing sentence about the movie. ' * 30}Closing line of the overview.',

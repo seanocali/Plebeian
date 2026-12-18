@@ -1,16 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/main.dart';
-import 'package:plebeian/profiles/profile.dart';
 import 'package:plebeian/services/base_shared_preferences_service.dart';
 import 'package:plebeian/services/credential_vault.dart';
 import 'package:plebeian/services/prefs_recovery.dart';
-import 'package:plebeian/services/seerr/seerr_session_store.dart';
 import 'package:plebeian/services/sensitive_prefs.dart';
 import 'package:plebeian/services/startup_diagnostics.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/storage_service.dart';
-import 'package:plebeian/services/trackers/tracker_account_store.dart';
-import 'package:plebeian/services/trackers/tracker_constants.dart';
 
 import '../test_helpers/prefs.dart';
 
@@ -105,11 +101,7 @@ void main() {
       // The stores themselves are consulted long after startup, so a throw
       // there would be an unhandled provider error rather than a repair
       // prompt. `SettingsService.getInstance()` is a fatal gate step.
-      final families = {
-        'vault key': credentialVaultKeyPref,
-        'tracker session': profileScopedPrefsKey('abc', 'trakt_session'),
-        'seerr session': profileScopedPrefsKey('abc', seerrSessionBaseKey),
-      };
+      final families = {'vault key': credentialVaultKeyPref};
 
       for (final entry in families.entries) {
         resetSharedPreferencesForTest(initialAsync: {entry.value: 7});
@@ -119,25 +111,6 @@ void main() {
           reason: entry.key,
         );
       }
-    });
-
-    test('the stores themselves still refuse to guess', () async {
-      final trackerKey = profileScopedPrefsKey('abc', 'trakt_session');
-      resetSharedPreferencesForTest(initialAsync: {trackerKey: 7});
-      await expectLater(
-        trackerAccountStore(TrackerService.trakt).load('abc'),
-        throwsA(isA<UnreadableSensitivePreferenceException>().having((e) => e.key, 'key', trackerKey)),
-      );
-
-      // `SeerrSessionStore.load` wraps decoding in a catch-all that returns
-      // null; the read has to sit outside it or the credential vanishes with
-      // no prompt at all.
-      final seerrKey = profileScopedPrefsKey('abc', seerrSessionBaseKey);
-      resetSharedPreferencesForTest(initialAsync: {seerrKey: 7});
-      await expectLater(
-        const SeerrSessionStore().load('abc'),
-        throwsA(isA<UnreadableSensitivePreferenceException>().having((e) => e.key, 'key', seerrKey)),
-      );
     });
 
     test('a readable credential is returned untouched', () async {

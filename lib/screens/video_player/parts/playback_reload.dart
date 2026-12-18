@@ -673,7 +673,6 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
             _progressTracker?.dispose();
             _progressTracker = null;
             unawaited(DiscordRPCService.instance.stopPlayback());
-            unawaited(TrackerCoordinator.instance.stopPlayback());
             if (!isCurrentReload()) return false;
 
             // Generation invalidation prevents follow-on selection calls,

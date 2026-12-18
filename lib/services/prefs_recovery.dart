@@ -5,12 +5,9 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../models/seerr/seerr_session.dart';
 import '../utils/app_logger.dart';
 import '../utils/log_redaction_manager.dart';
 import 'sensitive_prefs.dart';
-import 'trackers/tracker_constants.dart';
-import 'trackers/tracker_session.dart';
 
 /// File-backed preference store used by the desktop `shared_preferences`
 /// implementations. Windows and Linux both persist a single flat JSON object
@@ -69,8 +66,8 @@ class PrefsStoreShape {
 /// `FormatException` whose `source` is the entire preference document, and
 /// `FormatException.toString()` prints an excerpt of it around the error
 /// offset. Anything holding that object could persist, render or upload raw
-/// credential material — `credential_vault_key_v1`, a tracker refresh token, a
-/// Seerr cookie — and at this point in startup `LogRedactionManager` has no
+/// credential material — `credential_vault_key_v1`, a legacy Plex token — and
+/// at this point in startup `LogRedactionManager` has no
 /// registered values to catch it. Only the cause's type, offset and the
 /// derived [PrefsStoreShape] survive, all of which are safe by construction.
 class CorruptPreferenceStoreException implements Exception {
@@ -133,9 +130,9 @@ class UnreadableSensitivePreferenceException implements Exception {
 ///
 /// The distinction is user-facing. A salvaged vault key keeps every
 /// server/profile signed in, because those tokens live as ciphertext in the
-/// database rather than in preferences. Tracker and Seerr sessions are stored
-/// as plaintext preference entries, so they survive only when individually
-/// salvageable — the vault key says nothing about them.
+/// database rather than in preferences. The legacy Plex token slot is a
+/// plaintext preference entry, so it survives only when individually
+/// salvageable — the vault key says nothing about it.
 class PrefsRepairOutcome {
   const PrefsRepairOutcome({
     required this.backupPath,
@@ -166,9 +163,6 @@ class PrefsRepairOutcome {
 
   /// Session slots that were present but unrecoverable.
   final int sessionsLost;
-
-  /// Whether the user has to reconnect at least one tracker or Seerr instance.
-  bool get sessionsAffected => sessionsLost > 0;
 
   /// Whether the app must restart before the repaired store can be used.
   /// Set when the plugin had already memoised the bad document.
@@ -411,10 +405,7 @@ abstract final class PrefsRecovery {
 
       // The legacy Plex slot is an opaque token with no codec to validate
       // against; a non-empty string is all we can assert.
-      final valid =
-          value != null &&
-          value.isNotEmpty &&
-          (key == legacyPlexTokenPref ? _registerLegacyPlexToken(value) : _validateAndRegisterSession(key, value));
+      final valid = value != null && value.isNotEmpty && _registerLegacyPlexToken(value);
       if (!valid) {
         losses++;
         continue;
@@ -575,36 +566,6 @@ abstract final class PrefsRecovery {
   static bool _registerLegacyPlexToken(String value) {
     LogRedactionManager.registerToken(value);
     return true;
-  }
-
-  /// Validates a session payload with its owning codec and registers every
-  /// secret it carries individually.
-  ///
-  /// Registering only the encoded payload would redact it just when it appears
-  /// verbatim; a bare access token, refresh token or session cookie quoted on
-  /// its own would still leak. The decode step already hands us the fields, so
-  /// harvest them while they are in scope.
-  static bool _validateAndRegisterSession(String key, String encoded) {
-    try {
-      if (isSeerrSessionPrefKey(key)) {
-        final session = SeerrSession.decode(encoded);
-        LogRedactionManager.registerToken(session.cookie);
-        // `secret` is CredentialVault ciphertext at rest; the plaintext is not
-        // available here, so register the stored form.
-        LogRedactionManager.registerCustomValue(session.secret);
-        LogRedactionManager.registerServerUrl(session.baseUrl);
-        return true;
-      }
-      final base = profileScopedCredentialBaseKey(key);
-      final service = TrackerService.values.where((s) => base == '${s.name}_session').firstOrNull;
-      if (service == null) return false;
-      final session = TrackerSession.decode(encoded, service: service);
-      LogRedactionManager.registerToken(session.accessToken);
-      LogRedactionManager.registerToken(session.refreshToken);
-      return true;
-    } catch (_) {
-      return false;
-    }
   }
 
   static String? _unescape(String rawInner) {

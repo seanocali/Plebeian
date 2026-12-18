@@ -29,7 +29,7 @@ class _FakeSearchSource implements CatalogSource {
   CatalogItem? result;
 
   @override
-  CatalogSourceId get id => CatalogSourceId.trakt;
+  CatalogSourceId get id => CatalogSourceId.plex;
 
   @override
   String get displayName => 'Trakt';
@@ -174,7 +174,7 @@ void main() {
   testWidgets('catalog result menu exposes trailer and provider links', (tester) async {
     final source = _FakeSearchSource()
       ..result = const CatalogItem(
-        source: CatalogSourceId.trakt,
+        source: CatalogSourceId.plex,
         kind: MediaKind.movie,
         title: 'result: menu',
         ids: CatalogItemIds(tmdb: 1),

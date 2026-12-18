@@ -12,7 +12,7 @@ import 'package:plebeian/utils/external_url.dart';
 import 'package:plebeian/widgets/catalog_context_menu.dart';
 
 const _item = CatalogItem(
-  source: CatalogSourceId.trakt,
+  source: CatalogSourceId.plex,
   kind: MediaKind.movie,
   title: 'Menu Movie',
   ids: CatalogItemIds(tmdb: 61),

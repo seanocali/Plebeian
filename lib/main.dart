@@ -53,7 +53,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 import 'services/image_cache_service.dart';
 import 'services/gamepad_service.dart';
-import 'services/trackers/tracker_coordinator.dart';
 import 'services/playback_coordinator.dart';
 import 'services/deep_links/deep_link_service.dart';
 import 'providers/account_preferences_controller.dart';
@@ -104,6 +103,7 @@ import 'utils/android_exit_diagnostics.dart';
 import 'utils/storage_failure.dart';
 import 'services/base_shared_preferences_service.dart';
 import 'services/prefs_recovery.dart';
+import 'services/removed_integrations_cleanup.dart';
 import 'services/sensitive_prefs.dart';
 import 'services/startup_diagnostics.dart';
 import 'utils/dialogs.dart';
@@ -551,25 +551,18 @@ Future<StartupRepairResult> repairStartupStorage(
 /// [signInsSurvive] covers servers and profiles only. Their tokens are
 /// ciphertext in the database, so they live or die with the vault key —
 /// which is exactly why that one value decides this sentence.
-///
-/// Tracker and Seerr sessions are plaintext preference entries, salvaged and
-/// reseeded one by one and untouched entirely by the single-credential
-/// repair. They therefore do not follow the vault key in either direction,
-/// and get one cautious sentence in both branches rather than a promise
-/// borrowed from a value that does not govern them.
 @visibleForTesting
 String repairConsentMessage({required bool oneCredential, required bool signInsSurvive}) => [
   oneCredential ? t.startup.repairBodyOneCredential : t.startup.repairBodyCommon,
   signInsSurvive ? t.startup.repairBodySignInsKept : t.startup.repairBodySignInsLost,
-  t.startup.repairBodySessionsUncertain,
 ].join('\n\n');
 
 /// Reports a completed repair, including the retained copy of the damaged
 /// store.
 ///
 /// The backup path is shown so the user can find and delete it, never so it
-/// can be attached to a report: it can hold the credential-vault key, tracker
-/// refresh tokens and Seerr cookies in plaintext. The warning is suppressed
+/// can be attached to a report: it can hold the credential-vault key in
+/// plaintext. The warning is suppressed
 /// only when the quarantined *bytes* prove there is nothing in them — an
 /// all-zero file (#1732) — never on the strength of what the salvage managed
 /// to recover, which says nothing about what is still in the file. A warning
@@ -599,7 +592,6 @@ Future<void> showRepairOutcomeDialog(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(outcome.vaultKeySalvaged ? t.startup.repairKeptSignIns : t.startup.repairLostSignIns),
-              if (outcome.sessionsAffected) ...[const SizedBox(height: 8), Text(t.startup.repairLostSessions)],
               if (backupPath != null && !deleted) ...[
                 const SizedBox(height: 16),
                 Text(t.startup.backupTitle, style: Theme.of(dialogContext).textTheme.titleSmall),
@@ -1034,7 +1026,8 @@ void _startNonessentialInitialization(SettingsService settings) {
     () => initializeDateFormatting(settings.read(SettingsService.appLocale).intlLocaleName, null),
   );
   bestEffort('Download storage', () => DownloadStorageService.instance.initialize(settings));
-  bestEffort('Trackers', TrackerCoordinator.instance.initialize);
+
+  bestEffort('Removed integrations cleanup', cleanUpRemovedIntegrations);
 
   bestEffort('Legacy image cache cleanup', () async {
     if (settings.read(SettingsService.cleanedOldImageCache)) return;
@@ -1371,7 +1364,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
   /// The [_autoDeleteAndSync] pass in flight; exit teardown awaits it.
   Completer<void>? _autoDeleteRun;
   bool _lastConnectivityWasWifi = false;
-  bool _lastConnectivityHadNetwork = true;
   Future<void>? _shutdownFuture;
 
   /// Last time server health probes ran from a resume event (cooldown for desktop)
@@ -1478,15 +1470,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
 
     _libraryEventService.dispose();
     _downloadManager.dispose();
-    // Quitting straight from the player is a real stop: the trackers that own
-    // their own watched semantics need the terminal report before the process
-    // goes away. Bounded — a hung tracker must not hold the app open.
-    try {
-      await TrackerCoordinator.instance.stopPlayback().timeout(const Duration(seconds: 3));
-    } catch (e, st) {
-      appLogger.w('Tracker shutdown did not complete before exit', error: e, stackTrace: st);
-    }
-    TrackerCoordinator.instance.cancelInFlight();
 
     await _serverManager.shutdown();
     await Future.wait([
@@ -1588,21 +1571,12 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
   void _startConnectivitySyncTrigger(DownloadProvider downloadProvider, OfflineModeProvider offlineModeProvider) {
     _removeConnectivitySyncListener();
     _lastConnectivityWasWifi = offlineModeProvider.hasWifiOrEthernet;
-    _lastConnectivityHadNetwork = offlineModeProvider.hasNetworkConnection;
     _connectivitySyncProvider = offlineModeProvider;
     _connectivitySyncListener = () {
       final hasWifi = offlineModeProvider.hasWifiOrEthernet;
       final movedOntoWifi = hasWifi && !_lastConnectivityWasWifi;
       _lastConnectivityWasWifi = hasWifi;
 
-      final hasNetwork = offlineModeProvider.hasNetworkConnection;
-      final networkRestored = hasNetwork && !_lastConnectivityHadNetwork;
-      _lastConnectivityHadNetwork = hasNetwork;
-
-      if (networkRestored) {
-        appLogger.d('Network restored — replaying queued tracker writes');
-        unawaited(TrackerCoordinator.instance.flushWriteQueue());
-      }
       if (movedOntoWifi) {
         appLogger.d('Connectivity moved onto WiFi/Ethernet — triggering sync pass');
         _autoDeleteAndSync(downloadProvider);
@@ -1684,7 +1658,6 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
       case AppLifecycleState.resumed:
         // App came back to foreground - trigger sync check
         _offlineWatchSyncService.onAppResumed();
-        unawaited(TrackerCoordinator.instance.flushWriteQueue());
         // Re-arm the per-server library push channels torn down on pause
         // (and any that exhausted their reconnect attempts).
         _libraryEventService.resume();

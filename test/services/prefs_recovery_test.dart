@@ -9,28 +9,6 @@ import 'package:plebeian/utils/log_redaction_manager.dart';
 /// A 32-byte key, the only length `AesGcm.with256bits()` accepts.
 final String _validVaultKey = base64Encode(List<int>.generate(32, (i) => i));
 
-String _traktSession({String access = 'trakt-access-token', String refresh = 'trakt-refresh-token'}) => jsonEncode({
-  'access_token': access,
-  'refresh_token': refresh,
-  'expires_at': 4102444800,
-  'username': 'someone',
-  'scope': 'public',
-  'created_at': 1700000000,
-});
-
-String _seerrSession({String cookie = 'seerr-connect-sid'}) => jsonEncode({
-  'base_url': 'https://seerr.example.com',
-  'method': 'local',
-  'identifier': 'user@example.com',
-  'secret': 'enc:v1:{"c":"AA==","n":"AA==","m":"AA=="}',
-  'cookie': cookie,
-  'user_id': 1,
-  'permissions': 2,
-  'display_name': 'Someone',
-  'instance_label': 'Seerr',
-  'created_at': 1700000000,
-});
-
 void main() {
   late Directory tempDir;
   late File store;
@@ -66,21 +44,17 @@ void main() {
       expect(salvaged.losses, 1);
     });
 
-    test('recovers profile-scoped tracker and Seerr sessions', () {
-      final raw = jsonEncode({
-        'user_abc_trakt_session': _traktSession(),
-        'user_abc_seerr_session': _seerrSession(),
-        'theme': 'dark',
-      });
+    test('recovers the legacy Plex token', () {
+      final raw = jsonEncode({legacyPlexTokenPref: 'plex-token', 'theme': 'dark'});
 
       final salvaged = PrefsRecovery.salvage(raw);
 
-      expect(salvaged.sessions.keys, containsAll(['user_abc_trakt_session', 'user_abc_seerr_session']));
+      expect(salvaged.sessions, {legacyPlexTokenPref: 'plex-token'});
       expect(salvaged.losses, 0);
     });
 
-    test('counts an undecodable session as lost rather than reseeding garbage', () {
-      final salvaged = PrefsRecovery.salvage(jsonEncode({'trakt_session': '{"access_token":"only-half'}));
+    test('counts an empty legacy Plex token as lost rather than reseeding garbage', () {
+      final salvaged = PrefsRecovery.salvage(jsonEncode({legacyPlexTokenPref: ''}));
 
       expect(salvaged.sessions, isEmpty);
       expect(salvaged.losses, 1);
@@ -90,47 +64,31 @@ void main() {
       // A store damaged mid-migration holds credentials only under the legacy
       // spelling, because `SharedPreferences.getInstance()` runs first.
       final raw = jsonEncode({
-        '${legacyKeyPrefix}trakt_session': _traktSession(),
+        '$legacyKeyPrefix$legacyPlexTokenPref': 'plex-token',
         '$legacyKeyPrefix$credentialVaultKeyPref': _validVaultKey,
       });
 
       final salvaged = PrefsRecovery.salvage(raw);
 
       expect(salvaged.vaultKey, _validVaultKey);
-      expect(salvaged.sessions.keys, ['trakt_session']);
+      expect(salvaged.sessions.keys, [legacyPlexTokenPref]);
     });
 
     test('prefers the unprefixed entry over the legacy one regardless of order', () {
       final documents = [
-        jsonEncode({
-          '${legacyKeyPrefix}trakt_session': _traktSession(access: 'legacy-access'),
-          'trakt_session': _traktSession(access: 'current-access'),
-        }),
-        jsonEncode({
-          'trakt_session': _traktSession(access: 'current-access'),
-          '${legacyKeyPrefix}trakt_session': _traktSession(access: 'legacy-access'),
-        }),
+        jsonEncode({'$legacyKeyPrefix$legacyPlexTokenPref': 'legacy-access', legacyPlexTokenPref: 'current-access'}),
+        jsonEncode({legacyPlexTokenPref: 'current-access', '$legacyKeyPrefix$legacyPlexTokenPref': 'legacy-access'}),
       ];
 
       for (final raw in documents) {
-        expect(PrefsRecovery.salvage(raw).sessions['trakt_session'], contains('current-access'));
+        expect(PrefsRecovery.salvage(raw).sessions[legacyPlexTokenPref], 'current-access');
       }
     });
 
-    test('registers each secret individually, not just the whole payload', () {
-      final raw = jsonEncode({
-        'trakt_session': _traktSession(access: 'aaa-access-secret', refresh: 'bbb-refresh-secret'),
-        'seerr_session': _seerrSession(cookie: 'ccc-cookie-secret'),
-        legacyPlexTokenPref: 'ddd-plex-secret',
-      });
+    test('registers the salvaged legacy Plex token for redaction', () {
+      PrefsRecovery.salvage(jsonEncode({legacyPlexTokenPref: 'ddd-plex-secret'}));
 
-      PrefsRecovery.salvage(raw);
-
-      // A bare token quoted on its own must redact too; registering only the
-      // encoded blob would leave these exposed.
-      for (final secret in ['aaa-access-secret', 'bbb-refresh-secret', 'ccc-cookie-secret', 'ddd-plex-secret']) {
-        expect(LogRedactionManager.redact('value=$secret'), isNot(contains(secret)), reason: secret);
-      }
+      expect(LogRedactionManager.redact('value=ddd-plex-secret'), isNot(contains('ddd-plex-secret')));
     });
 
     test('registers the salvaged vault key for redaction', () {
@@ -340,14 +298,14 @@ void main() {
   group('seedStore', () {
     test('writes only the salvaged credentials and leaves no staging file', () async {
       final salvaged = PrefsRecovery.salvage(
-        jsonEncode({credentialVaultKeyPref: _validVaultKey, 'trakt_session': _traktSession(), 'theme': 'dark'}),
+        jsonEncode({credentialVaultKeyPref: _validVaultKey, legacyPlexTokenPref: 'plex-token', 'theme': 'dark'}),
       );
 
       expect(await PrefsRecovery.seedStore(salvaged, storeFileOverride: store), isTrue);
 
       final written = jsonDecode(await store.readAsString()) as Map<String, dynamic>;
       expect(written[credentialVaultKeyPref], _validVaultKey);
-      expect(written.containsKey('trakt_session'), isTrue);
+      expect(written[legacyPlexTokenPref], 'plex-token');
       // Ordinary settings are not salvaged, so a reseed must not invent them.
       expect(written.containsKey('theme'), isFalse);
       expect(await File('${store.path}.seed').exists(), isFalse);
@@ -398,23 +356,14 @@ void main() {
   });
 
   group('sensitive key registry', () {
-    test('covers every credential slot, scoped and unscoped', () {
-      for (final key in [
-        credentialVaultKeyPref,
-        legacyPlexTokenPref,
-        'trakt_session',
-        'user_abc_mal_session',
-        'user_abc_anilist_session',
-        'user_abc_simkl_session',
-        'seerr_session',
-        'user_abc_seerr_session',
-      ]) {
+    test('covers every credential slot', () {
+      for (final key in [credentialVaultKeyPref, legacyPlexTokenPref]) {
         expect(isSensitivePrefKey(key), isTrue, reason: key);
       }
     });
 
     test('does not claim ordinary preferences', () {
-      for (final key in ['theme', 'library_density', 'custom_relay_url', 'session_count']) {
+      for (final key in ['theme', 'library_density', 'custom_relay_url', 'session_count', 'trakt_session']) {
         expect(isSensitivePrefKey(key), isFalse, reason: key);
       }
     });

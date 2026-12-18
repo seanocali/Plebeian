@@ -87,9 +87,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$metadataEdit$kk metadataEdit = _Translations$metadataEdit$kk._(_root);
 	@override late final _Translations$matchScreen$kk matchScreen = _Translations$matchScreen$kk._(_root);
 	@override late final _Translations$serverTasks$kk serverTasks = _Translations$serverTasks$kk._(_root);
-	@override late final _Translations$trakt$kk trakt = _Translations$trakt$kk._(_root);
-	@override late final _Translations$seerr$kk seerr = _Translations$seerr$kk._(_root);
-	@override late final _Translations$services$kk services = _Translations$services$kk._(_root);
+	@override late final _Translations$pendingAuth$kk pendingAuth = _Translations$pendingAuth$kk._(_root);
 	@override late final _Translations$addServer$kk addServer = _Translations$addServer$kk._(_root);
 }
 
@@ -119,7 +117,6 @@ class _Translations$auth$kk extends Translations$auth$en {
 	@override String get useBrowser => 'Браузерді пайдалану';
 	@override String get or => 'немесе';
 	@override String connectToMediaBrowser({required Object product}) => '${product} қосылу';
-	@override String get quickConnect => 'Жылдам қосылу';
 	@override String get useQuickConnect => 'Жылдам қосылуды пайдалану';
 	@override String get quickConnectInstructions => 'Jellyfin-де Жылдам қосылуды ашып, осы кодты енгізіңіз.';
 	@override String get quickConnectWaiting => 'Растау күтілуде…';
@@ -459,8 +456,7 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String maxVolumePercent({required Object percent}) => '%${percent}';
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Discord-та не көріп жатқаныңызды көрсету';
-	@override String get services => 'Қызметтер';
-	@override String get servicesDescription => 'Trakt, MyAnimeList, Seerr және т.б. қосыңыз';
+	@override String get integrations => 'Интеграциялар';
 	@override String get manageLibrariesDescription => 'Кітапханаларды қайта реттеу және жасыру';
 	@override String get companionRemoteServer => 'Көмекші пульт сервері';
 	@override String get companionRemoteServerDescription => 'Желідегі мобильді құрылғыларға осы қолданбаны басқаруға рұқсат беру';
@@ -837,8 +833,6 @@ class _Translations$rateSheet$kk extends Translations$rateSheet$en {
 	@override String get favorite => 'Таңдаулы';
 	@override String get favorited => 'Таңдаулыларға қосылды';
 	@override String get saved => 'Сақталды';
-	@override String get notAvailable => 'Сәйкестік табылмады';
-	@override String get noConnectedServices => 'Бағалау үшін Баптаулардан қызметті қосыңыз.';
 }
 
 // Path: accessibility
@@ -1476,7 +1470,6 @@ class _Translations$startup$kk extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Бір сақталған кіру деректері зақымдалған және оқылмайды. Қалпына келтіру тек соны өшіреді; қалған баптауларыңызға тиіспейді.';
 	@override String get repairBodySignInsKept => 'Серверлеріңіз бен профильдеріңіз кірген күйінде қалады.';
 	@override String get repairBodySignInsLost => 'Сақталған кіру деректерін қорғайтын кілт осы файлдан қалпына келтірілмейді, сондықтан әрбір сервер мен профильге қайта кіруге тура келеді. Медиа серверіңіздегі ештеңеге әсер етілмейді.';
-	@override String get repairBodySessionsUncertain => 'Tracker-лар (MAL, AniList, Simkl, Trakt) және Seerr бөлек сақталады және сақталуы да, сақталмауы да мүмкін. Plebeian не сақталғанын нақты айтады.';
 	@override String get repairConfirm => 'Қалпына келтіру';
 	@override String get repairSucceeded => 'Сақтау қалпына келтірілді';
 	@override String get repairNeedsRestart => 'Сақтау қалпына келтірілді — қайта іске қосу қажет';
@@ -1485,7 +1478,6 @@ class _Translations$startup$kk extends Translations$startup$en {
 	@override String get repairFailed => 'Қалпына келтіру сәтсіз аяқталды';
 	@override String get repairKeptSignIns => 'Серверлеріңіз бен профильдеріңіз әлі кірген күйде.';
 	@override String get repairLostSignIns => 'Сақталған кіру деректерін қорғайтын кілт қалпына келтірілмеді. Әрбір сервер мен профильге қайта кіруге тура келеді.';
-	@override String get repairLostSessions => 'Кем дегенде бір tracker немесе Seerr қосылымы жоғалды, оны қайта қосу қажет.';
 	@override String get backupTitle => 'Зақымдалған файлдың көшірмесі сақталды';
 	@override String get backupWarning => 'Онда сіздің кіру деректеріңіз бар. Оны жүктеп жібермеңіз немесе бөліспеңіз.';
 	@override String get deleteBackup => 'Көшірмені өшіру';
@@ -1535,7 +1527,6 @@ class _Translations$explore$kk extends Translations$explore$en {
 		other: '${n} бөлім',
 	);
 	@override String get cast => 'Актерлер';
-	@override String get characters => 'Кейіпкерлер';
 	@override String get addToWatchlist => 'Көру тізіміне қосу';
 	@override String get removeFromWatchlist => 'Көру тізімінен өшіру';
 	@override String get addedToWatchlist => 'Көру тізіміне қосылды';
@@ -2156,106 +2147,16 @@ class _Translations$serverTasks$kk extends Translations$serverTasks$en {
 	@override String get noTasks => 'Орындалып жатқан тапсырмалар жоқ';
 }
 
-// Path: trakt
-class _Translations$trakt$kk extends Translations$trakt$en {
-	_Translations$trakt$kk._(TranslationsKk root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$kk extends Translations$pendingAuth$en {
+	_Translations$pendingAuth$kk._(TranslationsKk root) : this._root = root, super.internal(root);
 
 	final TranslationsKk _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Қосылды';
-	@override String connectedAs({required Object username}) => '@${username} ретінде қосылды';
-	@override String get disconnectConfirm => 'Trakt ажыратылсын ба?';
-	@override String get disconnectConfirmBody => 'Plebeian Trakt-қа деректер жіберуді тоқтатады.';
-	@override String get scrobble => 'Нақты уақытта бақылау';
-	@override String get scrobbleDescription => 'Ойнату кезінде Trakt-қа деректер жіберу.';
-	@override String get watchedSync => 'Көру мәртебесін синхрондау';
-	@override String get watchedSyncDescription => 'Plebeian-де белгіленгенде Trakt-та да белгіленеді.';
-}
-
-// Path: seerr
-class _Translations$seerr$kk extends Translations$seerr$en {
-	_Translations$seerr$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => 'Seerr қосу';
-	@override String get serverUrl => 'Сервер URL-і';
-	@override String get serverUrlHelper => 'Seerr мекенжайыңыз';
-	@override String get checkServer => 'Жалғастыру';
-	@override String get signInWithJellyfin => 'Jellyfin арқылы кіру';
-	@override String get signInWithEmby => 'Emby арқылы кіру';
-	@override String get signInWithLocal => 'Жергілікті тіркелгіні пайдалану';
-	@override String get email => 'Электрондық пошта';
-	@override String get noSignInMethods => 'Бұл Seerr қолдау көрсетілетін кіру әдісін ұсынбайды.';
-	@override String get instance => 'Инстанция';
-	@override String get disconnectConfirm => 'Seerr ажыратылсын ба?';
-	@override String get disconnectConfirmBody => 'Plebeian бұл Seerr серверін ұмытады. Кез келген уақытта қайта қосыла аласыз.';
-	@override String get request => 'Сұрау салу';
-	@override String get request4k => '4K сұрау салу';
-	@override String get seasons => 'Маусымдар';
-	@override String get allSeasons => 'Барлық маусымдар';
-	@override String get advancedOptions => 'Кеңейтілген';
-	@override String get destinationServer => 'Нысаналы сервер';
-	@override String get qualityProfile => 'Сапа профилі';
-	@override String get rootFolder => 'Түпкі қапшық';
-	@override String get languageProfile => 'Тіл профилі';
-	@override String get tags => 'Тегтер';
-	@override String get noTags => 'Тегтер жоқ';
-	@override String defaultOption({required Object name}) => '${name} (Әдепкі)';
-	@override String get animeNote => 'Бұл сериал — аниме.';
-	@override String get requestSubmitted => 'Сұрау жіберілді';
-	@override String requestFailed({required Object error}) => 'Сұрау қатесі: ${error}';
-	@override String get requestsLoadFailed => 'Параметрлерді жүктеу мүмкін болмады';
-	@override String get nothingToRequest => 'Барлығы бұрыннан бар немесе сұралған.';
-	@override String get statusAvailable => 'Қолжетімді';
-	@override String get statusPartiallyAvailable => 'Жартылай қолжетімді';
-	@override String get statusRequested => 'Сұралды';
-	@override String get statusProcessing => 'Өңделуде';
-	@override String get statusBlocklisted => 'Бұғаттау тізімінде';
-	@override String couldNotReach({required Object url, required Object error}) => '${url} мекенжайына қосылу мүмкін болмады: ${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => '${url} мекенжайында Seerr данасы жоқ (HTTP ${status})';
-	@override String get behindAuthProxy => 'Seerr орнына аутентификация жасайтын кері прокси (SSO немесе HTTP auth) жауап берді. Plebeian оның арқылы кіре алмайды: осы қолданба үшін Seerr-дің /api/v1 жолы проксиді айналып өтуіне рұқсат етіңіз немесе Seerr-ге тікелей жететін мекенжайды пайдаланыңыз.';
-	@override String get invalidUrl => 'Сервер мекенжайын енгізіңіз, мысалы: https://seerr.example.com';
-	@override String get quickConnectUnsupported => 'Бұл Seerr данасы Жылдам қосылуды қолдамайды. Оған Seerr 3.4 немесе одан жаңарақ нұсқа қажет.';
-	@override String get notInitialized => 'Бұл Seerr данасының бастапқы баптауы аяқталмаған';
-	@override String get noPlexTokenForReauth => 'Қайта кіру үшін Plex токені қолжетімді емес';
-	@override String get noStoredCredentials => 'Қайта кіру үшін сақталған тіркелгі деректері жоқ';
-	@override String get signInRejected => 'Кіру қабылданбады';
-	@override String get noSessionCookie => 'Seerr сеанс cookie файлын бермеді';
-	@override String get freshCookieRejected => 'Seerr жаңа сеанс cookie файлын қабылдамады';
-	@override String get noUserInformation => 'Seerr пайдаланушы туралы мәліметтерді қайтармады';
-	@override String get sessionRejectedAfterReauth => 'Қайта кіргеннен кейін сеанс қабылданбады';
-	@override String get permissionDenied => 'Seerr бұл әрекетті қабылдамады: тіркелгіңізде енді қажетті рұқсат жоқ';
-	@override String get permissionRevoked => 'Мұны сұрауға енді рұқсатыңыз жоқ';
-}
-
-// Path: services
-class _Translations$services$kk extends Translations$services$en {
-	_Translations$services$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Қызметтер';
-	@override String get hubSubtitle => 'Көру барысын синхрондаңыз және жаңа мазмұн сұраңыз.';
-	@override String get integrations => 'Интеграциялар';
-	@override String get notConnected => 'Қосылмаған';
-	@override String connectedAs({required Object username}) => '@${username} ретінде қосылды';
-	@override String get scrobble => 'Барысты автоматты бақылау';
-	@override String get scrobbleDescription => 'Эпизодты немесе фильмді көріп болғанда тізіміңізді жаңарту.';
-	@override String disconnectConfirm({required Object service}) => '${service} ажыратылсын ба?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian ${service} жаңартуды тоқтатады. Кез келген уақытта қайта қосыла аласыз.';
-	@override String connectFailed({required Object service}) => '${service} қосылу мүмкін болмады. Қайтадан байқап көріңіз.';
-	@override late final _Translations$services$names$kk names = _Translations$services$names$kk._(_root);
-	@override late final _Translations$services$simklReconnect$kk simklReconnect = _Translations$services$simklReconnect$kk._(_root);
-	@override late final _Translations$services$deviceCode$kk deviceCode = _Translations$services$deviceCode$kk._(_root);
-	@override late final _Translations$services$oauthProxy$kk oauthProxy = _Translations$services$oauthProxy$kk._(_root);
-	@override late final _Translations$services$pendingAuth$kk pendingAuth = _Translations$services$pendingAuth$kk._(_root);
-	@override late final _Translations$services$libraryFilter$kk libraryFilter = _Translations$services$libraryFilter$kk._(_root);
+	@override String get copyUrl => 'Кіру URL-ін көшіру';
+	@override String get urlCopied => 'URL көшірілді';
+	@override String get waitingForAuthorization => 'Авторизация күтілуде…';
 }
 
 // Path: addServer
@@ -3058,90 +2959,6 @@ class _Translations$companionRemote$errors$kk extends Translations$companionRemo
 	@override String get connectionLost => 'Байланыс үзілді';
 }
 
-// Path: services.names
-class _Translations$services$names$kk extends Translations$services$names$en {
-	_Translations$services$names$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$kk extends Translations$services$simklReconnect$en {
-	_Translations$services$simklReconnect$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Simkl-ге қайта қосылу';
-	@override String get subtitle => 'Simkl бұл қосылым пайдаланатын кіру әдісін тоқтатуда. Қайта қосылғанда Plebeian-ді растау үшін simkl.com ашылады — Plebeian құпия сөзіңізді ешқашан көрмейді. Көру тарихыңыз Simkl-де сақталады.';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$kk extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Plebeian-ді ${service} қызметінде белсендіру';
-	@override String get instructions => 'QR кодын сканерлеңіз немесе төмендегі мекенжайға өтіп, мына кодты енгізіңіз:';
-	@override String openToActivate({required Object service}) => 'Белсендіру үшін ${service} ашу';
-	@override String get copyCode => 'Белсендіру кодын көшіру';
-	@override String get waitingForAuthorization => 'Авторизация күтілуде…';
-	@override String get codeCopied => 'Код көшірілді';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$kk extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => '${service} қызметіне кіру';
-	@override String get body => 'Осы QR кодты сканерлеңіз немесе URL-ді ашыңыз.';
-	@override String openToSignIn({required Object service}) => 'Кіру үшін ${service} ашу';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$kk extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Кіру URL-ін көшіру';
-	@override String get urlCopied => 'URL көшірілді';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$kk extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Кітапхана фильтрі';
-	@override String get subtitleAllSyncing => 'Барлық кітапханалар синхрондалуда';
-	@override String get subtitleNoneSyncing => 'Ештеңе синхрондалмайды';
-	@override String subtitleBlocked({required Object count}) => '${count} бұғатталды';
-	@override String subtitleAllowed({required Object count}) => '${count} рұқсат етілді';
-	@override String get mode => 'Фильтр режимі';
-	@override String get modeBlacklist => 'Қара тізім';
-	@override String get modeWhitelist => 'Ақ тізім';
-	@override String get modeHintBlacklist => 'Төменде таңдалғандардан басқа барлық кітапханаларды синхрондау.';
-	@override String get modeHintWhitelist => 'Тек төменде таңдалған кітапханаларды синхрондау.';
-	@override String get libraries => 'Кітапханалар';
-	@override String get noLibraries => 'Кітапханалар жоқ';
-}
-
 /// The flat map containing all translations for locale <kk>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3160,7 +2977,6 @@ extension on TranslationsKk {
 			'auth.useBrowser' => 'Браузерді пайдалану',
 			'auth.or' => 'немесе',
 			'auth.connectToMediaBrowser' => ({required Object product}) => '${product} қосылу',
-			'auth.quickConnect' => 'Жылдам қосылу',
 			'auth.useQuickConnect' => 'Жылдам қосылуды пайдалану',
 			'auth.quickConnectInstructions' => 'Jellyfin-де Жылдам қосылуды ашып, осы кодты енгізіңіз.',
 			'auth.quickConnectWaiting' => 'Растау күтілуде…',
@@ -3483,8 +3299,7 @@ extension on TranslationsKk {
 			'settings.maxVolumePercent' => ({required Object percent}) => '%${percent}',
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Discord-та не көріп жатқаныңызды көрсету',
-			'settings.services' => 'Қызметтер',
-			'settings.servicesDescription' => 'Trakt, MyAnimeList, Seerr және т.б. қосыңыз',
+			'settings.integrations' => 'Интеграциялар',
 			'settings.manageLibrariesDescription' => 'Кітапханаларды қайта реттеу және жасыру',
 			'settings.companionRemoteServer' => 'Көмекші пульт сервері',
 			'settings.companionRemoteServerDescription' => 'Желідегі мобильді құрылғыларға осы қолданбаны басқаруға рұқсат беру',
@@ -3662,10 +3477,10 @@ extension on TranslationsKk {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Артқа айналдыру (${seconds}сек)',
 			'hotkeys.actions.fullscreenToggle' => 'Толық экранды ауыстыру',
 			'hotkeys.actions.muteToggle' => 'Дыбысты өшіру/қосу',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Субтитрді қосу/өшіру',
 			'hotkeys.actions.audioTrackNext' => 'Келесі аудиожол',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Келесі субтитр жолы',
 			'hotkeys.actions.chapterNext' => 'Келесі бөлім',
 			'hotkeys.actions.chapterPrevious' => 'Алдыңғы бөлім',
@@ -3835,8 +3650,6 @@ extension on TranslationsKk {
 			'rateSheet.favorite' => 'Таңдаулы',
 			'rateSheet.favorited' => 'Таңдаулыларға қосылды',
 			'rateSheet.saved' => 'Сақталды',
-			'rateSheet.notAvailable' => 'Сәйкестік табылмады',
-			'rateSheet.noConnectedServices' => 'Бағалау үшін Баптаулардан қызметті қосыңыз.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, фильм',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, TV шоу',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4176,12 +3989,12 @@ extension on TranslationsKk {
 			'accountPreferences.subtitleModes.onlyForced' => 'Тек мәжбүрлі субтитрлер',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Тек мәжбүрлі деп белгіленген тректерді жүктеу.',
 			'accountPreferences.subtitleModes.smart' => 'Шет тіліндегі аудио кезінде көрсету',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Субтитрлерді тек аудио басқа тілде болғанда қосу.',
 			'accountPreferences.subtitleAccessibility' => 'SDH субтитрлері',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH емес субтитрлерді артық көру',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH субтитрлерін артық көру',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Тек SDH субтитрлері',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Тек SDH емес субтитрлер',
 			'accountPreferences.forcedSubtitles' => 'Мәжбүрлі субтитрлер',
@@ -4399,7 +4212,6 @@ extension on TranslationsKk {
 			'startup.repairBodyOneCredential' => 'Бір сақталған кіру деректері зақымдалған және оқылмайды. Қалпына келтіру тек соны өшіреді; қалған баптауларыңызға тиіспейді.',
 			'startup.repairBodySignInsKept' => 'Серверлеріңіз бен профильдеріңіз кірген күйінде қалады.',
 			'startup.repairBodySignInsLost' => 'Сақталған кіру деректерін қорғайтын кілт осы файлдан қалпына келтірілмейді, сондықтан әрбір сервер мен профильге қайта кіруге тура келеді. Медиа серверіңіздегі ештеңеге әсер етілмейді.',
-			'startup.repairBodySessionsUncertain' => 'Tracker-лар (MAL, AniList, Simkl, Trakt) және Seerr бөлек сақталады және сақталуы да, сақталмауы да мүмкін. Plebeian не сақталғанын нақты айтады.',
 			'startup.repairConfirm' => 'Қалпына келтіру',
 			'startup.repairSucceeded' => 'Сақтау қалпына келтірілді',
 			'startup.repairNeedsRestart' => 'Сақтау қалпына келтірілді — қайта іске қосу қажет',
@@ -4408,7 +4220,6 @@ extension on TranslationsKk {
 			'startup.repairFailed' => 'Қалпына келтіру сәтсіз аяқталды',
 			'startup.repairKeptSignIns' => 'Серверлеріңіз бен профильдеріңіз әлі кірген күйде.',
 			'startup.repairLostSignIns' => 'Сақталған кіру деректерін қорғайтын кілт қалпына келтірілмеді. Әрбір сервер мен профильге қайта кіруге тура келеді.',
-			'startup.repairLostSessions' => 'Кем дегенде бір tracker немесе Seerr қосылымы жоғалды, оны қайта қосу қажет.',
 			'startup.backupTitle' => 'Зақымдалған файлдың көшірмесі сақталды',
 			'startup.backupWarning' => 'Онда сіздің кіру деректеріңіз бар. Оны жүктеп жібермеңіз немесе бөліспеңіз.',
 			'startup.deleteBackup' => 'Көшірмені өшіру',
@@ -4444,7 +4255,6 @@ extension on TranslationsKk {
 			'explore.status.upcoming' => 'Күтілуде',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('kk'))(n, one: '${n} бөлім', other: '${n} бөлім', ), 
 			'explore.cast' => 'Актерлер',
-			'explore.characters' => 'Кейіпкерлер',
 			'explore.addToWatchlist' => 'Көру тізіміне қосу',
 			'explore.removeFromWatchlist' => 'Көру тізімінен өшіру',
 			'explore.addedToWatchlist' => 'Көру тізіміне қосылды',
@@ -4690,8 +4500,6 @@ extension on TranslationsKk {
 			'playlists.removeItem' => 'Тізімнен өшіру',
 			'playlists.smartPlaylist' => 'Ақылды ойнату тізімі',
 			'playlists.itemCount' => ({required Object count}) => '${count} элемент',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 элемент',
 			'playlists.emptyPlaylist' => 'Бұл ойнату тізімі бос',
 			'playlists.deleteConfirm' => 'Ойнату тізімі өшірілсін бе?',
@@ -4699,6 +4507,8 @@ extension on TranslationsKk {
 			'playlists.created' => 'Ойнату тізімі жасалды',
 			'playlists.deleted' => 'Ойнату тізімі өшірілді',
 			'playlists.itemAdded' => 'Тізімге қосылды',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Тізімнен өшірілді',
 			'playlists.selectPlaylist' => 'Тізімді таңдау',
 			'playlists.searchPlaylists' => 'Ойнату тізімдерінен іздеу...',
@@ -5128,107 +4938,9 @@ extension on TranslationsKk {
 			'serverTasks.title' => 'Сервер тапсырмалары',
 			'serverTasks.failedToLoad' => 'Тапсырмаларды жүктеу мүмкін болмады',
 			'serverTasks.noTasks' => 'Орындалып жатқан тапсырмалар жоқ',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Қосылды',
-			'trakt.connectedAs' => ({required Object username}) => '@${username} ретінде қосылды',
-			'trakt.disconnectConfirm' => 'Trakt ажыратылсын ба?',
-			'trakt.disconnectConfirmBody' => 'Plebeian Trakt-қа деректер жіберуді тоқтатады.',
-			'trakt.scrobble' => 'Нақты уақытта бақылау',
-			'trakt.scrobbleDescription' => 'Ойнату кезінде Trakt-қа деректер жіберу.',
-			'trakt.watchedSync' => 'Көру мәртебесін синхрондау',
-			'trakt.watchedSyncDescription' => 'Plebeian-де белгіленгенде Trakt-та да белгіленеді.',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => 'Seerr қосу',
-			'seerr.serverUrl' => 'Сервер URL-і',
-			'seerr.serverUrlHelper' => 'Seerr мекенжайыңыз',
-			'seerr.checkServer' => 'Жалғастыру',
-			'seerr.signInWithJellyfin' => 'Jellyfin арқылы кіру',
-			'seerr.signInWithEmby' => 'Emby арқылы кіру',
-			'seerr.signInWithLocal' => 'Жергілікті тіркелгіні пайдалану',
-			'seerr.email' => 'Электрондық пошта',
-			'seerr.noSignInMethods' => 'Бұл Seerr қолдау көрсетілетін кіру әдісін ұсынбайды.',
-			'seerr.instance' => 'Инстанция',
-			'seerr.disconnectConfirm' => 'Seerr ажыратылсын ба?',
-			'seerr.disconnectConfirmBody' => 'Plebeian бұл Seerr серверін ұмытады. Кез келген уақытта қайта қосыла аласыз.',
-			'seerr.request' => 'Сұрау салу',
-			'seerr.request4k' => '4K сұрау салу',
-			'seerr.seasons' => 'Маусымдар',
-			'seerr.allSeasons' => 'Барлық маусымдар',
-			'seerr.advancedOptions' => 'Кеңейтілген',
-			'seerr.destinationServer' => 'Нысаналы сервер',
-			'seerr.qualityProfile' => 'Сапа профилі',
-			'seerr.rootFolder' => 'Түпкі қапшық',
-			'seerr.languageProfile' => 'Тіл профилі',
-			'seerr.tags' => 'Тегтер',
-			'seerr.noTags' => 'Тегтер жоқ',
-			'seerr.defaultOption' => ({required Object name}) => '${name} (Әдепкі)',
-			'seerr.animeNote' => 'Бұл сериал — аниме.',
-			'seerr.requestSubmitted' => 'Сұрау жіберілді',
-			'seerr.requestFailed' => ({required Object error}) => 'Сұрау қатесі: ${error}',
-			'seerr.requestsLoadFailed' => 'Параметрлерді жүктеу мүмкін болмады',
-			'seerr.nothingToRequest' => 'Барлығы бұрыннан бар немесе сұралған.',
-			'seerr.statusAvailable' => 'Қолжетімді',
-			'seerr.statusPartiallyAvailable' => 'Жартылай қолжетімді',
-			'seerr.statusRequested' => 'Сұралды',
-			'seerr.statusProcessing' => 'Өңделуде',
-			'seerr.statusBlocklisted' => 'Бұғаттау тізімінде',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => '${url} мекенжайына қосылу мүмкін болмады: ${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => '${url} мекенжайында Seerr данасы жоқ (HTTP ${status})',
-			'seerr.behindAuthProxy' => 'Seerr орнына аутентификация жасайтын кері прокси (SSO немесе HTTP auth) жауап берді. Plebeian оның арқылы кіре алмайды: осы қолданба үшін Seerr-дің /api/v1 жолы проксиді айналып өтуіне рұқсат етіңіз немесе Seerr-ге тікелей жететін мекенжайды пайдаланыңыз.',
-			'seerr.invalidUrl' => 'Сервер мекенжайын енгізіңіз, мысалы: https://seerr.example.com',
-			'seerr.quickConnectUnsupported' => 'Бұл Seerr данасы Жылдам қосылуды қолдамайды. Оған Seerr 3.4 немесе одан жаңарақ нұсқа қажет.',
-			'seerr.notInitialized' => 'Бұл Seerr данасының бастапқы баптауы аяқталмаған',
-			'seerr.noPlexTokenForReauth' => 'Қайта кіру үшін Plex токені қолжетімді емес',
-			'seerr.noStoredCredentials' => 'Қайта кіру үшін сақталған тіркелгі деректері жоқ',
-			'seerr.signInRejected' => 'Кіру қабылданбады',
-			'seerr.noSessionCookie' => 'Seerr сеанс cookie файлын бермеді',
-			'seerr.freshCookieRejected' => 'Seerr жаңа сеанс cookie файлын қабылдамады',
-			'seerr.noUserInformation' => 'Seerr пайдаланушы туралы мәліметтерді қайтармады',
-			'seerr.sessionRejectedAfterReauth' => 'Қайта кіргеннен кейін сеанс қабылданбады',
-			'seerr.permissionDenied' => 'Seerr бұл әрекетті қабылдамады: тіркелгіңізде енді қажетті рұқсат жоқ',
-			'seerr.permissionRevoked' => 'Мұны сұрауға енді рұқсатыңыз жоқ',
-			'services.title' => 'Қызметтер',
-			'services.hubSubtitle' => 'Көру барысын синхрондаңыз және жаңа мазмұн сұраңыз.',
-			'services.integrations' => 'Интеграциялар',
-			'services.notConnected' => 'Қосылмаған',
-			'services.connectedAs' => ({required Object username}) => '@${username} ретінде қосылды',
-			'services.scrobble' => 'Барысты автоматты бақылау',
-			'services.scrobbleDescription' => 'Эпизодты немесе фильмді көріп болғанда тізіміңізді жаңарту.',
-			'services.disconnectConfirm' => ({required Object service}) => '${service} ажыратылсын ба?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian ${service} жаңартуды тоқтатады. Кез келген уақытта қайта қосыла аласыз.',
-			'services.connectFailed' => ({required Object service}) => '${service} қосылу мүмкін болмады. Қайтадан байқап көріңіз.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => 'Simkl-ге қайта қосылу',
-			'services.simklReconnect.subtitle' => 'Simkl бұл қосылым пайдаланатын кіру әдісін тоқтатуда. Қайта қосылғанда Plebeian-ді растау үшін simkl.com ашылады — Plebeian құпия сөзіңізді ешқашан көрмейді. Көру тарихыңыз Simkl-де сақталады.',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => 'Plebeian-ді ${service} қызметінде белсендіру',
-			'services.deviceCode.instructions' => 'QR кодын сканерлеңіз немесе төмендегі мекенжайға өтіп, мына кодты енгізіңіз:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Белсендіру үшін ${service} ашу',
-			'services.deviceCode.copyCode' => 'Белсендіру кодын көшіру',
-			'services.deviceCode.waitingForAuthorization' => 'Авторизация күтілуде…',
-			'services.deviceCode.codeCopied' => 'Код көшірілді',
-			'services.oauthProxy.title' => ({required Object service}) => '${service} қызметіне кіру',
-			'services.oauthProxy.body' => 'Осы QR кодты сканерлеңіз немесе URL-ді ашыңыз.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Кіру үшін ${service} ашу',
-			'services.pendingAuth.copyUrl' => 'Кіру URL-ін көшіру',
-			'services.pendingAuth.urlCopied' => 'URL көшірілді',
-			'services.libraryFilter.title' => 'Кітапхана фильтрі',
-			'services.libraryFilter.subtitleAllSyncing' => 'Барлық кітапханалар синхрондалуда',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Ештеңе синхрондалмайды',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} бұғатталды',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} рұқсат етілді',
-			'services.libraryFilter.mode' => 'Фильтр режимі',
-			'services.libraryFilter.modeBlacklist' => 'Қара тізім',
-			'services.libraryFilter.modeWhitelist' => 'Ақ тізім',
-			'services.libraryFilter.modeHintBlacklist' => 'Төменде таңдалғандардан басқа барлық кітапханаларды синхрондау.',
-			'services.libraryFilter.modeHintWhitelist' => 'Тек төменде таңдалған кітапханаларды синхрондау.',
-			'services.libraryFilter.libraries' => 'Кітапханалар',
-			'services.libraryFilter.noLibraries' => 'Кітапханалар жоқ',
+			'pendingAuth.copyUrl' => 'Кіру URL-ін көшіру',
+			'pendingAuth.urlCopied' => 'URL көшірілді',
+			'pendingAuth.waitingForAuthorization' => 'Авторизация күтілуде…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => '${product} серверін қосу',
 			'addServer.serverUrls' => 'Сервер URL-дері',
 			'addServer.serverUrlsHelper' => 'Үтірмен бөлінген бірнеше URL мекенжайына рұқсат етіледі.',

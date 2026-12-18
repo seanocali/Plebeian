@@ -4,7 +4,6 @@
     "Jellyfin": "Brand name",
     "Emby": "Brand name",
     "Plebeian": "Brand name",
-    "Simkl": "Brand name",
     "BL": "Technical token",
     "EL": "Technical token",
     "RPU": "Technical token",
@@ -26,9 +25,6 @@
   "lib/widgets/video_controls/sheets/video_settings_sheet.dart": {
     "Trigger MPV Fallback": "kDebugMode developer playback affordance",
     "Simulate HTTP $status from server": "kDebugMode developer playback affordance"
-  },
-  "lib/screens/settings/seerr_connect_screen.dart": {
-    "https://seerr.example.com": "Intentional server URL example"
   },
   "lib/screens/settings/external_player_screen.dart": {
     "myplayer://play?url=": "Intentional URL scheme example",

@@ -101,23 +101,6 @@ void main() {
       expect(message, contains(t.startup.repairBodyOneCredential));
       expect(message, isNot(contains(t.startup.repairBodyCommon)));
     });
-
-    test('trackers and Seerr get the same cautious sentence either way', () {
-      // Their sessions are plaintext preference entries, salvaged one by one
-      // and left untouched by the single-credential repair, so they neither
-      // survive nor die with the vault key. Neither branch may borrow that
-      // value's verdict for them.
-      for (final signInsSurvive in [true, false]) {
-        expect(
-          repairConsentMessage(oneCredential: false, signInsSurvive: signInsSurvive),
-          contains(t.startup.repairBodySessionsUncertain),
-        );
-      }
-      expect(
-        repairConsentMessage(oneCredential: true, signInsSurvive: false),
-        contains(t.startup.repairBodySessionsUncertain),
-      );
-    });
   });
 
   testWidgets('deleting the backup removes the file and stops showing its path', (tester) async {
@@ -153,9 +136,6 @@ void main() {
     await _openDialog(tester, PrefsRepairOutcome(backupPath: null, vaultKeySalvaged: false, sessionsLost: 3));
 
     expect(find.text(t.startup.repairLostSignIns), findsOneWidget);
-    // Tracker/Seerr sessions are plaintext preference entries, so they are
-    // reported separately from the vault-protected server tokens.
-    expect(find.text(t.startup.repairLostSessions), findsOneWidget);
   });
 
   testWidgets('asks for a restart when the store could not be reopened', (tester) async {

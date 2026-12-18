@@ -66,7 +66,6 @@ import '../providers/multi_server_provider.dart';
 import '../providers/offline_watch_provider.dart';
 import '../providers/watch_state_store.dart';
 import '../services/catalog/catalog_source.dart';
-import '../services/catalog/community_ratings.dart';
 import '../services/catalog/library_watchlist_candidates.dart';
 import '../utils/app_logger.dart';
 import '../utils/formatters.dart';
@@ -433,11 +432,6 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   List<CatalogSource> _watchlistListenedSources = const [];
   final GlobalKey _watchlistButtonKey = GlobalKey();
   bool _watchlistMutationInFlight = false;
-
-  // The connected trackers' scores for this title, merged as each answers
-  // (see [_initCommunityRatings]); empty until then.
-  List<MediaRatingSource> _communityRatings = const [];
-  StreamSubscription<List<MediaRatingSource>>? _communityRatingsSubscription;
 
   // Inline season tabs
   int _selectedSeasonIndex = 0;
@@ -894,26 +888,9 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     _loadFullMetadata();
     unawaited(_listenForPlaybackVersionChanges());
     _initWatchlistState();
-    _initCommunityRatings();
   }
 
-  /// Ask the connected trackers for this title's scores. They resolve the
-  /// title through the watchlist's cached ids, so this costs no extra
-  /// media-server request. No-ops offline and for non-movie/show kinds.
-  void _initCommunityRatings() {
-    if (widget.isOffline) return;
-    final catalogSources = Provider.of<CatalogSourcesProvider?>(context, listen: false);
-    if (catalogSources == null) return;
-    _communityRatingsSubscription = catalogSources
-        .communityRatingsForLibraryItem(_metadata, client: _getMediaClientForMetadata(context))
-        .listen((ratings) {
-          if (_canUseDetail) setState(() => _communityRatings = ratings);
-        });
-  }
-
-  /// [metadata]'s scores with the connected trackers' merged in.
-  List<MediaRatingSource> _titleRatings(MediaItem metadata) =>
-      withCommunityRatings(mediaRatingsFor(metadata), _communityRatings);
+  List<MediaRatingSource> _titleRatings(MediaItem metadata) => mediaRatingsFor(metadata);
 
   /// Hook up the watchlist action's data: every watchlist-capable catalog
   /// source this item resolves in, with its per-source ids. No-ops offline
@@ -1128,7 +1105,6 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   @override
   void dispose() {
     _libraryContentSubscription?.cancel();
-    unawaited(_communityRatingsSubscription?.cancel());
     for (final source in _watchlistListenedSources) {
       source.watchlistChanges.removeListener(_onWatchlistSourceChanged);
     }

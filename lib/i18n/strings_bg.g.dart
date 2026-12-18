@@ -87,9 +87,7 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$metadataEdit$bg metadataEdit = _Translations$metadataEdit$bg._(_root);
 	@override late final _Translations$matchScreen$bg matchScreen = _Translations$matchScreen$bg._(_root);
 	@override late final _Translations$serverTasks$bg serverTasks = _Translations$serverTasks$bg._(_root);
-	@override late final _Translations$trakt$bg trakt = _Translations$trakt$bg._(_root);
-	@override late final _Translations$seerr$bg seerr = _Translations$seerr$bg._(_root);
-	@override late final _Translations$services$bg services = _Translations$services$bg._(_root);
+	@override late final _Translations$pendingAuth$bg pendingAuth = _Translations$pendingAuth$bg._(_root);
 	@override late final _Translations$addServer$bg addServer = _Translations$addServer$bg._(_root);
 }
 
@@ -119,7 +117,6 @@ class _Translations$auth$bg extends Translations$auth$en {
 	@override String get useBrowser => 'Използвай браузър';
 	@override String get or => 'или';
 	@override String connectToMediaBrowser({required Object product}) => 'Свържи се с ${product}';
-	@override String get quickConnect => 'Quick Connect';
 	@override String get useQuickConnect => 'Използвай Quick Connect';
 	@override String get quickConnectInstructions => 'Отворете Quick Connect в Jellyfin и въведете този код.';
 	@override String get quickConnectWaiting => 'Изчакване на одобрение…';
@@ -459,8 +456,7 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String maxVolumePercent({required Object percent}) => '${percent}%';
 	@override String get discordRichPresence => 'Discord Rich Presence';
 	@override String get discordRichPresenceDescription => 'Показвай какво гледате в Discord';
-	@override String get services => 'Услуги';
-	@override String get servicesDescription => 'Свържи Trakt, MyAnimeList, Seerr и още';
+	@override String get integrations => 'Интеграции';
 	@override String get manageLibrariesDescription => 'Пренареждай и скривай библиотеки';
 	@override String get companionRemoteServer => 'Сървър за дистанционно управление';
 	@override String get companionRemoteServerDescription => 'Позволи на мобилни устройства във вашата мрежа да управляват това приложение';
@@ -837,8 +833,6 @@ class _Translations$rateSheet$bg extends Translations$rateSheet$en {
 	@override String get favorite => 'Добави в любими';
 	@override String get favorited => 'Добавено в любими';
 	@override String get saved => 'Запазено';
-	@override String get notAvailable => 'Няма намерено съвпадение';
-	@override String get noConnectedServices => 'Свържи услуга от настройките, за да оценяваш и в нея.';
 }
 
 // Path: accessibility
@@ -1476,7 +1470,6 @@ class _Translations$startup$bg extends Translations$startup$en {
 	@override String get repairBodyOneCredential => 'Един запис за вход е повреден и не може да бъде прочетен. Ремонтът премахва само него; останалите ви настройки не се пипат.';
 	@override String get repairBodySignInsKept => 'Сървърите и профилите ви трябва да останат вписани.';
 	@override String get repairBodySignInsLost => 'Ключът, защитаващ запазените ви вписвания, не може да бъде възстановен от този файл, така че ще трябва да се впишете отново във всеки сървър и профил. Нищо на медийния ви сървър не се засяга.';
-	@override String get repairBodySessionsUncertain => 'Трекърите (MAL, AniList, Simkl, Trakt) и Seerr се съхраняват отделно и може да оцелеят или не. Plebeian ще ви каже точно какво е запазил.';
 	@override String get repairConfirm => 'Ремонтирай';
 	@override String get repairSucceeded => 'Хранилището е ремонтирано';
 	@override String get repairNeedsRestart => 'Хранилището е ремонтирано — изисква се рестартиране';
@@ -1485,7 +1478,6 @@ class _Translations$startup$bg extends Translations$startup$en {
 	@override String get repairFailed => 'Ремонтът се провали';
 	@override String get repairKeptSignIns => 'Сървърите и профилите ви са все още вписани.';
 	@override String get repairLostSignIns => 'Ключът, защитаващ запазените ви вписвания, не можа да бъде възстановен. Ще трябва да се впишете отново във всеки сървър и профил.';
-	@override String get repairLostSessions => 'Поне една връзка с трекър или Seerr беше загубена и трябва да бъде възстановена.';
 	@override String get backupTitle => 'Запазено е копие на повредения файл';
 	@override String get backupWarning => 'То съдържа вашите данни за вписване. Не го качвайте и не го споделяйте.';
 	@override String get deleteBackup => 'Изтрий копието';
@@ -1535,7 +1527,6 @@ class _Translations$explore$bg extends Translations$explore$en {
 		other: '${n} епизода',
 	);
 	@override String get cast => 'Актьори';
-	@override String get characters => 'Герои';
 	@override String get addToWatchlist => 'Добави в списъка за гледане';
 	@override String get removeFromWatchlist => 'Премахни от списъка за гледане';
 	@override String get addedToWatchlist => 'Добавено към списъка за гледане';
@@ -2156,106 +2147,16 @@ class _Translations$serverTasks$bg extends Translations$serverTasks$en {
 	@override String get noTasks => 'Няма изпълняващи се задачи';
 }
 
-// Path: trakt
-class _Translations$trakt$bg extends Translations$trakt$en {
-	_Translations$trakt$bg._(TranslationsBg root) : this._root = root, super.internal(root);
+// Path: pendingAuth
+class _Translations$pendingAuth$bg extends Translations$pendingAuth$en {
+	_Translations$pendingAuth$bg._(TranslationsBg root) : this._root = root, super.internal(root);
 
 	final TranslationsBg _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Trakt';
-	@override String get connected => 'Свързан';
-	@override String connectedAs({required Object username}) => 'Свързан като @${username}';
-	@override String get disconnectConfirm => 'Да се прекъсне ли Trakt акаунтът?';
-	@override String get disconnectConfirmBody => 'Plebeian ще спре да изпраща събития към Trakt. Можете да се свържете отново по всяко време.';
-	@override String get scrobble => 'Скроблиране в реално време';
-	@override String get scrobbleDescription => 'Изпращай събития за пускане, пауза и спиране към Trakt по време на възпроизвеждане.';
-	@override String get watchedSync => 'Синхронизирай статус гледано';
-	@override String get watchedSyncDescription => 'Когато маркирате елементи като гледани в Plebeian, те се маркират и в Trakt.';
-}
-
-// Path: seerr
-class _Translations$seerr$bg extends Translations$seerr$en {
-	_Translations$seerr$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Seerr';
-	@override String get connectTitle => 'Свързване със Seerr';
-	@override String get serverUrl => 'URL на сървъра';
-	@override String get serverUrlHelper => 'Адресът на твоята Seerr инстанция';
-	@override String get checkServer => 'Продължи';
-	@override String get signInWithJellyfin => 'Вход с Jellyfin';
-	@override String get signInWithEmby => 'Вход с Emby';
-	@override String get signInWithLocal => 'Използвай локален акаунт';
-	@override String get email => 'Имейл';
-	@override String get noSignInMethods => 'Тази Seerr инстанция не предлага метод за вход, който Plebeian поддържа.';
-	@override String get instance => 'Инстанция';
-	@override String get disconnectConfirm => 'Да се прекъсне ли Seerr?';
-	@override String get disconnectConfirmBody => 'Plebeian ще забрави тази Seerr инстанция. Можете да се свържете отново по всяко време.';
-	@override String get request => 'Заяви';
-	@override String get request4k => 'Заяви в 4K';
-	@override String get seasons => 'Сезони';
-	@override String get allSeasons => 'Всички сезони';
-	@override String get advancedOptions => 'Разширени';
-	@override String get destinationServer => 'Целеви сървър';
-	@override String get qualityProfile => 'Профил за качество';
-	@override String get rootFolder => 'Основна папка';
-	@override String get languageProfile => 'Езиков профил';
-	@override String get tags => 'Етикети';
-	@override String get noTags => 'Няма етикети';
-	@override String defaultOption({required Object name}) => '${name} (по подразбиране)';
-	@override String get animeNote => 'Този сериал е аниме.';
-	@override String get requestSubmitted => 'Заявката е изпратена';
-	@override String requestFailed({required Object error}) => 'Заявката се провали: ${error}';
-	@override String get requestsLoadFailed => 'Неуспешно зареждане на опциите за заявка';
-	@override String get nothingToRequest => 'Всичко вече е налично или заявено.';
-	@override String get statusAvailable => 'Налично';
-	@override String get statusPartiallyAvailable => 'Частично налично';
-	@override String get statusRequested => 'Заявено';
-	@override String get statusProcessing => 'Обработва се';
-	@override String get statusBlocklisted => 'В списъка с блокирани';
-	@override String couldNotReach({required Object url, required Object error}) => 'Неуспешна връзка с ${url}: ${error}';
-	@override String noInstanceAtUrl({required Object url, required Object status}) => 'На ${url} няма инстанция на Seerr (HTTP ${status})';
-	@override String get behindAuthProxy => 'Вместо Seerr отговори удостоверяващ обратен прокси (SSO или HTTP удостоверяване). Plebeian не може да влезе през него: настройте пътя /api/v1 на Seerr да заобикаля проксито за това приложение или използвайте адрес, който достига Seerr директно.';
-	@override String get invalidUrl => 'Въведете адрес на сървър като https://seerr.example.com';
-	@override String get quickConnectUnsupported => 'Тази Seerr инстанция не поддържа Quick Connect. Изисква се Seerr 3.4 или по-нова версия.';
-	@override String get notInitialized => 'Тази инстанция на Seerr не е завършила първоначалната настройка';
-	@override String get noPlexTokenForReauth => 'Няма наличен Plex токен за повторен вход';
-	@override String get noStoredCredentials => 'Няма запазени данни за повторен вход';
-	@override String get signInRejected => 'Входът беше отхвърлен';
-	@override String get noSessionCookie => 'Seerr не издаде бисквитка за сесията';
-	@override String get freshCookieRejected => 'Seerr отхвърли новата бисквитка за сесията';
-	@override String get noUserInformation => 'Seerr не върна информация за потребителя';
-	@override String get sessionRejectedAfterReauth => 'Сесията беше отхвърлена след повторния вход';
-	@override String get permissionDenied => 'Seerr отказа това действие: акаунтът ви вече няма необходимото разрешение';
-	@override String get permissionRevoked => 'Вече нямате разрешение да заявявате това';
-}
-
-// Path: services
-class _Translations$services$bg extends Translations$services$en {
-	_Translations$services$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Услуги';
-	@override String get hubSubtitle => 'Синхронизирай прогреса на гледане и заявявай нови заглавия.';
-	@override String get integrations => 'Интеграции';
-	@override String get notConnected => 'Няма връзка';
-	@override String connectedAs({required Object username}) => 'Свързан като @${username}';
-	@override String get scrobble => 'Проследявай прогреса автоматично';
-	@override String get scrobbleDescription => 'Обновявай списъка си, когато завършиш епизод или филм.';
-	@override String disconnectConfirm({required Object service}) => 'Да се прекъсне ли ${service}?';
-	@override String disconnectConfirmBody({required Object service}) => 'Plebeian ще спре да обновява ${service}. Можете да се свържете отново по всяко време.';
-	@override String connectFailed({required Object service}) => 'Неуспешно свързване с ${service}. Опитайте отново.';
-	@override late final _Translations$services$names$bg names = _Translations$services$names$bg._(_root);
-	@override late final _Translations$services$simklReconnect$bg simklReconnect = _Translations$services$simklReconnect$bg._(_root);
-	@override late final _Translations$services$deviceCode$bg deviceCode = _Translations$services$deviceCode$bg._(_root);
-	@override late final _Translations$services$oauthProxy$bg oauthProxy = _Translations$services$oauthProxy$bg._(_root);
-	@override late final _Translations$services$pendingAuth$bg pendingAuth = _Translations$services$pendingAuth$bg._(_root);
-	@override late final _Translations$services$libraryFilter$bg libraryFilter = _Translations$services$libraryFilter$bg._(_root);
+	@override String get copyUrl => 'Копирай URL адреса за вход';
+	@override String get urlCopied => 'URL адресът е копиран';
+	@override String get waitingForAuthorization => 'Изчакване на оторизация…';
 }
 
 // Path: addServer
@@ -3058,90 +2959,6 @@ class _Translations$companionRemote$errors$bg extends Translations$companionRemo
 	@override String get connectionLost => 'Връзката е загубена';
 }
 
-// Path: services.names
-class _Translations$services$names$bg extends Translations$services$names$en {
-	_Translations$services$names$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get mal => 'MyAnimeList';
-	@override String get anilist => 'AniList';
-	@override String get simkl => 'Simkl';
-	@override String get seerr => 'Seerr';
-	@override String get mdblist => 'MDBList';
-}
-
-// Path: services.simklReconnect
-class _Translations$services$simklReconnect$bg extends Translations$services$simklReconnect$en {
-	_Translations$services$simklReconnect$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Свържи отново Simkl';
-	@override String get subtitle => 'Simkl спира поддръжката на метода за вход, който използва тази връзка. Повторното свързване отваря simkl.com, за да одобрите Plebeian — Plebeian никога не вижда паролата ви. Историята ви на гледане остава в Simkl.';
-}
-
-// Path: services.deviceCode
-class _Translations$services$deviceCode$bg extends Translations$services$deviceCode$en {
-	_Translations$services$deviceCode$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Активиране на Plebeian в ${service}';
-	@override String get instructions => 'Сканирайте QR кода или посетете адреса по-долу и въведете този код:';
-	@override String openToActivate({required Object service}) => 'Отворете ${service}, за да активирате';
-	@override String get copyCode => 'Копирай кода за активиране';
-	@override String get waitingForAuthorization => 'Изчакване на оторизация…';
-	@override String get codeCopied => 'Кодът е копиран';
-}
-
-// Path: services.oauthProxy
-class _Translations$services$oauthProxy$bg extends Translations$services$oauthProxy$en {
-	_Translations$services$oauthProxy$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String title({required Object service}) => 'Вход в ${service}';
-	@override String get body => 'Сканирайте този QR код или отворете URL-а на което и да е устройство.';
-	@override String openToSignIn({required Object service}) => 'Отворете ${service}, за да влезете';
-}
-
-// Path: services.pendingAuth
-class _Translations$services$pendingAuth$bg extends Translations$services$pendingAuth$en {
-	_Translations$services$pendingAuth$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get copyUrl => 'Копирай URL адреса за вход';
-	@override String get urlCopied => 'URL адресът е копиран';
-}
-
-// Path: services.libraryFilter
-class _Translations$services$libraryFilter$bg extends Translations$services$libraryFilter$en {
-	_Translations$services$libraryFilter$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Филтър на библиотеките';
-	@override String get subtitleAllSyncing => 'Синхронизират се всички библиотеки';
-	@override String get subtitleNoneSyncing => 'Нищо не се синхронизира';
-	@override String subtitleBlocked({required Object count}) => '${count} блокирани';
-	@override String subtitleAllowed({required Object count}) => '${count} разрешени';
-	@override String get mode => 'Режим на филтъра';
-	@override String get modeBlacklist => 'Списък за изключване';
-	@override String get modeWhitelist => 'Списък за включване';
-	@override String get modeHintBlacklist => 'Синхронизирай всички библиотеки освен отметнатите по-долу.';
-	@override String get modeHintWhitelist => 'Синхронизирай само отметнатите по-долу библиотеки.';
-	@override String get libraries => 'Библиотеки';
-	@override String get noLibraries => 'Няма налични библиотеки';
-}
-
 /// The flat map containing all translations for locale <bg>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -3160,7 +2977,6 @@ extension on TranslationsBg {
 			'auth.useBrowser' => 'Използвай браузър',
 			'auth.or' => 'или',
 			'auth.connectToMediaBrowser' => ({required Object product}) => 'Свържи се с ${product}',
-			'auth.quickConnect' => 'Quick Connect',
 			'auth.useQuickConnect' => 'Използвай Quick Connect',
 			'auth.quickConnectInstructions' => 'Отворете Quick Connect в Jellyfin и въведете този код.',
 			'auth.quickConnectWaiting' => 'Изчакване на одобрение…',
@@ -3483,8 +3299,7 @@ extension on TranslationsBg {
 			'settings.maxVolumePercent' => ({required Object percent}) => '${percent}%',
 			'settings.discordRichPresence' => 'Discord Rich Presence',
 			'settings.discordRichPresenceDescription' => 'Показвай какво гледате в Discord',
-			'settings.services' => 'Услуги',
-			'settings.servicesDescription' => 'Свържи Trakt, MyAnimeList, Seerr и още',
+			'settings.integrations' => 'Интеграции',
 			'settings.manageLibrariesDescription' => 'Пренареждай и скривай библиотеки',
 			'settings.companionRemoteServer' => 'Сървър за дистанционно управление',
 			'settings.companionRemoteServerDescription' => 'Позволи на мобилни устройства във вашата мрежа да управляват това приложение',
@@ -3662,10 +3477,10 @@ extension on TranslationsBg {
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Превърти назад (${seconds} сек.)',
 			'hotkeys.actions.fullscreenToggle' => 'Превключи цял екран',
 			'hotkeys.actions.muteToggle' => 'Превключи заглушаване',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Превключи субтитри',
 			'hotkeys.actions.audioTrackNext' => 'Следваща аудиопътечка',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Следваща пътечка със субтитри',
 			'hotkeys.actions.chapterNext' => 'Следваща глава',
 			'hotkeys.actions.chapterPrevious' => 'Предишна глава',
@@ -3835,8 +3650,6 @@ extension on TranslationsBg {
 			'rateSheet.favorite' => 'Добави в любими',
 			'rateSheet.favorited' => 'Добавено в любими',
 			'rateSheet.saved' => 'Запазено',
-			'rateSheet.notAvailable' => 'Няма намерено съвпадение',
-			'rateSheet.noConnectedServices' => 'Свържи услуга от настройките, за да оценяваш и в нея.',
 			'accessibility.mediaCardMovie' => ({required Object title}) => '${title}, филм',
 			'accessibility.mediaCardShow' => ({required Object title}) => '${title}, ТВ сериал',
 			'accessibility.mediaCardEpisode' => ({required Object title, required Object episodeInfo}) => '${title}, ${episodeInfo}',
@@ -4176,12 +3989,12 @@ extension on TranslationsBg {
 			'accountPreferences.subtitleModes.onlyForced' => 'Само принудителни субтитри',
 			'accountPreferences.subtitleModes.onlyForcedDescription' => 'Зареждай само пътечките, маркирани като принудителни.',
 			'accountPreferences.subtitleModes.smart' => 'Показване при чуждоезично аудио',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.smartDescription' => 'Включвай субтитри само когато аудиото е на друг език.',
 			'accountPreferences.subtitleAccessibility' => 'SDH субтитри',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Предпочитай субтитри без SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Предпочитай SDH субтитри',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Само SDH субтитри',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Само субтитри без SDH',
 			'accountPreferences.forcedSubtitles' => 'Принудителни субтитри',
@@ -4399,7 +4212,6 @@ extension on TranslationsBg {
 			'startup.repairBodyOneCredential' => 'Един запис за вход е повреден и не може да бъде прочетен. Ремонтът премахва само него; останалите ви настройки не се пипат.',
 			'startup.repairBodySignInsKept' => 'Сървърите и профилите ви трябва да останат вписани.',
 			'startup.repairBodySignInsLost' => 'Ключът, защитаващ запазените ви вписвания, не може да бъде възстановен от този файл, така че ще трябва да се впишете отново във всеки сървър и профил. Нищо на медийния ви сървър не се засяга.',
-			'startup.repairBodySessionsUncertain' => 'Трекърите (MAL, AniList, Simkl, Trakt) и Seerr се съхраняват отделно и може да оцелеят или не. Plebeian ще ви каже точно какво е запазил.',
 			'startup.repairConfirm' => 'Ремонтирай',
 			'startup.repairSucceeded' => 'Хранилището е ремонтирано',
 			'startup.repairNeedsRestart' => 'Хранилището е ремонтирано — изисква се рестартиране',
@@ -4408,7 +4220,6 @@ extension on TranslationsBg {
 			'startup.repairFailed' => 'Ремонтът се провали',
 			'startup.repairKeptSignIns' => 'Сървърите и профилите ви са все още вписани.',
 			'startup.repairLostSignIns' => 'Ключът, защитаващ запазените ви вписвания, не можа да бъде възстановен. Ще трябва да се впишете отново във всеки сървър и профил.',
-			'startup.repairLostSessions' => 'Поне една връзка с трекър или Seerr беше загубена и трябва да бъде възстановена.',
 			'startup.backupTitle' => 'Запазено е копие на повредения файл',
 			'startup.backupWarning' => 'То съдържа вашите данни за вписване. Не го качвайте и не го споделяйте.',
 			'startup.deleteBackup' => 'Изтрий копието',
@@ -4444,7 +4255,6 @@ extension on TranslationsBg {
 			'explore.status.upcoming' => 'Предстоящ',
 			'explore.episodeCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('bg'))(n, one: '${n} епизод', other: '${n} епизода', ), 
 			'explore.cast' => 'Актьори',
-			'explore.characters' => 'Герои',
 			'explore.addToWatchlist' => 'Добави в списъка за гледане',
 			'explore.removeFromWatchlist' => 'Премахни от списъка за гледане',
 			'explore.addedToWatchlist' => 'Добавено към списъка за гледане',
@@ -4690,8 +4500,6 @@ extension on TranslationsBg {
 			'playlists.removeItem' => 'Премахни от плейлист',
 			'playlists.smartPlaylist' => 'Умен плейлист',
 			'playlists.itemCount' => ({required Object count}) => '${count} елемента',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.oneItem' => '1 елемент',
 			'playlists.emptyPlaylist' => 'Този плейлист е празен',
 			'playlists.deleteConfirm' => 'Да се изтрие ли плейлистът?',
@@ -4699,6 +4507,8 @@ extension on TranslationsBg {
 			'playlists.created' => 'Плейлистът е създаден',
 			'playlists.deleted' => 'Плейлистът е изтрит',
 			'playlists.itemAdded' => 'Добавено към плейлист',
+			_ => null,
+		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Премахнато от плейлист',
 			'playlists.selectPlaylist' => 'Избери плейлист',
 			'playlists.searchPlaylists' => 'Търсене в плейлисти...',
@@ -5128,107 +4938,9 @@ extension on TranslationsBg {
 			'serverTasks.title' => 'Задачи на сървъра',
 			'serverTasks.failedToLoad' => 'Неуспешно зареждане на задачи',
 			'serverTasks.noTasks' => 'Няма изпълняващи се задачи',
-			'trakt.title' => 'Trakt',
-			'trakt.connected' => 'Свързан',
-			'trakt.connectedAs' => ({required Object username}) => 'Свързан като @${username}',
-			'trakt.disconnectConfirm' => 'Да се прекъсне ли Trakt акаунтът?',
-			'trakt.disconnectConfirmBody' => 'Plebeian ще спре да изпраща събития към Trakt. Можете да се свържете отново по всяко време.',
-			'trakt.scrobble' => 'Скроблиране в реално време',
-			'trakt.scrobbleDescription' => 'Изпращай събития за пускане, пауза и спиране към Trakt по време на възпроизвеждане.',
-			'trakt.watchedSync' => 'Синхронизирай статус гледано',
-			'trakt.watchedSyncDescription' => 'Когато маркирате елементи като гледани в Plebeian, те се маркират и в Trakt.',
-			'seerr.title' => 'Seerr',
-			'seerr.connectTitle' => 'Свързване със Seerr',
-			'seerr.serverUrl' => 'URL на сървъра',
-			'seerr.serverUrlHelper' => 'Адресът на твоята Seerr инстанция',
-			'seerr.checkServer' => 'Продължи',
-			'seerr.signInWithJellyfin' => 'Вход с Jellyfin',
-			'seerr.signInWithEmby' => 'Вход с Emby',
-			'seerr.signInWithLocal' => 'Използвай локален акаунт',
-			'seerr.email' => 'Имейл',
-			'seerr.noSignInMethods' => 'Тази Seerr инстанция не предлага метод за вход, който Plebeian поддържа.',
-			'seerr.instance' => 'Инстанция',
-			'seerr.disconnectConfirm' => 'Да се прекъсне ли Seerr?',
-			'seerr.disconnectConfirmBody' => 'Plebeian ще забрави тази Seerr инстанция. Можете да се свържете отново по всяко време.',
-			'seerr.request' => 'Заяви',
-			'seerr.request4k' => 'Заяви в 4K',
-			'seerr.seasons' => 'Сезони',
-			'seerr.allSeasons' => 'Всички сезони',
-			'seerr.advancedOptions' => 'Разширени',
-			'seerr.destinationServer' => 'Целеви сървър',
-			'seerr.qualityProfile' => 'Профил за качество',
-			'seerr.rootFolder' => 'Основна папка',
-			'seerr.languageProfile' => 'Езиков профил',
-			'seerr.tags' => 'Етикети',
-			'seerr.noTags' => 'Няма етикети',
-			'seerr.defaultOption' => ({required Object name}) => '${name} (по подразбиране)',
-			'seerr.animeNote' => 'Този сериал е аниме.',
-			'seerr.requestSubmitted' => 'Заявката е изпратена',
-			'seerr.requestFailed' => ({required Object error}) => 'Заявката се провали: ${error}',
-			'seerr.requestsLoadFailed' => 'Неуспешно зареждане на опциите за заявка',
-			'seerr.nothingToRequest' => 'Всичко вече е налично или заявено.',
-			'seerr.statusAvailable' => 'Налично',
-			'seerr.statusPartiallyAvailable' => 'Частично налично',
-			'seerr.statusRequested' => 'Заявено',
-			'seerr.statusProcessing' => 'Обработва се',
-			'seerr.statusBlocklisted' => 'В списъка с блокирани',
-			'seerr.couldNotReach' => ({required Object url, required Object error}) => 'Неуспешна връзка с ${url}: ${error}',
-			'seerr.noInstanceAtUrl' => ({required Object url, required Object status}) => 'На ${url} няма инстанция на Seerr (HTTP ${status})',
-			'seerr.behindAuthProxy' => 'Вместо Seerr отговори удостоверяващ обратен прокси (SSO или HTTP удостоверяване). Plebeian не може да влезе през него: настройте пътя /api/v1 на Seerr да заобикаля проксито за това приложение или използвайте адрес, който достига Seerr директно.',
-			'seerr.invalidUrl' => 'Въведете адрес на сървър като https://seerr.example.com',
-			'seerr.quickConnectUnsupported' => 'Тази Seerr инстанция не поддържа Quick Connect. Изисква се Seerr 3.4 или по-нова версия.',
-			'seerr.notInitialized' => 'Тази инстанция на Seerr не е завършила първоначалната настройка',
-			'seerr.noPlexTokenForReauth' => 'Няма наличен Plex токен за повторен вход',
-			'seerr.noStoredCredentials' => 'Няма запазени данни за повторен вход',
-			'seerr.signInRejected' => 'Входът беше отхвърлен',
-			'seerr.noSessionCookie' => 'Seerr не издаде бисквитка за сесията',
-			'seerr.freshCookieRejected' => 'Seerr отхвърли новата бисквитка за сесията',
-			'seerr.noUserInformation' => 'Seerr не върна информация за потребителя',
-			'seerr.sessionRejectedAfterReauth' => 'Сесията беше отхвърлена след повторния вход',
-			'seerr.permissionDenied' => 'Seerr отказа това действие: акаунтът ви вече няма необходимото разрешение',
-			'seerr.permissionRevoked' => 'Вече нямате разрешение да заявявате това',
-			'services.title' => 'Услуги',
-			'services.hubSubtitle' => 'Синхронизирай прогреса на гледане и заявявай нови заглавия.',
-			'services.integrations' => 'Интеграции',
-			'services.notConnected' => 'Няма връзка',
-			'services.connectedAs' => ({required Object username}) => 'Свързан като @${username}',
-			'services.scrobble' => 'Проследявай прогреса автоматично',
-			'services.scrobbleDescription' => 'Обновявай списъка си, когато завършиш епизод или филм.',
-			'services.disconnectConfirm' => ({required Object service}) => 'Да се прекъсне ли ${service}?',
-			'services.disconnectConfirmBody' => ({required Object service}) => 'Plebeian ще спре да обновява ${service}. Можете да се свържете отново по всяко време.',
-			'services.connectFailed' => ({required Object service}) => 'Неуспешно свързване с ${service}. Опитайте отново.',
-			'services.names.mal' => 'MyAnimeList',
-			'services.names.anilist' => 'AniList',
-			'services.names.simkl' => 'Simkl',
-			'services.names.seerr' => 'Seerr',
-			'services.names.mdblist' => 'MDBList',
-			'services.simklReconnect.title' => 'Свържи отново Simkl',
-			'services.simklReconnect.subtitle' => 'Simkl спира поддръжката на метода за вход, който използва тази връзка. Повторното свързване отваря simkl.com, за да одобрите Plebeian — Plebeian никога не вижда паролата ви. Историята ви на гледане остава в Simkl.',
-			_ => null,
-		} ?? switch (path) {
-			'services.deviceCode.title' => ({required Object service}) => 'Активиране на Plebeian в ${service}',
-			'services.deviceCode.instructions' => 'Сканирайте QR кода или посетете адреса по-долу и въведете този код:',
-			'services.deviceCode.openToActivate' => ({required Object service}) => 'Отворете ${service}, за да активирате',
-			'services.deviceCode.copyCode' => 'Копирай кода за активиране',
-			'services.deviceCode.waitingForAuthorization' => 'Изчакване на оторизация…',
-			'services.deviceCode.codeCopied' => 'Кодът е копиран',
-			'services.oauthProxy.title' => ({required Object service}) => 'Вход в ${service}',
-			'services.oauthProxy.body' => 'Сканирайте този QR код или отворете URL-а на което и да е устройство.',
-			'services.oauthProxy.openToSignIn' => ({required Object service}) => 'Отворете ${service}, за да влезете',
-			'services.pendingAuth.copyUrl' => 'Копирай URL адреса за вход',
-			'services.pendingAuth.urlCopied' => 'URL адресът е копиран',
-			'services.libraryFilter.title' => 'Филтър на библиотеките',
-			'services.libraryFilter.subtitleAllSyncing' => 'Синхронизират се всички библиотеки',
-			'services.libraryFilter.subtitleNoneSyncing' => 'Нищо не се синхронизира',
-			'services.libraryFilter.subtitleBlocked' => ({required Object count}) => '${count} блокирани',
-			'services.libraryFilter.subtitleAllowed' => ({required Object count}) => '${count} разрешени',
-			'services.libraryFilter.mode' => 'Режим на филтъра',
-			'services.libraryFilter.modeBlacklist' => 'Списък за изключване',
-			'services.libraryFilter.modeWhitelist' => 'Списък за включване',
-			'services.libraryFilter.modeHintBlacklist' => 'Синхронизирай всички библиотеки освен отметнатите по-долу.',
-			'services.libraryFilter.modeHintWhitelist' => 'Синхронизирай само отметнатите по-долу библиотеки.',
-			'services.libraryFilter.libraries' => 'Библиотеки',
-			'services.libraryFilter.noLibraries' => 'Няма налични библиотеки',
+			'pendingAuth.copyUrl' => 'Копирай URL адреса за вход',
+			'pendingAuth.urlCopied' => 'URL адресът е копиран',
+			'pendingAuth.waitingForAuthorization' => 'Изчакване на оторизация…',
 			'addServer.addMediaBrowserTitle' => ({required Object product}) => 'Добави ${product} сървър',
 			'addServer.serverUrls' => 'URL адреси на сървъра',
 			'addServer.serverUrlsHelper' => 'Позволени са няколко URL адреса, разделени със запетаи.',

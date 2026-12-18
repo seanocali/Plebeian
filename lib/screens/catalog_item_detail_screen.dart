@@ -27,11 +27,8 @@ import '../models/catalog/catalog_labels.dart';
 import '../models/catalog/catalog_metadata.dart';
 import '../providers/catalog_sources_provider.dart';
 import '../providers/multi_server_provider.dart';
-import '../providers/seerr_account_provider.dart';
 import '../services/catalog/catalog_library_matcher.dart';
 import '../services/catalog/catalog_source.dart';
-import '../services/catalog/community_ratings.dart';
-import '../services/catalog/seerr_catalog_source.dart';
 import '../services/data_aggregation_service.dart';
 import '../utils/app_logger.dart';
 import '../utils/catalog_navigation_helper.dart';
@@ -56,7 +53,6 @@ import '../widgets/focusable_list_tile.dart';
 import '../widgets/hub_section.dart';
 import '../widgets/optimized_media_image.dart';
 import '../widgets/overlay_sheet.dart';
-import '../widgets/seerr_request_sheet.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/stat_chip.dart';
 
@@ -101,10 +97,6 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
   bool _mutatingWatchlist = false;
 
   CatalogItem? _detailItem;
-
-  /// The connected trackers' scores, merged as they arrive; empty until then.
-  List<MediaRatingSource> _communityRatings = const [];
-  StreamSubscription<List<MediaRatingSource>>? _communityRatingsSubscription;
 
   /// Library items matching this catalog item; null while resolving.
   List<MediaItem>? _matches;
@@ -170,7 +162,6 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       node.dispose();
     }
     _watchlistSource?.watchlistChanges.removeListener(_onWatchlistChanged);
-    unawaited(_communityRatingsSubscription?.cancel());
     for (final node in _libraryMatchNodesByKey.values) {
       node.dispose();
     }
@@ -328,9 +319,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
   }
 
   /// One lazy detail load against the item's own source; failures keep the
-  /// opening item visible and leave provider-only sections hidden. The
-  /// trackers' scores are asked for afterwards, with the detail's ids (a Plex
-  /// Discover row carries only its rating key).
+  /// opening item visible and leave provider-only sections hidden.
   Future<void> _loadDetail() async {
     final source = _ownSource;
     if (source != null) {
@@ -370,12 +359,6 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
         appLogger.d('Catalog detail load failed for ${widget.item.identityKey}', error: e);
       }
     }
-    if (!mounted) return;
-    _communityRatingsSubscription = context.read<CatalogSourcesProvider>().communityRatingsForCatalogItem(_item).listen(
-      (ratings) {
-        if (mounted) setState(() => _communityRatings = ratings);
-      },
-    );
   }
 
   void _replaceRelationFocusNodes(int count) {
@@ -400,27 +383,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
 
   bool get _hasTrailer => _libraryTrailer != null || _externalTrailerUri != null;
 
-  /// The Seerr source when the signed-in user may request this kind. Read
-  /// live rather than captured in initState: the account provider adopts
-  /// permission changes in place (bind-time refresh, silent re-auth, a
-  /// denied request's `/auth/me` probe) without rebuilding the client, and a
-  /// disconnect swaps the source for null — a captured source would outlive
-  /// its disposed client. `build` subscribes to both so the action bar
-  /// tracks grants and revocations.
-  SeerrCatalogSource? get _requestSource {
-    final seerr = context.read<CatalogSourcesProvider>().seerrSource;
-    return seerr != null && seerr.canRequest(widget.item.kind) ? seerr : null;
-  }
-
-  /// Whether the Request action can actually render: the tmdb id may only
-  /// arrive with the detail fetch (see [_loadDetail]), so read the enriched
-  /// item. Trakt items carry one natively and MAL items get theirs from the
-  /// Fribb mapping at row time, but Plex Discover's hub/search/related
-  /// endpoints ignore includeGuids, so a Plex item's tmdb id only arrives
-  /// with the detail fetch (issue #1959).
-  bool get _canRequest => _requestSource != null && _item.ids.tmdb != null;
-
-  bool get _hasActions => _watchlistSource != null || _canRequest || _hasTrailer;
+  bool get _hasActions => _watchlistSource != null || _hasTrailer;
 
   bool get _hasLibraryMatches => _libraryMatchFocusNodes.isNotEmpty;
 
@@ -898,13 +861,12 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
   }
 
   /// Attributed scores, each behind its own brand badge where the source has
-  /// one — the same marks the media detail screen draws — with the connected
-  /// trackers' scores merged in as they arrive. Sources without a mark
+  /// one — the same marks the media detail screen draws. Sources without a mark
   /// (`critic`, `audience`) keep their written label.
   Widget? _buildRatingsSection(ThemeData theme) {
     final compact = NumberFormat.compact(locale: LocaleSettings.currentLocale.intlLocaleName);
     final chips = <Widget>[];
-    for (final rating in withCommunityRatings(_item.ratings ?? const [], _communityRatings)) {
+    for (final rating in _item.ratings ?? const <MediaRatingSource>[]) {
       final source = ratingSourceLabel(rating.source);
       final badge = ratingInfoForSource(rating.source, rating.value);
       if (source == null && badge == null) continue;
@@ -1218,12 +1180,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
       key: _castSectionKey,
       crossAxisAlignment: .start,
       children: [
-        Text(
-          const {CatalogSourceId.mal, CatalogSourceId.anilist}.contains(_item.source)
-              ? t.explore.characters
-              : t.explore.cast,
-          style: theme.textTheme.titleMedium,
-        ),
+        Text(t.explore.cast, style: theme.textTheme.titleMedium),
         const SizedBox(height: 4),
         CastMemberStrip(
           key: _castStripKey,
@@ -1382,11 +1339,6 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
     final item = _item;
     final theme = Theme.of(context);
     final onWatchlist = _isOnWatchlist;
-    final tmdbId = item.ids.tmdb;
-    // Subscriptions for [_requestSource]: the source itself (disconnect) and
-    // the permission mask (grant/revoke), both adopted in place upstream.
-    context.select<CatalogSourcesProvider, SeerrCatalogSource?>((sources) => sources.seerrSource);
-    context.select<SeerrAccountProvider?, int?>((account) => account?.permissions);
     // The backdrop strip spans the full screen width (Positioned left/right: 0
     // below), and backdropFor is width-keyed: target the rendered width, not
     // the 320px slot height.
@@ -1519,22 +1471,6 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                                       ? t.explore.removeFromWatchlist
                                                       : t.explore.addToWatchlist,
                                                   onPressed: () => unawaited(_toggleWatchlist()),
-                                                ),
-                                              if (_requestSource case final SeerrCatalogSource seerr
-                                                  when tmdbId != null)
-                                                FocusableAction(
-                                                  debugLabel: 'catalog_request',
-                                                  icon: Icons.download,
-                                                  tooltip: t.seerr.request,
-                                                  onPressed: () => unawaited(
-                                                    showSeerrRequestSheet(
-                                                      hostContext,
-                                                      source: seerr,
-                                                      kind: item.kind,
-                                                      tmdbId: tmdbId,
-                                                      title: item.title,
-                                                    ),
-                                                  ),
                                                 ),
                                               if (_hasTrailer)
                                                 FocusableAction(
