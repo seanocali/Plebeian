@@ -34,6 +34,7 @@ import '../media/account_ref.dart';
 import '../utils/session_identifier.dart';
 import '../database/app_database.dart';
 import '../media/media_version.dart';
+import '../models/player_engine.dart';
 import '../models/transcode_quality_preset.dart';
 import '../media/media_source_info.dart';
 import '../media/media_part_timeline.dart';
@@ -1728,7 +1729,13 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       final playbackBufferTier = settingsService.read(SettingsService.playbackBufferTier);
       final enableHardwareDecoding = settingsService.read(SettingsService.enableHardwareDecoding);
       final debugLoggingEnabled = settingsService.read(SettingsService.enableDebugLogging);
-      final useExoPlayer = settingsService.read(SettingsService.useExoPlayer);
+      // fvp has no tvOS plugin, so Apple TV always plays through mpv.
+      final playerEngine = PlatformDetector.isAppleTV()
+          ? PlayerEngine.mpv
+          : settingsService.read(SettingsService.playerEngine);
+      // ExoPlayer is one of the mpv engine's Android backends; under fvp it
+      // is not in play, so every ExoPlayer branch below stays off.
+      final useExoPlayer = playerEngine == PlayerEngine.mpv && settingsService.read(SettingsService.useExoPlayer);
 
       // Kick off getPlaybackData() before the Windows display-mode sync, the
       // music-session teardown in claimVideo(), player construction, and the
@@ -1833,7 +1840,11 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       if (!mounted || generation != _playerInitializationGeneration) return;
 
       initPhase = 'creating player';
-      final currentPlayer = Player(useExoPlayer: useExoPlayer, hardwareDecoding: enableHardwareDecoding);
+      final currentPlayer = Player(
+        engine: playerEngine,
+        useExoPlayer: useExoPlayer,
+        hardwareDecoding: enableHardwareDecoding,
+      );
       attemptPlayer = currentPlayer;
       if (!mounted || generation != _playerInitializationGeneration) return;
       if (Platform.isAndroid) {

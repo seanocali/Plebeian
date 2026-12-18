@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'models.dart';
+import 'player/platform/player_fvp.dart';
 import 'player/player.dart';
 import 'player/video_rect_support.dart';
 
@@ -131,6 +132,8 @@ class _VideoState extends State<Video> {
   }
 
   Widget _buildVideoSurface() {
+    final player = widget.player;
+    if (player is PlayerFvp) return _FvpVideoSurface(player: player);
     if (widget.player is VideoRectSupport) {
       return LayoutBuilder(
         builder: (context, constraints) {
@@ -219,5 +222,48 @@ class _VideoState extends State<Video> {
         player.errorController.add(PlayerError('Failed to set video rect: $e'));
       }
     });
+  }
+}
+
+/// Draws [PlayerFvp]'s texture, fitted and zoomed the way the player's
+/// box-fit mode and zoom say. libmdk burns subtitles into the same texture.
+class _FvpVideoSurface extends StatelessWidget {
+  const _FvpVideoSurface({required this.player});
+
+  final PlayerFvp player;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([player.textureId, player.videoSize, player.boxFitMode, player.videoZoom]),
+      builder: (context, _) {
+        final textureId = player.textureId.value;
+        final size = player.videoSize.value;
+        if (textureId == null || size == null || size.isEmpty) return const SizedBox.expand();
+        final fit = switch (player.boxFitMode.value) {
+          1 => BoxFit.cover,
+          2 => BoxFit.fill,
+          _ => BoxFit.contain,
+        };
+        return ColoredBox(
+          color: Colors.black,
+          child: ClipRect(
+            child: Transform.scale(
+              scale: player.videoZoom.value,
+              child: SizedBox.expand(
+                child: FittedBox(
+                  fit: fit,
+                  child: SizedBox(
+                    width: size.width,
+                    height: size.height,
+                    child: Texture(textureId: textureId, filterQuality: FilterQuality.medium),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }

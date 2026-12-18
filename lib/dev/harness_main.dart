@@ -21,6 +21,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../models/player_engine.dart';
 import '../mpv/models.dart';
 import '../mpv/player/player.dart';
 import '../mpv/video.dart';
@@ -172,7 +173,7 @@ class _HarnessAppState extends State<_HarnessApp> {
     }
     final uri = media.startsWith('/') ? 'file://$media' : media;
     try {
-      final player = Player();
+      final player = Player(engine: PlayerEngine.mpv);
       setState(() => _player = player);
       final level = Platform.environment['PLEBEIAN_HARNESS_MPV_LOG'];
       if (level != null && level.isNotEmpty) {

@@ -34,6 +34,7 @@ export 'base_shared_preferences_service.dart'
         NullableEnumPref,
         JsonPref;
 import '../models/audio_channel_limit.dart';
+import '../models/player_engine.dart';
 import '../models/audio_quality_preset.dart';
 import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
@@ -854,6 +855,15 @@ class SettingsService extends BaseSharedPreferencesService {
   /// need the new backend on the old one. Dropping it ([onInit]) puts every
   /// install on mpv; choosing ExoPlayer again writes this key and sticks.
   static const useExoPlayer = BoolPref('android_use_exoplayer');
+
+  /// The engine behind the built-in video player on every platform. fvp is
+  /// the default; mpv brings back the original backends, including the
+  /// Android ExoPlayer choice above.
+  static const playerEngine = EnumPref<PlayerEngine>(
+    'player_engine',
+    values: PlayerEngine.values,
+    defaultValue: PlayerEngine.fvp,
+  );
   static const startupSection = EnumPref<NavigationTabId>(
     'startup_section',
     values: NavigationTabId.values,
@@ -1504,6 +1514,7 @@ class SettingsService extends BaseSharedPreferencesService {
     playerAlwaysOnTop,
     specialsOrdering,
     useExoPlayer,
+    playerEngine,
     startupSection,
     showExploreTab,
     alwaysKeepSidebarOpen,

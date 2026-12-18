@@ -14,6 +14,7 @@ import '../media/media_library.dart';
 import '../media/media_server_client.dart';
 import '../media/playback_rate.dart';
 import '../media/video_zoom.dart';
+import '../models/player_engine.dart';
 import '../models/player_setting_scope.dart';
 import '../profiles/active_profile_binder.dart';
 import '../profiles/active_profile_provider.dart';
@@ -192,7 +193,10 @@ class AgentScopedSettingsCommands {
         type: 'string',
         defaultValue: SettingsService.globalShaderPreset.defaultValue,
         choices: shaderProvider.allPresets.map((p) => p.id).toList(),
-        isSupported: () => !(Platform.isAndroid && settings.read(SettingsService.useExoPlayer)),
+        isSupported: () =>
+            !(Platform.isAndroid &&
+                settings.read(SettingsService.playerEngine) == PlayerEngine.mpv &&
+                settings.read(SettingsService.useExoPlayer)),
         decode: (v) {
           if (v is! String || shaderProvider.findPresetById(v) == null) _invalid('Select an available shader preset.');
           return v;

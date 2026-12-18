@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../i18n/strings.g.dart';
 import '../../models/audio_channel_limit.dart';
 import '../../models/audio_quality_preset.dart';
+import '../../models/player_engine.dart';
 import '../../models/transcode_quality_preset.dart';
 import '../../models/player_setting_scope.dart';
 import '../../utils/audio_channel_limit_labels.dart';
@@ -34,6 +35,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
     // corrupt the SettingsGroup corner shapes).
     return SettingsBuilder(
       prefs: const [
+        SettingsService.playerEngine,
         SettingsService.useExoPlayer,
         SettingsService.matchRefreshRate,
         SettingsService.matchDynamicRange,
@@ -44,7 +46,8 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ],
       builder: (context) {
         final svc = SettingsService.instance;
-        final exoActive = Platform.isAndroid && svc.read(SettingsService.useExoPlayer);
+        final mpvEngine = PlatformDetector.isAppleTV() || svc.read(SettingsService.playerEngine) == PlayerEngine.mpv;
+        final exoActive = Platform.isAndroid && mpvEngine && svc.read(SettingsService.useExoPlayer);
         // ExoPlayer only has the stereo fold, so a 5.1 limit set on mpv plays
         // (and shows) as Original there.
         final storedChannelLimit = svc.read(SettingsService.audioChannelLimit);
@@ -69,7 +72,8 @@ class PlaybackSettingsScreen extends StatelessWidget {
             SettingsGroup(
               title: t.settings.player,
               children: [
-                if (Platform.isAndroid) _playerBackendSelector(),
+                if (!PlatformDetector.isAppleTV()) _playerEngineSelector(),
+                if (Platform.isAndroid && mpvEngine) _playerBackendSelector(),
                 if (PlatformDetector.supportsExternalPlayers()) _externalPlayerTile(),
                 if (!exoActive) _mpvConfigTile(),
                 _hardwareDecodingTile(),
@@ -205,21 +209,9 @@ class PlaybackSettingsScreen extends StatelessWidget {
         icon: Icons.auto_fix_high,
         title: t.settings.scopeShaderPreset,
       ),
-      _playerScopeTile(
-        pref: SettingsService.boxFitScope,
-        icon: Icons.aspect_ratio,
-        title: t.settings.scopeAspectRatio,
-      ),
-      _playerScopeTile(
-        pref: SettingsService.videoZoomScope,
-        icon: Icons.zoom_in,
-        title: t.settings.scopeZoom,
-      ),
-      _playerScopeTile(
-        pref: SettingsService.syncOffsetScope,
-        icon: Icons.sync,
-        title: t.settings.scopeSyncOffsets,
-      ),
+      _playerScopeTile(pref: SettingsService.boxFitScope, icon: Icons.aspect_ratio, title: t.settings.scopeAspectRatio),
+      _playerScopeTile(pref: SettingsService.videoZoomScope, icon: Icons.zoom_in, title: t.settings.scopeZoom),
+      _playerScopeTile(pref: SettingsService.syncOffsetScope, icon: Icons.sync, title: t.settings.scopeSyncOffsets),
     ],
   );
 
@@ -420,6 +412,16 @@ class PlaybackSettingsScreen extends StatelessWidget {
         title: t.settings.gesturePinchToZoom,
         subtitle: t.settings.gesturePinchToZoomDescription,
       ),
+    ],
+  );
+
+  Widget _playerEngineSelector() => SettingSegmentedTile<PlayerEngine>(
+    pref: SettingsService.playerEngine,
+    icon: Icons.movie_filter,
+    title: t.settings.playerEngine,
+    segments: [
+      ButtonSegment(value: PlayerEngine.fvp, label: Text(t.settings.fvp)),
+      ButtonSegment(value: PlayerEngine.mpv, label: Text(t.settings.mpv)),
     ],
   );
 

@@ -670,6 +670,12 @@ class Translations$settings$en {
 	/// en: 'Blur thumbnails and descriptions for unwatched episodes'
 	String get hideSpoilersDescription => 'Blur thumbnails and descriptions for unwatched episodes';
 
+	/// en: 'Player Engine'
+	String get playerEngine => 'Player Engine';
+
+	/// en: 'fvp'
+	String get fvp => 'fvp';
+
 	/// en: 'Player Backend'
 	String get playerBackend => 'Player Backend';
 
@@ -7711,6 +7717,8 @@ extension on Translations {
 			'settings.visualEffectsReducedDescription' => 'Fewer animations and lower-resolution artwork',
 			'settings.hideSpoilers' => 'Hide Spoilers for Unwatched Episodes',
 			'settings.hideSpoilersDescription' => 'Blur thumbnails and descriptions for unwatched episodes',
+			'settings.playerEngine' => 'Player Engine',
+			'settings.fvp' => 'fvp',
 			'settings.playerBackend' => 'Player Backend',
 			'settings.exoPlayer' => 'ExoPlayer',
 			'settings.mpv' => 'mpv',
@@ -8021,10 +8029,10 @@ extension on Translations {
 			'hotkeys.actions.volumeDown' => 'Volume Down',
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Seek Forward (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Seek Backward (${seconds}s)',
-			'hotkeys.actions.fullscreenToggle' => 'Toggle Fullscreen',
-			'hotkeys.actions.muteToggle' => 'Toggle Mute',
 			_ => null,
 		} ?? switch (path) {
+			'hotkeys.actions.fullscreenToggle' => 'Toggle Fullscreen',
+			'hotkeys.actions.muteToggle' => 'Toggle Mute',
 			'hotkeys.actions.subtitleToggle' => 'Toggle Subtitles',
 			'hotkeys.actions.audioTrackNext' => 'Next Audio Track',
 			'hotkeys.actions.subtitleTrackNext' => 'Next Subtitle Track',
@@ -8535,10 +8543,10 @@ extension on Translations {
 			'accountPreferences.autoSelectAudioDescription' => 'Off keeps whatever audio track the file marks as default.',
 			'accountPreferences.preferredSubtitleLanguage' => 'Preferred subtitle language',
 			'accountPreferences.subtitleMode' => 'Turn subtitles on',
-			'accountPreferences.subtitleModes.none' => 'Manually selected',
-			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			_ => null,
 		} ?? switch (path) {
+			'accountPreferences.subtitleModes.none' => 'Manually selected',
+			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			'accountPreferences.subtitleModes.defaultMode' => 'Follow the track flags',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Use the default and forced flags stored on each subtitle track.',
 			'accountPreferences.subtitleModes.always' => 'Always enabled',
@@ -9049,10 +9057,10 @@ extension on Translations {
 			'collections.created' => 'Collection created',
 			'collections.removeFromCollection' => 'Remove from collection',
 			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Remove "${title}" from this collection?',
-			'collections.removedFromCollection' => 'Removed from collection',
-			'collections.removeFromCollectionFailed' => 'Failed to remove from collection',
 			_ => null,
 		} ?? switch (path) {
+			'collections.removedFromCollection' => 'Removed from collection',
+			'collections.removeFromCollectionFailed' => 'Failed to remove from collection',
 			'collections.removeFromCollectionError' => ({required Object error}) => 'Error removing from collection: ${error}',
 			'collections.searchCollections' => 'Search collections...',
 			'playlists.title' => 'Playlists',
@@ -9563,10 +9571,10 @@ extension on Translations {
 			'seerr.permissionRevoked' => 'You no longer have permission to request this',
 			'services.title' => 'Services',
 			'services.hubSubtitle' => 'Sync watch progress and request new titles.',
-			'services.integrations' => 'Integrations',
-			'services.notConnected' => 'Not connected',
 			_ => null,
 		} ?? switch (path) {
+			'services.integrations' => 'Integrations',
+			'services.notConnected' => 'Not connected',
 			'services.connectedAs' => ({required Object username}) => 'Connected as @${username}',
 			'services.scrobble' => 'Track progress automatically',
 			'services.scrobbleDescription' => 'Update your list when you finish an episode or movie.',

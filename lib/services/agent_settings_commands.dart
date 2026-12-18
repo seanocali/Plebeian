@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as path;
 import 'package:provider/provider.dart';
 
+import '../models/player_engine.dart';
 import '../models/audio_channel_limit.dart';
 import '../models/external_player_models.dart';
 import '../models/hotkey_model.dart';
@@ -269,7 +270,10 @@ class AgentSettingsCommands {
     return null;
   }
 
-  static bool get _exoActive => Platform.isAndroid && SettingsService.instance.read(SettingsService.useExoPlayer);
+  static bool get _exoActive =>
+      Platform.isAndroid &&
+      SettingsService.instance.read(SettingsService.playerEngine) == PlayerEngine.mpv &&
+      SettingsService.instance.read(SettingsService.useExoPlayer);
 
   static void _validatePlatformValue(String key, Object? value) {
     if (key == 'subtitle_render_resolution') {

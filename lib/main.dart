@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fvp/fvp.dart' as fvp;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'connection/connection.dart';
 import 'connection/connection_bootstrap.dart';
@@ -164,6 +165,9 @@ void main() {
   // target in Flutter's tool), so register platform stores manually for
   // the plugins we use.
   _registerTvosPlatformPlugins();
+  // Sets up libmdk (license key, logging) for the fvp player engine. Not on
+  // tvOS: fvp has no tvOS plugin, so Apple TV stays on mpv.
+  if (!PlatformDetector.isAppleTV()) fvp.registerWith();
   BaseSharedPreferencesService.useSqlite();
   _registerAppLicenses();
   _bootstrapApp();

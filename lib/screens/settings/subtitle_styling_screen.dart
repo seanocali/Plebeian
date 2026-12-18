@@ -1,3 +1,4 @@
+import '../../models/player_engine.dart';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -42,7 +43,10 @@ class SubtitleStylingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Each backend exposes its own text-subtitle placement preference.
-    final exoActive = Platform.isAndroid && SettingsService.instance.read(SettingsService.useExoPlayer);
+    final exoActive =
+        Platform.isAndroid &&
+        SettingsService.instance.read(SettingsService.playerEngine) == PlayerEngine.mpv &&
+        SettingsService.instance.read(SettingsService.useExoPlayer);
     return SettingsPage(
       title: Text(t.screens.subtitleStyling),
       children: [

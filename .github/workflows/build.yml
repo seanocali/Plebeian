@@ -482,6 +482,9 @@ jobs:
             "flutter_windows.dll"
             "sqlite3.dll"
             "libmpv-2.dll"
+            # The fvp player engine (the default) and its libmdk core.
+            "fvp.dll"
+            "mdk.dll"
             "data/app.so"
             "data/icudtl.dat"
             "data/flutter_assets/NativeAssetsManifest.json"
