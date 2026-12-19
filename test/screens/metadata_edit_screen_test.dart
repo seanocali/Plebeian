@@ -25,7 +25,7 @@ import 'package:plebeian/screens/metadata_edit_screen.dart';
 import 'package:plebeian/services/file_picker_service.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/plex_api_cache.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/dialog_action_button.dart';
 import 'package:plebeian/widgets/focusable_list_tile.dart';
 import 'package:plebeian/widgets/loading_indicator_box.dart';
@@ -396,7 +396,7 @@ Future<_EditorHarness> _pumpEditor(WidgetTester tester, _PlexMetadataRequests re
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: stack.active),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Builder(
               builder: (context) => Scaffold(
                 body: Center(
@@ -616,7 +616,7 @@ Future<void> _pumpArtworkDialog(WidgetTester tester, _ArtworkAdapter adapter, _D
   await tester.pumpWidget(
     TranslationProvider(
       child: MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Builder(
           builder: (context) => Scaffold(
             body: Center(

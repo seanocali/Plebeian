@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/unwatched_count_badge.dart';
 
 void main() {
   Future<void> pumpBadge(WidgetTester tester, int count) {
     return tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Scaffold(
           body: Center(child: UnwatchedCountBadge(count: count)),
         ),

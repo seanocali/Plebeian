@@ -44,9 +44,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$ru common = _Translations$common$ru._(_root);
 	@override late final _Translations$screens$ru screens = _Translations$screens$ru._(_root);
 	@override late final _Translations$update$ru update = _Translations$update$ru._(_root);
-	@override late final _Translations$supporter$ru supporter = _Translations$supporter$ru._(_root);
 	@override late final _Translations$settings$ru settings = _Translations$settings$ru._(_root);
-	@override late final _Translations$themeEditor$ru themeEditor = _Translations$themeEditor$ru._(_root);
 	@override late final _Translations$search$ru search = _Translations$search$ru._(_root);
 	@override late final _Translations$hotkeys$ru hotkeys = _Translations$hotkeys$ru._(_root);
 	@override late final _Translations$fileInfo$ru fileInfo = _Translations$fileInfo$ru._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$ru extends Translations$update$en {
 	@override String get checkFailed => 'Не удалось проверить обновления';
 }
 
-// Path: supporter
-class _Translations$supporter$ru extends Translations$supporter$en {
-	_Translations$supporter$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Набор тем';
-	@override String get intro => 'Необязательная разовая покупка, которая добавляет косметические дополнения:';
-	@override String get presetThemes => 'Готовые темы';
-	@override String get presetThemesDescription => 'Уголёк, Ледник, Лес, Слива и Бумага';
-	@override String get customTheme => 'Своя тема';
-	@override String get customThemeDescription => 'Выберите каждый цвет сами';
-	@override String buy({required Object price}) => 'Купить за ${price}';
-	@override String get loadingPrice => 'Загрузка цены...';
-	@override String get restore => 'Восстановить покупки';
-	@override String get pending => 'Покупка ожидает оплаты или подтверждения. Дополнения откроются, как только магазин её завершит.';
-	@override String get thankYouTitle => 'Спасибо за покупку';
-	@override String get thankYouBody => 'Набор тем разблокирован.';
-	@override String get tileSubtitleThemesOnly => 'Откройте темы разовой покупкой';
-	@override String get tileUnlocked => 'Разблокировано — спасибо за покупку';
-	@override late final _Translations$supporter$errors$ru errors = _Translations$supporter$errors$ru._(_root);
-}
-
 // Path: settings
 class _Translations$settings$ru extends Translations$settings$en {
 	_Translations$settings$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get supportDeveloper => 'Поддержать Plebeian';
 	@override String get supportDeveloperDescription => 'Пожертвуйте через Liberapay на развитие';
 	@override String get language => 'Язык';
-	@override String get theme => 'Тема';
 	@override String get appearance => 'Внешний вид';
 	@override String get videoPlayback => 'Воспроизведение видео';
 	@override String get videoPlaybackDescription => 'Настройка поведения воспроизведения';
@@ -266,15 +239,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get secondsShort => 'с';
 	@override String get minutesShort => 'м';
 	@override String durationHint({required Object min, required Object max}) => 'Введите длительность (${min}-${max})';
-	@override String get systemTheme => 'Системная';
-	@override String get lightTheme => 'Светлая';
-	@override String get darkTheme => 'Тёмная';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Уголёк';
-	@override String get glacierTheme => 'Ледник';
-	@override String get forestTheme => 'Лес';
-	@override String get plumTheme => 'Слива';
-	@override String get paperTheme => 'Бумага';
 	@override String get libraryDensity => 'Плотность библиотеки';
 	@override String get displayScale => 'Масштаб отображения';
 	@override String get compact => 'Компактный';
@@ -578,42 +542,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Для библиотеки';
 	@override String get playerScopeTitle => 'Для сериала или фильма';
 	@override String get exportDialogTitle => 'Экспорт настроек Plebeian';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$ru extends Translations$themeEditor$en {
-	_Translations$themeEditor$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Встроенные';
-	@override String get presets => 'Готовые';
-	@override String get custom => 'Своя';
-	@override String get customEmpty => 'Ещё не создана';
-	@override String get editCustom => 'Изменить свою тему';
-	@override String get editCustomDescription => 'Выберите каждый цвет сами';
-	@override String get locked => 'Доступно с набором тем';
-	@override String get savedLocked => 'Сохранено — станет доступно с набором тем';
-	@override String get title => 'Своя тема';
-	@override String get startFrom => 'Взять за основу';
-	@override String get startFromDescription => 'Скопировать все цвета из другой темы';
-	@override String get colors => 'Цвета';
-	@override String get preview => 'Предпросмотр';
-	@override late final _Translations$themeEditor$slots$ru slots = _Translations$themeEditor$slots$ru._(_root);
-	@override String get opacity => 'Непрозрачность';
-	@override String get hexHint => '#RRGGBB или #AARRGGBB';
-	@override String get fromOtherThemes => 'Из других тем';
-	@override String swatchLabel({required Object color, required Object theme}) => '${color} темы «${theme}»';
-	@override late final _Translations$themeEditor$contrast$ru contrast = _Translations$themeEditor$contrast$ru._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, ниже рекомендуемых ${minimum}:1';
-	@override String get discardTitle => 'Не сохранять изменения?';
-	@override String get discardMessage => 'Несохранённые изменения цветов будут потеряны.';
-	@override String get discard => 'Не сохранять';
-	@override String previewCardTitle({required Object number}) => 'Эпизод ${number}';
-	@override String previewCardSubtitle({required Object minutes}) => 'Осталось ${minutes} мин';
-	@override String get previewSwitch => 'Автовоспроизведение';
-	@override String get previewMutedText => 'Так выглядит второстепенный текст';
 }
 
 // Path: search
@@ -2276,52 +2204,6 @@ class _Translations$common$mediaKind$ru extends Translations$common$mediaKind$en
 	@override String get folder => 'Папка';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$ru extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Покупки недоступны. Убедитесь, что вы вошли в магазин и покупки разрешены на этом устройстве.';
-	@override String get productNotFound => 'Набор тем сейчас недоступен в вашем магазине.';
-	@override String get productQueryFailed => 'Не удалось загрузить цену. Проверьте подключение и попробуйте снова.';
-	@override String get purchaseFailed => 'Покупка не прошла. Попробуйте снова.';
-	@override String get restoreFailed => 'Не удалось связаться с магазином для восстановления покупки. Попробуйте снова.';
-	@override String get nothingToRestore => 'Для этой учётной записи магазина покупка набора тем не найдена.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$ru extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Фон';
-	@override String get surface => 'Поверхность';
-	@override String get outline => 'Обводка';
-	@override String get text => 'Текст';
-	@override String get textMuted => 'Второстепенный текст';
-	@override String get accent => 'Акцент';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$ru extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Текст на фоне';
-	@override String get textOnSurface => 'Текст на поверхности';
-	@override String get textMutedOnBg => 'Второстепенный текст на фоне';
-	@override String get textMutedOnSurface => 'Второстепенный текст на поверхности';
-	@override String get accentOnBg => 'Акцент на фоне';
-	@override String get accentOnSurface => 'Акцент на поверхности';
-	@override String get labelOnAccent => 'Надпись кнопки на акценте';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$ru extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -3092,31 +2974,10 @@ extension on TranslationsRu {
 			'update.viewRelease' => 'Посмотреть релиз',
 			'update.latestVersion' => 'У вас последняя версия',
 			'update.checkFailed' => 'Не удалось проверить обновления',
-			'supporter.title' => 'Набор тем',
-			'supporter.intro' => 'Необязательная разовая покупка, которая добавляет косметические дополнения:',
-			'supporter.presetThemes' => 'Готовые темы',
-			'supporter.presetThemesDescription' => 'Уголёк, Ледник, Лес, Слива и Бумага',
-			'supporter.customTheme' => 'Своя тема',
-			'supporter.customThemeDescription' => 'Выберите каждый цвет сами',
-			'supporter.buy' => ({required Object price}) => 'Купить за ${price}',
-			'supporter.loadingPrice' => 'Загрузка цены...',
-			'supporter.restore' => 'Восстановить покупки',
-			'supporter.pending' => 'Покупка ожидает оплаты или подтверждения. Дополнения откроются, как только магазин её завершит.',
-			'supporter.thankYouTitle' => 'Спасибо за покупку',
-			'supporter.thankYouBody' => 'Набор тем разблокирован.',
-			'supporter.tileSubtitleThemesOnly' => 'Откройте темы разовой покупкой',
-			'supporter.tileUnlocked' => 'Разблокировано — спасибо за покупку',
-			'supporter.errors.storeUnavailable' => 'Покупки недоступны. Убедитесь, что вы вошли в магазин и покупки разрешены на этом устройстве.',
-			'supporter.errors.productNotFound' => 'Набор тем сейчас недоступен в вашем магазине.',
-			'supporter.errors.productQueryFailed' => 'Не удалось загрузить цену. Проверьте подключение и попробуйте снова.',
-			'supporter.errors.purchaseFailed' => 'Покупка не прошла. Попробуйте снова.',
-			'supporter.errors.restoreFailed' => 'Не удалось связаться с магазином для восстановления покупки. Попробуйте снова.',
-			'supporter.errors.nothingToRestore' => 'Для этой учётной записи магазина покупка набора тем не найдена.',
 			'settings.title' => 'Настройки',
 			'settings.supportDeveloper' => 'Поддержать Plebeian',
 			'settings.supportDeveloperDescription' => 'Пожертвуйте через Liberapay на развитие',
 			'settings.language' => 'Язык',
-			'settings.theme' => 'Тема',
 			'settings.appearance' => 'Внешний вид',
 			'settings.videoPlayback' => 'Воспроизведение видео',
 			'settings.videoPlaybackDescription' => 'Настройка поведения воспроизведения',
@@ -3131,15 +2992,6 @@ extension on TranslationsRu {
 			'settings.secondsShort' => 'с',
 			'settings.minutesShort' => 'м',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Введите длительность (${min}-${max})',
-			'settings.systemTheme' => 'Системная',
-			'settings.lightTheme' => 'Светлая',
-			'settings.darkTheme' => 'Тёмная',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Уголёк',
-			'settings.glacierTheme' => 'Ледник',
-			'settings.forestTheme' => 'Лес',
-			'settings.plumTheme' => 'Слива',
-			'settings.paperTheme' => 'Бумага',
 			'settings.libraryDensity' => 'Плотность библиотеки',
 			'settings.displayScale' => 'Масштаб отображения',
 			'settings.compact' => 'Компактный',
@@ -3443,44 +3295,6 @@ extension on TranslationsRu {
 			'settings.playerScopeLibrary' => 'Для библиотеки',
 			'settings.playerScopeTitle' => 'Для сериала или фильма',
 			'settings.exportDialogTitle' => 'Экспорт настроек Plebeian',
-			'themeEditor.builtIn' => 'Встроенные',
-			'themeEditor.presets' => 'Готовые',
-			'themeEditor.custom' => 'Своя',
-			'themeEditor.customEmpty' => 'Ещё не создана',
-			'themeEditor.editCustom' => 'Изменить свою тему',
-			'themeEditor.editCustomDescription' => 'Выберите каждый цвет сами',
-			'themeEditor.locked' => 'Доступно с набором тем',
-			'themeEditor.savedLocked' => 'Сохранено — станет доступно с набором тем',
-			'themeEditor.title' => 'Своя тема',
-			'themeEditor.startFrom' => 'Взять за основу',
-			'themeEditor.startFromDescription' => 'Скопировать все цвета из другой темы',
-			'themeEditor.colors' => 'Цвета',
-			'themeEditor.preview' => 'Предпросмотр',
-			'themeEditor.slots.bg' => 'Фон',
-			'themeEditor.slots.surface' => 'Поверхность',
-			'themeEditor.slots.outline' => 'Обводка',
-			'themeEditor.slots.text' => 'Текст',
-			'themeEditor.slots.textMuted' => 'Второстепенный текст',
-			'themeEditor.slots.accent' => 'Акцент',
-			'themeEditor.opacity' => 'Непрозрачность',
-			'themeEditor.hexHint' => '#RRGGBB или #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Из других тем',
-			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} темы «${theme}»',
-			'themeEditor.contrast.textOnBg' => 'Текст на фоне',
-			'themeEditor.contrast.textOnSurface' => 'Текст на поверхности',
-			'themeEditor.contrast.textMutedOnBg' => 'Второстепенный текст на фоне',
-			'themeEditor.contrast.textMutedOnSurface' => 'Второстепенный текст на поверхности',
-			'themeEditor.contrast.accentOnBg' => 'Акцент на фоне',
-			'themeEditor.contrast.accentOnSurface' => 'Акцент на поверхности',
-			'themeEditor.contrast.labelOnAccent' => 'Надпись кнопки на акценте',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, ниже рекомендуемых ${minimum}:1',
-			'themeEditor.discardTitle' => 'Не сохранять изменения?',
-			'themeEditor.discardMessage' => 'Несохранённые изменения цветов будут потеряны.',
-			'themeEditor.discard' => 'Не сохранять',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Эпизод ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Осталось ${minutes} мин',
-			'themeEditor.previewSwitch' => 'Автовоспроизведение',
-			'themeEditor.previewMutedText' => 'Так выглядит второстепенный текст',
 			'search.hint' => 'Поиск фильмов, сериалов, музыки...',
 			'search.tryDifferentTerm' => 'Попробуйте другой запрос',
 			'search.searchYourMedia' => 'Поиск в вашей медиатеке',
@@ -3501,8 +3315,6 @@ extension on TranslationsRu {
 			'hotkeys.actions.muteToggle' => 'Вкл./выкл. звук',
 			'hotkeys.actions.subtitleToggle' => 'Вкл./выкл. субтитры',
 			'hotkeys.actions.audioTrackNext' => 'Следующая аудиодорожка',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Следующая дорожка субтитров',
 			'hotkeys.actions.chapterNext' => 'Следующая глава',
 			'hotkeys.actions.chapterPrevious' => 'Предыдущая глава',
@@ -3571,6 +3383,8 @@ extension on TranslationsRu {
 			'fileInfo.dolbyVisionLevel' => 'Уровень Dolby Vision',
 			'fileInfo.dolbyVisionVersion' => 'Версия Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Слои Dolby Vision',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Совместимость базового слоя',
 			'fileInfo.avcBitstream' => 'Битовый поток AVC',
 			'fileInfo.nalLengthSize' => 'Размер длины NAL',
@@ -4015,8 +3829,6 @@ extension on TranslationsRu {
 			'accountPreferences.subtitleAccessibility' => 'Субтитры SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Предпочитать субтитры без SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Предпочитать субтитры SDH',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Только субтитры SDH',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Только субтитры без SDH',
 			'accountPreferences.forcedSubtitles' => 'Принудительные субтитры',
@@ -4085,6 +3897,8 @@ extension on TranslationsRu {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Не удалось удалить ${displayName}',
 			'errors.failedToRate' => 'Не удалось обновить оценку',
 			'errors.reasonTimedOut' => 'истекло время ожидания подключения',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'не удалось связаться с сервером',
 			'errors.reasonRefused' => 'сервер отклонил запрос',
 			'errors.reasonNotFound' => 'элемента больше нет на сервере',
@@ -4529,8 +4343,6 @@ extension on TranslationsRu {
 			'playlists.created' => 'Плейлист создан',
 			'playlists.deleted' => 'Плейлист удалён',
 			'playlists.itemAdded' => 'Добавлено в плейлист',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Удалено из плейлиста',
 			'playlists.selectPlaylist' => 'Выбрать плейлист',
 			'playlists.searchPlaylists' => 'Поиск плейлистов...',
@@ -4599,6 +4411,8 @@ extension on TranslationsRu {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (синхронизация ${status})',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} загружен — нажмите, чтобы завершить',
 			'downloads.partialDownloadClickToComplete' => 'Частично загружено — нажмите, чтобы завершить',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Удаление...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Удаление ${title}... (${current} из ${total})',
 			'downloads.queuedTooltip' => 'В очереди',

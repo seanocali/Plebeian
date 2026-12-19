@@ -6,8 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../i18n/strings.g.dart';
 import '../../providers/catalog_sources_provider.dart';
-import '../../providers/theme_provider.dart';
-import '../../services/settings_service.dart' hide ThemeMode;
+import '../../services/settings_service.dart';
 import '../../focus/focusable_slider.dart';
 import '../../services/device_performance.dart';
 import '../../utils/platform_detector.dart';
@@ -17,7 +16,6 @@ import '../../widgets/settings_page.dart';
 import '../../widgets/settings_builder.dart';
 import '../../widgets/settings_section.dart';
 import 'settings_utils.dart';
-import 'theme_settings_screen.dart';
 
 class AppearanceSettingsScreen extends StatelessWidget {
   const AppearanceSettingsScreen({super.key});
@@ -34,7 +32,6 @@ class AppearanceSettingsScreen extends StatelessWidget {
         SettingsGroup(
           title: t.settings.display,
           children: [
-            _themeSelector(),
             _designLanguageSelector(context),
             if (PlatformDetector.isAutomotive()) _displayScaleSelector(),
             if (Platform.isAndroid) _visualEffectsSelector(context),
@@ -173,29 +170,6 @@ class AppearanceSettingsScreen extends StatelessWidget {
     );
   }
 
-  // Opens the theme picker; the subtitle and icon follow the theme on screen,
-  // which is the device's default theme while a stored Supporter theme is
-  // locked.
-  Widget _themeSelector() {
-    return Consumer<ThemeProvider>(
-      builder: (context, themeProvider, _) {
-        return SettingNavigationTile(
-          icon: themeProvider.themeModeIcon,
-          title: t.settings.theme,
-          subtitle: themeModeLabel(themeProvider.themeMode),
-          destinationBuilder: (_) => const ThemeSettingsScreen(),
-        );
-      },
-    );
-  }
-
-  String _designLanguageLabel(DesignLanguage language) => switch (language) {
-    DesignLanguage.auto => t.settings.designLanguageAuto,
-    DesignLanguage.material => t.settings.designLanguageMaterial,
-    DesignLanguage.cupertino => t.settings.designLanguageCupertino,
-    DesignLanguage.fluent => t.settings.designLanguageFluent,
-  };
-
   Widget _designLanguageSelector(BuildContext context) {
     final platform = Theme.of(context).platform;
     return SettingSelectionTile<DesignLanguage>(
@@ -203,8 +177,8 @@ class AppearanceSettingsScreen extends StatelessWidget {
       icon: Icons.style,
       title: t.settings.designLanguage,
       subtitleBuilder: (language) => language == DesignLanguage.auto
-          ? '${_designLanguageLabel(language)} · ${_designLanguageLabel(language.resolve(platform))}'
-          : _designLanguageLabel(language),
+          ? '${designLanguageLabel(language)} · ${designLanguageLabel(language.resolve(platform))}'
+          : designLanguageLabel(language),
       options: [
         DialogOption(
           value: DesignLanguage.auto,
@@ -212,7 +186,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
           subtitle: t.settings.designLanguageAutoDescription,
         ),
         for (final language in [DesignLanguage.material, DesignLanguage.cupertino, DesignLanguage.fluent])
-          DialogOption(value: language, title: _designLanguageLabel(language)),
+          DialogOption(value: language, title: designLanguageLabel(language)),
       ],
     );
   }

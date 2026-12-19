@@ -44,9 +44,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$uz common = _Translations$common$uz._(_root);
 	@override late final _Translations$screens$uz screens = _Translations$screens$uz._(_root);
 	@override late final _Translations$update$uz update = _Translations$update$uz._(_root);
-	@override late final _Translations$supporter$uz supporter = _Translations$supporter$uz._(_root);
 	@override late final _Translations$settings$uz settings = _Translations$settings$uz._(_root);
-	@override late final _Translations$themeEditor$uz themeEditor = _Translations$themeEditor$uz._(_root);
 	@override late final _Translations$search$uz search = _Translations$search$uz._(_root);
 	@override late final _Translations$hotkeys$uz hotkeys = _Translations$hotkeys$uz._(_root);
 	@override late final _Translations$fileInfo$uz fileInfo = _Translations$fileInfo$uz._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$uz extends Translations$update$en {
 	@override String get checkFailed => 'Yangilanishlarni tekshirish imkoni boʻlmadi';
 }
 
-// Path: supporter
-class _Translations$supporter$uz extends Translations$supporter$en {
-	_Translations$supporter$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Mavzu toʻplami';
-	@override String get intro => 'Tashqi koʻrinish uchun qoʻshimchalar beradigan ixtiyoriy bir martalik xarid:';
-	@override String get presetThemes => 'Tayyor mavzular';
-	@override String get presetThemesDescription => 'Choʻgʻ, Muzlik, Oʻrmon, Olxoʻri va Qogʻoz';
-	@override String get customTheme => 'Shaxsiy mavzu';
-	@override String get customThemeDescription => 'Har bir rangni oʻzingiz tanlang';
-	@override String buy({required Object price}) => '${price} evaziga sotib olish';
-	@override String get loadingPrice => 'Narx yuklanmoqda...';
-	@override String get restore => 'Xaridlarni tiklash';
-	@override String get pending => 'Xaridingiz toʻlov yoki tasdiqlashni kutmoqda. Doʻkon uni yakunlashi bilanoq qoʻshimchalar ochiladi.';
-	@override String get thankYouTitle => 'Xaridingiz uchun rahmat';
-	@override String get thankYouBody => 'Mavzu toʻplami ochildi.';
-	@override String get tileSubtitleThemesOnly => 'Bir martalik xarid bilan mavzularni oching';
-	@override String get tileUnlocked => 'Ochildi — xaridingiz uchun rahmat';
-	@override late final _Translations$supporter$errors$uz errors = _Translations$supporter$errors$uz._(_root);
-}
-
 // Path: settings
 class _Translations$settings$uz extends Translations$settings$en {
 	_Translations$settings$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get supportDeveloper => 'Plebeian-ni qoʻllab-quvvatlash';
 	@override String get supportDeveloperDescription => 'Dasturchini Liberapay orqali qoʻllab-quvvatlang';
 	@override String get language => 'Til';
-	@override String get theme => 'Mavzu';
 	@override String get appearance => 'Tashqi koʻrinish';
 	@override String get videoPlayback => 'Video ijrosi';
 	@override String get videoPlaybackDescription => 'Ijro parametrlarini sozlang';
@@ -266,15 +239,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get secondsShort => 'son';
 	@override String get minutesShort => 'daq';
 	@override String durationHint({required Object min, required Object max}) => 'Vaqtni kiriting (${min}-${max})';
-	@override String get systemTheme => 'Tizim sozlamasi';
-	@override String get lightTheme => 'Yorugʻ';
-	@override String get darkTheme => 'Toʻq';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Choʻgʻ';
-	@override String get glacierTheme => 'Muzlik';
-	@override String get forestTheme => 'Oʻrmon';
-	@override String get plumTheme => 'Olxoʻri';
-	@override String get paperTheme => 'Qogʻoz';
 	@override String get libraryDensity => 'Kutubxona zichligi';
 	@override String get displayScale => 'Ekran miqyosi';
 	@override String get compact => 'Ixcham';
@@ -578,42 +542,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Kutubxona boʻyicha';
 	@override String get playerScopeTitle => 'Serial yoki film boʻyicha';
 	@override String get exportDialogTitle => 'Plebeian sozlamalarini eksport qilish';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$uz extends Translations$themeEditor$en {
-	_Translations$themeEditor$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Oʻrnatilgan';
-	@override String get presets => 'Tayyor mavzular';
-	@override String get custom => 'Shaxsiy';
-	@override String get customEmpty => 'Hali yaratilmagan';
-	@override String get editCustom => 'Shaxsiy mavzuni tahrirlash';
-	@override String get editCustomDescription => 'Har bir rangni oʻzingiz tanlang';
-	@override String get locked => 'Mavzu toʻplami bilan ochiladi';
-	@override String get savedLocked => 'Saqlangan — Mavzu toʻplami bilan ochiladi';
-	@override String get title => 'Shaxsiy mavzu';
-	@override String get startFrom => 'Asos qilib olish';
-	@override String get startFromDescription => 'Boshqa mavzudan barcha ranglarni nusxalash';
-	@override String get colors => 'Ranglar';
-	@override String get preview => 'Oldindan koʻrish';
-	@override late final _Translations$themeEditor$slots$uz slots = _Translations$themeEditor$slots$uz._(_root);
-	@override String get opacity => 'Noshaffoflik';
-	@override String get hexHint => '#RRGGBB yoki #AARRGGBB';
-	@override String get fromOtherThemes => 'Boshqa mavzulardan';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme} — ${color}';
-	@override late final _Translations$themeEditor$contrast$uz contrast = _Translations$themeEditor$contrast$uz._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, tavsiya etilgan ${minimum}:1 dan past';
-	@override String get discardTitle => 'Oʻzgarishlardan voz kechilsinmi?';
-	@override String get discardMessage => 'Saqlanmagan rang oʻzgarishlari yoʻqoladi.';
-	@override String get discard => 'Voz kechish';
-	@override String previewCardTitle({required Object number}) => '${number}-qism';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} daq qoldi';
-	@override String get previewSwitch => 'Avtomatik ijro';
-	@override String get previewMutedText => 'Ikkilamchi matn shunday koʻrinadi';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$uz extends Translations$common$mediaKind$en
 	@override String get folder => 'Papka';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$uz extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Xaridlar mavjud emas. Doʻkonga kirganingizni va bu qurilmada xaridlarga ruxsat berilganini tekshiring.';
-	@override String get productNotFound => 'Mavzu toʻplami hozircha doʻkoningizda mavjud emas.';
-	@override String get productQueryFailed => 'Narxni yuklab boʻlmadi. Ulanishni tekshirib, qaytadan urinib koʻring.';
-	@override String get purchaseFailed => 'Xarid amalga oshmadi. Qaytadan urinib koʻring.';
-	@override String get restoreFailed => 'Xaridni tiklash uchun doʻkonga ulanib boʻlmadi. Qaytadan urinib koʻring.';
-	@override String get nothingToRestore => 'Ushbu doʻkon hisobi uchun Mavzu toʻplami xaridi topilmadi.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$uz extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Fon';
-	@override String get surface => 'Sirt';
-	@override String get outline => 'Kontur';
-	@override String get text => 'Matn';
-	@override String get textMuted => 'Ikkilamchi matn';
-	@override String get accent => 'Urgʻu rangi';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$uz extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Fondagi matn';
-	@override String get textOnSurface => 'Sirtdagi matn';
-	@override String get textMutedOnBg => 'Fondagi ikkilamchi matn';
-	@override String get textMutedOnSurface => 'Sirtdagi ikkilamchi matn';
-	@override String get accentOnBg => 'Fondagi urgʻu rangi';
-	@override String get accentOnSurface => 'Sirtdagi urgʻu rangi';
-	@override String get labelOnAccent => 'Urgʻu rangidagi tugma matni';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$uz extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$uz._(TranslationsUz root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsUz {
 			'update.viewRelease' => 'Tafsilotlarni koʻrish',
 			'update.latestVersion' => 'Sizda eng soʻnggi versiya oʻrnatilgan',
 			'update.checkFailed' => 'Yangilanishlarni tekshirish imkoni boʻlmadi',
-			'supporter.title' => 'Mavzu toʻplami',
-			'supporter.intro' => 'Tashqi koʻrinish uchun qoʻshimchalar beradigan ixtiyoriy bir martalik xarid:',
-			'supporter.presetThemes' => 'Tayyor mavzular',
-			'supporter.presetThemesDescription' => 'Choʻgʻ, Muzlik, Oʻrmon, Olxoʻri va Qogʻoz',
-			'supporter.customTheme' => 'Shaxsiy mavzu',
-			'supporter.customThemeDescription' => 'Har bir rangni oʻzingiz tanlang',
-			'supporter.buy' => ({required Object price}) => '${price} evaziga sotib olish',
-			'supporter.loadingPrice' => 'Narx yuklanmoqda...',
-			'supporter.restore' => 'Xaridlarni tiklash',
-			'supporter.pending' => 'Xaridingiz toʻlov yoki tasdiqlashni kutmoqda. Doʻkon uni yakunlashi bilanoq qoʻshimchalar ochiladi.',
-			'supporter.thankYouTitle' => 'Xaridingiz uchun rahmat',
-			'supporter.thankYouBody' => 'Mavzu toʻplami ochildi.',
-			'supporter.tileSubtitleThemesOnly' => 'Bir martalik xarid bilan mavzularni oching',
-			'supporter.tileUnlocked' => 'Ochildi — xaridingiz uchun rahmat',
-			'supporter.errors.storeUnavailable' => 'Xaridlar mavjud emas. Doʻkonga kirganingizni va bu qurilmada xaridlarga ruxsat berilganini tekshiring.',
-			'supporter.errors.productNotFound' => 'Mavzu toʻplami hozircha doʻkoningizda mavjud emas.',
-			'supporter.errors.productQueryFailed' => 'Narxni yuklab boʻlmadi. Ulanishni tekshirib, qaytadan urinib koʻring.',
-			'supporter.errors.purchaseFailed' => 'Xarid amalga oshmadi. Qaytadan urinib koʻring.',
-			'supporter.errors.restoreFailed' => 'Xaridni tiklash uchun doʻkonga ulanib boʻlmadi. Qaytadan urinib koʻring.',
-			'supporter.errors.nothingToRestore' => 'Ushbu doʻkon hisobi uchun Mavzu toʻplami xaridi topilmadi.',
 			'settings.title' => 'Sozlamalar',
 			'settings.supportDeveloper' => 'Plebeian-ni qoʻllab-quvvatlash',
 			'settings.supportDeveloperDescription' => 'Dasturchini Liberapay orqali qoʻllab-quvvatlang',
 			'settings.language' => 'Til',
-			'settings.theme' => 'Mavzu',
 			'settings.appearance' => 'Tashqi koʻrinish',
 			'settings.videoPlayback' => 'Video ijrosi',
 			'settings.videoPlaybackDescription' => 'Ijro parametrlarini sozlang',
@@ -3109,15 +2970,6 @@ extension on TranslationsUz {
 			'settings.secondsShort' => 'son',
 			'settings.minutesShort' => 'daq',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Vaqtni kiriting (${min}-${max})',
-			'settings.systemTheme' => 'Tizim sozlamasi',
-			'settings.lightTheme' => 'Yorugʻ',
-			'settings.darkTheme' => 'Toʻq',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Choʻgʻ',
-			'settings.glacierTheme' => 'Muzlik',
-			'settings.forestTheme' => 'Oʻrmon',
-			'settings.plumTheme' => 'Olxoʻri',
-			'settings.paperTheme' => 'Qogʻoz',
 			'settings.libraryDensity' => 'Kutubxona zichligi',
 			'settings.displayScale' => 'Ekran miqyosi',
 			'settings.compact' => 'Ixcham',
@@ -3421,44 +3273,6 @@ extension on TranslationsUz {
 			'settings.playerScopeLibrary' => 'Kutubxona boʻyicha',
 			'settings.playerScopeTitle' => 'Serial yoki film boʻyicha',
 			'settings.exportDialogTitle' => 'Plebeian sozlamalarini eksport qilish',
-			'themeEditor.builtIn' => 'Oʻrnatilgan',
-			'themeEditor.presets' => 'Tayyor mavzular',
-			'themeEditor.custom' => 'Shaxsiy',
-			'themeEditor.customEmpty' => 'Hali yaratilmagan',
-			'themeEditor.editCustom' => 'Shaxsiy mavzuni tahrirlash',
-			'themeEditor.editCustomDescription' => 'Har bir rangni oʻzingiz tanlang',
-			'themeEditor.locked' => 'Mavzu toʻplami bilan ochiladi',
-			'themeEditor.savedLocked' => 'Saqlangan — Mavzu toʻplami bilan ochiladi',
-			'themeEditor.title' => 'Shaxsiy mavzu',
-			'themeEditor.startFrom' => 'Asos qilib olish',
-			'themeEditor.startFromDescription' => 'Boshqa mavzudan barcha ranglarni nusxalash',
-			'themeEditor.colors' => 'Ranglar',
-			'themeEditor.preview' => 'Oldindan koʻrish',
-			'themeEditor.slots.bg' => 'Fon',
-			'themeEditor.slots.surface' => 'Sirt',
-			'themeEditor.slots.outline' => 'Kontur',
-			'themeEditor.slots.text' => 'Matn',
-			'themeEditor.slots.textMuted' => 'Ikkilamchi matn',
-			'themeEditor.slots.accent' => 'Urgʻu rangi',
-			'themeEditor.opacity' => 'Noshaffoflik',
-			'themeEditor.hexHint' => '#RRGGBB yoki #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Boshqa mavzulardan',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} — ${color}',
-			'themeEditor.contrast.textOnBg' => 'Fondagi matn',
-			'themeEditor.contrast.textOnSurface' => 'Sirtdagi matn',
-			'themeEditor.contrast.textMutedOnBg' => 'Fondagi ikkilamchi matn',
-			'themeEditor.contrast.textMutedOnSurface' => 'Sirtdagi ikkilamchi matn',
-			'themeEditor.contrast.accentOnBg' => 'Fondagi urgʻu rangi',
-			'themeEditor.contrast.accentOnSurface' => 'Sirtdagi urgʻu rangi',
-			'themeEditor.contrast.labelOnAccent' => 'Urgʻu rangidagi tugma matni',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, tavsiya etilgan ${minimum}:1 dan past',
-			'themeEditor.discardTitle' => 'Oʻzgarishlardan voz kechilsinmi?',
-			'themeEditor.discardMessage' => 'Saqlanmagan rang oʻzgarishlari yoʻqoladi.',
-			'themeEditor.discard' => 'Voz kechish',
-			'themeEditor.previewCardTitle' => ({required Object number}) => '${number}-qism',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} daq qoldi',
-			'themeEditor.previewSwitch' => 'Avtomatik ijro',
-			'themeEditor.previewMutedText' => 'Ikkilamchi matn shunday koʻrinadi',
 			'search.hint' => 'Filmlar, seriallar, musiqa qidirish...',
 			'search.tryDifferentTerm' => 'Boshqa qidiruv soʻzini kiriting',
 			'search.searchYourMedia' => 'Medialaringizdan qidiring',
@@ -3479,8 +3293,6 @@ extension on TranslationsUz {
 			'hotkeys.actions.muteToggle' => 'Ovozni oʻchirish/yoqish',
 			'hotkeys.actions.subtitleToggle' => 'Subtitrni yoqish/oʻchirish',
 			'hotkeys.actions.audioTrackNext' => 'Keyingi audio yoʻlak',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Keyingi subtitr yoʻlagi',
 			'hotkeys.actions.chapterNext' => 'Keyingi boʻlim',
 			'hotkeys.actions.chapterPrevious' => 'Oldingi boʻlim',
@@ -3549,6 +3361,8 @@ extension on TranslationsUz {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision darajasi',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision versiyasi',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision qatlamlari',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Asosiy qatlam mosligi',
 			'fileInfo.avcBitstream' => 'AVC bit oqimi',
 			'fileInfo.nalLengthSize' => 'NAL uzunlik oʻlchami',
@@ -3993,8 +3807,6 @@ extension on TranslationsUz {
 			'accountPreferences.subtitleAccessibility' => 'SDH subtitrlar',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH boʻlmagan subtitrlarga ustunlik berish',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH subtitrlarga ustunlik berish',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Faqat SDH subtitrlar',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Faqat SDH boʻlmagan subtitrlar',
 			'accountPreferences.forcedSubtitles' => 'Majburiy subtitrlar',
@@ -4063,6 +3875,8 @@ extension on TranslationsUz {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profilini oʻchirib boʻlmadi',
 			'errors.failedToRate' => 'Reytingni yangilab boʻlmadi',
 			'errors.reasonTimedOut' => 'ulanish vaqti tugadi',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'serverga ulanib boʻlmadi',
 			'errors.reasonRefused' => 'server soʻrovni rad etdi',
 			'errors.reasonNotFound' => 'element endi serverda yoʻq',
@@ -4507,8 +4321,6 @@ extension on TranslationsUz {
 			'playlists.created' => 'Ijro roʻyxati yaratildi',
 			'playlists.deleted' => 'Ijro roʻyxati oʻchirildi',
 			'playlists.itemAdded' => 'Roʻyxatga qoʻshildi',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Roʻyxatdan oʻchirildi',
 			'playlists.selectPlaylist' => 'Roʻyxatni tanlash',
 			'playlists.searchPlaylists' => 'Ijro roʻyxatlaridan qidirish...',
@@ -4577,6 +4389,8 @@ extension on TranslationsUz {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (${status} sinxronlanmoqda)',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Yuklab olindi ${file} - Yakunlash uchun bosing',
 			'downloads.partialDownloadClickToComplete' => 'Qisman yuklandi - Yakunlash uchun bosing',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Oʻchirilmoqda...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} oʻchirilmoqda... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Navbatda',

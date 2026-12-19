@@ -44,9 +44,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$common$zh common = Translations$common$zh.internal(_root);
 	@override late final Translations$screens$zh screens = Translations$screens$zh.internal(_root);
 	@override late final Translations$update$zh update = Translations$update$zh.internal(_root);
-	@override late final Translations$supporter$zh supporter = Translations$supporter$zh.internal(_root);
 	@override late final Translations$settings$zh settings = Translations$settings$zh.internal(_root);
-	@override late final Translations$themeEditor$zh themeEditor = Translations$themeEditor$zh.internal(_root);
 	@override late final Translations$search$zh search = Translations$search$zh.internal(_root);
 	@override late final Translations$hotkeys$zh hotkeys = Translations$hotkeys$zh.internal(_root);
 	@override late final Translations$fileInfo$zh fileInfo = Translations$fileInfo$zh.internal(_root);
@@ -216,30 +214,6 @@ class Translations$update$zh extends Translations$update$en {
 	@override String get checkFailed => '无法检查更新';
 }
 
-// Path: supporter
-class Translations$supporter$zh extends Translations$supporter$en {
-	Translations$supporter$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '主题包';
-	@override String get intro => '可选的一次性购买，提供以下外观类附加内容：';
-	@override String get presetThemes => '预设主题';
-	@override String get presetThemesDescription => '余烬、冰川、森林、梅子和纸张';
-	@override String get customTheme => '自定义主题';
-	@override String get customThemeDescription => '自行挑选每种颜色';
-	@override String buy({required Object price}) => '以 ${price} 购买';
-	@override String get loadingPrice => '正在加载价格…';
-	@override String get restore => '恢复购买';
-	@override String get pending => '你的购买正在等待付款或批准。商店完成处理后，附加内容将立即解锁。';
-	@override String get thankYouTitle => '感谢你的购买';
-	@override String get thankYouBody => '主题包已解锁。';
-	@override String get tileSubtitleThemesOnly => '一次性购买即可解锁主题';
-	@override String get tileUnlocked => '已解锁 — 感谢你的购买';
-	@override late final Translations$supporter$errors$zh errors = Translations$supporter$errors$zh.internal(_root);
-}
-
 // Path: settings
 class Translations$settings$zh extends Translations$settings$en {
 	Translations$settings$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get supportDeveloper => '支持 Plebeian';
 	@override String get supportDeveloperDescription => '通过 Liberapay 捐赠支持开发';
 	@override String get language => '语言';
-	@override String get theme => '主题';
 	@override String get appearance => '外观';
 	@override String get videoPlayback => '视频播放';
 	@override String get videoPlaybackDescription => '配置播放行为';
@@ -266,15 +239,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get secondsShort => '秒';
 	@override String get minutesShort => '分钟';
 	@override String durationHint({required Object min, required Object max}) => '输入时长（${min}–${max}）';
-	@override String get systemTheme => '系统';
-	@override String get lightTheme => '浅色';
-	@override String get darkTheme => '深色';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => '余烬';
-	@override String get glacierTheme => '冰川';
-	@override String get forestTheme => '森林';
-	@override String get plumTheme => '梅子';
-	@override String get paperTheme => '纸张';
 	@override String get libraryDensity => '媒体库密度';
 	@override String get displayScale => '界面缩放';
 	@override String get compact => '紧凑';
@@ -578,42 +542,6 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get playerScopeLibrary => '按媒体库';
 	@override String get playerScopeTitle => '按剧集或电影';
 	@override String get exportDialogTitle => '导出 Plebeian 设置';
-}
-
-// Path: themeEditor
-class Translations$themeEditor$zh extends Translations$themeEditor$en {
-	Translations$themeEditor$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => '内置';
-	@override String get presets => '预设';
-	@override String get custom => '自定义';
-	@override String get customEmpty => '尚未创建';
-	@override String get editCustom => '编辑自定义主题';
-	@override String get editCustomDescription => '自行选择每种颜色';
-	@override String get locked => '通过主题包解锁';
-	@override String get savedLocked => '已保存 — 通过主题包解锁';
-	@override String get title => '自定义主题';
-	@override String get startFrom => '从现有主题开始';
-	@override String get startFromDescription => '从其他主题复制所有颜色';
-	@override String get colors => '颜色';
-	@override String get preview => '预览';
-	@override late final Translations$themeEditor$slots$zh slots = Translations$themeEditor$slots$zh.internal(_root);
-	@override String get opacity => '不透明度';
-	@override String get hexHint => '#RRGGBB 或 #AARRGGBB';
-	@override String get fromOtherThemes => '来自其他主题';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme} · ${color}';
-	@override late final Translations$themeEditor$contrast$zh contrast = Translations$themeEditor$contrast$zh.internal(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}：${ratio}:1，低于建议的 ${minimum}:1';
-	@override String get discardTitle => '放弃更改？';
-	@override String get discardMessage => '未保存的颜色更改将会丢失。';
-	@override String get discard => '放弃';
-	@override String previewCardTitle({required Object number}) => '第${number}集';
-	@override String previewCardSubtitle({required Object minutes}) => '剩余 ${minutes} 分钟';
-	@override String get previewSwitch => '自动播放';
-	@override String get previewMutedText => '次要文字看起来是这样的';
 }
 
 // Path: search
@@ -2249,52 +2177,6 @@ class Translations$common$mediaKind$zh extends Translations$common$mediaKind$en 
 	@override String get folder => '文件夹';
 }
 
-// Path: supporter.errors
-class Translations$supporter$errors$zh extends Translations$supporter$errors$en {
-	Translations$supporter$errors$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => '无法进行购买。请确认你已登录商店，且此设备允许购买。';
-	@override String get productNotFound => '你的商店目前无法购买主题包。';
-	@override String get productQueryFailed => '无法加载价格。请检查网络连接后重试。';
-	@override String get purchaseFailed => '购买未完成。请重试。';
-	@override String get restoreFailed => '无法连接到商店以恢复你的购买。请重试。';
-	@override String get nothingToRestore => '未在此商店账户中找到主题包购买记录。';
-}
-
-// Path: themeEditor.slots
-class Translations$themeEditor$slots$zh extends Translations$themeEditor$slots$en {
-	Translations$themeEditor$slots$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => '背景';
-	@override String get surface => '表面';
-	@override String get outline => '描边';
-	@override String get text => '文字';
-	@override String get textMuted => '次要文字';
-	@override String get accent => '强调色';
-}
-
-// Path: themeEditor.contrast
-class Translations$themeEditor$contrast$zh extends Translations$themeEditor$contrast$en {
-	Translations$themeEditor$contrast$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => '背景上的文字';
-	@override String get textOnSurface => '表面上的文字';
-	@override String get textMutedOnBg => '背景上的次要文字';
-	@override String get textMutedOnSurface => '表面上的次要文字';
-	@override String get accentOnBg => '背景上的强调色';
-	@override String get accentOnSurface => '表面上的强调色';
-	@override String get labelOnAccent => '强调色上的按钮文字';
-}
-
 // Path: hotkeys.actions
 class Translations$hotkeys$actions$zh extends Translations$hotkeys$actions$en {
 	Translations$hotkeys$actions$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -3059,31 +2941,10 @@ extension on TranslationsZh {
 			'update.viewRelease' => '查看发布详情',
 			'update.latestVersion' => '当前已是最新版本',
 			'update.checkFailed' => '无法检查更新',
-			'supporter.title' => '主题包',
-			'supporter.intro' => '可选的一次性购买，提供以下外观类附加内容：',
-			'supporter.presetThemes' => '预设主题',
-			'supporter.presetThemesDescription' => '余烬、冰川、森林、梅子和纸张',
-			'supporter.customTheme' => '自定义主题',
-			'supporter.customThemeDescription' => '自行挑选每种颜色',
-			'supporter.buy' => ({required Object price}) => '以 ${price} 购买',
-			'supporter.loadingPrice' => '正在加载价格…',
-			'supporter.restore' => '恢复购买',
-			'supporter.pending' => '你的购买正在等待付款或批准。商店完成处理后，附加内容将立即解锁。',
-			'supporter.thankYouTitle' => '感谢你的购买',
-			'supporter.thankYouBody' => '主题包已解锁。',
-			'supporter.tileSubtitleThemesOnly' => '一次性购买即可解锁主题',
-			'supporter.tileUnlocked' => '已解锁 — 感谢你的购买',
-			'supporter.errors.storeUnavailable' => '无法进行购买。请确认你已登录商店，且此设备允许购买。',
-			'supporter.errors.productNotFound' => '你的商店目前无法购买主题包。',
-			'supporter.errors.productQueryFailed' => '无法加载价格。请检查网络连接后重试。',
-			'supporter.errors.purchaseFailed' => '购买未完成。请重试。',
-			'supporter.errors.restoreFailed' => '无法连接到商店以恢复你的购买。请重试。',
-			'supporter.errors.nothingToRestore' => '未在此商店账户中找到主题包购买记录。',
 			'settings.title' => '设置',
 			'settings.supportDeveloper' => '支持 Plebeian',
 			'settings.supportDeveloperDescription' => '通过 Liberapay 捐赠支持开发',
 			'settings.language' => '语言',
-			'settings.theme' => '主题',
 			'settings.appearance' => '外观',
 			'settings.videoPlayback' => '视频播放',
 			'settings.videoPlaybackDescription' => '配置播放行为',
@@ -3098,15 +2959,6 @@ extension on TranslationsZh {
 			'settings.secondsShort' => '秒',
 			'settings.minutesShort' => '分钟',
 			'settings.durationHint' => ({required Object min, required Object max}) => '输入时长（${min}–${max}）',
-			'settings.systemTheme' => '系统',
-			'settings.lightTheme' => '浅色',
-			'settings.darkTheme' => '深色',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => '余烬',
-			'settings.glacierTheme' => '冰川',
-			'settings.forestTheme' => '森林',
-			'settings.plumTheme' => '梅子',
-			'settings.paperTheme' => '纸张',
 			'settings.libraryDensity' => '媒体库密度',
 			'settings.displayScale' => '界面缩放',
 			'settings.compact' => '紧凑',
@@ -3410,44 +3262,6 @@ extension on TranslationsZh {
 			'settings.playerScopeLibrary' => '按媒体库',
 			'settings.playerScopeTitle' => '按剧集或电影',
 			'settings.exportDialogTitle' => '导出 Plebeian 设置',
-			'themeEditor.builtIn' => '内置',
-			'themeEditor.presets' => '预设',
-			'themeEditor.custom' => '自定义',
-			'themeEditor.customEmpty' => '尚未创建',
-			'themeEditor.editCustom' => '编辑自定义主题',
-			'themeEditor.editCustomDescription' => '自行选择每种颜色',
-			'themeEditor.locked' => '通过主题包解锁',
-			'themeEditor.savedLocked' => '已保存 — 通过主题包解锁',
-			'themeEditor.title' => '自定义主题',
-			'themeEditor.startFrom' => '从现有主题开始',
-			'themeEditor.startFromDescription' => '从其他主题复制所有颜色',
-			'themeEditor.colors' => '颜色',
-			'themeEditor.preview' => '预览',
-			'themeEditor.slots.bg' => '背景',
-			'themeEditor.slots.surface' => '表面',
-			'themeEditor.slots.outline' => '描边',
-			'themeEditor.slots.text' => '文字',
-			'themeEditor.slots.textMuted' => '次要文字',
-			'themeEditor.slots.accent' => '强调色',
-			'themeEditor.opacity' => '不透明度',
-			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
-			'themeEditor.fromOtherThemes' => '来自其他主题',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} · ${color}',
-			'themeEditor.contrast.textOnBg' => '背景上的文字',
-			'themeEditor.contrast.textOnSurface' => '表面上的文字',
-			'themeEditor.contrast.textMutedOnBg' => '背景上的次要文字',
-			'themeEditor.contrast.textMutedOnSurface' => '表面上的次要文字',
-			'themeEditor.contrast.accentOnBg' => '背景上的强调色',
-			'themeEditor.contrast.accentOnSurface' => '表面上的强调色',
-			'themeEditor.contrast.labelOnAccent' => '强调色上的按钮文字',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}：${ratio}:1，低于建议的 ${minimum}:1',
-			'themeEditor.discardTitle' => '放弃更改？',
-			'themeEditor.discardMessage' => '未保存的颜色更改将会丢失。',
-			'themeEditor.discard' => '放弃',
-			'themeEditor.previewCardTitle' => ({required Object number}) => '第${number}集',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '剩余 ${minutes} 分钟',
-			'themeEditor.previewSwitch' => '自动播放',
-			'themeEditor.previewMutedText' => '次要文字看起来是这样的',
 			'search.hint' => '搜索电影、剧集、音乐…',
 			'search.tryDifferentTerm' => '尝试不同的搜索词',
 			'search.searchYourMedia' => '搜索媒体',
@@ -3468,8 +3282,6 @@ extension on TranslationsZh {
 			'hotkeys.actions.muteToggle' => '切换静音',
 			'hotkeys.actions.subtitleToggle' => '切换字幕',
 			'hotkeys.actions.audioTrackNext' => '下一音轨',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => '下一字幕轨',
 			'hotkeys.actions.chapterNext' => '下一章节',
 			'hotkeys.actions.chapterPrevious' => '上一章节',
@@ -3538,6 +3350,8 @@ extension on TranslationsZh {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision 级别',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision 版本',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision 图层',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => '基础层兼容性',
 			'fileInfo.avcBitstream' => 'AVC 比特流',
 			'fileInfo.nalLengthSize' => 'NAL 长度',
@@ -3982,8 +3796,6 @@ extension on TranslationsZh {
 			'accountPreferences.subtitleAccessibility' => 'SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => '优先非 SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => '优先 SDH 字幕',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => '仅 SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => '仅非 SDH 字幕',
 			'accountPreferences.forcedSubtitles' => '强制字幕',
@@ -4052,6 +3864,8 @@ extension on TranslationsZh {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '无法删除 ${displayName}',
 			'errors.failedToRate' => '无法更新评分',
 			'errors.reasonTimedOut' => '连接超时',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => '无法连接到服务器',
 			'errors.reasonRefused' => '服务器拒绝了此请求',
 			'errors.reasonNotFound' => '该项目已不在服务器上',
@@ -4496,8 +4310,6 @@ extension on TranslationsZh {
 			'playlists.created' => '播放列表已创建',
 			'playlists.deleted' => '播放列表已删除',
 			'playlists.itemAdded' => '已添加到播放列表',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => '已从播放列表中移除',
 			'playlists.selectPlaylist' => '选择播放列表',
 			'playlists.searchPlaylists' => '搜索播放列表…',
@@ -4566,6 +4378,8 @@ extension on TranslationsZh {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file}（正在同步 ${status}）',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '已下载 ${file} — 点击以完成',
 			'downloads.partialDownloadClickToComplete' => '已部分下载 — 点击以完成',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => '正在删除…',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '正在删除 ${title}…（${current}/${total}）',
 			'downloads.queuedTooltip' => '已排队',

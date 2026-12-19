@@ -9,7 +9,7 @@ import 'package:plebeian/screens/settings/keyboard_shortcuts_screen.dart';
 import 'package:plebeian/services/base_shared_preferences_service.dart';
 import 'package:plebeian/services/keyboard_shortcuts_service.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/dialog_action_button.dart';
 import 'package:plebeian/widgets/focusable_list_tile.dart';
 import 'package:plebeian/widgets/hotkey_recorder.dart';
@@ -156,7 +156,7 @@ Future<void> _pumpScreen(WidgetTester tester, KeyboardShortcutsService service) 
   await tester.pumpWidget(
     TranslationProvider(
       child: MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: KeyboardShortcutsScreen(keyboardService: service),
       ),
     ),

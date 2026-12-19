@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_foundation/shared_preferences_foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:material_ui/material_ui.dart' as material show ThemeMode;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
@@ -28,7 +27,7 @@ import 'profiles/profile_activation.dart';
 import 'profiles/profile_selection_policy.dart';
 import 'models/external_player_models.dart';
 import 'mixins/mounted_set_state_mixin.dart';
-import 'theme/mono_theme.dart';
+import 'theme/design_theme.dart';
 import 'profiles/plex_home_service.dart';
 import 'screens/auth_screen.dart';
 import 'screens/profile/pin_entry_dialog.dart';
@@ -59,7 +58,6 @@ import 'providers/account_preferences_controller.dart';
 import 'services/account_preferences_repository.dart';
 import 'providers/multi_server_provider.dart';
 import 'providers/theme_provider.dart';
-import 'services/supporter/supporter_service.dart';
 import 'providers/download_provider.dart';
 import 'providers/offline_mode_provider.dart';
 import 'providers/offline_watch_provider.dart';
@@ -144,9 +142,6 @@ void _absorbZeroOffsetPointerEvent(PointerEvent event) {
 void _registerTvosPlatformPlugins() {
   if (!Platform.isIOS) return; // tvOS reports as iOS via dart:io.
   SharedPreferencesFoundation.registerWith();
-  // in_app_purchase needs no entry here: `InAppPurchase.instance` registers
-  // its StoreKit platform on first use (tvOS reports iOS), which
-  // SupporterService reaches only in SUPPORTER_MODE=iap builds.
 }
 
 void main() {
@@ -196,8 +191,8 @@ void _bootstrapApp() {
       ),
       discard: (dependencies) => dependencies.appDatabase.close(),
       onCommitted: (dependencies) => _startNonessentialInitialization(dependencies.settings),
-      lightTheme: monoTheme(MonoPalette.light),
-      darkTheme: monoTheme(MonoPalette.dark),
+      lightTheme: designTheme(Brightness.light, designLanguage: DesignLanguage.auto),
+      darkTheme: designTheme(Brightness.dark, designLanguage: DesignLanguage.auto),
       resolveTheme: _resolveStartupTheme,
       // Android runs the Flutter surface in transparent mode over a window
       // whose background PlebeianActivity already restored, so the loading frame
@@ -213,27 +208,15 @@ void _bootstrapApp() {
 /// Also themes the native window frame, which is already on screen and would
 /// otherwise keep the platform theme until [ThemeProvider] exists.
 ///
-/// Both singletons are memoised and awaited again by the gate, so this costs
-/// one preference load and one platform-channel round trip, shared. TV
-/// detection has to come first: the `themeMode` default is TV-aware and
-/// [TvDetectionService.isTVSync] answers false until its singleton exists,
-/// which would make a fresh Android TV install resolve the light theme.
-///
-/// A stored Supporter perk is gated by the cached entitlement, the same rule
-/// [ThemeProvider] applies, so a locked perk never flashes and an unlocked one
-/// never flashes the fallback. That fallback is the same TV-aware default.
 Future<StartupThemeResolution> _resolveStartupTheme() async {
   final settings = await SettingsService.getInstance();
-  await TvDetectionService.getInstance(forceTv: settings.read(SettingsService.forceTvMode));
-  final palette = ThemeProvider.resolveStored(settings, unlocked: SupporterService.startupUnlocked(settings)).palette;
   final designLanguage = settings.read(SettingsService.designLanguage);
   ThemeProvider.applyWindowChromeBrightness(
-    ThemeProvider.isDarkFor(palette, WidgetsBinding.instance.platformDispatcher.platformBrightness),
+    WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark,
   );
   return (
-    themeMode: ThemeProvider.materialThemeModeFor(palette),
-    lightTheme: ThemeProvider.lightThemeFor(palette, designLanguage: designLanguage),
-    darkTheme: ThemeProvider.darkThemeFor(palette, designLanguage: designLanguage),
+    lightTheme: designTheme(Brightness.light, designLanguage: designLanguage),
+    darkTheme: designTheme(Brightness.dark, designLanguage: designLanguage),
   );
 }
 
@@ -631,8 +614,8 @@ Future<void> showRepairOutcomeDialog(
   );
 }
 
-/// Theme the startup frames adopt once the persisted preference is readable.
-typedef StartupThemeResolution = ({material.ThemeMode themeMode, ThemeData lightTheme, ThemeData darkTheme});
+/// Rendering data for the persisted design language once it is readable.
+typedef StartupThemeResolution = ({ThemeData lightTheme, ThemeData darkTheme});
 
 /// Mounts a Flutter-owned startup frame before invoking the asynchronous
 /// initialization gate. The generic seam keeps frame ordering, failure, and
@@ -649,7 +632,6 @@ class StartupBootstrap<T> extends StatefulWidget {
     this.repair = repairStartupStorage,
     this.lightTheme,
     this.darkTheme,
-    this.themeMode = material.ThemeMode.system,
     this.resolveTheme,
     this.transparentWhileLoading = false,
   });
@@ -676,20 +658,16 @@ class StartupBootstrap<T> extends StatefulWidget {
 
   final ThemeData? lightTheme;
   final ThemeData? darkTheme;
-  final material.ThemeMode themeMode;
 
-  /// Reads the persisted theme so the startup frames match the one the app
-  /// settles on. Until it answers, [themeMode] resolves from platform
-  /// brightness, which disagrees with the app's own default on every device
-  /// that reports light while running the dark or OLED theme (#1833).
+  /// Reads the persisted design language for the startup frames. Brightness
+  /// follows the platform throughout the startup sequence.
   final Future<StartupThemeResolution> Function()? resolveTheme;
 
   /// Whether the platform window behind Flutter already paints the launch
   /// background, so the loading frame must not cover it.
   ///
   /// True only on Android, where `TransparencyMode.transparent` lets the
-  /// window decor show through and `PlebeianActivity` has already restored the
-  /// persisted launch colour.
+  /// window decor show through during initialization.
   final bool transparentWhileLoading;
 
   @override
@@ -848,7 +826,6 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
             theme: resolved?.lightTheme ?? widget.lightTheme,
             darkTheme: resolved?.darkTheme ?? widget.darkTheme,
-            themeMode: resolved?.themeMode ?? widget.themeMode,
             builder: (context, child) => AppSystemUiStyle(child: _withLegacyMaterial(child!)),
             home: Builder(builder: _buildBootstrapHome),
           ),
@@ -1887,16 +1864,7 @@ class _MainAppState extends State<MainApp> with WidgetsBindingObserver {
         ProxyProvider<AccountPreferencesController, AccountPreferencesRepository>(
           update: (_, controller, _) => controller.repository,
         ),
-        // App-global: a Supporter purchase belongs to the store account on this
-        // device, not to a profile.
-        ChangeNotifierProvider(
-          create: (context) {
-            final supporter = SupporterService();
-            unawaited(supporter.init());
-            return supporter;
-          },
-        ),
-        ChangeNotifierProvider(create: (context) => ThemeProvider(supporter: context.read<SupporterService>())),
+        ChangeNotifierProvider(create: (context) => ThemeProvider()),
         // Shader presets are app-global — deliberately outside the
         // profile-scoped session in ProfileSessionScreen.
         ChangeNotifierProvider(create: (context) => ShaderProvider()),
@@ -1948,7 +1916,6 @@ class _AppShell extends StatelessWidget {
                     localizationsDelegates: GlobalMaterialLocalizations.delegates,
                     theme: themeProvider.lightTheme,
                     darkTheme: themeProvider.darkTheme,
-                    themeMode: themeProvider.materialThemeMode,
                     navigatorKey: rootNavigatorKey,
                     navigatorObservers: [BackKeySuppressorObserver()],
                     home: SetupScreen(databaseRecoveryOutcome: databaseRecoveryOutcome),

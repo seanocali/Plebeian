@@ -21,7 +21,7 @@ import 'package:plebeian/screens/livetv/live_tv_screen.dart';
 import 'package:plebeian/screens/livetv/tabs/guide_tab.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/multi_server_fixtures.dart';
@@ -169,7 +169,7 @@ void main() {
         child: InputModeTracker(
           child: ChangeNotifierProvider<MultiServerProvider>.value(
             value: provider,
-            child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const LiveTvScreen()),
+            child: MaterialApp(theme: designTheme(Brightness.dark), home: const LiveTvScreen()),
           ),
         ),
       ),
@@ -328,7 +328,7 @@ Future<_LiveTvHarness> _pumpLiveTvScreen(
       child: InputModeTracker(
         child: ChangeNotifierProvider<MultiServerProvider>.value(
           value: provider,
-          child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const LiveTvScreen()),
+          child: MaterialApp(theme: designTheme(Brightness.dark), home: const LiveTvScreen()),
         ),
       ),
     ),

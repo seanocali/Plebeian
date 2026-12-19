@@ -32,7 +32,7 @@ import 'package:plebeian/services/playlist_items_loader.dart';
 import 'package:plebeian/services/plex_api_cache.dart';
 import 'package:plebeian/services/plex_client.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/active_client_scope.dart';
 import 'package:plebeian/utils/media_navigation_helper.dart';
 import 'package:plebeian/utils/media_server_http_client.dart';
@@ -924,7 +924,7 @@ class _PlaylistHarness {
           ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfile),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark).copyWith(platform: platform),
+          theme: designTheme(Brightness.dark).copyWith(platform: platform),
           home: child,
         ),
       ),

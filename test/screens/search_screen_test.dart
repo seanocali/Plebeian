@@ -26,7 +26,7 @@ import 'package:plebeian/screens/search_screen.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/storage_service.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:plebeian/widgets/backend_badge.dart';
@@ -880,7 +880,7 @@ Future<(_FakeMediaServerClient, GlobalKey<State<SearchScreen>>)> _pumpTvSearchSc
           ChangeNotifierProvider<LibrariesProvider>.value(value: librariesProvider),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: SearchScreen(key: key),
         ),
       ),

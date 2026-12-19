@@ -44,9 +44,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$az common = _Translations$common$az._(_root);
 	@override late final _Translations$screens$az screens = _Translations$screens$az._(_root);
 	@override late final _Translations$update$az update = _Translations$update$az._(_root);
-	@override late final _Translations$supporter$az supporter = _Translations$supporter$az._(_root);
 	@override late final _Translations$settings$az settings = _Translations$settings$az._(_root);
-	@override late final _Translations$themeEditor$az themeEditor = _Translations$themeEditor$az._(_root);
 	@override late final _Translations$search$az search = _Translations$search$az._(_root);
 	@override late final _Translations$hotkeys$az hotkeys = _Translations$hotkeys$az._(_root);
 	@override late final _Translations$fileInfo$az fileInfo = _Translations$fileInfo$az._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$az extends Translations$update$en {
 	@override String get checkFailed => 'Yenilənmələr yoxlanıla bilmədi';
 }
 
-// Path: supporter
-class _Translations$supporter$az extends Translations$supporter$en {
-	_Translations$supporter$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Mövzu paketi';
-	@override String get intro => 'Kosmetik əlavələr gətirən istəyə bağlı birdəfəlik alış:';
-	@override String get presetThemes => 'Hazır mövzular';
-	@override String get presetThemesDescription => 'Köz, Buzlaq, Meşə, Gavalı və Kağız';
-	@override String get customTheme => 'Xüsusi mövzu';
-	@override String get customThemeDescription => 'Bütün rəngləri özünüz seçin';
-	@override String buy({required Object price}) => '${price} qiymətinə al';
-	@override String get loadingPrice => 'Qiymət yüklənir...';
-	@override String get restore => 'Alışları bərpa et';
-	@override String get pending => 'Alışınız ödəniş və ya təsdiq gözləyir. Mağaza onu tamamlayan kimi əlavələr açılacaq.';
-	@override String get thankYouTitle => 'Alışınız üçün təşəkkür edirik';
-	@override String get thankYouBody => 'Mövzu paketi açıldı.';
-	@override String get tileSubtitleThemesOnly => 'Mövzuları birdəfəlik alışla açın';
-	@override String get tileUnlocked => 'Açıldı — alışınız üçün təşəkkür edirik';
-	@override late final _Translations$supporter$errors$az errors = _Translations$supporter$errors$az._(_root);
-}
-
 // Path: settings
 class _Translations$settings$az extends Translations$settings$en {
 	_Translations$settings$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get supportDeveloper => 'Plebeian-yə dəstək ol';
 	@override String get supportDeveloperDescription => 'İnkişafı maliyyələşdirmək üçün Liberapay vasitəsilə iyanə edin';
 	@override String get language => 'Dil';
-	@override String get theme => 'Mövzu';
 	@override String get appearance => 'Görünüş';
 	@override String get videoPlayback => 'Video oynatma';
 	@override String get videoPlaybackDescription => 'Oynatma davranışını tənzimləyin';
@@ -266,15 +239,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get secondsShort => 'san';
 	@override String get minutesShort => 'dəq';
 	@override String durationHint({required Object min, required Object max}) => 'Müddəti daxil edin (${min}-${max})';
-	@override String get systemTheme => 'Sistem';
-	@override String get lightTheme => 'Açıq';
-	@override String get darkTheme => 'Tünd';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Köz';
-	@override String get glacierTheme => 'Buzlaq';
-	@override String get forestTheme => 'Meşə';
-	@override String get plumTheme => 'Gavalı';
-	@override String get paperTheme => 'Kağız';
 	@override String get libraryDensity => 'Kitabxana sıxlığı';
 	@override String get displayScale => 'Ekran miqyası';
 	@override String get compact => 'Sıx';
@@ -578,42 +542,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Kitabxana üzrə';
 	@override String get playerScopeTitle => 'Serial və ya film üzrə';
 	@override String get exportDialogTitle => 'Plebeian tənzimləmələrini ixrac et';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$az extends Translations$themeEditor$en {
-	_Translations$themeEditor$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Daxili';
-	@override String get presets => 'Hazır mövzular';
-	@override String get custom => 'Xüsusi';
-	@override String get customEmpty => 'Hələ yaradılmayıb';
-	@override String get editCustom => 'Xüsusi mövzuya düzəliş et';
-	@override String get editCustomDescription => 'Bütün rəngləri özünüz seçin';
-	@override String get locked => 'Mövzu paketi ilə açın';
-	@override String get savedLocked => 'Yadda saxlanılıb — Mövzu paketi ilə açılır';
-	@override String get title => 'Xüsusi mövzu';
-	@override String get startFrom => 'Başlanğıc mövzu';
-	@override String get startFromDescription => 'Bütün rəngləri başqa mövzudan kopyala';
-	@override String get colors => 'Rənglər';
-	@override String get preview => 'Önizləmə';
-	@override late final _Translations$themeEditor$slots$az slots = _Translations$themeEditor$slots$az._(_root);
-	@override String get opacity => 'Şəffaflıq';
-	@override String get hexHint => '#RRGGBB və ya #AARRGGBB';
-	@override String get fromOtherThemes => 'Digər mövzulardan';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme}: ${color}';
-	@override late final _Translations$themeEditor$contrast$az contrast = _Translations$themeEditor$contrast$az._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, tövsiyə olunan ${minimum}:1-dən aşağı';
-	@override String get discardTitle => 'Dəyişikliklərdən imtina edilsin?';
-	@override String get discardMessage => 'Yadda saxlanmamış rəng dəyişiklikləriniz itəcək.';
-	@override String get discard => 'İmtina et';
-	@override String previewCardTitle({required Object number}) => 'Seriya ${number}';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} dəq qaldı';
-	@override String get previewSwitch => 'Avtomatik oynatma';
-	@override String get previewMutedText => 'Köməkçi mətn belə görünür';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$az extends Translations$common$mediaKind$en
 	@override String get folder => 'Qovluq';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$az extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Alışlar əlçatan deyil. Mağazaya daxil olduğunuzu və bu cihazda alışlara icazə verildiyini yoxlayın.';
-	@override String get productNotFound => 'Mövzu paketi hazırda mağazanızda əlçatan deyil.';
-	@override String get productQueryFailed => 'Qiymət yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.';
-	@override String get purchaseFailed => 'Alış baş tutmadı. Yenidən cəhd edin.';
-	@override String get restoreFailed => 'Alışınızı bərpa etmək üçün mağazaya qoşulmaq mümkün olmadı. Yenidən cəhd edin.';
-	@override String get nothingToRestore => 'Bu mağaza hesabı üçün Mövzu paketi alışı tapılmadı.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$az extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Arxa fon';
-	@override String get surface => 'Səth';
-	@override String get outline => 'Kontur';
-	@override String get text => 'Mətn';
-	@override String get textMuted => 'Köməkçi mətn';
-	@override String get accent => 'Vurğu';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$az extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Arxa fonda mətn';
-	@override String get textOnSurface => 'Səthdə mətn';
-	@override String get textMutedOnBg => 'Arxa fonda köməkçi mətn';
-	@override String get textMutedOnSurface => 'Səthdə köməkçi mətn';
-	@override String get accentOnBg => 'Arxa fonda vurğu';
-	@override String get accentOnSurface => 'Səthdə vurğu';
-	@override String get labelOnAccent => 'Vurğu üzərində düymə mətni';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$az extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$az._(TranslationsAz root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsAz {
 			'update.viewRelease' => 'Buraxılışa bax',
 			'update.latestVersion' => 'Siz ən son versiyadasınız',
 			'update.checkFailed' => 'Yenilənmələr yoxlanıla bilmədi',
-			'supporter.title' => 'Mövzu paketi',
-			'supporter.intro' => 'Kosmetik əlavələr gətirən istəyə bağlı birdəfəlik alış:',
-			'supporter.presetThemes' => 'Hazır mövzular',
-			'supporter.presetThemesDescription' => 'Köz, Buzlaq, Meşə, Gavalı və Kağız',
-			'supporter.customTheme' => 'Xüsusi mövzu',
-			'supporter.customThemeDescription' => 'Bütün rəngləri özünüz seçin',
-			'supporter.buy' => ({required Object price}) => '${price} qiymətinə al',
-			'supporter.loadingPrice' => 'Qiymət yüklənir...',
-			'supporter.restore' => 'Alışları bərpa et',
-			'supporter.pending' => 'Alışınız ödəniş və ya təsdiq gözləyir. Mağaza onu tamamlayan kimi əlavələr açılacaq.',
-			'supporter.thankYouTitle' => 'Alışınız üçün təşəkkür edirik',
-			'supporter.thankYouBody' => 'Mövzu paketi açıldı.',
-			'supporter.tileSubtitleThemesOnly' => 'Mövzuları birdəfəlik alışla açın',
-			'supporter.tileUnlocked' => 'Açıldı — alışınız üçün təşəkkür edirik',
-			'supporter.errors.storeUnavailable' => 'Alışlar əlçatan deyil. Mağazaya daxil olduğunuzu və bu cihazda alışlara icazə verildiyini yoxlayın.',
-			'supporter.errors.productNotFound' => 'Mövzu paketi hazırda mağazanızda əlçatan deyil.',
-			'supporter.errors.productQueryFailed' => 'Qiymət yüklənə bilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.',
-			'supporter.errors.purchaseFailed' => 'Alış baş tutmadı. Yenidən cəhd edin.',
-			'supporter.errors.restoreFailed' => 'Alışınızı bərpa etmək üçün mağazaya qoşulmaq mümkün olmadı. Yenidən cəhd edin.',
-			'supporter.errors.nothingToRestore' => 'Bu mağaza hesabı üçün Mövzu paketi alışı tapılmadı.',
 			'settings.title' => 'Tənzimləmələr',
 			'settings.supportDeveloper' => 'Plebeian-yə dəstək ol',
 			'settings.supportDeveloperDescription' => 'İnkişafı maliyyələşdirmək üçün Liberapay vasitəsilə iyanə edin',
 			'settings.language' => 'Dil',
-			'settings.theme' => 'Mövzu',
 			'settings.appearance' => 'Görünüş',
 			'settings.videoPlayback' => 'Video oynatma',
 			'settings.videoPlaybackDescription' => 'Oynatma davranışını tənzimləyin',
@@ -3109,15 +2970,6 @@ extension on TranslationsAz {
 			'settings.secondsShort' => 'san',
 			'settings.minutesShort' => 'dəq',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Müddəti daxil edin (${min}-${max})',
-			'settings.systemTheme' => 'Sistem',
-			'settings.lightTheme' => 'Açıq',
-			'settings.darkTheme' => 'Tünd',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Köz',
-			'settings.glacierTheme' => 'Buzlaq',
-			'settings.forestTheme' => 'Meşə',
-			'settings.plumTheme' => 'Gavalı',
-			'settings.paperTheme' => 'Kağız',
 			'settings.libraryDensity' => 'Kitabxana sıxlığı',
 			'settings.displayScale' => 'Ekran miqyası',
 			'settings.compact' => 'Sıx',
@@ -3421,44 +3273,6 @@ extension on TranslationsAz {
 			'settings.playerScopeLibrary' => 'Kitabxana üzrə',
 			'settings.playerScopeTitle' => 'Serial və ya film üzrə',
 			'settings.exportDialogTitle' => 'Plebeian tənzimləmələrini ixrac et',
-			'themeEditor.builtIn' => 'Daxili',
-			'themeEditor.presets' => 'Hazır mövzular',
-			'themeEditor.custom' => 'Xüsusi',
-			'themeEditor.customEmpty' => 'Hələ yaradılmayıb',
-			'themeEditor.editCustom' => 'Xüsusi mövzuya düzəliş et',
-			'themeEditor.editCustomDescription' => 'Bütün rəngləri özünüz seçin',
-			'themeEditor.locked' => 'Mövzu paketi ilə açın',
-			'themeEditor.savedLocked' => 'Yadda saxlanılıb — Mövzu paketi ilə açılır',
-			'themeEditor.title' => 'Xüsusi mövzu',
-			'themeEditor.startFrom' => 'Başlanğıc mövzu',
-			'themeEditor.startFromDescription' => 'Bütün rəngləri başqa mövzudan kopyala',
-			'themeEditor.colors' => 'Rənglər',
-			'themeEditor.preview' => 'Önizləmə',
-			'themeEditor.slots.bg' => 'Arxa fon',
-			'themeEditor.slots.surface' => 'Səth',
-			'themeEditor.slots.outline' => 'Kontur',
-			'themeEditor.slots.text' => 'Mətn',
-			'themeEditor.slots.textMuted' => 'Köməkçi mətn',
-			'themeEditor.slots.accent' => 'Vurğu',
-			'themeEditor.opacity' => 'Şəffaflıq',
-			'themeEditor.hexHint' => '#RRGGBB və ya #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Digər mövzulardan',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
-			'themeEditor.contrast.textOnBg' => 'Arxa fonda mətn',
-			'themeEditor.contrast.textOnSurface' => 'Səthdə mətn',
-			'themeEditor.contrast.textMutedOnBg' => 'Arxa fonda köməkçi mətn',
-			'themeEditor.contrast.textMutedOnSurface' => 'Səthdə köməkçi mətn',
-			'themeEditor.contrast.accentOnBg' => 'Arxa fonda vurğu',
-			'themeEditor.contrast.accentOnSurface' => 'Səthdə vurğu',
-			'themeEditor.contrast.labelOnAccent' => 'Vurğu üzərində düymə mətni',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, tövsiyə olunan ${minimum}:1-dən aşağı',
-			'themeEditor.discardTitle' => 'Dəyişikliklərdən imtina edilsin?',
-			'themeEditor.discardMessage' => 'Yadda saxlanmamış rəng dəyişiklikləriniz itəcək.',
-			'themeEditor.discard' => 'İmtina et',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Seriya ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} dəq qaldı',
-			'themeEditor.previewSwitch' => 'Avtomatik oynatma',
-			'themeEditor.previewMutedText' => 'Köməkçi mətn belə görünür',
 			'search.hint' => 'Kino, serial, musiqi axtar...',
 			'search.tryDifferentTerm' => 'Fərqli axtarış sözü cəhd edin',
 			'search.searchYourMedia' => 'Mediyanızda axtarın',
@@ -3479,8 +3293,6 @@ extension on TranslationsAz {
 			'hotkeys.actions.muteToggle' => 'Səsi aç/bağla',
 			'hotkeys.actions.subtitleToggle' => 'Altyazını aç/bağla',
 			'hotkeys.actions.audioTrackNext' => 'Növbəti səs zolağı',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Növbəti altyazı zolağı',
 			'hotkeys.actions.chapterNext' => 'Növbəti hissə',
 			'hotkeys.actions.chapterPrevious' => 'Əvvəlki hissə',
@@ -3549,6 +3361,8 @@ extension on TranslationsAz {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision səviyyəsi',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision versiyası',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision təbəqələri',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Baza təbəqə uyğunluğu',
 			'fileInfo.avcBitstream' => 'AVC bit axını',
 			'fileInfo.nalLengthSize' => 'NAL uzunluq ölçüsü',
@@ -3993,8 +3807,6 @@ extension on TranslationsAz {
 			'accountPreferences.subtitleAccessibility' => 'SDH altyazıları',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH olmayan altyazılara üstünlük ver',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH altyazılarına üstünlük ver',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Yalnız SDH altyazıları',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Yalnız SDH olmayan altyazılar',
 			'accountPreferences.forcedSubtitles' => 'Məcburi altyazılar',
@@ -4063,6 +3875,8 @@ extension on TranslationsAz {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profili silinə bilmədi',
 			'errors.failedToRate' => 'Reytinq yenilənə bilmədi',
 			'errors.reasonTimedOut' => 'bağlantının vaxtı bitdi',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'serverə çatmaq mümkün olmadı',
 			'errors.reasonRefused' => 'server sorğunu rədd etdi',
 			'errors.reasonNotFound' => 'element artıq serverdə yoxdur',
@@ -4507,8 +4321,6 @@ extension on TranslationsAz {
 			'playlists.created' => 'Oynatma siyahısı yaradıldı',
 			'playlists.deleted' => 'Oynatma siyahısı silindi',
 			'playlists.itemAdded' => 'Oynatma siyahısına əlavə edildi',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Oynatma siyahısından silindi',
 			'playlists.selectPlaylist' => 'Oynatma siyahısı seç',
 			'playlists.searchPlaylists' => 'Oynatma siyahılarında axtar...',
@@ -4577,6 +4389,8 @@ extension on TranslationsAz {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (${status} eyniləşdirilir)',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Yükləndi ${file} - Tamamlamaq üçün toxunun',
 			'downloads.partialDownloadClickToComplete' => 'Hissəvi yükləndi - Tamamlamaq üçün toxunun',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Silinir...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} silinir... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Növbədədir',

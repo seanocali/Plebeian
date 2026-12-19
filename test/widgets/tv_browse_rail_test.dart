@@ -17,7 +17,7 @@ import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/services/device_performance.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/animated_dim_scrim.dart';
 import 'package:plebeian/widgets/media_card.dart';
@@ -429,7 +429,7 @@ void main() {
         create: (_) => testMultiServerProvider(serverManager),
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Builder(
               // The semantic selection proxy is gated on accessibleNavigation:
               // it only exists while an accessibility service is attached.
@@ -508,7 +508,7 @@ void main() {
         create: (_) => testMultiServerProvider(serverManager),
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Builder(
               // The semantic selection proxy is gated on accessibleNavigation:
               // it only exists while an accessibility service is attached.
@@ -546,7 +546,9 @@ void main() {
     expect(animatedOffset, greaterThan(initialOffset));
     expect(tester.hasRunningAnimations, isTrue);
 
-    final snapshots = tester.widgetList<SnapshotWidget>(find.byType(SnapshotWidget));
+    final snapshots = tester.widgetList<SnapshotWidget>(
+      find.descendant(of: find.byType(TvBrowseRail), matching: find.byType(SnapshotWidget)),
+    );
     expect(snapshots, isNotEmpty);
     expect(snapshots.every((widget) => widget.controller.allowSnapshotting), isTrue);
     await tester.pumpAndSettle();
@@ -556,7 +558,7 @@ void main() {
 
   testWidgets('active hub header uses theme foreground in light mode', (tester) async {
     final serverManager = MultiServerManager();
-    final theme = monoTheme(MonoPalette.light);
+    final theme = designTheme(Brightness.light);
     final episode = testMediaItem(
       id: 'episode_1',
       backend: MediaBackend.plex,
@@ -609,7 +611,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -653,7 +655,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -696,7 +698,7 @@ void main() {
         create: (_) => testMultiServerProvider(serverManager),
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -786,7 +788,7 @@ void main() {
         create: (_) => testMultiServerProvider(serverManager),
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -866,7 +868,7 @@ void main() {
         create: (_) => testMultiServerProvider(serverManager),
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -945,7 +947,7 @@ void main() {
         create: (_) => testMultiServerProvider(serverManager),
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -1005,7 +1007,7 @@ void main() {
         create: (_) => testMultiServerProvider(serverManager),
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -1075,7 +1077,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -1130,7 +1132,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: StatefulBuilder(
               builder: (context, setState) {
@@ -1192,7 +1194,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -1244,7 +1246,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -1286,7 +1288,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -1362,7 +1364,7 @@ void main() {
         value: multiServerProvider,
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -1406,7 +1408,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -1486,7 +1488,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: StatefulBuilder(
               builder: (context, setParentState) {
@@ -1599,7 +1601,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -1682,7 +1684,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -1758,7 +1760,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: StatefulBuilder(
               builder: (context, setParentState) {
@@ -1860,7 +1862,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: StatefulBuilder(
               builder: (context, setParentState) {
@@ -1936,7 +1938,7 @@ void main() {
         ChangeNotifierProvider<MultiServerProvider>(
           create: (_) => testMultiServerProvider(serverManager),
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 700,
@@ -2025,7 +2027,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -2098,7 +2100,7 @@ void main() {
         ChangeNotifierProvider<MultiServerProvider>(
           create: (_) => testMultiServerProvider(serverManager),
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -2190,7 +2192,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -2261,7 +2263,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: Stack(
               children: [
@@ -2326,7 +2328,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -2361,7 +2363,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 896,
@@ -2415,7 +2417,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>(
         create: (_) => testMultiServerProvider(serverManager),
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1060,
@@ -2456,7 +2458,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>.value(
         value: multiServerProvider,
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -2510,7 +2512,7 @@ void main() {
         value: multiServerProvider,
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -2588,7 +2590,7 @@ void main() {
         value: multiServerProvider,
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -2667,7 +2669,7 @@ void main() {
           value: multiServerProvider,
           child: InputModeTracker(
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: Scaffold(
                 body: SizedBox(
                   width: 1280,
@@ -2962,7 +2964,7 @@ void main() {
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: stack.active),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -3046,7 +3048,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>.value(
         value: multiServerProvider,
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -3098,7 +3100,7 @@ void main() {
       return ChangeNotifierProvider<MultiServerProvider>.value(
         value: multiServerProvider,
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,
@@ -3165,7 +3167,7 @@ void main() {
         child: ChangeNotifierProvider<MultiServerProvider>.value(
           value: multiServerProvider,
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: SizedBox(
                 width: 1280,
@@ -3236,7 +3238,7 @@ void main() {
       ChangeNotifierProvider<MultiServerProvider>.value(
         value: multiServerProvider,
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 1280,

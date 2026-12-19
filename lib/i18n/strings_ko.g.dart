@@ -44,9 +44,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$ko common = _Translations$common$ko._(_root);
 	@override late final _Translations$screens$ko screens = _Translations$screens$ko._(_root);
 	@override late final _Translations$update$ko update = _Translations$update$ko._(_root);
-	@override late final _Translations$supporter$ko supporter = _Translations$supporter$ko._(_root);
 	@override late final _Translations$settings$ko settings = _Translations$settings$ko._(_root);
-	@override late final _Translations$themeEditor$ko themeEditor = _Translations$themeEditor$ko._(_root);
 	@override late final _Translations$search$ko search = _Translations$search$ko._(_root);
 	@override late final _Translations$hotkeys$ko hotkeys = _Translations$hotkeys$ko._(_root);
 	@override late final _Translations$fileInfo$ko fileInfo = _Translations$fileInfo$ko._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$ko extends Translations$update$en {
 	@override String get checkFailed => '업데이트 확인 실패';
 }
 
-// Path: supporter
-class _Translations$supporter$ko extends Translations$supporter$en {
-	_Translations$supporter$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '테마 팩';
-	@override String get intro => '외형 꾸미기 기능을 추가하는 선택형 1회성 구매입니다:';
-	@override String get presetThemes => '프리셋 테마';
-	@override String get presetThemesDescription => '불씨, 빙하, 숲, 자두, 종이';
-	@override String get customTheme => '사용자 지정 테마';
-	@override String get customThemeDescription => '모든 색상을 직접 선택';
-	@override String buy({required Object price}) => '${price}에 구매';
-	@override String get loadingPrice => '가격 불러오는 중...';
-	@override String get restore => '구매 복원';
-	@override String get pending => '구매가 결제 또는 승인 대기 중입니다. 스토어에서 처리가 완료되는 즉시 추가 기능이 잠금 해제됩니다.';
-	@override String get thankYouTitle => '구매해 주셔서 감사합니다';
-	@override String get thankYouBody => '테마 팩이 잠금 해제되었습니다.';
-	@override String get tileSubtitleThemesOnly => '1회성 구매로 테마 잠금 해제';
-	@override String get tileUnlocked => '잠금 해제됨 — 구매해 주셔서 감사합니다';
-	@override late final _Translations$supporter$errors$ko errors = _Translations$supporter$errors$ko._(_root);
-}
-
 // Path: settings
 class _Translations$settings$ko extends Translations$settings$en {
 	_Translations$settings$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get supportDeveloper => 'Plebeian 후원하기';
 	@override String get supportDeveloperDescription => 'Liberapay로 후원하여 개발 지원';
 	@override String get language => '언어';
-	@override String get theme => '테마';
 	@override String get appearance => '디자인';
 	@override String get videoPlayback => '비디오 재생';
 	@override String get videoPlaybackDescription => '재생 동작 설정';
@@ -266,15 +239,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get secondsShort => '초';
 	@override String get minutesShort => '분';
 	@override String durationHint({required Object min, required Object max}) => '기간 입력 (${min}-${max})';
-	@override String get systemTheme => '시스템';
-	@override String get lightTheme => '라이트';
-	@override String get darkTheme => '다크';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => '불씨';
-	@override String get glacierTheme => '빙하';
-	@override String get forestTheme => '숲';
-	@override String get plumTheme => '자두';
-	@override String get paperTheme => '종이';
 	@override String get libraryDensity => '라이브러리 표시 밀도';
 	@override String get displayScale => '표시 배율';
 	@override String get compact => '조밀하게';
@@ -578,42 +542,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get playerScopeLibrary => '라이브러리별';
 	@override String get playerScopeTitle => '시리즈 또는 영화별';
 	@override String get exportDialogTitle => 'Plebeian 설정 내보내기';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$ko extends Translations$themeEditor$en {
-	_Translations$themeEditor$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => '기본 제공';
-	@override String get presets => '프리셋';
-	@override String get custom => '사용자 지정';
-	@override String get customEmpty => '아직 만들지 않음';
-	@override String get editCustom => '사용자 지정 테마 편집';
-	@override String get editCustomDescription => '모든 색상을 직접 선택';
-	@override String get locked => '테마 팩으로 잠금 해제';
-	@override String get savedLocked => '저장됨 — 테마 팩으로 잠금 해제';
-	@override String get title => '사용자 지정 테마';
-	@override String get startFrom => '기반 테마';
-	@override String get startFromDescription => '다른 테마의 모든 색상을 복사합니다';
-	@override String get colors => '색상';
-	@override String get preview => '미리보기';
-	@override late final _Translations$themeEditor$slots$ko slots = _Translations$themeEditor$slots$ko._(_root);
-	@override String get opacity => '불투명도';
-	@override String get hexHint => '#RRGGBB 또는 #AARRGGBB';
-	@override String get fromOtherThemes => '다른 테마에서';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme} ${color}';
-	@override late final _Translations$themeEditor$contrast$ko contrast = _Translations$themeEditor$contrast$ko._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, 권장 기준 ${minimum}:1 미만';
-	@override String get discardTitle => '변경 사항을 버리시겠습니까?';
-	@override String get discardMessage => '저장하지 않은 색상 변경 사항이 사라집니다.';
-	@override String get discard => '버리기';
-	@override String previewCardTitle({required Object number}) => '${number}화';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes}분 남음';
-	@override String get previewSwitch => '자동 재생';
-	@override String get previewMutedText => '보조 텍스트는 이렇게 표시됩니다';
 }
 
 // Path: search
@@ -2249,52 +2177,6 @@ class _Translations$common$mediaKind$ko extends Translations$common$mediaKind$en
 	@override String get folder => '폴더';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$ko extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => '구매를 이용할 수 없습니다. 스토어에 로그인되어 있고 이 기기에서 구매가 허용되어 있는지 확인하세요.';
-	@override String get productNotFound => '현재 스토어에서 테마 팩을 구매할 수 없습니다.';
-	@override String get productQueryFailed => '가격을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.';
-	@override String get purchaseFailed => '구매가 완료되지 않았습니다. 다시 시도하세요.';
-	@override String get restoreFailed => '구매를 복원하기 위해 스토어에 연결하지 못했습니다. 다시 시도하세요.';
-	@override String get nothingToRestore => '이 스토어 계정에서 테마 팩 구매 내역을 찾을 수 없습니다.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$ko extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => '배경';
-	@override String get surface => '표면';
-	@override String get outline => '윤곽선';
-	@override String get text => '텍스트';
-	@override String get textMuted => '보조 텍스트';
-	@override String get accent => '강조색';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$ko extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => '배경 위 텍스트';
-	@override String get textOnSurface => '표면 위 텍스트';
-	@override String get textMutedOnBg => '배경 위 보조 텍스트';
-	@override String get textMutedOnSurface => '표면 위 보조 텍스트';
-	@override String get accentOnBg => '배경 위 강조색';
-	@override String get accentOnSurface => '표면 위 강조색';
-	@override String get labelOnAccent => '강조색 위 버튼 라벨';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$ko extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -3059,31 +2941,10 @@ extension on TranslationsKo {
 			'update.viewRelease' => '릴리스 정보 보기',
 			'update.latestVersion' => '최신 버전을 사용 중입니다',
 			'update.checkFailed' => '업데이트 확인 실패',
-			'supporter.title' => '테마 팩',
-			'supporter.intro' => '외형 꾸미기 기능을 추가하는 선택형 1회성 구매입니다:',
-			'supporter.presetThemes' => '프리셋 테마',
-			'supporter.presetThemesDescription' => '불씨, 빙하, 숲, 자두, 종이',
-			'supporter.customTheme' => '사용자 지정 테마',
-			'supporter.customThemeDescription' => '모든 색상을 직접 선택',
-			'supporter.buy' => ({required Object price}) => '${price}에 구매',
-			'supporter.loadingPrice' => '가격 불러오는 중...',
-			'supporter.restore' => '구매 복원',
-			'supporter.pending' => '구매가 결제 또는 승인 대기 중입니다. 스토어에서 처리가 완료되는 즉시 추가 기능이 잠금 해제됩니다.',
-			'supporter.thankYouTitle' => '구매해 주셔서 감사합니다',
-			'supporter.thankYouBody' => '테마 팩이 잠금 해제되었습니다.',
-			'supporter.tileSubtitleThemesOnly' => '1회성 구매로 테마 잠금 해제',
-			'supporter.tileUnlocked' => '잠금 해제됨 — 구매해 주셔서 감사합니다',
-			'supporter.errors.storeUnavailable' => '구매를 이용할 수 없습니다. 스토어에 로그인되어 있고 이 기기에서 구매가 허용되어 있는지 확인하세요.',
-			'supporter.errors.productNotFound' => '현재 스토어에서 테마 팩을 구매할 수 없습니다.',
-			'supporter.errors.productQueryFailed' => '가격을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.',
-			'supporter.errors.purchaseFailed' => '구매가 완료되지 않았습니다. 다시 시도하세요.',
-			'supporter.errors.restoreFailed' => '구매를 복원하기 위해 스토어에 연결하지 못했습니다. 다시 시도하세요.',
-			'supporter.errors.nothingToRestore' => '이 스토어 계정에서 테마 팩 구매 내역을 찾을 수 없습니다.',
 			'settings.title' => '설정',
 			'settings.supportDeveloper' => 'Plebeian 후원하기',
 			'settings.supportDeveloperDescription' => 'Liberapay로 후원하여 개발 지원',
 			'settings.language' => '언어',
-			'settings.theme' => '테마',
 			'settings.appearance' => '디자인',
 			'settings.videoPlayback' => '비디오 재생',
 			'settings.videoPlaybackDescription' => '재생 동작 설정',
@@ -3098,15 +2959,6 @@ extension on TranslationsKo {
 			'settings.secondsShort' => '초',
 			'settings.minutesShort' => '분',
 			'settings.durationHint' => ({required Object min, required Object max}) => '기간 입력 (${min}-${max})',
-			'settings.systemTheme' => '시스템',
-			'settings.lightTheme' => '라이트',
-			'settings.darkTheme' => '다크',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => '불씨',
-			'settings.glacierTheme' => '빙하',
-			'settings.forestTheme' => '숲',
-			'settings.plumTheme' => '자두',
-			'settings.paperTheme' => '종이',
 			'settings.libraryDensity' => '라이브러리 표시 밀도',
 			'settings.displayScale' => '표시 배율',
 			'settings.compact' => '조밀하게',
@@ -3410,44 +3262,6 @@ extension on TranslationsKo {
 			'settings.playerScopeLibrary' => '라이브러리별',
 			'settings.playerScopeTitle' => '시리즈 또는 영화별',
 			'settings.exportDialogTitle' => 'Plebeian 설정 내보내기',
-			'themeEditor.builtIn' => '기본 제공',
-			'themeEditor.presets' => '프리셋',
-			'themeEditor.custom' => '사용자 지정',
-			'themeEditor.customEmpty' => '아직 만들지 않음',
-			'themeEditor.editCustom' => '사용자 지정 테마 편집',
-			'themeEditor.editCustomDescription' => '모든 색상을 직접 선택',
-			'themeEditor.locked' => '테마 팩으로 잠금 해제',
-			'themeEditor.savedLocked' => '저장됨 — 테마 팩으로 잠금 해제',
-			'themeEditor.title' => '사용자 지정 테마',
-			'themeEditor.startFrom' => '기반 테마',
-			'themeEditor.startFromDescription' => '다른 테마의 모든 색상을 복사합니다',
-			'themeEditor.colors' => '색상',
-			'themeEditor.preview' => '미리보기',
-			'themeEditor.slots.bg' => '배경',
-			'themeEditor.slots.surface' => '표면',
-			'themeEditor.slots.outline' => '윤곽선',
-			'themeEditor.slots.text' => '텍스트',
-			'themeEditor.slots.textMuted' => '보조 텍스트',
-			'themeEditor.slots.accent' => '강조색',
-			'themeEditor.opacity' => '불투명도',
-			'themeEditor.hexHint' => '#RRGGBB 또는 #AARRGGBB',
-			'themeEditor.fromOtherThemes' => '다른 테마에서',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
-			'themeEditor.contrast.textOnBg' => '배경 위 텍스트',
-			'themeEditor.contrast.textOnSurface' => '표면 위 텍스트',
-			'themeEditor.contrast.textMutedOnBg' => '배경 위 보조 텍스트',
-			'themeEditor.contrast.textMutedOnSurface' => '표면 위 보조 텍스트',
-			'themeEditor.contrast.accentOnBg' => '배경 위 강조색',
-			'themeEditor.contrast.accentOnSurface' => '표면 위 강조색',
-			'themeEditor.contrast.labelOnAccent' => '강조색 위 버튼 라벨',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, 권장 기준 ${minimum}:1 미만',
-			'themeEditor.discardTitle' => '변경 사항을 버리시겠습니까?',
-			'themeEditor.discardMessage' => '저장하지 않은 색상 변경 사항이 사라집니다.',
-			'themeEditor.discard' => '버리기',
-			'themeEditor.previewCardTitle' => ({required Object number}) => '${number}화',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes}분 남음',
-			'themeEditor.previewSwitch' => '자동 재생',
-			'themeEditor.previewMutedText' => '보조 텍스트는 이렇게 표시됩니다',
 			'search.hint' => '영화, 시리즈, 음악 등을 검색하세요...',
 			'search.tryDifferentTerm' => '다른 검색어를 시도해 보세요',
 			'search.searchYourMedia' => '미디어 검색',
@@ -3468,8 +3282,6 @@ extension on TranslationsKo {
 			'hotkeys.actions.muteToggle' => '음소거 전환',
 			'hotkeys.actions.subtitleToggle' => '자막 전환',
 			'hotkeys.actions.audioTrackNext' => '다음 오디오 트랙',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => '다음 자막 트랙',
 			'hotkeys.actions.chapterNext' => '다음 챕터',
 			'hotkeys.actions.chapterPrevious' => '이전 챕터',
@@ -3538,6 +3350,8 @@ extension on TranslationsKo {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision 레벨',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision 버전',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision 레이어',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => '베이스 레이어 호환성',
 			'fileInfo.avcBitstream' => 'AVC 비트스트림',
 			'fileInfo.nalLengthSize' => 'NAL 길이 크기',
@@ -3982,8 +3796,6 @@ extension on TranslationsKo {
 			'accountPreferences.subtitleAccessibility' => 'SDH 자막',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH가 아닌 자막 선호',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH 자막 선호',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'SDH 자막만',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'SDH가 아닌 자막만',
 			'accountPreferences.forcedSubtitles' => '강제 자막',
@@ -4052,6 +3864,8 @@ extension on TranslationsKo {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName}을(를) 삭제할 수 없습니다',
 			'errors.failedToRate' => '평점을 업데이트하지 못했습니다',
 			'errors.reasonTimedOut' => '연결 시간이 초과되었습니다',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => '서버에 연결할 수 없습니다',
 			'errors.reasonRefused' => '서버가 요청을 거부했습니다',
 			'errors.reasonNotFound' => '항목이 더 이상 서버에 없습니다',
@@ -4496,8 +4310,6 @@ extension on TranslationsKo {
 			'playlists.created' => '재생 목록이 생성되었습니다',
 			'playlists.deleted' => '재생 목록이 삭제되었습니다',
 			'playlists.itemAdded' => '재생 목록에 추가되었습니다',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => '재생 목록에서 제거됨',
 			'playlists.selectPlaylist' => '재생 목록 선택',
 			'playlists.searchPlaylists' => '재생 목록 검색...',
@@ -4566,6 +4378,8 @@ extension on TranslationsKo {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (${status} 동기화 중)',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} 다운로드됨 — 클릭하여 완료',
 			'downloads.partialDownloadClickToComplete' => '부분 다운로드됨 — 클릭하여 완료',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => '삭제 중...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} 삭제 중... (${current}/${total})',
 			'downloads.queuedTooltip' => '대기 중',

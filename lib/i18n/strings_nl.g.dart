@@ -44,9 +44,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$nl common = _Translations$common$nl._(_root);
 	@override late final _Translations$screens$nl screens = _Translations$screens$nl._(_root);
 	@override late final _Translations$update$nl update = _Translations$update$nl._(_root);
-	@override late final _Translations$supporter$nl supporter = _Translations$supporter$nl._(_root);
 	@override late final _Translations$settings$nl settings = _Translations$settings$nl._(_root);
-	@override late final _Translations$themeEditor$nl themeEditor = _Translations$themeEditor$nl._(_root);
 	@override late final _Translations$search$nl search = _Translations$search$nl._(_root);
 	@override late final _Translations$hotkeys$nl hotkeys = _Translations$hotkeys$nl._(_root);
 	@override late final _Translations$fileInfo$nl fileInfo = _Translations$fileInfo$nl._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$nl extends Translations$update$en {
 	@override String get checkFailed => 'Kon niet controleren op updates';
 }
 
-// Path: supporter
-class _Translations$supporter$nl extends Translations$supporter$en {
-	_Translations$supporter$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Themapakket';
-	@override String get intro => 'Een optionele eenmalige aankoop met cosmetische extra\'s:';
-	@override String get presetThemes => 'Kant-en-klare thema\'s';
-	@override String get presetThemesDescription => 'Sintel, Gletsjer, Woud, Pruim en Papier';
-	@override String get customTheme => 'Aangepast thema';
-	@override String get customThemeDescription => 'Kies elke kleur zelf';
-	@override String buy({required Object price}) => 'Kopen voor ${price}';
-	@override String get loadingPrice => 'Prijs laden...';
-	@override String get restore => 'Aankopen herstellen';
-	@override String get pending => 'Je aankoop wacht op betaling of goedkeuring. De extra\'s worden ontgrendeld zodra de store de aankoop afrondt.';
-	@override String get thankYouTitle => 'Bedankt voor je aankoop';
-	@override String get thankYouBody => 'Het Themapakket is ontgrendeld.';
-	@override String get tileSubtitleThemesOnly => 'Ontgrendel thema\'s met een eenmalige aankoop';
-	@override String get tileUnlocked => 'Ontgrendeld — bedankt voor je aankoop';
-	@override late final _Translations$supporter$errors$nl errors = _Translations$supporter$errors$nl._(_root);
-}
-
 // Path: settings
 class _Translations$settings$nl extends Translations$settings$en {
 	_Translations$settings$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get supportDeveloper => 'Steun Plebeian';
 	@override String get supportDeveloperDescription => 'Doneer via Liberapay om de ontwikkeling te steunen';
 	@override String get language => 'Taal';
-	@override String get theme => 'Thema';
 	@override String get appearance => 'Uiterlijk';
 	@override String get videoPlayback => 'Video afspelen';
 	@override String get videoPlaybackDescription => 'Afspeelgedrag configureren';
@@ -266,15 +239,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get secondsShort => 's';
 	@override String get minutesShort => 'm';
 	@override String durationHint({required Object min, required Object max}) => 'Voer duur in (${min}-${max})';
-	@override String get systemTheme => 'Systeem';
-	@override String get lightTheme => 'Licht';
-	@override String get darkTheme => 'Donker';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Sintel';
-	@override String get glacierTheme => 'Gletsjer';
-	@override String get forestTheme => 'Woud';
-	@override String get plumTheme => 'Pruim';
-	@override String get paperTheme => 'Papier';
 	@override String get libraryDensity => 'Bibliotheekdichtheid';
 	@override String get displayScale => 'Weergaveschaal';
 	@override String get compact => 'Compact';
@@ -578,42 +542,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Per bibliotheek';
 	@override String get playerScopeTitle => 'Per serie of film';
 	@override String get exportDialogTitle => 'Plebeian-instellingen exporteren';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$nl extends Translations$themeEditor$en {
-	_Translations$themeEditor$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Ingebouwd';
-	@override String get presets => 'Voorinstellingen';
-	@override String get custom => 'Aangepast';
-	@override String get customEmpty => 'Nog niet gemaakt';
-	@override String get editCustom => 'Aangepast thema bewerken';
-	@override String get editCustomDescription => 'Kies elke kleur zelf';
-	@override String get locked => 'Ontgrendelen met het Themapakket';
-	@override String get savedLocked => 'Opgeslagen — wordt ontgrendeld met het Themapakket';
-	@override String get title => 'Aangepast thema';
-	@override String get startFrom => 'Beginnen vanaf';
-	@override String get startFromDescription => 'Kopieer alle kleuren van een ander thema';
-	@override String get colors => 'Kleuren';
-	@override String get preview => 'Voorbeeld';
-	@override late final _Translations$themeEditor$slots$nl slots = _Translations$themeEditor$slots$nl._(_root);
-	@override String get opacity => 'Dekking';
-	@override String get hexHint => '#RRGGBB of #AARRGGBB';
-	@override String get fromOtherThemes => 'Uit andere thema\'s';
-	@override String swatchLabel({required Object color, required Object theme}) => '${color} van ${theme}';
-	@override late final _Translations$themeEditor$contrast$nl contrast = _Translations$themeEditor$contrast$nl._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, onder de aanbevolen ${minimum}:1';
-	@override String get discardTitle => 'Wijzigingen negeren?';
-	@override String get discardMessage => 'Je niet-opgeslagen kleurwijzigingen gaan verloren.';
-	@override String get discard => 'Negeren';
-	@override String previewCardTitle({required Object number}) => 'Aflevering ${number}';
-	@override String previewCardSubtitle({required Object minutes}) => 'Nog ${minutes} min';
-	@override String get previewSwitch => 'Automatisch afspelen';
-	@override String get previewMutedText => 'Secundaire tekst ziet er zo uit';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$nl extends Translations$common$mediaKind$en
 	@override String get folder => 'Map';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$nl extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Aankopen zijn niet beschikbaar. Controleer of je bent aangemeld bij de store en of aankopen op dit apparaat zijn toegestaan.';
-	@override String get productNotFound => 'Het Themapakket is momenteel niet beschikbaar in jouw store.';
-	@override String get productQueryFailed => 'De prijs kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.';
-	@override String get purchaseFailed => 'De aankoop is niet gelukt. Probeer het opnieuw.';
-	@override String get restoreFailed => 'De store kon niet worden bereikt om je aankoop te herstellen. Probeer het opnieuw.';
-	@override String get nothingToRestore => 'Er is geen aankoop van het Themapakket gevonden voor dit store-account.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$nl extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Achtergrond';
-	@override String get surface => 'Oppervlak';
-	@override String get outline => 'Rand';
-	@override String get text => 'Tekst';
-	@override String get textMuted => 'Secundaire tekst';
-	@override String get accent => 'Accent';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$nl extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Tekst op achtergrond';
-	@override String get textOnSurface => 'Tekst op oppervlak';
-	@override String get textMutedOnBg => 'Secundaire tekst op achtergrond';
-	@override String get textMutedOnSurface => 'Secundaire tekst op oppervlak';
-	@override String get accentOnBg => 'Accent op achtergrond';
-	@override String get accentOnSurface => 'Accent op oppervlak';
-	@override String get labelOnAccent => 'Knoptekst op accent';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$nl extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsNl {
 			'update.viewRelease' => 'Bekijk release',
 			'update.latestVersion' => 'Je hebt de nieuwste versie',
 			'update.checkFailed' => 'Kon niet controleren op updates',
-			'supporter.title' => 'Themapakket',
-			'supporter.intro' => 'Een optionele eenmalige aankoop met cosmetische extra\'s:',
-			'supporter.presetThemes' => 'Kant-en-klare thema\'s',
-			'supporter.presetThemesDescription' => 'Sintel, Gletsjer, Woud, Pruim en Papier',
-			'supporter.customTheme' => 'Aangepast thema',
-			'supporter.customThemeDescription' => 'Kies elke kleur zelf',
-			'supporter.buy' => ({required Object price}) => 'Kopen voor ${price}',
-			'supporter.loadingPrice' => 'Prijs laden...',
-			'supporter.restore' => 'Aankopen herstellen',
-			'supporter.pending' => 'Je aankoop wacht op betaling of goedkeuring. De extra\'s worden ontgrendeld zodra de store de aankoop afrondt.',
-			'supporter.thankYouTitle' => 'Bedankt voor je aankoop',
-			'supporter.thankYouBody' => 'Het Themapakket is ontgrendeld.',
-			'supporter.tileSubtitleThemesOnly' => 'Ontgrendel thema\'s met een eenmalige aankoop',
-			'supporter.tileUnlocked' => 'Ontgrendeld — bedankt voor je aankoop',
-			'supporter.errors.storeUnavailable' => 'Aankopen zijn niet beschikbaar. Controleer of je bent aangemeld bij de store en of aankopen op dit apparaat zijn toegestaan.',
-			'supporter.errors.productNotFound' => 'Het Themapakket is momenteel niet beschikbaar in jouw store.',
-			'supporter.errors.productQueryFailed' => 'De prijs kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.',
-			'supporter.errors.purchaseFailed' => 'De aankoop is niet gelukt. Probeer het opnieuw.',
-			'supporter.errors.restoreFailed' => 'De store kon niet worden bereikt om je aankoop te herstellen. Probeer het opnieuw.',
-			'supporter.errors.nothingToRestore' => 'Er is geen aankoop van het Themapakket gevonden voor dit store-account.',
 			'settings.title' => 'Instellingen',
 			'settings.supportDeveloper' => 'Steun Plebeian',
 			'settings.supportDeveloperDescription' => 'Doneer via Liberapay om de ontwikkeling te steunen',
 			'settings.language' => 'Taal',
-			'settings.theme' => 'Thema',
 			'settings.appearance' => 'Uiterlijk',
 			'settings.videoPlayback' => 'Video afspelen',
 			'settings.videoPlaybackDescription' => 'Afspeelgedrag configureren',
@@ -3109,15 +2970,6 @@ extension on TranslationsNl {
 			'settings.secondsShort' => 's',
 			'settings.minutesShort' => 'm',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Voer duur in (${min}-${max})',
-			'settings.systemTheme' => 'Systeem',
-			'settings.lightTheme' => 'Licht',
-			'settings.darkTheme' => 'Donker',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Sintel',
-			'settings.glacierTheme' => 'Gletsjer',
-			'settings.forestTheme' => 'Woud',
-			'settings.plumTheme' => 'Pruim',
-			'settings.paperTheme' => 'Papier',
 			'settings.libraryDensity' => 'Bibliotheekdichtheid',
 			'settings.displayScale' => 'Weergaveschaal',
 			'settings.compact' => 'Compact',
@@ -3421,44 +3273,6 @@ extension on TranslationsNl {
 			'settings.playerScopeLibrary' => 'Per bibliotheek',
 			'settings.playerScopeTitle' => 'Per serie of film',
 			'settings.exportDialogTitle' => 'Plebeian-instellingen exporteren',
-			'themeEditor.builtIn' => 'Ingebouwd',
-			'themeEditor.presets' => 'Voorinstellingen',
-			'themeEditor.custom' => 'Aangepast',
-			'themeEditor.customEmpty' => 'Nog niet gemaakt',
-			'themeEditor.editCustom' => 'Aangepast thema bewerken',
-			'themeEditor.editCustomDescription' => 'Kies elke kleur zelf',
-			'themeEditor.locked' => 'Ontgrendelen met het Themapakket',
-			'themeEditor.savedLocked' => 'Opgeslagen — wordt ontgrendeld met het Themapakket',
-			'themeEditor.title' => 'Aangepast thema',
-			'themeEditor.startFrom' => 'Beginnen vanaf',
-			'themeEditor.startFromDescription' => 'Kopieer alle kleuren van een ander thema',
-			'themeEditor.colors' => 'Kleuren',
-			'themeEditor.preview' => 'Voorbeeld',
-			'themeEditor.slots.bg' => 'Achtergrond',
-			'themeEditor.slots.surface' => 'Oppervlak',
-			'themeEditor.slots.outline' => 'Rand',
-			'themeEditor.slots.text' => 'Tekst',
-			'themeEditor.slots.textMuted' => 'Secundaire tekst',
-			'themeEditor.slots.accent' => 'Accent',
-			'themeEditor.opacity' => 'Dekking',
-			'themeEditor.hexHint' => '#RRGGBB of #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Uit andere thema\'s',
-			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} van ${theme}',
-			'themeEditor.contrast.textOnBg' => 'Tekst op achtergrond',
-			'themeEditor.contrast.textOnSurface' => 'Tekst op oppervlak',
-			'themeEditor.contrast.textMutedOnBg' => 'Secundaire tekst op achtergrond',
-			'themeEditor.contrast.textMutedOnSurface' => 'Secundaire tekst op oppervlak',
-			'themeEditor.contrast.accentOnBg' => 'Accent op achtergrond',
-			'themeEditor.contrast.accentOnSurface' => 'Accent op oppervlak',
-			'themeEditor.contrast.labelOnAccent' => 'Knoptekst op accent',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, onder de aanbevolen ${minimum}:1',
-			'themeEditor.discardTitle' => 'Wijzigingen negeren?',
-			'themeEditor.discardMessage' => 'Je niet-opgeslagen kleurwijzigingen gaan verloren.',
-			'themeEditor.discard' => 'Negeren',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Aflevering ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => 'Nog ${minutes} min',
-			'themeEditor.previewSwitch' => 'Automatisch afspelen',
-			'themeEditor.previewMutedText' => 'Secundaire tekst ziet er zo uit',
 			'search.hint' => 'Zoek films, series, muziek...',
 			'search.tryDifferentTerm' => 'Probeer een andere zoekterm',
 			'search.searchYourMedia' => 'Zoek in je media',
@@ -3479,8 +3293,6 @@ extension on TranslationsNl {
 			'hotkeys.actions.muteToggle' => 'Dempen',
 			'hotkeys.actions.subtitleToggle' => 'Ondertiteling',
 			'hotkeys.actions.audioTrackNext' => 'Volgende audiotrack',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Volgende ondertiteltrack',
 			'hotkeys.actions.chapterNext' => 'Volgend hoofdstuk',
 			'hotkeys.actions.chapterPrevious' => 'Vorig hoofdstuk',
@@ -3549,6 +3361,8 @@ extension on TranslationsNl {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision-niveau',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-versie',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lagen',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Compatibiliteit basislaag',
 			'fileInfo.avcBitstream' => 'AVC-bitstroom',
 			'fileInfo.nalLengthSize' => 'NAL-lengte',
@@ -3993,8 +3807,6 @@ extension on TranslationsNl {
 			'accountPreferences.subtitleAccessibility' => 'SDH-ondertitels',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Voorkeur voor niet-SDH-ondertitels',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Voorkeur voor SDH-ondertitels',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Alleen SDH-ondertitels',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Alleen niet-SDH-ondertitels',
 			'accountPreferences.forcedSubtitles' => 'Geforceerde ondertitels',
@@ -4063,6 +3875,8 @@ extension on TranslationsNl {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Kon ${displayName} niet verwijderen',
 			'errors.failedToRate' => 'Beoordeling kon niet worden bijgewerkt',
 			'errors.reasonTimedOut' => 'de verbinding is verlopen',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'de server kon niet worden bereikt',
 			'errors.reasonRefused' => 'de server heeft het verzoek geweigerd',
 			'errors.reasonNotFound' => 'het item staat niet meer op de server',
@@ -4507,8 +4321,6 @@ extension on TranslationsNl {
 			'playlists.created' => 'Afspeellijst gemaakt',
 			'playlists.deleted' => 'Afspeellijst verwijderd',
 			'playlists.itemAdded' => 'Toegevoegd aan afspeellijst',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Verwijderd uit afspeellijst',
 			'playlists.selectPlaylist' => 'Afspeellijst selecteren',
 			'playlists.searchPlaylists' => 'Afspeellijsten zoeken...',
@@ -4577,6 +4389,8 @@ extension on TranslationsNl {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (${status} synchroniseren)',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} gedownload — klik om te voltooien',
 			'downloads.partialDownloadClickToComplete' => 'Gedeeltelijk gedownload — klik om te voltooien',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Verwijderen...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Verwijderen van ${title}... (${current} van ${total})',
 			'downloads.queuedTooltip' => 'In wachtrij',

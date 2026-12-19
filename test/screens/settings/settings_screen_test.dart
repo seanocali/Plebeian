@@ -34,10 +34,8 @@ import 'package:plebeian/services/file_picker_service.dart';
 import 'package:plebeian/services/settings_export_service.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/storage_service.dart';
-import 'package:plebeian/services/supporter/supporter_mode.dart';
-import 'package:plebeian/services/supporter/supporter_service.dart';
 import 'package:plebeian/services/update_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/app_icon.dart';
 import 'package:plebeian/widgets/companion_remote/remote_session_dialog.dart';
@@ -674,9 +672,7 @@ Future<_SettingsHarness> _pumpSettingsScreen(
   final libraries = _FixtureLibrariesProvider(initialLibraries);
   final hiddenLibraries = HiddenLibrariesProvider(storageService: _FakeHiddenLibrariesStorage());
   await hiddenLibraries.ensureInitialized();
-  final supporter = SupporterService.forTesting(availability: SupporterAvailability.hidden);
-  addTearDown(supporter.dispose);
-  final theme = ThemeProvider(supporter: supporter);
+  final theme = ThemeProvider();
   // Left unattached: with no registries wired it resolves no accounts, so the
   // Account preferences row stays hidden and these tests keep their existing
   // section list.
@@ -737,7 +733,7 @@ Future<_SettingsHarness> _pumpSettingsScreen(
           ChangeNotifierProvider<AccountPreferencesController>.value(value: accountPreferences),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.android),
+          theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.android),
           home: pushSettingsRoute
               ? Builder(
                   builder: (context) => Scaffold(

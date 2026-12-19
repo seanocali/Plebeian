@@ -4,7 +4,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/actor_media_screen.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:provider/provider.dart';
 
 import '../test_helpers/multi_server_fixtures.dart';
@@ -20,7 +20,7 @@ void main() {
         child: ChangeNotifierProvider<MultiServerProvider>.value(
           value: multi.provider,
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: const ActorMediaScreen(
               actorName: 'Jane Doe',
               personId: 'person_1',

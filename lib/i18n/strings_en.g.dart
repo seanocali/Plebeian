@@ -45,9 +45,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$screens$en screens = Translations$screens$en.internal(_root);
 	late final Translations$update$en update = Translations$update$en.internal(_root);
-	late final Translations$supporter$en supporter = Translations$supporter$en.internal(_root);
 	late final Translations$settings$en settings = Translations$settings$en.internal(_root);
-	late final Translations$themeEditor$en themeEditor = Translations$themeEditor$en.internal(_root);
 	late final Translations$search$en search = Translations$search$en.internal(_root);
 	late final Translations$hotkeys$en hotkeys = Translations$hotkeys$en.internal(_root);
 	late final Translations$fileInfo$en fileInfo = Translations$fileInfo$en.internal(_root);
@@ -376,59 +374,6 @@ class Translations$update$en {
 	String get checkFailed => 'Failed to check for updates';
 }
 
-// Path: supporter
-class Translations$supporter$en {
-	Translations$supporter$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Theme Pack'
-	String get title => 'Theme Pack';
-
-	/// en: 'An optional one-time purchase that adds cosmetic extras:'
-	String get intro => 'An optional one-time purchase that adds cosmetic extras:';
-
-	/// en: 'Preset themes'
-	String get presetThemes => 'Preset themes';
-
-	/// en: 'Ember, Glacier, Forest, Plum and Paper'
-	String get presetThemesDescription => 'Ember, Glacier, Forest, Plum and Paper';
-
-	/// en: 'Custom theme'
-	String get customTheme => 'Custom theme';
-
-	/// en: 'Pick every color yourself'
-	String get customThemeDescription => 'Pick every color yourself';
-
-	/// en: 'Buy for ${price}'
-	String buy({required Object price}) => 'Buy for ${price}';
-
-	/// en: 'Loading price...'
-	String get loadingPrice => 'Loading price...';
-
-	/// en: 'Restore Purchases'
-	String get restore => 'Restore Purchases';
-
-	/// en: 'Your purchase is waiting for payment or approval. The extras unlock as soon as the store completes it.'
-	String get pending => 'Your purchase is waiting for payment or approval. The extras unlock as soon as the store completes it.';
-
-	/// en: 'Thanks for your purchase'
-	String get thankYouTitle => 'Thanks for your purchase';
-
-	/// en: 'The Theme Pack is unlocked.'
-	String get thankYouBody => 'The Theme Pack is unlocked.';
-
-	/// en: 'Unlock themes with a one-time purchase'
-	String get tileSubtitleThemesOnly => 'Unlock themes with a one-time purchase';
-
-	/// en: 'Unlocked — thanks for your purchase'
-	String get tileUnlocked => 'Unlocked — thanks for your purchase';
-
-	late final Translations$supporter$errors$en errors = Translations$supporter$errors$en.internal(_root);
-}
-
 // Path: settings
 class Translations$settings$en {
 	Translations$settings$en.internal(this._root);
@@ -448,9 +393,6 @@ class Translations$settings$en {
 
 	/// en: 'Language'
 	String get language => 'Language';
-
-	/// en: 'Theme'
-	String get theme => 'Theme';
 
 	/// en: 'Design Language'
 	String get designLanguage => 'Design Language';
@@ -511,33 +453,6 @@ class Translations$settings$en {
 
 	/// en: 'Enter duration (${min}-${max})'
 	String durationHint({required Object min, required Object max}) => 'Enter duration (${min}-${max})';
-
-	/// en: 'System'
-	String get systemTheme => 'System';
-
-	/// en: 'Light'
-	String get lightTheme => 'Light';
-
-	/// en: 'Dark'
-	String get darkTheme => 'Dark';
-
-	/// en: 'OLED'
-	String get oledTheme => 'OLED';
-
-	/// en: 'Ember'
-	String get emberTheme => 'Ember';
-
-	/// en: 'Glacier'
-	String get glacierTheme => 'Glacier';
-
-	/// en: 'Forest'
-	String get forestTheme => 'Forest';
-
-	/// en: 'Plum'
-	String get plumTheme => 'Plum';
-
-	/// en: 'Paper'
-	String get paperTheme => 'Paper';
 
 	/// en: 'Library Density'
 	String get libraryDensity => 'Library Density';
@@ -1453,94 +1368,6 @@ class Translations$settings$en {
 
 	/// en: 'Export Plebeian settings'
 	String get exportDialogTitle => 'Export Plebeian settings';
-}
-
-// Path: themeEditor
-class Translations$themeEditor$en {
-	Translations$themeEditor$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Built-in'
-	String get builtIn => 'Built-in';
-
-	/// en: 'Presets'
-	String get presets => 'Presets';
-
-	/// en: 'Custom'
-	String get custom => 'Custom';
-
-	/// en: 'Not created yet'
-	String get customEmpty => 'Not created yet';
-
-	/// en: 'Edit custom theme'
-	String get editCustom => 'Edit custom theme';
-
-	/// en: 'Choose every color yourself'
-	String get editCustomDescription => 'Choose every color yourself';
-
-	/// en: 'Unlock with the Theme Pack'
-	String get locked => 'Unlock with the Theme Pack';
-
-	/// en: 'Saved — unlocks with the Theme Pack'
-	String get savedLocked => 'Saved — unlocks with the Theme Pack';
-
-	/// en: 'Custom Theme'
-	String get title => 'Custom Theme';
-
-	/// en: 'Start from'
-	String get startFrom => 'Start from';
-
-	/// en: 'Copy all colors from another theme'
-	String get startFromDescription => 'Copy all colors from another theme';
-
-	/// en: 'Colors'
-	String get colors => 'Colors';
-
-	/// en: 'Preview'
-	String get preview => 'Preview';
-
-	late final Translations$themeEditor$slots$en slots = Translations$themeEditor$slots$en.internal(_root);
-
-	/// en: 'Opacity'
-	String get opacity => 'Opacity';
-
-	/// en: '#RRGGBB or #AARRGGBB'
-	String get hexHint => '#RRGGBB or #AARRGGBB';
-
-	/// en: 'From other themes'
-	String get fromOtherThemes => 'From other themes';
-
-	/// en: '${theme} ${color}'
-	String swatchLabel({required Object theme, required Object color}) => '${theme} ${color}';
-
-	late final Translations$themeEditor$contrast$en contrast = Translations$themeEditor$contrast$en.internal(_root);
-
-	/// en: '${pair}: ${ratio}:1, below the recommended ${minimum}:1'
-	String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, below the recommended ${minimum}:1';
-
-	/// en: 'Discard changes?'
-	String get discardTitle => 'Discard changes?';
-
-	/// en: 'Your unsaved color changes will be lost.'
-	String get discardMessage => 'Your unsaved color changes will be lost.';
-
-	/// en: 'Discard'
-	String get discard => 'Discard';
-
-	/// en: 'Episode ${number}'
-	String previewCardTitle({required Object number}) => 'Episode ${number}';
-
-	/// en: '${minutes} min left'
-	String previewCardSubtitle({required Object minutes}) => '${minutes} min left';
-
-	/// en: 'Autoplay'
-	String get previewSwitch => 'Autoplay';
-
-	/// en: 'Secondary text reads like this'
-	String get previewMutedText => 'Secondary text reads like this';
 }
 
 // Path: search
@@ -5673,90 +5500,6 @@ class Translations$common$mediaKind$en {
 	String get folder => 'Folder';
 }
 
-// Path: supporter.errors
-class Translations$supporter$errors$en {
-	Translations$supporter$errors$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Purchases aren't available. Check that you're signed in to the store and purchases are allowed on this device.'
-	String get storeUnavailable => 'Purchases aren\'t available. Check that you\'re signed in to the store and purchases are allowed on this device.';
-
-	/// en: 'The Theme Pack isn't available in your store right now.'
-	String get productNotFound => 'The Theme Pack isn\'t available in your store right now.';
-
-	/// en: 'Couldn't load the price. Check your connection and try again.'
-	String get productQueryFailed => 'Couldn\'t load the price. Check your connection and try again.';
-
-	/// en: 'The purchase didn't go through. Try again.'
-	String get purchaseFailed => 'The purchase didn\'t go through. Try again.';
-
-	/// en: 'Couldn't reach the store to restore your purchase. Try again.'
-	String get restoreFailed => 'Couldn\'t reach the store to restore your purchase. Try again.';
-
-	/// en: 'No Theme Pack purchase was found for this store account.'
-	String get nothingToRestore => 'No Theme Pack purchase was found for this store account.';
-}
-
-// Path: themeEditor.slots
-class Translations$themeEditor$slots$en {
-	Translations$themeEditor$slots$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Background'
-	String get bg => 'Background';
-
-	/// en: 'Surface'
-	String get surface => 'Surface';
-
-	/// en: 'Outline'
-	String get outline => 'Outline';
-
-	/// en: 'Text'
-	String get text => 'Text';
-
-	/// en: 'Secondary text'
-	String get textMuted => 'Secondary text';
-
-	/// en: 'Accent'
-	String get accent => 'Accent';
-}
-
-// Path: themeEditor.contrast
-class Translations$themeEditor$contrast$en {
-	Translations$themeEditor$contrast$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Text on background'
-	String get textOnBg => 'Text on background';
-
-	/// en: 'Text on surface'
-	String get textOnSurface => 'Text on surface';
-
-	/// en: 'Secondary text on background'
-	String get textMutedOnBg => 'Secondary text on background';
-
-	/// en: 'Secondary text on surface'
-	String get textMutedOnSurface => 'Secondary text on surface';
-
-	/// en: 'Accent on background'
-	String get accentOnBg => 'Accent on background';
-
-	/// en: 'Accent on surface'
-	String get accentOnSurface => 'Accent on surface';
-
-	/// en: 'Button label on accent'
-	String get labelOnAccent => 'Button label on accent';
-}
-
 // Path: hotkeys.actions
 class Translations$hotkeys$actions$en {
 	Translations$hotkeys$actions$en.internal(this._root);
@@ -7248,31 +6991,10 @@ extension on Translations {
 			'update.viewRelease' => 'View Release',
 			'update.latestVersion' => 'You are on the latest version',
 			'update.checkFailed' => 'Failed to check for updates',
-			'supporter.title' => 'Theme Pack',
-			'supporter.intro' => 'An optional one-time purchase that adds cosmetic extras:',
-			'supporter.presetThemes' => 'Preset themes',
-			'supporter.presetThemesDescription' => 'Ember, Glacier, Forest, Plum and Paper',
-			'supporter.customTheme' => 'Custom theme',
-			'supporter.customThemeDescription' => 'Pick every color yourself',
-			'supporter.buy' => ({required Object price}) => 'Buy for ${price}',
-			'supporter.loadingPrice' => 'Loading price...',
-			'supporter.restore' => 'Restore Purchases',
-			'supporter.pending' => 'Your purchase is waiting for payment or approval. The extras unlock as soon as the store completes it.',
-			'supporter.thankYouTitle' => 'Thanks for your purchase',
-			'supporter.thankYouBody' => 'The Theme Pack is unlocked.',
-			'supporter.tileSubtitleThemesOnly' => 'Unlock themes with a one-time purchase',
-			'supporter.tileUnlocked' => 'Unlocked — thanks for your purchase',
-			'supporter.errors.storeUnavailable' => 'Purchases aren\'t available. Check that you\'re signed in to the store and purchases are allowed on this device.',
-			'supporter.errors.productNotFound' => 'The Theme Pack isn\'t available in your store right now.',
-			'supporter.errors.productQueryFailed' => 'Couldn\'t load the price. Check your connection and try again.',
-			'supporter.errors.purchaseFailed' => 'The purchase didn\'t go through. Try again.',
-			'supporter.errors.restoreFailed' => 'Couldn\'t reach the store to restore your purchase. Try again.',
-			'supporter.errors.nothingToRestore' => 'No Theme Pack purchase was found for this store account.',
 			'settings.title' => 'Settings',
 			'settings.supportDeveloper' => 'Support Plebeian',
 			'settings.supportDeveloperDescription' => 'Donate via Liberapay to fund development',
 			'settings.language' => 'Language',
-			'settings.theme' => 'Theme',
 			'settings.designLanguage' => 'Design Language',
 			'settings.designLanguageAuto' => 'Auto',
 			'settings.designLanguageAutoDescription' => 'Follow the device\'s platform',
@@ -7293,15 +7015,6 @@ extension on Translations {
 			'settings.secondsShort' => 's',
 			'settings.minutesShort' => 'm',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Enter duration (${min}-${max})',
-			'settings.systemTheme' => 'System',
-			'settings.lightTheme' => 'Light',
-			'settings.darkTheme' => 'Dark',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Ember',
-			'settings.glacierTheme' => 'Glacier',
-			'settings.forestTheme' => 'Forest',
-			'settings.plumTheme' => 'Plum',
-			'settings.paperTheme' => 'Paper',
 			'settings.libraryDensity' => 'Library Density',
 			'settings.displayScale' => 'Display Scale',
 			'settings.compact' => 'Compact',
@@ -7607,44 +7320,6 @@ extension on Translations {
 			'settings.playerScopeLibrary' => 'Per library',
 			'settings.playerScopeTitle' => 'Per show or movie',
 			'settings.exportDialogTitle' => 'Export Plebeian settings',
-			'themeEditor.builtIn' => 'Built-in',
-			'themeEditor.presets' => 'Presets',
-			'themeEditor.custom' => 'Custom',
-			'themeEditor.customEmpty' => 'Not created yet',
-			'themeEditor.editCustom' => 'Edit custom theme',
-			'themeEditor.editCustomDescription' => 'Choose every color yourself',
-			'themeEditor.locked' => 'Unlock with the Theme Pack',
-			'themeEditor.savedLocked' => 'Saved — unlocks with the Theme Pack',
-			'themeEditor.title' => 'Custom Theme',
-			'themeEditor.startFrom' => 'Start from',
-			'themeEditor.startFromDescription' => 'Copy all colors from another theme',
-			'themeEditor.colors' => 'Colors',
-			'themeEditor.preview' => 'Preview',
-			'themeEditor.slots.bg' => 'Background',
-			'themeEditor.slots.surface' => 'Surface',
-			'themeEditor.slots.outline' => 'Outline',
-			'themeEditor.slots.text' => 'Text',
-			'themeEditor.slots.textMuted' => 'Secondary text',
-			'themeEditor.slots.accent' => 'Accent',
-			'themeEditor.opacity' => 'Opacity',
-			'themeEditor.hexHint' => '#RRGGBB or #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'From other themes',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
-			'themeEditor.contrast.textOnBg' => 'Text on background',
-			'themeEditor.contrast.textOnSurface' => 'Text on surface',
-			'themeEditor.contrast.textMutedOnBg' => 'Secondary text on background',
-			'themeEditor.contrast.textMutedOnSurface' => 'Secondary text on surface',
-			'themeEditor.contrast.accentOnBg' => 'Accent on background',
-			'themeEditor.contrast.accentOnSurface' => 'Accent on surface',
-			'themeEditor.contrast.labelOnAccent' => 'Button label on accent',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, below the recommended ${minimum}:1',
-			'themeEditor.discardTitle' => 'Discard changes?',
-			'themeEditor.discardMessage' => 'Your unsaved color changes will be lost.',
-			'themeEditor.discard' => 'Discard',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Episode ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min left',
-			'themeEditor.previewSwitch' => 'Autoplay',
-			'themeEditor.previewMutedText' => 'Secondary text reads like this',
 			'search.hint' => 'Search movies, shows, music...',
 			'search.tryDifferentTerm' => 'Try a different search term',
 			'search.searchYourMedia' => 'Search your media',
@@ -7657,8 +7332,6 @@ extension on Translations {
 			'hotkeys.pressToRecord' => 'Select to record a shortcut',
 			'hotkeys.recordingShortcut' => 'Press the shortcut now',
 			'hotkeys.actions.playPause' => 'Play/Pause',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.volumeUp' => 'Volume Up',
 			'hotkeys.actions.volumeDown' => 'Volume Down',
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Seek Forward (${seconds}s)',
@@ -7727,6 +7400,8 @@ extension on Translations {
 			'fileInfo.chromaSubsampling' => 'Chroma Subsampling',
 			'fileInfo.chromaLocation' => 'Chroma Location',
 			'fileInfo.scanType' => 'Scan Type',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.interlaced' => 'Interlaced',
 			'fileInfo.anamorphic' => 'Anamorphic',
 			'fileInfo.referenceFrames' => 'Reference Frames',
@@ -8171,8 +7846,6 @@ extension on Translations {
 			'accountPreferences.preferredAudioLanguage' => 'Preferred audio language',
 			'accountPreferences.autoSelectAudio' => 'Choose audio by language',
 			'accountPreferences.autoSelectAudioDescription' => 'Off keeps whatever audio track the file marks as default.',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.preferredSubtitleLanguage' => 'Preferred subtitle language',
 			'accountPreferences.subtitleMode' => 'Turn subtitles on',
 			'accountPreferences.subtitleModes.none' => 'Manually selected',
@@ -8241,6 +7914,8 @@ extension on Translations {
 			'discover.titleCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} title', other: '${n} titles', ), 
 			'discover.person.born' => 'Born',
 			'discover.person.died' => 'Died',
+			_ => null,
+		} ?? switch (path) {
 			'discover.person.birthplace' => 'Birthplace',
 			'discover.person.dateWithAge' => ({required Object date, required Object age}) => '${date} (age ${age})',
 			'discover.person.dateWithAgeAtDeath' => ({required Object date, required Object age}) => '${date} (aged ${age})',
@@ -8685,8 +8360,6 @@ extension on Translations {
 			'collections.removeFromCollection' => 'Remove from collection',
 			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Remove "${title}" from this collection?',
 			'collections.removedFromCollection' => 'Removed from collection',
-			_ => null,
-		} ?? switch (path) {
 			'collections.removeFromCollectionFailed' => 'Failed to remove from collection',
 			'collections.removeFromCollectionError' => ({required Object error}) => 'Error removing from collection: ${error}',
 			'collections.searchCollections' => 'Search collections...',
@@ -8755,6 +8428,8 @@ extension on Translations {
 			'downloads.noDownloadsDescription' => 'Downloaded content will appear here for offline viewing',
 			'downloads.downloadNow' => 'Download',
 			'downloads.deleteDownload' => 'Delete download',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.retryDownload' => 'Retry download',
 			'downloads.downloadQueued' => 'Download queued',
 			'downloads.downloadResumed' => 'Download resumed',
@@ -9199,8 +8874,6 @@ extension on Translations {
 			'deepLinks.dialogTitle' => 'Link',
 			'deepLinks.showHint' => 'Opening this link plays the next episode. Add &mode=shuffle to play the show on shuffle.',
 			'deepLinks.movieHint' => 'Opening this link plays the movie.',
-			_ => null,
-		} ?? switch (path) {
 			'deepLinks.episodeHint' => 'Opening this link plays this episode.',
 			'deepLinks.profileHint' => 'Opening this link switches to this profile.',
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',

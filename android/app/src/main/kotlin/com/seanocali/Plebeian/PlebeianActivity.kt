@@ -35,7 +35,6 @@ import io.github.seanocali.plebeian.mpv.MpvAudioPlayerPlugin
 import io.github.seanocali.plebeian.mpv.MpvPlayerPlugin
 import io.github.seanocali.plebeian.shared.AssistiveTechnologyMonitor
 import io.github.seanocali.plebeian.shared.DeviceQuirks
-import io.github.seanocali.plebeian.shared.ThemeHelper
 import io.github.seanocali.plebeian.watchnext.WatchNextPlugin
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.FlutterTextureView
@@ -492,19 +491,14 @@ class PlebeianActivity : FlutterActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     // Snapshot the previous process phase before this launch can overwrite it.
     initializeStartupPhaseStore()
-    // Apply persisted theme color to the window background before anything
-    // else renders.  This prevents a white flash between the native splash
-    // screen and Flutter's first frame for non-default themes (e.g. OLED).
-    val prefs = getSharedPreferences("plebeian_prefs", Context.MODE_PRIVATE)
-    val savedTheme = prefs.getString("splash_theme", null)
-    ThemeHelper.themeColor(savedTheme)?.let { window.decorView.setBackgroundColor(it) }
-
     super.onCreate(savedInstanceState)
     lastConfig = Configuration(resources.configuration)
 
     // Disable the Android splash screen fade-out animation to avoid
     // a flicker before Flutter draws its first frame.
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      // Clear any splash override saved by the former theme picker.
+      splashScreen.setSplashScreenTheme(android.content.res.Resources.ID_NULL)
       splashScreen.setOnExitAnimationListener { splashScreenView -> splashScreenView.remove() }
     }
 
@@ -952,30 +946,9 @@ class PlebeianActivity : FlutterActivity() {
     safDownloadFolderChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
     userCertificateChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
 
-    // Splash screen theme: persist user's chosen theme for next launch (API 31+)
     MethodChannel(flutterEngine.dartExecutor.binaryMessenger, THEME_CHANNEL).setMethodCallHandler { call, result ->
       when (call.method) {
         "getRenderer" -> result.success("Flutter default")
-        "setSplashTheme" -> {
-          val mode = call.argument<String>("mode")
-
-          // Persist for next cold start & update window background now
-          getSharedPreferences("plebeian_prefs", Context.MODE_PRIVATE)
-            .edit().putString("splash_theme", mode).apply()
-          ThemeHelper.themeColor(mode)?.let { window.decorView.setBackgroundColor(it) }
-
-          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val themeId = when (mode) {
-              "dark" -> R.style.SplashTheme_Dark
-              "oled" -> R.style.SplashTheme_Oled
-              "light" -> R.style.SplashTheme_Light
-              "system" -> android.content.res.Resources.ID_NULL
-              else -> android.content.res.Resources.ID_NULL
-            }
-            splashScreen.setSplashScreenTheme(themeId)
-          }
-          result.success(true)
-        }
         else -> result.notImplemented()
       }
     }

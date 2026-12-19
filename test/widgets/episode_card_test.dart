@@ -16,7 +16,7 @@ import 'package:plebeian/services/download_storage_service.dart';
 import 'package:plebeian/services/jellyfin_api_cache.dart';
 import 'package:plebeian/services/plex_api_cache.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/collapsible_text.dart';
 import 'package:plebeian/widgets/episode_card.dart';
@@ -152,7 +152,7 @@ Future<void> _pumpEpisodeCard(WidgetTester tester, MediaItem episode) async {
       child: ChangeNotifierProvider<DownloadProvider>.value(
         value: downloadProvider,
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 360,

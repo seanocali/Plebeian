@@ -11,7 +11,7 @@ import 'package:plebeian/profiles/profile_connection_registry.dart';
 import 'package:plebeian/profiles/profile_registry.dart';
 import 'package:plebeian/screens/settings/general_settings_screen.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/prefs.dart';
@@ -52,7 +52,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider<ActiveProfileProvider>.value(
         value: activeProfile,
-        child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const GeneralSettingsScreen()),
+        child: MaterialApp(theme: designTheme(Brightness.dark), home: const GeneralSettingsScreen()),
       ),
     );
     await tester.pumpAndSettle();

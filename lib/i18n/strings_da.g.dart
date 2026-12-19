@@ -44,9 +44,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$da common = _Translations$common$da._(_root);
 	@override late final _Translations$screens$da screens = _Translations$screens$da._(_root);
 	@override late final _Translations$update$da update = _Translations$update$da._(_root);
-	@override late final _Translations$supporter$da supporter = _Translations$supporter$da._(_root);
 	@override late final _Translations$settings$da settings = _Translations$settings$da._(_root);
-	@override late final _Translations$themeEditor$da themeEditor = _Translations$themeEditor$da._(_root);
 	@override late final _Translations$search$da search = _Translations$search$da._(_root);
 	@override late final _Translations$hotkeys$da hotkeys = _Translations$hotkeys$da._(_root);
 	@override late final _Translations$fileInfo$da fileInfo = _Translations$fileInfo$da._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$da extends Translations$update$en {
 	@override String get checkFailed => 'Kunne ikke søge efter opdateringer';
 }
 
-// Path: supporter
-class _Translations$supporter$da extends Translations$supporter$en {
-	_Translations$supporter$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Temapakke';
-	@override String get intro => 'Et valgfrit engangskøb med kosmetiske tilføjelser:';
-	@override String get presetThemes => 'Forudindstillede temaer';
-	@override String get presetThemesDescription => 'Glød, Gletsjer, Skov, Blomme og Papir';
-	@override String get customTheme => 'Brugerdefineret tema';
-	@override String get customThemeDescription => 'Vælg selv alle farver';
-	@override String buy({required Object price}) => 'Køb for ${price}';
-	@override String get loadingPrice => 'Indlæser pris...';
-	@override String get restore => 'Gendan køb';
-	@override String get pending => 'Dit køb afventer betaling eller godkendelse. Tilføjelserne låses op, så snart butikken har gennemført det.';
-	@override String get thankYouTitle => 'Tak for dit køb';
-	@override String get thankYouBody => 'Temapakken er låst op.';
-	@override String get tileSubtitleThemesOnly => 'Lås temaer op med et engangskøb';
-	@override String get tileUnlocked => 'Låst op — tak for dit køb';
-	@override late final _Translations$supporter$errors$da errors = _Translations$supporter$errors$da._(_root);
-}
-
 // Path: settings
 class _Translations$settings$da extends Translations$settings$en {
 	_Translations$settings$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get supportDeveloper => 'Støt Plebeian';
 	@override String get supportDeveloperDescription => 'Doner via Liberapay for at finansiere udviklingen';
 	@override String get language => 'Sprog';
-	@override String get theme => 'Tema';
 	@override String get appearance => 'Udseende';
 	@override String get videoPlayback => 'Videoafspilning';
 	@override String get videoPlaybackDescription => 'Konfigurer afspilningsadfærd';
@@ -266,15 +239,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get secondsShort => 's';
 	@override String get minutesShort => 'm';
 	@override String durationHint({required Object min, required Object max}) => 'Indtast varighed (${min}-${max})';
-	@override String get systemTheme => 'System';
-	@override String get lightTheme => 'Lys';
-	@override String get darkTheme => 'Mørk';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Glød';
-	@override String get glacierTheme => 'Gletsjer';
-	@override String get forestTheme => 'Skov';
-	@override String get plumTheme => 'Blomme';
-	@override String get paperTheme => 'Papir';
 	@override String get libraryDensity => 'Bibliotekstæthed';
 	@override String get displayScale => 'Skalering';
 	@override String get compact => 'Kompakt';
@@ -578,42 +542,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Pr. bibliotek';
 	@override String get playerScopeTitle => 'Pr. serie eller film';
 	@override String get exportDialogTitle => 'Eksportér Plebeian-indstillinger';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$da extends Translations$themeEditor$en {
-	_Translations$themeEditor$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Indbygget';
-	@override String get presets => 'Forudindstillinger';
-	@override String get custom => 'Brugerdefineret';
-	@override String get customEmpty => 'Ikke oprettet endnu';
-	@override String get editCustom => 'Rediger brugerdefineret tema';
-	@override String get editCustomDescription => 'Vælg selv alle farver';
-	@override String get locked => 'Lås op med Temapakken';
-	@override String get savedLocked => 'Gemt — låses op med Temapakken';
-	@override String get title => 'Brugerdefineret tema';
-	@override String get startFrom => 'Start fra';
-	@override String get startFromDescription => 'Kopiér alle farver fra et andet tema';
-	@override String get colors => 'Farver';
-	@override String get preview => 'Forhåndsvisning';
-	@override late final _Translations$themeEditor$slots$da slots = _Translations$themeEditor$slots$da._(_root);
-	@override String get opacity => 'Opacitet';
-	@override String get hexHint => '#RRGGBB eller #AARRGGBB';
-	@override String get fromOtherThemes => 'Fra andre temaer';
-	@override String swatchLabel({required Object color, required Object theme}) => '${color} (${theme})';
-	@override late final _Translations$themeEditor$contrast$da contrast = _Translations$themeEditor$contrast$da._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, under de anbefalede ${minimum}:1';
-	@override String get discardTitle => 'Kassér ændringer?';
-	@override String get discardMessage => 'Dine ikke-gemte farveændringer går tabt.';
-	@override String get discard => 'Kassér';
-	@override String previewCardTitle({required Object number}) => 'Afsnit ${number}';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} min tilbage';
-	@override String get previewSwitch => 'Autoafspilning';
-	@override String get previewMutedText => 'Sådan ser sekundær tekst ud';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$da extends Translations$common$mediaKind$en
 	@override String get folder => 'Mappe';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$da extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Køb er ikke tilgængelige. Tjek, at du er logget ind i butikken, og at køb er tilladt på denne enhed.';
-	@override String get productNotFound => 'Temapakken er ikke tilgængelig i din butik lige nu.';
-	@override String get productQueryFailed => 'Kunne ikke indlæse prisen. Tjek din forbindelse, og prøv igen.';
-	@override String get purchaseFailed => 'Købet blev ikke gennemført. Prøv igen.';
-	@override String get restoreFailed => 'Kunne ikke kontakte butikken for at gendanne dit køb. Prøv igen.';
-	@override String get nothingToRestore => 'Der blev ikke fundet noget køb af Temapakken for denne butikskonto.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$da extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Baggrund';
-	@override String get surface => 'Overflade';
-	@override String get outline => 'Kontur';
-	@override String get text => 'Tekst';
-	@override String get textMuted => 'Sekundær tekst';
-	@override String get accent => 'Accentfarve';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$da extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Tekst på baggrund';
-	@override String get textOnSurface => 'Tekst på overflade';
-	@override String get textMutedOnBg => 'Sekundær tekst på baggrund';
-	@override String get textMutedOnSurface => 'Sekundær tekst på overflade';
-	@override String get accentOnBg => 'Accentfarve på baggrund';
-	@override String get accentOnSurface => 'Accentfarve på overflade';
-	@override String get labelOnAccent => 'Knaptekst på accentfarve';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$da extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsDa {
 			'update.viewRelease' => 'Vis udgivelse',
 			'update.latestVersion' => 'Du har den nyeste version',
 			'update.checkFailed' => 'Kunne ikke søge efter opdateringer',
-			'supporter.title' => 'Temapakke',
-			'supporter.intro' => 'Et valgfrit engangskøb med kosmetiske tilføjelser:',
-			'supporter.presetThemes' => 'Forudindstillede temaer',
-			'supporter.presetThemesDescription' => 'Glød, Gletsjer, Skov, Blomme og Papir',
-			'supporter.customTheme' => 'Brugerdefineret tema',
-			'supporter.customThemeDescription' => 'Vælg selv alle farver',
-			'supporter.buy' => ({required Object price}) => 'Køb for ${price}',
-			'supporter.loadingPrice' => 'Indlæser pris...',
-			'supporter.restore' => 'Gendan køb',
-			'supporter.pending' => 'Dit køb afventer betaling eller godkendelse. Tilføjelserne låses op, så snart butikken har gennemført det.',
-			'supporter.thankYouTitle' => 'Tak for dit køb',
-			'supporter.thankYouBody' => 'Temapakken er låst op.',
-			'supporter.tileSubtitleThemesOnly' => 'Lås temaer op med et engangskøb',
-			'supporter.tileUnlocked' => 'Låst op — tak for dit køb',
-			'supporter.errors.storeUnavailable' => 'Køb er ikke tilgængelige. Tjek, at du er logget ind i butikken, og at køb er tilladt på denne enhed.',
-			'supporter.errors.productNotFound' => 'Temapakken er ikke tilgængelig i din butik lige nu.',
-			'supporter.errors.productQueryFailed' => 'Kunne ikke indlæse prisen. Tjek din forbindelse, og prøv igen.',
-			'supporter.errors.purchaseFailed' => 'Købet blev ikke gennemført. Prøv igen.',
-			'supporter.errors.restoreFailed' => 'Kunne ikke kontakte butikken for at gendanne dit køb. Prøv igen.',
-			'supporter.errors.nothingToRestore' => 'Der blev ikke fundet noget køb af Temapakken for denne butikskonto.',
 			'settings.title' => 'Indstillinger',
 			'settings.supportDeveloper' => 'Støt Plebeian',
 			'settings.supportDeveloperDescription' => 'Doner via Liberapay for at finansiere udviklingen',
 			'settings.language' => 'Sprog',
-			'settings.theme' => 'Tema',
 			'settings.appearance' => 'Udseende',
 			'settings.videoPlayback' => 'Videoafspilning',
 			'settings.videoPlaybackDescription' => 'Konfigurer afspilningsadfærd',
@@ -3109,15 +2970,6 @@ extension on TranslationsDa {
 			'settings.secondsShort' => 's',
 			'settings.minutesShort' => 'm',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Indtast varighed (${min}-${max})',
-			'settings.systemTheme' => 'System',
-			'settings.lightTheme' => 'Lys',
-			'settings.darkTheme' => 'Mørk',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Glød',
-			'settings.glacierTheme' => 'Gletsjer',
-			'settings.forestTheme' => 'Skov',
-			'settings.plumTheme' => 'Blomme',
-			'settings.paperTheme' => 'Papir',
 			'settings.libraryDensity' => 'Bibliotekstæthed',
 			'settings.displayScale' => 'Skalering',
 			'settings.compact' => 'Kompakt',
@@ -3421,44 +3273,6 @@ extension on TranslationsDa {
 			'settings.playerScopeLibrary' => 'Pr. bibliotek',
 			'settings.playerScopeTitle' => 'Pr. serie eller film',
 			'settings.exportDialogTitle' => 'Eksportér Plebeian-indstillinger',
-			'themeEditor.builtIn' => 'Indbygget',
-			'themeEditor.presets' => 'Forudindstillinger',
-			'themeEditor.custom' => 'Brugerdefineret',
-			'themeEditor.customEmpty' => 'Ikke oprettet endnu',
-			'themeEditor.editCustom' => 'Rediger brugerdefineret tema',
-			'themeEditor.editCustomDescription' => 'Vælg selv alle farver',
-			'themeEditor.locked' => 'Lås op med Temapakken',
-			'themeEditor.savedLocked' => 'Gemt — låses op med Temapakken',
-			'themeEditor.title' => 'Brugerdefineret tema',
-			'themeEditor.startFrom' => 'Start fra',
-			'themeEditor.startFromDescription' => 'Kopiér alle farver fra et andet tema',
-			'themeEditor.colors' => 'Farver',
-			'themeEditor.preview' => 'Forhåndsvisning',
-			'themeEditor.slots.bg' => 'Baggrund',
-			'themeEditor.slots.surface' => 'Overflade',
-			'themeEditor.slots.outline' => 'Kontur',
-			'themeEditor.slots.text' => 'Tekst',
-			'themeEditor.slots.textMuted' => 'Sekundær tekst',
-			'themeEditor.slots.accent' => 'Accentfarve',
-			'themeEditor.opacity' => 'Opacitet',
-			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Fra andre temaer',
-			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
-			'themeEditor.contrast.textOnBg' => 'Tekst på baggrund',
-			'themeEditor.contrast.textOnSurface' => 'Tekst på overflade',
-			'themeEditor.contrast.textMutedOnBg' => 'Sekundær tekst på baggrund',
-			'themeEditor.contrast.textMutedOnSurface' => 'Sekundær tekst på overflade',
-			'themeEditor.contrast.accentOnBg' => 'Accentfarve på baggrund',
-			'themeEditor.contrast.accentOnSurface' => 'Accentfarve på overflade',
-			'themeEditor.contrast.labelOnAccent' => 'Knaptekst på accentfarve',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, under de anbefalede ${minimum}:1',
-			'themeEditor.discardTitle' => 'Kassér ændringer?',
-			'themeEditor.discardMessage' => 'Dine ikke-gemte farveændringer går tabt.',
-			'themeEditor.discard' => 'Kassér',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Afsnit ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min tilbage',
-			'themeEditor.previewSwitch' => 'Autoafspilning',
-			'themeEditor.previewMutedText' => 'Sådan ser sekundær tekst ud',
 			'search.hint' => 'Søg film, serier, musik...',
 			'search.tryDifferentTerm' => 'Prøv en anden søgning',
 			'search.searchYourMedia' => 'Søg i dine medier',
@@ -3479,8 +3293,6 @@ extension on TranslationsDa {
 			'hotkeys.actions.muteToggle' => 'Slå lyd til/fra',
 			'hotkeys.actions.subtitleToggle' => 'Slå undertekster til/fra',
 			'hotkeys.actions.audioTrackNext' => 'Næste lydspor',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Næste undertekstspor',
 			'hotkeys.actions.chapterNext' => 'Næste kapitel',
 			'hotkeys.actions.chapterPrevious' => 'Forrige kapitel',
@@ -3549,6 +3361,8 @@ extension on TranslationsDa {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision-niveau',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-version',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lag',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Basislagskompatibilitet',
 			'fileInfo.avcBitstream' => 'AVC-bitstrøm',
 			'fileInfo.nalLengthSize' => 'NAL-længdestørrelse',
@@ -3993,8 +3807,6 @@ extension on TranslationsDa {
 			'accountPreferences.subtitleAccessibility' => 'SDH-undertekster',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Foretræk ikke-SDH-undertekster',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Foretræk SDH-undertekster',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Kun SDH-undertekster',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Kun ikke-SDH-undertekster',
 			'accountPreferences.forcedSubtitles' => 'Tvungne undertekster',
@@ -4063,6 +3875,8 @@ extension on TranslationsDa {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Kunne ikke slette ${displayName}',
 			'errors.failedToRate' => 'Kunne ikke opdatere bedømmelsen',
 			'errors.reasonTimedOut' => 'forbindelsen fik timeout',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'medieserveren kunne ikke nås',
 			'errors.reasonRefused' => 'medieserveren afviste anmodningen',
 			'errors.reasonNotFound' => 'elementet findes ikke længere på medieserveren',
@@ -4507,8 +4321,6 @@ extension on TranslationsDa {
 			'playlists.created' => 'Playliste oprettet',
 			'playlists.deleted' => 'Playliste slettet',
 			'playlists.itemAdded' => 'Tilføjet til playliste',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Fjernet fra playliste',
 			'playlists.selectPlaylist' => 'Vælg playliste',
 			'playlists.searchPlaylists' => 'Søg i playlister...',
@@ -4577,6 +4389,8 @@ extension on TranslationsDa {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (synkroniserer ${status})',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} downloadet — klik for at fuldføre',
 			'downloads.partialDownloadClickToComplete' => 'Delvist downloadet — klik for at fuldføre',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Sletter...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Sletter ${title}... (${current} af ${total})',
 			'downloads.queuedTooltip' => 'I kø',

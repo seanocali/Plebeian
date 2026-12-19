@@ -44,9 +44,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$tr common = _Translations$common$tr._(_root);
 	@override late final _Translations$screens$tr screens = _Translations$screens$tr._(_root);
 	@override late final _Translations$update$tr update = _Translations$update$tr._(_root);
-	@override late final _Translations$supporter$tr supporter = _Translations$supporter$tr._(_root);
 	@override late final _Translations$settings$tr settings = _Translations$settings$tr._(_root);
-	@override late final _Translations$themeEditor$tr themeEditor = _Translations$themeEditor$tr._(_root);
 	@override late final _Translations$search$tr search = _Translations$search$tr._(_root);
 	@override late final _Translations$hotkeys$tr hotkeys = _Translations$hotkeys$tr._(_root);
 	@override late final _Translations$fileInfo$tr fileInfo = _Translations$fileInfo$tr._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$tr extends Translations$update$en {
 	@override String get checkFailed => 'Güncellemeler kontrol edilemedi';
 }
 
-// Path: supporter
-class _Translations$supporter$tr extends Translations$supporter$en {
-	_Translations$supporter$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Tema Paketi';
-	@override String get intro => 'Kozmetik ekstralar ekleyen isteğe bağlı, tek seferlik bir satın alım:';
-	@override String get presetThemes => 'Hazır temalar';
-	@override String get presetThemesDescription => 'Kor, Buzul, Orman, Erik ve Kâğıt';
-	@override String get customTheme => 'Özel tema';
-	@override String get customThemeDescription => 'Her rengi kendiniz seçin';
-	@override String buy({required Object price}) => '${price} karşılığında satın al';
-	@override String get loadingPrice => 'Fiyat yükleniyor...';
-	@override String get restore => 'Satın Alımları Geri Yükle';
-	@override String get pending => 'Satın alımınız ödeme veya onay bekliyor. Mağaza işlemi tamamladığı anda ekstraların kilidi açılır.';
-	@override String get thankYouTitle => 'Satın aldığınız için teşekkürler';
-	@override String get thankYouBody => 'Tema Paketi\'nin kilidi açıldı.';
-	@override String get tileSubtitleThemesOnly => 'Temaların kilidini tek seferlik bir satın alımla açın';
-	@override String get tileUnlocked => 'Kilidi açıldı — satın aldığınız için teşekkürler';
-	@override late final _Translations$supporter$errors$tr errors = _Translations$supporter$errors$tr._(_root);
-}
-
 // Path: settings
 class _Translations$settings$tr extends Translations$settings$en {
 	_Translations$settings$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get supportDeveloper => 'Plebeian\'yi Destekleyin';
 	@override String get supportDeveloperDescription => 'Geliştirmeyi fonlamak için Liberapay üzerinden bağış yapın';
 	@override String get language => 'Dil';
-	@override String get theme => 'Tema';
 	@override String get appearance => 'Görünüm';
 	@override String get videoPlayback => 'Video Oynatma';
 	@override String get videoPlaybackDescription => 'Oynatma davranışını yapılandırın';
@@ -266,15 +239,6 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get secondsShort => 'sn';
 	@override String get minutesShort => 'dk';
 	@override String durationHint({required Object min, required Object max}) => 'Süre girin (${min}-${max})';
-	@override String get systemTheme => 'Sistem';
-	@override String get lightTheme => 'Açık';
-	@override String get darkTheme => 'Koyu';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Kor';
-	@override String get glacierTheme => 'Buzul';
-	@override String get forestTheme => 'Orman';
-	@override String get plumTheme => 'Erik';
-	@override String get paperTheme => 'Kâğıt';
 	@override String get libraryDensity => 'Kitaplık Yoğunluğu';
 	@override String get displayScale => 'Ekran ölçeği';
 	@override String get compact => 'Sıkışık';
@@ -578,42 +542,6 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Kitaplık başına';
 	@override String get playerScopeTitle => 'Dizi veya film başına';
 	@override String get exportDialogTitle => 'Plebeian ayarlarını dışa aktar';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$tr extends Translations$themeEditor$en {
-	_Translations$themeEditor$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Yerleşik';
-	@override String get presets => 'Hazır Temalar';
-	@override String get custom => 'Özel';
-	@override String get customEmpty => 'Henüz oluşturulmadı';
-	@override String get editCustom => 'Özel temayı düzenle';
-	@override String get editCustomDescription => 'Her rengi kendiniz seçin';
-	@override String get locked => 'Tema Paketi ile kilidi açın';
-	@override String get savedLocked => 'Kaydedildi — Tema Paketi ile kilidi açılır';
-	@override String get title => 'Özel Tema';
-	@override String get startFrom => 'Başlangıç teması';
-	@override String get startFromDescription => 'Tüm renkleri başka bir temadan kopyalayın';
-	@override String get colors => 'Renkler';
-	@override String get preview => 'Önizleme';
-	@override late final _Translations$themeEditor$slots$tr slots = _Translations$themeEditor$slots$tr._(_root);
-	@override String get opacity => 'Opaklık';
-	@override String get hexHint => '#RRGGBB veya #AARRGGBB';
-	@override String get fromOtherThemes => 'Diğer temalardan';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme} – ${color}';
-	@override late final _Translations$themeEditor$contrast$tr contrast = _Translations$themeEditor$contrast$tr._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, önerilen ${minimum}:1 değerinin altında';
-	@override String get discardTitle => 'Değişiklikler atılsın mı?';
-	@override String get discardMessage => 'Kaydedilmemiş renk değişiklikleriniz kaybolacak.';
-	@override String get discard => 'At';
-	@override String previewCardTitle({required Object number}) => 'Bölüm ${number}';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} dk kaldı';
-	@override String get previewSwitch => 'Otomatik oynatma';
-	@override String get previewMutedText => 'İkincil metin böyle görünür';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$tr extends Translations$common$mediaKind$en
 	@override String get folder => 'Klasör';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$tr extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Satın alımlar kullanılamıyor. Mağazada oturum açtığınızdan ve bu cihazda satın alımlara izin verildiğinden emin olun.';
-	@override String get productNotFound => 'Tema Paketi şu anda mağazanızda kullanılamıyor.';
-	@override String get productQueryFailed => 'Fiyat yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.';
-	@override String get purchaseFailed => 'Satın alım gerçekleşmedi. Tekrar deneyin.';
-	@override String get restoreFailed => 'Satın alımınızı geri yüklemek için mağazaya ulaşılamadı. Tekrar deneyin.';
-	@override String get nothingToRestore => 'Bu mağaza hesabı için Tema Paketi satın alımı bulunamadı.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$tr extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Arka plan';
-	@override String get surface => 'Yüzey';
-	@override String get outline => 'Kenarlık';
-	@override String get text => 'Metin';
-	@override String get textMuted => 'İkincil metin';
-	@override String get accent => 'Vurgu';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$tr extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Arka plan üzerinde metin';
-	@override String get textOnSurface => 'Yüzey üzerinde metin';
-	@override String get textMutedOnBg => 'Arka plan üzerinde ikincil metin';
-	@override String get textMutedOnSurface => 'Yüzey üzerinde ikincil metin';
-	@override String get accentOnBg => 'Arka plan üzerinde vurgu';
-	@override String get accentOnSurface => 'Yüzey üzerinde vurgu';
-	@override String get labelOnAccent => 'Vurgu üzerinde düğme etiketi';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$tr extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsTr {
 			'update.viewRelease' => 'Sürümü Görüntüle',
 			'update.latestVersion' => 'En son sürümü kullanıyorsunuz',
 			'update.checkFailed' => 'Güncellemeler kontrol edilemedi',
-			'supporter.title' => 'Tema Paketi',
-			'supporter.intro' => 'Kozmetik ekstralar ekleyen isteğe bağlı, tek seferlik bir satın alım:',
-			'supporter.presetThemes' => 'Hazır temalar',
-			'supporter.presetThemesDescription' => 'Kor, Buzul, Orman, Erik ve Kâğıt',
-			'supporter.customTheme' => 'Özel tema',
-			'supporter.customThemeDescription' => 'Her rengi kendiniz seçin',
-			'supporter.buy' => ({required Object price}) => '${price} karşılığında satın al',
-			'supporter.loadingPrice' => 'Fiyat yükleniyor...',
-			'supporter.restore' => 'Satın Alımları Geri Yükle',
-			'supporter.pending' => 'Satın alımınız ödeme veya onay bekliyor. Mağaza işlemi tamamladığı anda ekstraların kilidi açılır.',
-			'supporter.thankYouTitle' => 'Satın aldığınız için teşekkürler',
-			'supporter.thankYouBody' => 'Tema Paketi\'nin kilidi açıldı.',
-			'supporter.tileSubtitleThemesOnly' => 'Temaların kilidini tek seferlik bir satın alımla açın',
-			'supporter.tileUnlocked' => 'Kilidi açıldı — satın aldığınız için teşekkürler',
-			'supporter.errors.storeUnavailable' => 'Satın alımlar kullanılamıyor. Mağazada oturum açtığınızdan ve bu cihazda satın alımlara izin verildiğinden emin olun.',
-			'supporter.errors.productNotFound' => 'Tema Paketi şu anda mağazanızda kullanılamıyor.',
-			'supporter.errors.productQueryFailed' => 'Fiyat yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.',
-			'supporter.errors.purchaseFailed' => 'Satın alım gerçekleşmedi. Tekrar deneyin.',
-			'supporter.errors.restoreFailed' => 'Satın alımınızı geri yüklemek için mağazaya ulaşılamadı. Tekrar deneyin.',
-			'supporter.errors.nothingToRestore' => 'Bu mağaza hesabı için Tema Paketi satın alımı bulunamadı.',
 			'settings.title' => 'Ayarlar',
 			'settings.supportDeveloper' => 'Plebeian\'yi Destekleyin',
 			'settings.supportDeveloperDescription' => 'Geliştirmeyi fonlamak için Liberapay üzerinden bağış yapın',
 			'settings.language' => 'Dil',
-			'settings.theme' => 'Tema',
 			'settings.appearance' => 'Görünüm',
 			'settings.videoPlayback' => 'Video Oynatma',
 			'settings.videoPlaybackDescription' => 'Oynatma davranışını yapılandırın',
@@ -3109,15 +2970,6 @@ extension on TranslationsTr {
 			'settings.secondsShort' => 'sn',
 			'settings.minutesShort' => 'dk',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Süre girin (${min}-${max})',
-			'settings.systemTheme' => 'Sistem',
-			'settings.lightTheme' => 'Açık',
-			'settings.darkTheme' => 'Koyu',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Kor',
-			'settings.glacierTheme' => 'Buzul',
-			'settings.forestTheme' => 'Orman',
-			'settings.plumTheme' => 'Erik',
-			'settings.paperTheme' => 'Kâğıt',
 			'settings.libraryDensity' => 'Kitaplık Yoğunluğu',
 			'settings.displayScale' => 'Ekran ölçeği',
 			'settings.compact' => 'Sıkışık',
@@ -3421,44 +3273,6 @@ extension on TranslationsTr {
 			'settings.playerScopeLibrary' => 'Kitaplık başına',
 			'settings.playerScopeTitle' => 'Dizi veya film başına',
 			'settings.exportDialogTitle' => 'Plebeian ayarlarını dışa aktar',
-			'themeEditor.builtIn' => 'Yerleşik',
-			'themeEditor.presets' => 'Hazır Temalar',
-			'themeEditor.custom' => 'Özel',
-			'themeEditor.customEmpty' => 'Henüz oluşturulmadı',
-			'themeEditor.editCustom' => 'Özel temayı düzenle',
-			'themeEditor.editCustomDescription' => 'Her rengi kendiniz seçin',
-			'themeEditor.locked' => 'Tema Paketi ile kilidi açın',
-			'themeEditor.savedLocked' => 'Kaydedildi — Tema Paketi ile kilidi açılır',
-			'themeEditor.title' => 'Özel Tema',
-			'themeEditor.startFrom' => 'Başlangıç teması',
-			'themeEditor.startFromDescription' => 'Tüm renkleri başka bir temadan kopyalayın',
-			'themeEditor.colors' => 'Renkler',
-			'themeEditor.preview' => 'Önizleme',
-			'themeEditor.slots.bg' => 'Arka plan',
-			'themeEditor.slots.surface' => 'Yüzey',
-			'themeEditor.slots.outline' => 'Kenarlık',
-			'themeEditor.slots.text' => 'Metin',
-			'themeEditor.slots.textMuted' => 'İkincil metin',
-			'themeEditor.slots.accent' => 'Vurgu',
-			'themeEditor.opacity' => 'Opaklık',
-			'themeEditor.hexHint' => '#RRGGBB veya #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Diğer temalardan',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} – ${color}',
-			'themeEditor.contrast.textOnBg' => 'Arka plan üzerinde metin',
-			'themeEditor.contrast.textOnSurface' => 'Yüzey üzerinde metin',
-			'themeEditor.contrast.textMutedOnBg' => 'Arka plan üzerinde ikincil metin',
-			'themeEditor.contrast.textMutedOnSurface' => 'Yüzey üzerinde ikincil metin',
-			'themeEditor.contrast.accentOnBg' => 'Arka plan üzerinde vurgu',
-			'themeEditor.contrast.accentOnSurface' => 'Yüzey üzerinde vurgu',
-			'themeEditor.contrast.labelOnAccent' => 'Vurgu üzerinde düğme etiketi',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, önerilen ${minimum}:1 değerinin altında',
-			'themeEditor.discardTitle' => 'Değişiklikler atılsın mı?',
-			'themeEditor.discardMessage' => 'Kaydedilmemiş renk değişiklikleriniz kaybolacak.',
-			'themeEditor.discard' => 'At',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Bölüm ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} dk kaldı',
-			'themeEditor.previewSwitch' => 'Otomatik oynatma',
-			'themeEditor.previewMutedText' => 'İkincil metin böyle görünür',
 			'search.hint' => 'Film, dizi, müzik ara...',
 			'search.tryDifferentTerm' => 'Farklı bir arama terimi deneyin',
 			'search.searchYourMedia' => 'Medyanızda arayın',
@@ -3479,8 +3293,6 @@ extension on TranslationsTr {
 			'hotkeys.actions.muteToggle' => 'Sesi Aç/Kapat',
 			'hotkeys.actions.subtitleToggle' => 'Altyazıyı Aç/Kapat',
 			'hotkeys.actions.audioTrackNext' => 'Sonraki Ses Parçası',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Sonraki Altyazı Parçası',
 			'hotkeys.actions.chapterNext' => 'Sonraki Kısım',
 			'hotkeys.actions.chapterPrevious' => 'Önceki Kısım',
@@ -3549,6 +3361,8 @@ extension on TranslationsTr {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision Seviyesi',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision Sürümü',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision Katmanları',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Temel Katman Uyumluluğu',
 			'fileInfo.avcBitstream' => 'AVC Bit Akışı',
 			'fileInfo.nalLengthSize' => 'NAL Uzunluk Boyutu',
@@ -3993,8 +3807,6 @@ extension on TranslationsTr {
 			'accountPreferences.subtitleAccessibility' => 'SDH altyazılar',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH olmayan altyazıları tercih et',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH altyazıları tercih et',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Yalnızca SDH altyazılar',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Yalnızca SDH olmayan altyazılar',
 			'accountPreferences.forcedSubtitles' => 'Zorunlu altyazılar',
@@ -4063,6 +3875,8 @@ extension on TranslationsTr {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profili silinemedi',
 			'errors.failedToRate' => 'Puan güncellenemedi',
 			'errors.reasonTimedOut' => 'bağlantı zaman aşımına uğradı',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'sunucuya ulaşılamadı',
 			'errors.reasonRefused' => 'sunucu isteği reddetti',
 			'errors.reasonNotFound' => 'öğe artık sunucuda değil',
@@ -4507,8 +4321,6 @@ extension on TranslationsTr {
 			'playlists.created' => 'Oynatma listesi oluşturuldu',
 			'playlists.deleted' => 'Oynatma listesi silindi',
 			'playlists.itemAdded' => 'Oynatma listesine eklendi',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Oynatma listesinden kaldırıldı',
 			'playlists.selectPlaylist' => 'Oynatma Listesi Seç',
 			'playlists.searchPlaylists' => 'Oynatma listelerinde ara...',
@@ -4577,6 +4389,8 @@ extension on TranslationsTr {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (${status} eşitleniyor)',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'İndirildi ${file} - Tamamlamak için tıklayın',
 			'downloads.partialDownloadClickToComplete' => 'Kısmen indirildi - Tamamlamak için tıklayın',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Siliniyor...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} siliniyor... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Kuyrukta',

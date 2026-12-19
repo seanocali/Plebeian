@@ -25,14 +25,14 @@ import 'package:plebeian/services/credential_vault.dart';
 import 'package:plebeian/services/jellyfin_lan_discovery_service.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/storage_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/prefs.dart';
 
-Widget _testApp(Widget home) => MaterialApp(theme: monoTheme(MonoPalette.dark), home: home);
+Widget _testApp(Widget home) => MaterialApp(theme: designTheme(Brightness.dark), home: home);
 
 JellyfinConnectionAuthService _jellyfinAuthService({bool quickConnectEnabled = false, Duration? initiateDelay}) {
   return JellyfinConnectionAuthService(
@@ -278,7 +278,7 @@ class _RouteHarness {
         Provider<ActiveProfileBinder>.value(value: binder),
       ],
       child: MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () => onRoute(

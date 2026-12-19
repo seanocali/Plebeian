@@ -17,7 +17,7 @@ import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/livetv/guide_search_sheet.dart';
 import 'package:plebeian/services/companion_remote/companion_remote_receiver.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/overlay_sheet.dart';
 import 'package:provider/provider.dart';
 
@@ -244,7 +244,7 @@ final class _SheetHarness {
           child: ChangeNotifierProvider<MultiServerProvider>.value(
             value: _provider,
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: OverlaySheetHost(
                 child: Scaffold(
                   body: Center(

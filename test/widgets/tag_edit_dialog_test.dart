@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/i18n/strings.g.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/dialogs.dart';
 import 'package:plebeian/widgets/dialog_action_button.dart';
 import 'package:plebeian/widgets/focusable_filter_chip.dart';
@@ -156,7 +156,7 @@ Future<_DialogResult> _pumpDialog(
     InputModeTracker(
       child: TranslationProvider(
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Builder(
             builder: (context) => Scaffold(
               body: Center(

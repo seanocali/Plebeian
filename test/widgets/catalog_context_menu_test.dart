@@ -7,7 +7,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/models/catalog/catalog_item.dart';
 import 'package:plebeian/models/catalog/catalog_metadata.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/external_url.dart';
 import 'package:plebeian/widgets/catalog_context_menu.dart';
 
@@ -24,7 +24,7 @@ Future<void> _openMenu(WidgetTester tester) async {
   await tester.pumpWidget(
     TranslationProvider(
       child: MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(

@@ -30,7 +30,6 @@ import '../../services/keyboard_shortcuts_service.dart';
 import '../../services/background_work_diagnostics_service.dart';
 import '../../services/settings_service.dart' as settings;
 import '../../services/settings_mutation_service.dart';
-import '../../services/supporter/supporter_mode.dart';
 import '../../widgets/background_download_warning_banner.dart';
 import '../../services/update_service.dart';
 import '../../utils/dialogs.dart';
@@ -59,7 +58,6 @@ import 'playback_settings_screen.dart';
 import '../profile/account_switch_screen.dart';
 import '../companion_remote/mobile_remote_screen.dart';
 import 'settings_utils.dart';
-import 'supporter_settings_tile.dart';
 import '../../widgets/loading_indicator_box.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -93,7 +91,6 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
 
   // Focus tracking keys
   static const _kDonate = 'donate';
-  static const _kSupporter = 'supporter';
   static const _kGeneral = 'general';
   static const _kAppearance = 'appearance';
   static const _kPlayback = 'playback';
@@ -149,13 +146,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
     }
   }
 
-  /// Focus key of the first tile: Supporter in purchasable builds, the
-  /// Liberapay link in donation builds (never both), else General.
-  static String get _topTileKey => supporterBuildMode == SupporterMode.iap
-      ? _kSupporter
-      : DonationService.isEnabled
-      ? _kDonate
-      : _kGeneral;
+  static String get _topTileKey => DonationService.isEnabled ? _kDonate : _kGeneral;
 
   void _navigateToSidebar() {
     MainScreenFocusScope.focusSidebarOf(context);
@@ -207,10 +198,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
                   const SizedBox(height: 8),
                   SettingsGroup(
                     children: [
-                      if (supporterBuildMode == SupporterMode.iap)
-                        SupporterSettingsTile(focusNode: _focusTracker.get(_kSupporter))
-                      else if (DonationService.isEnabled)
-                        _buildDonateTile(),
+                      if (DonationService.isEnabled) _buildDonateTile(),
                       _buildGeneralTile(),
                       _buildAppearanceTile(),
                       _buildPlaybackTile(),
@@ -286,7 +274,8 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
       builder: (context, themeProvider, _) => SettingValueBuilder<int>(
         pref: settings.SettingsService.libraryDensity,
         builder: (context, libraryDensity, _) {
-          final summary = '${themeModeLabel(themeProvider.themeMode)} · ${t.settings.libraryDensity} $libraryDensity';
+          final language = themeProvider.designLanguage.resolve(Theme.of(context).platform);
+          final summary = '${designLanguageLabel(language)} · ${t.settings.libraryDensity} $libraryDensity';
           return SettingNavigationTile(
             focusNode: _focusTracker.get(_kAppearance),
             icon: Icons.palette,

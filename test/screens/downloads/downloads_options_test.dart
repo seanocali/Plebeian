@@ -26,7 +26,7 @@ import 'package:plebeian/services/plex_api_cache.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/music/music_playback_service.dart';
 import 'package:plebeian/services/storage_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/focusable_media_card.dart';
 import 'package:plebeian/widgets/overlay_sheet.dart';
 import 'package:provider/provider.dart';
@@ -120,7 +120,7 @@ void main() {
             ChangeNotifierProvider<MusicPlaybackService>(create: (_) => StubMusicPlaybackService()),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.android),
+            theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.android),
             home: MainScreenFocusScope(
               focusSidebar: () {},
               sideNavigationWidth: 0,

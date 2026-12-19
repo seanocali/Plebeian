@@ -1,53 +1,33 @@
 import 'dart:async' show unawaited;
 import 'dart:io' show Platform;
+
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart' show windowManager;
+
 import '../mixins/disposable_change_notifier_mixin.dart';
 import '../services/native_window_service.dart';
 import '../services/settings_binding_owner.dart';
-import '../services/settings_service.dart' as settings;
-import '../services/supporter/supporter_service.dart';
-import '../theme/mono_theme.dart';
+import '../services/settings_service.dart';
+import '../theme/design_theme.dart';
 import '../utils/app_logger.dart';
 
-/// What the app paints: the effective theme [mode] and its [palette], null for
-/// System, which follows the platform between Light and Dark.
-typedef ThemeChoice = ({settings.ThemeMode mode, MonoPalette? palette});
-
+/// Supplies the selected design language and tracks the platform's brightness
+/// so the native window frame follows the app's rendering.
 class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, WidgetsBindingObserver {
-  final SupporterService _supporter;
   late final SettingsBindingOwner _settingsBinding;
-  settings.ThemeMode _storedMode = settings.ThemeMode.system;
-  settings.DesignLanguage _designLanguage = settings.DesignLanguage.auto;
-  MonoPalette? _customPalette;
-  late ThemeChoice _choice;
-  late Brightness _systemBrightness;
+  DesignLanguage _designLanguage = DesignLanguage.auto;
   bool? _windowChromeDark;
 
-  /// Gated by the [SupporterService]: a stored preset or Custom paints only
-  /// while it is unlocked, and reappears as soon as it is.
-  ThemeProvider({required this._supporter}) {
-    _systemBrightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
-    // Seed synchronously when settings are already loaded (main() initializes
-    // them before runApp) so the first frame paints the persisted theme; the
-    // async path below lands a microtask too late for the first build.
-    final loaded = settings.SettingsService.instanceOrNull;
-    if (loaded != null) _readStored(loaded);
-    _choice = _resolve();
-    _supporter.addListener(_apply);
+  ThemeProvider() {
+    final loaded = SettingsService.instanceOrNull;
+    if (loaded != null) _designLanguage = loaded.read(SettingsService.designLanguage);
     _settingsBinding = SettingsBindingOwner(
-      prefs: [
-        settings.SettingsService.themeMode,
-        settings.SettingsService.customThemePalette,
-        settings.SettingsService.designLanguage,
-      ],
+      prefs: [SettingsService.designLanguage],
       onRefresh: (service) {
-        final previous = (_storedMode, _customPalette, _designLanguage);
-        _readStored(service);
-        // A stored change that paints the same still changes what the picker
-        // shows (the saved-but-locked marker, the Custom swatch).
-        _apply(pushSplash: true, forceNotify: (_storedMode, _customPalette, _designLanguage) != previous);
+        final next = service.read(SettingsService.designLanguage);
+        if (_designLanguage == next) return;
+        _designLanguage = next;
+        safeNotifyListeners();
       },
     );
     unawaited(_settingsBinding.bind());
@@ -55,151 +35,25 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
     _syncWindowChrome();
   }
 
+  DesignLanguage get designLanguage => _designLanguage;
+
+  ThemeData get lightTheme => designTheme(Brightness.light, designLanguage: designLanguage);
+  ThemeData get darkTheme => designTheme(Brightness.dark, designLanguage: designLanguage);
+
   @override
   void didChangePlatformBrightness() {
-    _systemBrightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
-    if (_choice.palette == null) {
-      _syncWindowChrome();
-      safeNotifyListeners();
-    }
+    _syncWindowChrome();
+    safeNotifyListeners();
   }
 
   @override
   void dispose() {
     _settingsBinding.dispose();
-    _supporter.removeListener(_apply);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
 
-  void _readStored(settings.SettingsService service) {
-    _storedMode = service.read(settings.SettingsService.themeMode);
-    _customPalette = service.read(settings.SettingsService.customThemePalette);
-    _designLanguage = service.read(settings.SettingsService.designLanguage);
-  }
-
-  ThemeChoice _resolve() => resolve(_storedMode, _customPalette, unlocked: _supporter.isUnlocked);
-
-  /// Re-resolves after the stored choice or the Supporter entitlement changed.
-  /// The stored choice is never rewritten: losing the entitlement only changes
-  /// what paints, and regaining it brings the choice back.
-  void _apply({bool pushSplash = false, bool forceNotify = false}) {
-    if (isDisposed) return;
-    final next = _resolve();
-    final changed = next != _choice;
-    _choice = next;
-    if (changed || pushSplash) _updateSplashTheme(next.palette);
-    _syncWindowChrome();
-    if (changed || forceNotify) safeNotifyListeners();
-  }
-
-  /// The effective theme: the stored choice, or the device's default theme
-  /// (see [resolve]) while that choice is a locked Supporter perk.
-  settings.ThemeMode get themeMode => _choice.mode;
-
-  settings.DesignLanguage get designLanguage => _designLanguage;
-
-  /// The palette on screen right now, with System resolved against the
-  /// platform brightness.
-  MonoPalette get activePalette => _choice.palette ?? (isDarkMode ? MonoPalette.dark : MonoPalette.light);
-
-  /// The saved Custom palette, whether or not Custom is selected or unlocked.
-  MonoPalette? get customPalette => _customPalette;
-
-  /// The saved choice while only a missing Supporter entitlement keeps it off
-  /// screen, so the picker can show it is still saved; null when the saved
-  /// choice is what paints, or would not paint even if unlocked.
-  settings.ThemeMode? get lockedStoredThemeMode {
-    final ifUnlocked = resolve(_storedMode, _customPalette, unlocked: true).mode;
-    return ifUnlocked == _choice.mode ? null : ifUnlocked;
-  }
-
-  /// What [stored] paints. A Supporter perk applies only while [unlocked], and
-  /// Custom only once a palette is saved; otherwise the app paints the theme a
-  /// fresh install gets on this device (System, OLED on TV), read from the
-  /// pref's own default so the TV rule lives in one place.
-  ///
-  /// Static so the pre-provider startup frame resolves through the same rule
-  /// and never flashes a locked perk or the fallback for an unlocked one. It
-  /// runs after TV detection there, like the pref default it reads.
-  static ThemeChoice resolve(settings.ThemeMode stored, MonoPalette? customPalette, {required bool unlocked}) {
-    final locked = stored.isSupporterPerk && !unlocked;
-    final missingCustom = stored == settings.ThemeMode.custom && customPalette == null;
-    final mode = locked || missingCustom ? settings.SettingsService.themeMode.resolvedDefault : stored;
-    return (mode: mode, palette: paletteFor(mode, customPalette: customPalette));
-  }
-
-  /// [resolve] for the choice stored in [service].
-  static ThemeChoice resolveStored(settings.SettingsService service, {required bool unlocked}) => resolve(
-    service.read(settings.SettingsService.themeMode),
-    service.read(settings.SettingsService.customThemePalette),
-    unlocked: unlocked,
-  );
-
-  /// The palette [mode] paints with: [customPalette] for Custom, null for
-  /// System, which follows the platform between Light and Dark.
-  static MonoPalette? paletteFor(settings.ThemeMode mode, {MonoPalette? customPalette}) => switch (mode) {
-    settings.ThemeMode.system => null,
-    settings.ThemeMode.light => MonoPalette.light,
-    settings.ThemeMode.dark => MonoPalette.dark,
-    settings.ThemeMode.oled => MonoPalette.oled,
-    settings.ThemeMode.ember => MonoPalette.ember,
-    settings.ThemeMode.glacier => MonoPalette.glacier,
-    settings.ThemeMode.forest => MonoPalette.forest,
-    settings.ThemeMode.plum => MonoPalette.plum,
-    settings.ThemeMode.paper => MonoPalette.paper,
-    settings.ThemeMode.custom => customPalette,
-  };
-
-  /// Light-slot theme for [palette]: the palette itself when it is light,
-  /// otherwise Light (the System theme's light half).
-  ///
-  /// Static, like [darkThemeFor], so the pre-provider startup frame resolves
-  /// the same theme this provider will settle on (#1833).
-  static ThemeData lightThemeFor(
-    MonoPalette? palette, {
-    settings.DesignLanguage designLanguage = settings.DesignLanguage.auto,
-  }) =>
-      monoTheme(palette?.brightness == Brightness.light ? palette! : MonoPalette.light, designLanguage: designLanguage);
-
-  /// Dark-slot theme for [palette]: the palette itself when it is dark,
-  /// otherwise Dark (the System theme's dark half).
-  ///
-  /// Static so the pre-provider startup frame can resolve the same theme this
-  /// provider will settle on, instead of guessing from platform brightness
-  /// and flashing when the two disagree (#1833).
-  static ThemeData darkThemeFor(
-    MonoPalette? palette, {
-    settings.DesignLanguage designLanguage = settings.DesignLanguage.auto,
-  }) => monoTheme(palette?.brightness == Brightness.dark ? palette! : MonoPalette.dark, designLanguage: designLanguage);
-
-  /// Material equivalent of [palette]: system for System (null), otherwise
-  /// the palette's brightness.
-  static ThemeMode materialThemeModeFor(MonoPalette? palette) => switch (palette?.brightness) {
-    null => ThemeMode.system,
-    Brightness.light => ThemeMode.light,
-    Brightness.dark => ThemeMode.dark,
-  };
-
-  ThemeData get lightTheme => lightThemeFor(_choice.palette, designLanguage: _designLanguage);
-  ThemeData get darkTheme => darkThemeFor(_choice.palette, designLanguage: _designLanguage);
-
-  ThemeMode get materialThemeMode => materialThemeModeFor(_choice.palette);
-
-  /// Whether [palette] resolves to a dark theme when the platform reports [platformBrightness].
-  static bool isDarkFor(MonoPalette? palette, Brightness platformBrightness) =>
-      (palette?.brightness ?? platformBrightness) == Brightness.dark;
-
-  bool get isDarkMode => isDarkFor(_choice.palette, _systemBrightness);
-
-  /// Themes the native window frame, which Flutter does not paint, to match the app.
-  ///
-  /// Neither desktop frame follows the app on its own: the GTK3 title bar on Linux keeps the GTK theme's light
-  /// variant even under GNOME's dark style, and the Windows caption follows the OS app theme (#2622). macOS needs
-  /// nothing: its title bar is transparent over Flutter content. Best-effort, because a frame left in the platform's
-  /// own theme is the correct fallback.
-  ///
-  /// Static so startup can theme the frame as soon as settings load, before this provider exists.
+  /// Match the native Windows/Linux title bar to the platform brightness.
   static void applyWindowChromeBrightness(bool dark) {
     final Future<void> applied;
     if (Platform.isLinux) {
@@ -218,59 +72,9 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
 
   void _syncWindowChrome() {
     if (isDisposed) return;
-    final dark = isDarkMode;
+    final dark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
     if (_windowChromeDark == dark) return;
     _windowChromeDark = dark;
     applyWindowChromeBrightness(dark);
   }
-
-  static const _themeChannel = MethodChannel('com.plebeian/theme');
-
-  @visibleForTesting
-  Future<void> setThemeMode(settings.ThemeMode mode) async {
-    final service = _settingsBinding.settings ?? await settings.SettingsService.getInstance();
-    if (service.read(settings.SettingsService.themeMode) == mode) return;
-    await service.write(settings.SettingsService.themeMode, mode);
-    if (_settingsBinding.settings == null) {
-      _readStored(service);
-      _apply(pushSplash: true);
-    }
-  }
-
-  Future<void> reload() async {
-    await _settingsBinding.bind();
-    final service = _settingsBinding.settings;
-    if (service == null) return;
-    _readStored(service);
-    _apply(pushSplash: true, forceNotify: true);
-  }
-
-  void _updateSplashTheme(MonoPalette? palette) {
-    if (!Platform.isAndroid) return;
-    _themeChannel.invokeMethod('setSplashTheme', {'mode': nativeSplashMode(palette)});
-  }
-
-  /// Launch-screen mode the Android side understands for [palette]. It only
-  /// knows the built-in launch colours (`ThemeHelper.themeColor` and the
-  /// `SplashTheme_*` styles), so a preset or custom palette launches on the
-  /// nearest built-in by brightness. The first Flutter frame then paints it.
-  @visibleForTesting
-  static String nativeSplashMode(MonoPalette? palette) {
-    if (palette == null) return 'system';
-    if (palette == MonoPalette.oled) return 'oled';
-    return palette.brightness == Brightness.light ? 'light' : 'dark';
-  }
-
-  IconData get themeModeIcon => switch (_choice.mode) {
-    settings.ThemeMode.light => Icons.light_mode,
-    settings.ThemeMode.dark => Icons.dark_mode,
-    settings.ThemeMode.oled => Icons.contrast,
-    settings.ThemeMode.system => Icons.brightness_auto,
-    settings.ThemeMode.ember ||
-    settings.ThemeMode.glacier ||
-    settings.ThemeMode.forest ||
-    settings.ThemeMode.plum ||
-    settings.ThemeMode.paper => Icons.palette,
-    settings.ThemeMode.custom => Icons.format_paint,
-  };
 }

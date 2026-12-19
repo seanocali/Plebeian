@@ -233,16 +233,8 @@ class _FocusableSwitchListTileState extends State<FocusableSwitchListTile>
     final automotive = PlatformDetector.isAutomotive();
     final designLanguage = _designLanguageOf(context);
     if (designLanguage != DesignLanguage.material) {
-      final scheme = Theme.of(context).colorScheme;
       final control = designLanguage == DesignLanguage.cupertino
-          ? cupertino.CupertinoSwitch(
-              value: widget.value,
-              onChanged: widget.onChanged,
-              activeTrackColor: scheme.primary,
-              thumbColor: scheme.onPrimary,
-              inactiveThumbColor: scheme.onSurface,
-              inactiveTrackColor: scheme.onSurface.withValues(alpha: 0.20),
-            )
+          ? cupertino.CupertinoSwitch(value: widget.value, onChanged: widget.onChanged, applyTheme: false)
           : FluentDesignScope(
               child: fluent.ToggleSwitch(checked: widget.value, onChanged: widget.onChanged),
             );

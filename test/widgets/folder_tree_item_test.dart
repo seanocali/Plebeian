@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/media_backend.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/screens/libraries/folder_tree_item.dart';
@@ -74,7 +74,7 @@ void main() {
     final item = testMediaItem(id: 'folder-1', backend: MediaBackend.jellyfin, title: 'Videos');
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.windows),
+        theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.windows),
         home: Material(
           child: Column(
             children: [

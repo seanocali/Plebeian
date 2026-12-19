@@ -26,7 +26,7 @@ import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/plex_api_cache.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/device_performance.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/focusable_media_card.dart';
@@ -373,7 +373,7 @@ class _CollectionHarness {
           ChangeNotifierProvider<DownloadProvider>.value(value: downloadProvider),
         ],
         child: InputModeTracker(
-          child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: child),
+          child: MaterialApp(theme: designTheme(Brightness.dark), home: child),
         ),
       ),
     );

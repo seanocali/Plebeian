@@ -13,7 +13,7 @@ import 'package:plebeian/media/media_server_user_profile.dart';
 import 'package:plebeian/screens/settings/account_preferences_detail_screen.dart';
 import 'package:plebeian/screens/settings/account_preferences_screen.dart';
 import 'package:plebeian/services/account_preferences_repository.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/backend_badge.dart';
 import 'package:provider/provider.dart';
 
@@ -65,7 +65,7 @@ void main() {
         child: Provider<AccountPreferencesRepository>.value(
           value: repository,
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: AccountPreferencesScreen(targets: targets),
           ),
         ),

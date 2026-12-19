@@ -7,7 +7,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/providers/companion_remote_provider.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/utils/platform_detector.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/companion_remote/remote_session_dialog.dart';
 import 'package:provider/provider.dart';
 
@@ -129,7 +129,7 @@ Future<void> _pumpDialogLauncher(WidgetTester tester, CompanionRemoteProvider pr
     ChangeNotifierProvider<CompanionRemoteProvider>.value(
       value: provider,
       child: MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Builder(
           builder: (context) {
             return Scaffold(

@@ -39,7 +39,7 @@ import 'package:plebeian/services/data_aggregation_service.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/storage_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/side_navigation_rail.dart';
 import 'package:plebeian/widgets/media_card.dart';
@@ -149,7 +149,7 @@ void main() {
             ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: MainScreenFocusScope(
               focusSidebar: () {},
               sideNavigationWidth: targetSidebarOffset,
@@ -258,7 +258,7 @@ void main() {
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: MainScreenFocusScope(
               focusSidebar: () {},
               sideNavigationWidth: SideNavigationRailState.expandedWidth,
@@ -369,7 +369,7 @@ void main() {
             ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfileProvider),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: MainScreenFocusScope(
               focusSidebar: () {},
               sideNavigationWidth: SideNavigationRailState.expandedWidth,
@@ -499,7 +499,7 @@ void main() {
             ChangeNotifierProvider<DiscoverProvider>.value(value: discoverProvider),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: MainScreenFocusScope(
               focusSidebar: () {},
               sideNavigationWidth: SideNavigationRailState.expandedWidth,
@@ -628,7 +628,7 @@ void main() {
           ],
           child: InputModeTracker(
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: MainScreenFocusScope(
                 focusSidebar: () {},
                 sideNavigationWidth: 80,
@@ -1063,7 +1063,7 @@ Future<_GatedDiscover> _pumpGatedDiscover(
         child: InputModeTracker(
           child: MaterialApp(
             navigatorKey: rootNavigator,
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: rootNavigator == null
                 ? shell
                 : CoveredRouteFocusBoundary(
@@ -1182,7 +1182,7 @@ Future<void> _pumpDiscoverShell(
         ],
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark).copyWith(platform: platform),
+            theme: designTheme(Brightness.dark).copyWith(platform: platform),
             home: MainScreenFocusScope(
               focusSidebar: () {},
               sideNavigationWidth: SideNavigationRailState.expandedWidth,

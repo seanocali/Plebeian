@@ -12,7 +12,7 @@ import 'package:plebeian/mpv/mpv.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/music/now_playing_screen.dart';
 import 'package:plebeian/services/music/music_playback_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:provider/provider.dart';
 
@@ -155,8 +155,8 @@ void main() {
               ChangeNotifierProvider<MusicPlaybackService>.value(value: service),
             ],
             child: MaterialApp(
-              theme: monoTheme(
-                MonoPalette.dark,
+              theme: designTheme(
+                Brightness.dark,
               ).copyWith(platform: isTv ? TargetPlatform.android : TargetPlatform.windows),
               home: const NowPlayingScreen(),
             ),
@@ -214,7 +214,7 @@ void main() {
             ],
             child: MaterialApp(
               navigatorKey: navigatorKey,
-              theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.windows),
+              theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.windows),
               home: const Scaffold(body: Text('Home')),
             ),
           ),

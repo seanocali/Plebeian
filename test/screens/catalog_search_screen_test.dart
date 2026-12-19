@@ -13,7 +13,7 @@ import 'package:plebeian/services/catalog/catalog_library_matcher.dart';
 import 'package:plebeian/services/data_aggregation_service.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/app_menu.dart';
 import 'package:plebeian/widgets/media_card.dart';
 import 'package:provider/provider.dart';
@@ -65,7 +65,7 @@ Future<void> _pump(WidgetTester tester, _FakeSearchSource source) async {
   await tester.pumpWidget(
     TranslationProvider(
       child: MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: CatalogSearchScreen(source: source),
       ),
     ),
@@ -239,7 +239,7 @@ Future<void> _pumpMenuSearch(WidgetTester tester, _FakeSearchSource source, {req
           ChangeNotifierProvider<CatalogSourcesProvider>.value(value: sources),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark).copyWith(platform: platform),
+          theme: designTheme(Brightness.dark).copyWith(platform: platform),
           home: CatalogSearchScreen(source: source),
         ),
       ),

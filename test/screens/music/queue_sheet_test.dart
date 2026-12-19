@@ -9,7 +9,7 @@ import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/music/queue_sheet.dart';
 import 'package:plebeian/services/music/music_playback_service.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/app_icon.dart';
 import 'package:plebeian/widgets/music/track_row.dart';
 import 'package:provider/provider.dart';
@@ -80,7 +80,7 @@ void main() {
           ChangeNotifierProvider<MusicPlaybackService>.value(value: service),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: const Scaffold(body: SizedBox(width: 500, height: 700, child: QueueSheet())),
         ),
       ),

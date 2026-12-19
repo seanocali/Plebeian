@@ -5,7 +5,7 @@ import 'package:plebeian/focus/focusable_action_bar.dart';
 import 'package:plebeian/focus/key_event_utils.dart';
 import 'package:plebeian/mixins/grid_focus_node_mixin.dart';
 import 'package:plebeian/screens/focusable_detail_screen_mixin.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/overlay_sheet.dart';
 
@@ -25,7 +25,7 @@ void main() {
   testWidgets('detail scaffold scrolls to top on the iOS status-bar tap', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.iOS),
+        theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.iOS),
         home: const MediaQuery(
           data: MediaQueryData(padding: EdgeInsets.only(top: 25)),
           child: SizedBox(width: 390, height: 844, child: _TestDetailScreen()),
@@ -51,7 +51,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.iOS),
+        theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.iOS),
         home: Builder(
           builder: (context) => TextButton(
             onPressed: () {
@@ -142,7 +142,7 @@ void main() {
 Future<void> _pushDetailSurface(WidgetTester tester, {required String surfaceName, required bool hasActions}) async {
   await tester.pumpWidget(
     MaterialApp(
-      theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.android),
+      theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.android),
       home: Scaffold(
         body: Builder(
           builder: (context) => TextButton(

@@ -19,7 +19,7 @@ import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/hub_detail_screen.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:plebeian/utils/app_logger.dart' as logging;
 import 'package:plebeian/utils/grid_size_calculator.dart';
@@ -587,7 +587,7 @@ class _HubHarness {
       value: provider,
       child: InputModeTracker(
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark).copyWith(platform: platform),
+          theme: designTheme(Brightness.dark).copyWith(platform: platform),
           home: SizedBox(width: 1280, height: 720, child: child),
         ),
       ),

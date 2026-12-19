@@ -19,7 +19,7 @@ import 'package:plebeian/models/livetv_program.dart';
 import 'package:plebeian/screens/livetv/tabs/guide_tab.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/app_icon.dart';
 import 'package:provider/provider.dart';
@@ -641,7 +641,7 @@ final class _GuideHarness {
           child: ChangeNotifierProvider<MultiServerProvider>.value(
             value: provider,
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: Scaffold(
                 body: GuideTab(channels: channels, onToggleFavorite: onToggleFavorite),
               ),

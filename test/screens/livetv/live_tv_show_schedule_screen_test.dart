@@ -15,7 +15,7 @@ import 'package:plebeian/models/media_subscription.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/livetv/live_tv_show_schedule_screen.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:provider/provider.dart';
 
@@ -131,7 +131,7 @@ Future<void> _pumpScreen(WidgetTester tester, MultiServerProvider provider) asyn
         child: ChangeNotifierProvider<MultiServerProvider>.value(
           value: provider,
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: const LiveTvShowScheduleScreen(showTitle: 'Example Show', serverId: 'server-a', channels: []),
           ),
         ),

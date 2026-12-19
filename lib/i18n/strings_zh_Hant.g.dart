@@ -45,9 +45,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$common$zh_Hant common = _Translations$common$zh_Hant._(_root);
 	@override late final _Translations$screens$zh_Hant screens = _Translations$screens$zh_Hant._(_root);
 	@override late final _Translations$update$zh_Hant update = _Translations$update$zh_Hant._(_root);
-	@override late final _Translations$supporter$zh_Hant supporter = _Translations$supporter$zh_Hant._(_root);
 	@override late final _Translations$settings$zh_Hant settings = _Translations$settings$zh_Hant._(_root);
-	@override late final _Translations$themeEditor$zh_Hant themeEditor = _Translations$themeEditor$zh_Hant._(_root);
 	@override late final _Translations$search$zh_Hant search = _Translations$search$zh_Hant._(_root);
 	@override late final _Translations$hotkeys$zh_Hant hotkeys = _Translations$hotkeys$zh_Hant._(_root);
 	@override late final _Translations$fileInfo$zh_Hant fileInfo = _Translations$fileInfo$zh_Hant._(_root);
@@ -217,30 +215,6 @@ class _Translations$update$zh_Hant extends Translations$update$zh {
 	@override String get checkFailed => '無法檢查更新';
 }
 
-// Path: supporter
-class _Translations$supporter$zh_Hant extends Translations$supporter$zh {
-	_Translations$supporter$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '主題包';
-	@override String get intro => '可選的一次性購買，提供外觀加值項目：';
-	@override String get presetThemes => '精選主題';
-	@override String get presetThemesDescription => '餘燼、冰河、森林、李子與紙張';
-	@override String get customTheme => '自訂主題';
-	@override String get customThemeDescription => '自行挑選每一種顏色';
-	@override String buy({required Object price}) => '以 ${price} 購買';
-	@override String get loadingPrice => '正在載入價格…';
-	@override String get restore => '恢復購買';
-	@override String get pending => '您的購買正在等待付款或核准。商店完成交易後，加值項目就會立即解鎖。';
-	@override String get thankYouTitle => '感謝您的購買';
-	@override String get thankYouBody => '主題包已解鎖。';
-	@override String get tileSubtitleThemesOnly => '一次性購買即可解鎖主題';
-	@override String get tileUnlocked => '已解鎖 — 感謝您的購買';
-	@override late final _Translations$supporter$errors$zh_Hant errors = _Translations$supporter$errors$zh_Hant._(_root);
-}
-
 // Path: settings
 class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	_Translations$settings$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -252,7 +226,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get supportDeveloper => '贊助 Plebeian';
 	@override String get supportDeveloperDescription => '透過 Liberapay 捐款支持開發者';
 	@override String get language => '語言';
-	@override String get theme => '主題';
 	@override String get appearance => '外觀';
 	@override String get videoPlayback => '影片播放';
 	@override String get videoPlaybackDescription => '設定播放行為';
@@ -267,15 +240,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get secondsShort => '秒';
 	@override String get minutesShort => '分';
 	@override String durationHint({required Object min, required Object max}) => '輸入長度（${min}-${max}）';
-	@override String get systemTheme => '系統預設';
-	@override String get lightTheme => '淺色';
-	@override String get darkTheme => '深色';
-	@override String get oledTheme => 'OLED 純黑';
-	@override String get emberTheme => '餘燼';
-	@override String get glacierTheme => '冰河';
-	@override String get forestTheme => '森林';
-	@override String get plumTheme => '李子';
-	@override String get paperTheme => '紙張';
 	@override String get libraryDensity => '媒體庫版面配置密度';
 	@override String get displayScale => '介面縮放';
 	@override String get compact => '緊湊';
@@ -579,42 +543,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get playerScopeLibrary => '依媒體庫';
 	@override String get playerScopeTitle => '依影集或電影';
 	@override String get exportDialogTitle => '匯出 Plebeian 設定';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$zh_Hant extends Translations$themeEditor$zh {
-	_Translations$themeEditor$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => '內建';
-	@override String get presets => '精選';
-	@override String get custom => '自訂';
-	@override String get customEmpty => '尚未建立';
-	@override String get editCustom => '編輯自訂主題';
-	@override String get editCustomDescription => '自行選擇每一種顏色';
-	@override String get locked => '透過主題包解鎖';
-	@override String get savedLocked => '已儲存 — 透過主題包解鎖';
-	@override String get title => '自訂主題';
-	@override String get startFrom => '從現有主題開始';
-	@override String get startFromDescription => '從其他主題複製所有顏色';
-	@override String get colors => '顏色';
-	@override String get preview => '預覽';
-	@override late final _Translations$themeEditor$slots$zh_Hant slots = _Translations$themeEditor$slots$zh_Hant._(_root);
-	@override String get opacity => '不透明度';
-	@override String get hexHint => '#RRGGBB 或 #AARRGGBB';
-	@override String get fromOtherThemes => '來自其他主題';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme} ${color}';
-	@override late final _Translations$themeEditor$contrast$zh_Hant contrast = _Translations$themeEditor$contrast$zh_Hant._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}：${ratio}:1，低於建議的 ${minimum}:1';
-	@override String get discardTitle => '要捨棄變更嗎？';
-	@override String get discardMessage => '您尚未儲存的顏色變更將會遺失。';
-	@override String get discard => '捨棄';
-	@override String previewCardTitle({required Object number}) => '第 ${number} 集';
-	@override String previewCardSubtitle({required Object minutes}) => '剩餘 ${minutes} 分鐘';
-	@override String get previewSwitch => '自動播放';
-	@override String get previewMutedText => '次要文字看起來像這樣';
 }
 
 // Path: search
@@ -2250,52 +2178,6 @@ class _Translations$common$mediaKind$zh_Hant extends Translations$common$mediaKi
 	@override String get folder => '資料夾';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$zh_Hant extends Translations$supporter$errors$zh {
-	_Translations$supporter$errors$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => '目前無法購買。請確認您已登入商店，且此裝置允許購買。';
-	@override String get productNotFound => '您的商店目前無法購買主題包。';
-	@override String get productQueryFailed => '無法載入價格。請檢查網路連線後重試。';
-	@override String get purchaseFailed => '購買未完成。請重試。';
-	@override String get restoreFailed => '無法連線至商店以恢復您的購買。請重試。';
-	@override String get nothingToRestore => '此商店帳號找不到主題包的購買紀錄。';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$zh_Hant extends Translations$themeEditor$slots$zh {
-	_Translations$themeEditor$slots$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => '背景';
-	@override String get surface => '面板';
-	@override String get outline => '外框';
-	@override String get text => '文字';
-	@override String get textMuted => '次要文字';
-	@override String get accent => '強調色';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$zh_Hant extends Translations$themeEditor$contrast$zh {
-	_Translations$themeEditor$contrast$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => '背景上的文字';
-	@override String get textOnSurface => '面板上的文字';
-	@override String get textMutedOnBg => '背景上的次要文字';
-	@override String get textMutedOnSurface => '面板上的次要文字';
-	@override String get accentOnBg => '背景上的強調色';
-	@override String get accentOnSurface => '面板上的強調色';
-	@override String get labelOnAccent => '強調色上的按鈕文字';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$zh_Hant extends Translations$hotkeys$actions$zh {
 	_Translations$hotkeys$actions$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -3060,31 +2942,10 @@ extension on TranslationsZhHant {
 			'update.viewRelease' => '查看版本詳情',
 			'update.latestVersion' => '已安裝的版本為最新版本',
 			'update.checkFailed' => '無法檢查更新',
-			'supporter.title' => '主題包',
-			'supporter.intro' => '可選的一次性購買，提供外觀加值項目：',
-			'supporter.presetThemes' => '精選主題',
-			'supporter.presetThemesDescription' => '餘燼、冰河、森林、李子與紙張',
-			'supporter.customTheme' => '自訂主題',
-			'supporter.customThemeDescription' => '自行挑選每一種顏色',
-			'supporter.buy' => ({required Object price}) => '以 ${price} 購買',
-			'supporter.loadingPrice' => '正在載入價格…',
-			'supporter.restore' => '恢復購買',
-			'supporter.pending' => '您的購買正在等待付款或核准。商店完成交易後，加值項目就會立即解鎖。',
-			'supporter.thankYouTitle' => '感謝您的購買',
-			'supporter.thankYouBody' => '主題包已解鎖。',
-			'supporter.tileSubtitleThemesOnly' => '一次性購買即可解鎖主題',
-			'supporter.tileUnlocked' => '已解鎖 — 感謝您的購買',
-			'supporter.errors.storeUnavailable' => '目前無法購買。請確認您已登入商店，且此裝置允許購買。',
-			'supporter.errors.productNotFound' => '您的商店目前無法購買主題包。',
-			'supporter.errors.productQueryFailed' => '無法載入價格。請檢查網路連線後重試。',
-			'supporter.errors.purchaseFailed' => '購買未完成。請重試。',
-			'supporter.errors.restoreFailed' => '無法連線至商店以恢復您的購買。請重試。',
-			'supporter.errors.nothingToRestore' => '此商店帳號找不到主題包的購買紀錄。',
 			'settings.title' => '設定',
 			'settings.supportDeveloper' => '贊助 Plebeian',
 			'settings.supportDeveloperDescription' => '透過 Liberapay 捐款支持開發者',
 			'settings.language' => '語言',
-			'settings.theme' => '主題',
 			'settings.appearance' => '外觀',
 			'settings.videoPlayback' => '影片播放',
 			'settings.videoPlaybackDescription' => '設定播放行為',
@@ -3099,15 +2960,6 @@ extension on TranslationsZhHant {
 			'settings.secondsShort' => '秒',
 			'settings.minutesShort' => '分',
 			'settings.durationHint' => ({required Object min, required Object max}) => '輸入長度（${min}-${max}）',
-			'settings.systemTheme' => '系統預設',
-			'settings.lightTheme' => '淺色',
-			'settings.darkTheme' => '深色',
-			'settings.oledTheme' => 'OLED 純黑',
-			'settings.emberTheme' => '餘燼',
-			'settings.glacierTheme' => '冰河',
-			'settings.forestTheme' => '森林',
-			'settings.plumTheme' => '李子',
-			'settings.paperTheme' => '紙張',
 			'settings.libraryDensity' => '媒體庫版面配置密度',
 			'settings.displayScale' => '介面縮放',
 			'settings.compact' => '緊湊',
@@ -3411,44 +3263,6 @@ extension on TranslationsZhHant {
 			'settings.playerScopeLibrary' => '依媒體庫',
 			'settings.playerScopeTitle' => '依影集或電影',
 			'settings.exportDialogTitle' => '匯出 Plebeian 設定',
-			'themeEditor.builtIn' => '內建',
-			'themeEditor.presets' => '精選',
-			'themeEditor.custom' => '自訂',
-			'themeEditor.customEmpty' => '尚未建立',
-			'themeEditor.editCustom' => '編輯自訂主題',
-			'themeEditor.editCustomDescription' => '自行選擇每一種顏色',
-			'themeEditor.locked' => '透過主題包解鎖',
-			'themeEditor.savedLocked' => '已儲存 — 透過主題包解鎖',
-			'themeEditor.title' => '自訂主題',
-			'themeEditor.startFrom' => '從現有主題開始',
-			'themeEditor.startFromDescription' => '從其他主題複製所有顏色',
-			'themeEditor.colors' => '顏色',
-			'themeEditor.preview' => '預覽',
-			'themeEditor.slots.bg' => '背景',
-			'themeEditor.slots.surface' => '面板',
-			'themeEditor.slots.outline' => '外框',
-			'themeEditor.slots.text' => '文字',
-			'themeEditor.slots.textMuted' => '次要文字',
-			'themeEditor.slots.accent' => '強調色',
-			'themeEditor.opacity' => '不透明度',
-			'themeEditor.hexHint' => '#RRGGBB 或 #AARRGGBB',
-			'themeEditor.fromOtherThemes' => '來自其他主題',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} ${color}',
-			'themeEditor.contrast.textOnBg' => '背景上的文字',
-			'themeEditor.contrast.textOnSurface' => '面板上的文字',
-			'themeEditor.contrast.textMutedOnBg' => '背景上的次要文字',
-			'themeEditor.contrast.textMutedOnSurface' => '面板上的次要文字',
-			'themeEditor.contrast.accentOnBg' => '背景上的強調色',
-			'themeEditor.contrast.accentOnSurface' => '面板上的強調色',
-			'themeEditor.contrast.labelOnAccent' => '強調色上的按鈕文字',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}：${ratio}:1，低於建議的 ${minimum}:1',
-			'themeEditor.discardTitle' => '要捨棄變更嗎？',
-			'themeEditor.discardMessage' => '您尚未儲存的顏色變更將會遺失。',
-			'themeEditor.discard' => '捨棄',
-			'themeEditor.previewCardTitle' => ({required Object number}) => '第 ${number} 集',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '剩餘 ${minutes} 分鐘',
-			'themeEditor.previewSwitch' => '自動播放',
-			'themeEditor.previewMutedText' => '次要文字看起來像這樣',
 			'search.hint' => '搜尋電影、影集、音樂…',
 			'search.tryDifferentTerm' => '嘗試不同的關鍵字',
 			'search.searchYourMedia' => '搜尋媒體庫',
@@ -3469,8 +3283,6 @@ extension on TranslationsZhHant {
 			'hotkeys.actions.muteToggle' => '切換靜音',
 			'hotkeys.actions.subtitleToggle' => '切換字幕',
 			'hotkeys.actions.audioTrackNext' => '下一個音軌',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => '下一個字幕軌',
 			'hotkeys.actions.chapterNext' => '下一個章節',
 			'hotkeys.actions.chapterPrevious' => '上一個章節',
@@ -3539,6 +3351,8 @@ extension on TranslationsZhHant {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision 等級',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision 版本',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision 圖層',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => '基礎圖層相容性',
 			'fileInfo.avcBitstream' => 'AVC 位元串流',
 			'fileInfo.nalLengthSize' => 'NAL 長度大小',
@@ -3983,8 +3797,6 @@ extension on TranslationsZhHant {
 			'accountPreferences.subtitleAccessibility' => 'SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => '偏好非 SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => '偏好 SDH 字幕',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => '僅 SDH 字幕',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => '僅非 SDH 字幕',
 			'accountPreferences.forcedSubtitles' => '強制字幕',
@@ -4053,6 +3865,8 @@ extension on TranslationsZhHant {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '無法刪除 ${displayName}',
 			'errors.failedToRate' => '無法更新評分',
 			'errors.reasonTimedOut' => '連線逾時',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => '無法連線至媒體伺服器',
 			'errors.reasonRefused' => '媒體伺服器拒絕了此要求',
 			'errors.reasonNotFound' => '該項目已不在媒體伺服器上',
@@ -4497,8 +4311,6 @@ extension on TranslationsZhHant {
 			'playlists.created' => '播放清單已建立',
 			'playlists.deleted' => '播放清單已刪除',
 			'playlists.itemAdded' => '已新增至播放清單',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => '已從播放清單移除',
 			'playlists.selectPlaylist' => '選擇播放清單',
 			'playlists.searchPlaylists' => '搜尋播放清單…',
@@ -4567,6 +4379,8 @@ extension on TranslationsZhHant {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file}（正在同步 ${status}）',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '已下載 ${file} — 點選以完成',
 			'downloads.partialDownloadClickToComplete' => '已部分下載 — 點選以完成',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => '正在刪除…',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '正在刪除 ${title}…（${current}/${total}）',
 			'downloads.queuedTooltip' => '已排隊',

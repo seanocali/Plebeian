@@ -9,7 +9,7 @@ import 'package:plebeian/focus/card_focus_scope.dart';
 import 'package:plebeian/focus/focus_theme.dart';
 import 'package:plebeian/focus/focusable_wrapper.dart';
 import 'package:plebeian/focus/input_mode_tracker.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 
 void main() {
   Finder chromeIn(Type type) => find.descendant(of: find.byType(FocusableWrapper), matching: find.byType(type));
@@ -261,13 +261,13 @@ void main() {
     expect(selected, 1);
   });
 
-  Future<Color> focusedFill(WidgetTester tester, MonoPalette palette, {Color? focusColor}) async {
+  Future<Color> focusedFill(WidgetTester tester, ThemeData theme, {Color? focusColor}) async {
     final node = FocusNode(debugLabel: 'tile');
     addTearDown(node.dispose);
     await tester.pumpWidget(
       InputModeTracker(
         child: MaterialApp(
-          theme: monoTheme(palette),
+          theme: theme,
           home: Scaffold(
             body: FocusableWrapper(
               focusNode: node,
@@ -291,18 +291,15 @@ void main() {
       (Color.alphaBlend(fill, backdrop).computeLuminance() - backdrop.computeLuminance()).abs();
 
   testWidgets('background focus fill stands out on light and dark card surfaces (#2929)', (tester) async {
-    for (final palette in [MonoPalette.light, MonoPalette.paper, MonoPalette.dark]) {
-      final fill = await focusedFill(tester, palette);
-      expect(
-        contrastOver(fill, palette.surface),
-        greaterThan(0.02),
-        reason: 'focus fill vanished on surface ${palette.surface}',
-      );
+    for (final theme in [designTheme(Brightness.light), designTheme(Brightness.dark)]) {
+      final fill = await focusedFill(tester, theme);
+      final surface = theme.colorScheme.surfaceContainerLow;
+      expect(contrastOver(fill, surface), greaterThan(0.02), reason: 'focus fill vanished on surface $surface');
     }
   });
 
   testWidgets('on-media background focus stays visible over video under a light theme', (tester) async {
-    final fill = await focusedFill(tester, MonoPalette.light, focusColor: FocusTheme.onMediaFocusFill);
+    final fill = await focusedFill(tester, designTheme(Brightness.light), focusColor: FocusTheme.onMediaFocusFill);
     expect(contrastOver(fill, Colors.black), greaterThan(0.02));
   });
 

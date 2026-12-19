@@ -8,14 +8,14 @@ import 'package:plebeian/media/media_browser_dialect.dart';
 import 'package:plebeian/screens/settings/add_connection_screen.dart';
 import 'package:plebeian/screens/settings/add_jellyfin_screen.dart';
 import 'package:plebeian/screens/settings/add_plex_account_screen.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/backend_badge.dart';
 
 /// The "Add connection" picker is the only route to a new server, so a backend
 /// missing from this list is unreachable no matter how complete its client is.
 void main() {
   Widget app(Widget home) => MaterialApp(
-    theme: monoTheme(MonoPalette.dark),
+    theme: designTheme(Brightness.dark),
     home: InputModeTracker(child: home),
   );
 

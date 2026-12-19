@@ -20,7 +20,7 @@ import 'package:plebeian/models/catalog/catalog_metadata.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/services/plex_api_cache.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/layout_constants.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/focusable_media_card.dart';
@@ -872,7 +872,7 @@ class _TestApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: monoTheme(MonoPalette.dark),
+      theme: designTheme(Brightness.dark),
       home: Scaffold(body: Center(child: child)),
     );
   }

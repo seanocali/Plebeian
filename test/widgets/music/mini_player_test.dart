@@ -15,7 +15,7 @@ import 'package:plebeian/providers/download_provider.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/services/music/music_playback_service.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/music_navigation.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/app_icon.dart';
@@ -176,7 +176,7 @@ void main() {
           if (downloadProvider != null) ChangeNotifierProvider<DownloadProvider>.value(value: downloadProvider),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark).copyWith(platform: platform),
+          theme: designTheme(Brightness.dark).copyWith(platform: platform),
           navigatorObservers: [?navigatorObserver],
           builder: (context, child) => Directionality(textDirection: textDirection, child: child!),
           home: const Stack(
@@ -439,9 +439,7 @@ void main() {
     await tester.sendKeyUpEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
-    final playMenuIcon = find.byWidgetPredicate(
-      (widget) => widget is AppIcon && widget.icon == Icons.play_arrow,
-    );
+    final playMenuIcon = find.byWidgetPredicate((widget) => widget is AppIcon && widget.icon == Icons.play_arrow);
     expect(playMenuIcon, findsOneWidget);
     final menuSurface = find.ancestor(of: playMenuIcon, matching: find.byType(BottomSheet));
     expect(menuSurface, findsOneWidget);

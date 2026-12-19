@@ -239,7 +239,7 @@ test("invalid batch input causes no mutation, including a contradictory reset an
   const host = endpoint();
   const result = await invoke(host, "settings", "apply", JSON.stringify([
     { key: "enable_hardware_decoding", value: false },
-    { key: "theme_mode", reset: true, value: "dark" },
+    { key: "design_language", reset: true, value: "fluent" },
   ]));
   expect(result.exitCode).toBe(1);
   expect(result.output.error.code).toBe("invalidArguments");

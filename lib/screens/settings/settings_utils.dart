@@ -18,17 +18,11 @@ import '../../widgets/scroll_ink_boundary.dart';
 import '../../widgets/tv_color_picker.dart';
 import '../../widgets/tv_number_spinner.dart';
 
-String themeModeLabel(settings.ThemeMode mode) => switch (mode) {
-  settings.ThemeMode.system => t.settings.systemTheme,
-  settings.ThemeMode.light => t.settings.lightTheme,
-  settings.ThemeMode.dark => t.settings.darkTheme,
-  settings.ThemeMode.oled => t.settings.oledTheme,
-  settings.ThemeMode.ember => t.settings.emberTheme,
-  settings.ThemeMode.glacier => t.settings.glacierTheme,
-  settings.ThemeMode.forest => t.settings.forestTheme,
-  settings.ThemeMode.plum => t.settings.plumTheme,
-  settings.ThemeMode.paper => t.settings.paperTheme,
-  settings.ThemeMode.custom => t.themeEditor.custom,
+String designLanguageLabel(settings.DesignLanguage language) => switch (language) {
+  settings.DesignLanguage.auto => t.settings.designLanguageAuto,
+  settings.DesignLanguage.material => t.settings.designLanguageMaterial,
+  settings.DesignLanguage.cupertino => t.settings.designLanguageCupertino,
+  settings.DesignLanguage.fluent => t.settings.designLanguageFluent,
 };
 
 /// Model for option selection dialogs.

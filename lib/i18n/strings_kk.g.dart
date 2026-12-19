@@ -44,9 +44,7 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$kk common = _Translations$common$kk._(_root);
 	@override late final _Translations$screens$kk screens = _Translations$screens$kk._(_root);
 	@override late final _Translations$update$kk update = _Translations$update$kk._(_root);
-	@override late final _Translations$supporter$kk supporter = _Translations$supporter$kk._(_root);
 	@override late final _Translations$settings$kk settings = _Translations$settings$kk._(_root);
-	@override late final _Translations$themeEditor$kk themeEditor = _Translations$themeEditor$kk._(_root);
 	@override late final _Translations$search$kk search = _Translations$search$kk._(_root);
 	@override late final _Translations$hotkeys$kk hotkeys = _Translations$hotkeys$kk._(_root);
 	@override late final _Translations$fileInfo$kk fileInfo = _Translations$fileInfo$kk._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$kk extends Translations$update$en {
 	@override String get checkFailed => 'Жаңартуларды тексеру мүмкін болмады';
 }
 
-// Path: supporter
-class _Translations$supporter$kk extends Translations$supporter$en {
-	_Translations$supporter$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Тақырыптар жинағы';
-	@override String get intro => 'Безендіру мүмкіндіктерін қосатын міндетті емес бір реттік сатып алу:';
-	@override String get presetThemes => 'Дайын тақырыптар';
-	@override String get presetThemesDescription => 'Шоқ, Мұздық, Орман, Алхоры және Қағаз';
-	@override String get customTheme => 'Жеке тақырып';
-	@override String get customThemeDescription => 'Әр түсті өзіңіз таңдаңыз';
-	@override String buy({required Object price}) => '${price} бағасына сатып алу';
-	@override String get loadingPrice => 'Баға жүктелуде...';
-	@override String get restore => 'Сатып алуларды қалпына келтіру';
-	@override String get pending => 'Сатып алуыңыз төлемді немесе растауды күтуде. Дүкен оны аяқтаған бойда қосымша мүмкіндіктер ашылады.';
-	@override String get thankYouTitle => 'Сатып алғаныңыз үшін рахмет';
-	@override String get thankYouBody => 'Тақырыптар жинағы ашылды.';
-	@override String get tileSubtitleThemesOnly => 'Тақырыптарды бір реттік сатып алумен ашыңыз';
-	@override String get tileUnlocked => 'Ашылды — сатып алғаныңыз үшін рахмет';
-	@override late final _Translations$supporter$errors$kk errors = _Translations$supporter$errors$kk._(_root);
-}
-
 // Path: settings
 class _Translations$settings$kk extends Translations$settings$en {
 	_Translations$settings$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get supportDeveloper => 'Plebeian жобасын қолдау';
 	@override String get supportDeveloperDescription => 'Дамытуды қаржыландыру үшін Liberapay арқылы демеушілік жасаңыз';
 	@override String get language => 'Тіл';
-	@override String get theme => 'Тақырып';
 	@override String get appearance => 'Сыртқы келбеті';
 	@override String get videoPlayback => 'Видеоны ойнату';
 	@override String get videoPlaybackDescription => 'Ойнату параметрлерін реттеңіз';
@@ -266,15 +239,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get secondsShort => 'сек';
 	@override String get minutesShort => 'мин';
 	@override String durationHint({required Object min, required Object max}) => 'Уақытты енгізіңіз (${min}-${max})';
-	@override String get systemTheme => 'Жүйелік';
-	@override String get lightTheme => 'Жарық';
-	@override String get darkTheme => 'Қараңғы';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Шоқ';
-	@override String get glacierTheme => 'Мұздық';
-	@override String get forestTheme => 'Орман';
-	@override String get plumTheme => 'Алхоры';
-	@override String get paperTheme => 'Қағаз';
 	@override String get libraryDensity => 'Кітапхана тығыздығы';
 	@override String get displayScale => 'Дисплей масштабы';
 	@override String get compact => 'Тығыз';
@@ -578,42 +542,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Кітапхана бойынша';
 	@override String get playerScopeTitle => 'Сериал немесе фильм бойынша';
 	@override String get exportDialogTitle => 'Plebeian параметрлерін экспорттау';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$kk extends Translations$themeEditor$en {
-	_Translations$themeEditor$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Кірістірілген';
-	@override String get presets => 'Дайын тақырыптар';
-	@override String get custom => 'Жеке';
-	@override String get customEmpty => 'Әлі жасалмаған';
-	@override String get editCustom => 'Жеке тақырыпты өңдеу';
-	@override String get editCustomDescription => 'Әр түсті өзіңіз таңдаңыз';
-	@override String get locked => 'Тақырыптар жинағы арқылы ашу';
-	@override String get savedLocked => 'Сақталды — Тақырыптар жинағы арқылы ашылады';
-	@override String get title => 'Жеке тақырып';
-	@override String get startFrom => 'Негізге алу';
-	@override String get startFromDescription => 'Барлық түстерді басқа тақырыптан көшіру';
-	@override String get colors => 'Түстер';
-	@override String get preview => 'Алдын ала қарау';
-	@override late final _Translations$themeEditor$slots$kk slots = _Translations$themeEditor$slots$kk._(_root);
-	@override String get opacity => 'Мөлдірлік';
-	@override String get hexHint => '#RRGGBB немесе #AARRGGBB';
-	@override String get fromOtherThemes => 'Басқа тақырыптардан';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme}: ${color}';
-	@override late final _Translations$themeEditor$contrast$kk contrast = _Translations$themeEditor$contrast$kk._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, ұсынылған ${minimum}:1 мәнінен төмен';
-	@override String get discardTitle => 'Өзгерістер жойылсын ба?';
-	@override String get discardMessage => 'Сақталмаған түс өзгерістері жоғалады.';
-	@override String get discard => 'Жою';
-	@override String previewCardTitle({required Object number}) => '${number}-бөлім';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} мин қалды';
-	@override String get previewSwitch => 'Автоойнату';
-	@override String get previewMutedText => 'Қосалқы мәтін осылай көрінеді';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$kk extends Translations$common$mediaKind$en
 	@override String get folder => 'Қалта';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$kk extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Сатып алу қолжетімсіз. Дүкенге кіргеніңізді және осы құрылғыда сатып алуға рұқсат етілгенін тексеріңіз.';
-	@override String get productNotFound => 'Тақырыптар жинағы қазір дүкеніңізде қолжетімсіз.';
-	@override String get productQueryFailed => 'Бағаны жүктеу мүмкін болмады. Қосылымды тексеріп, қайтадан байқап көріңіз.';
-	@override String get purchaseFailed => 'Сатып алу орындалмады. Қайтадан байқап көріңіз.';
-	@override String get restoreFailed => 'Сатып алуды қалпына келтіру үшін дүкенге қосылу мүмкін болмады. Қайтадан байқап көріңіз.';
-	@override String get nothingToRestore => 'Осы дүкен тіркелгісінде Тақырыптар жинағын сатып алу табылмады.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$kk extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Фон';
-	@override String get surface => 'Беткі қабат';
-	@override String get outline => 'Контур';
-	@override String get text => 'Мәтін';
-	@override String get textMuted => 'Қосалқы мәтін';
-	@override String get accent => 'Акцент';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$kk extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Фондағы мәтін';
-	@override String get textOnSurface => 'Беткі қабаттағы мәтін';
-	@override String get textMutedOnBg => 'Фондағы қосалқы мәтін';
-	@override String get textMutedOnSurface => 'Беткі қабаттағы қосалқы мәтін';
-	@override String get accentOnBg => 'Фондағы акцент';
-	@override String get accentOnSurface => 'Беткі қабаттағы акцент';
-	@override String get labelOnAccent => 'Акценттегі түйме мәтіні';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$kk extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$kk._(TranslationsKk root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsKk {
 			'update.viewRelease' => 'Релизді көру',
 			'update.latestVersion' => 'Сізде ең соңғы нұсқа орнатылған',
 			'update.checkFailed' => 'Жаңартуларды тексеру мүмкін болмады',
-			'supporter.title' => 'Тақырыптар жинағы',
-			'supporter.intro' => 'Безендіру мүмкіндіктерін қосатын міндетті емес бір реттік сатып алу:',
-			'supporter.presetThemes' => 'Дайын тақырыптар',
-			'supporter.presetThemesDescription' => 'Шоқ, Мұздық, Орман, Алхоры және Қағаз',
-			'supporter.customTheme' => 'Жеке тақырып',
-			'supporter.customThemeDescription' => 'Әр түсті өзіңіз таңдаңыз',
-			'supporter.buy' => ({required Object price}) => '${price} бағасына сатып алу',
-			'supporter.loadingPrice' => 'Баға жүктелуде...',
-			'supporter.restore' => 'Сатып алуларды қалпына келтіру',
-			'supporter.pending' => 'Сатып алуыңыз төлемді немесе растауды күтуде. Дүкен оны аяқтаған бойда қосымша мүмкіндіктер ашылады.',
-			'supporter.thankYouTitle' => 'Сатып алғаныңыз үшін рахмет',
-			'supporter.thankYouBody' => 'Тақырыптар жинағы ашылды.',
-			'supporter.tileSubtitleThemesOnly' => 'Тақырыптарды бір реттік сатып алумен ашыңыз',
-			'supporter.tileUnlocked' => 'Ашылды — сатып алғаныңыз үшін рахмет',
-			'supporter.errors.storeUnavailable' => 'Сатып алу қолжетімсіз. Дүкенге кіргеніңізді және осы құрылғыда сатып алуға рұқсат етілгенін тексеріңіз.',
-			'supporter.errors.productNotFound' => 'Тақырыптар жинағы қазір дүкеніңізде қолжетімсіз.',
-			'supporter.errors.productQueryFailed' => 'Бағаны жүктеу мүмкін болмады. Қосылымды тексеріп, қайтадан байқап көріңіз.',
-			'supporter.errors.purchaseFailed' => 'Сатып алу орындалмады. Қайтадан байқап көріңіз.',
-			'supporter.errors.restoreFailed' => 'Сатып алуды қалпына келтіру үшін дүкенге қосылу мүмкін болмады. Қайтадан байқап көріңіз.',
-			'supporter.errors.nothingToRestore' => 'Осы дүкен тіркелгісінде Тақырыптар жинағын сатып алу табылмады.',
 			'settings.title' => 'Баптаулар',
 			'settings.supportDeveloper' => 'Plebeian жобасын қолдау',
 			'settings.supportDeveloperDescription' => 'Дамытуды қаржыландыру үшін Liberapay арқылы демеушілік жасаңыз',
 			'settings.language' => 'Тіл',
-			'settings.theme' => 'Тақырып',
 			'settings.appearance' => 'Сыртқы келбеті',
 			'settings.videoPlayback' => 'Видеоны ойнату',
 			'settings.videoPlaybackDescription' => 'Ойнату параметрлерін реттеңіз',
@@ -3109,15 +2970,6 @@ extension on TranslationsKk {
 			'settings.secondsShort' => 'сек',
 			'settings.minutesShort' => 'мин',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Уақытты енгізіңіз (${min}-${max})',
-			'settings.systemTheme' => 'Жүйелік',
-			'settings.lightTheme' => 'Жарық',
-			'settings.darkTheme' => 'Қараңғы',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Шоқ',
-			'settings.glacierTheme' => 'Мұздық',
-			'settings.forestTheme' => 'Орман',
-			'settings.plumTheme' => 'Алхоры',
-			'settings.paperTheme' => 'Қағаз',
 			'settings.libraryDensity' => 'Кітапхана тығыздығы',
 			'settings.displayScale' => 'Дисплей масштабы',
 			'settings.compact' => 'Тығыз',
@@ -3421,44 +3273,6 @@ extension on TranslationsKk {
 			'settings.playerScopeLibrary' => 'Кітапхана бойынша',
 			'settings.playerScopeTitle' => 'Сериал немесе фильм бойынша',
 			'settings.exportDialogTitle' => 'Plebeian параметрлерін экспорттау',
-			'themeEditor.builtIn' => 'Кірістірілген',
-			'themeEditor.presets' => 'Дайын тақырыптар',
-			'themeEditor.custom' => 'Жеке',
-			'themeEditor.customEmpty' => 'Әлі жасалмаған',
-			'themeEditor.editCustom' => 'Жеке тақырыпты өңдеу',
-			'themeEditor.editCustomDescription' => 'Әр түсті өзіңіз таңдаңыз',
-			'themeEditor.locked' => 'Тақырыптар жинағы арқылы ашу',
-			'themeEditor.savedLocked' => 'Сақталды — Тақырыптар жинағы арқылы ашылады',
-			'themeEditor.title' => 'Жеке тақырып',
-			'themeEditor.startFrom' => 'Негізге алу',
-			'themeEditor.startFromDescription' => 'Барлық түстерді басқа тақырыптан көшіру',
-			'themeEditor.colors' => 'Түстер',
-			'themeEditor.preview' => 'Алдын ала қарау',
-			'themeEditor.slots.bg' => 'Фон',
-			'themeEditor.slots.surface' => 'Беткі қабат',
-			'themeEditor.slots.outline' => 'Контур',
-			'themeEditor.slots.text' => 'Мәтін',
-			'themeEditor.slots.textMuted' => 'Қосалқы мәтін',
-			'themeEditor.slots.accent' => 'Акцент',
-			'themeEditor.opacity' => 'Мөлдірлік',
-			'themeEditor.hexHint' => '#RRGGBB немесе #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Басқа тақырыптардан',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}: ${color}',
-			'themeEditor.contrast.textOnBg' => 'Фондағы мәтін',
-			'themeEditor.contrast.textOnSurface' => 'Беткі қабаттағы мәтін',
-			'themeEditor.contrast.textMutedOnBg' => 'Фондағы қосалқы мәтін',
-			'themeEditor.contrast.textMutedOnSurface' => 'Беткі қабаттағы қосалқы мәтін',
-			'themeEditor.contrast.accentOnBg' => 'Фондағы акцент',
-			'themeEditor.contrast.accentOnSurface' => 'Беткі қабаттағы акцент',
-			'themeEditor.contrast.labelOnAccent' => 'Акценттегі түйме мәтіні',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, ұсынылған ${minimum}:1 мәнінен төмен',
-			'themeEditor.discardTitle' => 'Өзгерістер жойылсын ба?',
-			'themeEditor.discardMessage' => 'Сақталмаған түс өзгерістері жоғалады.',
-			'themeEditor.discard' => 'Жою',
-			'themeEditor.previewCardTitle' => ({required Object number}) => '${number}-бөлім',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} мин қалды',
-			'themeEditor.previewSwitch' => 'Автоойнату',
-			'themeEditor.previewMutedText' => 'Қосалқы мәтін осылай көрінеді',
 			'search.hint' => 'Фильмдер, сериалдар, музыка іздеу...',
 			'search.tryDifferentTerm' => 'Басқа іздеу сөзін байқап көріңіз',
 			'search.searchYourMedia' => 'Медиафайлдардан іздеу',
@@ -3479,8 +3293,6 @@ extension on TranslationsKk {
 			'hotkeys.actions.muteToggle' => 'Дыбысты өшіру/қосу',
 			'hotkeys.actions.subtitleToggle' => 'Субтитрді қосу/өшіру',
 			'hotkeys.actions.audioTrackNext' => 'Келесі аудиожол',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Келесі субтитр жолы',
 			'hotkeys.actions.chapterNext' => 'Келесі бөлім',
 			'hotkeys.actions.chapterPrevious' => 'Алдыңғы бөлім',
@@ -3549,6 +3361,8 @@ extension on TranslationsKk {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision деңгейі',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision нұсқасы',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision қабаттары',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Базалық қабат үйлесімділігі',
 			'fileInfo.avcBitstream' => 'AVC бит ағыны',
 			'fileInfo.nalLengthSize' => 'NAL ұзындық өлшемі',
@@ -3993,8 +3807,6 @@ extension on TranslationsKk {
 			'accountPreferences.subtitleAccessibility' => 'SDH субтитрлері',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'SDH емес субтитрлерді артық көру',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH субтитрлерін артық көру',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Тек SDH субтитрлері',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Тек SDH емес субтитрлер',
 			'accountPreferences.forcedSubtitles' => 'Мәжбүрлі субтитрлер',
@@ -4063,6 +3875,8 @@ extension on TranslationsKk {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} профилін өшіру мүмкін болмады',
 			'errors.failedToRate' => 'Рейтингті жаңарту мүмкін болмады',
 			'errors.reasonTimedOut' => 'қосылу уақыты өтті',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'серверге қосылу мүмкін болмады',
 			'errors.reasonRefused' => 'сервер сұрауды қабылдамады',
 			'errors.reasonNotFound' => 'бұл нысан серверде қазір жоқ',
@@ -4507,8 +4321,6 @@ extension on TranslationsKk {
 			'playlists.created' => 'Ойнату тізімі жасалды',
 			'playlists.deleted' => 'Ойнату тізімі өшірілді',
 			'playlists.itemAdded' => 'Тізімге қосылды',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Тізімнен өшірілді',
 			'playlists.selectPlaylist' => 'Тізімді таңдау',
 			'playlists.searchPlaylists' => 'Ойнату тізімдерінен іздеу...',
@@ -4577,6 +4389,8 @@ extension on TranslationsKk {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (${status} синхрондалуда)',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Жүктелді ${file} - Аяқтау үшін түртіңіз',
 			'downloads.partialDownloadClickToComplete' => 'Жартылай жүктелді - Аяқтау үшін түртіңіз',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Өшірілуде...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} өшірілуде... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Кезекте',

@@ -10,7 +10,7 @@ import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/libraries/folder_tree_view.dart';
 import 'package:plebeian/services/jellyfin_client.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/backend_client_fixtures.dart';
@@ -68,7 +68,7 @@ void main() {
         value: provider,
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: CustomScrollView(
                 slivers: const [
@@ -122,7 +122,7 @@ void main() {
         value: provider,
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Scaffold(
               body: CustomScrollView(
                 slivers: [FolderTreeView(key: key, libraryKey: 'lib', serverId: 'srv', libraryKind: MediaKind.movie)],

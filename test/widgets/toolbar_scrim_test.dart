@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/toolbar_scrim.dart';
 
 void main() {
@@ -12,15 +12,14 @@ void main() {
     // A fade from white to Colors.transparent (transparent black) passes
     // through translucent gray and paints a shadow band below the toolbar.
     const key = Key('scrim');
-    const backdrop = Color(0xFFF7F7F8);
-    expect(MonoPalette.light.bg, backdrop);
+    final backdrop = designTheme(Brightness.light).scaffoldBackgroundColor;
 
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(),
         child: Theme(
-          data: monoTheme(MonoPalette.light),
-          child: const Directionality(
+          data: designTheme(Brightness.light),
+          child: Directionality(
             textDirection: TextDirection.ltr,
             child: Center(
               child: RepaintBoundary(

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/media_card.dart';
 
 import '../test_helpers/prefs.dart';
@@ -21,7 +21,7 @@ void main() {
   final movie = testMediaItem(id: 'movie_1', backend: MediaBackend.plex, kind: MediaKind.movie, title: 'Test movie');
 
   Widget app(Widget child) => MaterialApp(
-    theme: monoTheme(MonoPalette.dark),
+    theme: designTheme(Brightness.dark),
     home: Scaffold(body: Center(child: child)),
   );
 

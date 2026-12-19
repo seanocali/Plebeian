@@ -5,7 +5,7 @@ import 'package:plebeian/models/audio_channel_limit.dart';
 import 'package:plebeian/models/audio_quality_preset.dart';
 import 'package:plebeian/screens/settings/playback_settings_screen.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/models/player_setting_scope.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 
@@ -25,7 +25,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Music Quality');
@@ -51,7 +51,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Shader Preset');
@@ -79,7 +79,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Play Next Countdown');
@@ -105,7 +105,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Deinterlacing');
@@ -138,7 +138,7 @@ void main() {
     await settings.write(SettingsService.audioNormalization, true);
     expect(settings.read(SettingsService.audioPassthrough), isTrue);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Audio Passthrough');
@@ -167,7 +167,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Audio Channels');
@@ -200,7 +200,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Play Smaller Videos at Original Quality');
@@ -223,7 +223,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.android),
+        theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.android),
         home: const PlaybackSettingsScreen(),
       ),
     );
@@ -248,7 +248,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const PlaybackSettingsScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const PlaybackSettingsScreen()));
     await tester.pumpAndSettle();
 
     final title = find.text('Shuffle Starts at Beginning');
@@ -270,7 +270,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.macOS),
+        theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.macOS),
         home: const PlaybackSettingsScreen(),
       ),
     );

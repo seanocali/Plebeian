@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/media_image_helper.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/cast_member_strip.dart';
@@ -42,7 +42,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Scaffold(
           body: CastMemberStrip(
             key: key,
@@ -75,7 +75,7 @@ void main() {
     // below retina resolution and blurs them (issue #1591).
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Scaffold(body: CastMemberStrip(members: _members)),
       ),
     );
@@ -94,7 +94,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: monoTheme(MonoPalette.dark),
+        theme: designTheme(Brightness.dark),
         home: Scaffold(
           body: StatefulBuilder(
             builder: (context, setState) {

@@ -7,7 +7,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/models/external_player_models.dart';
 import 'package:plebeian/screens/settings/external_player_screen.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/focusable_list_tile.dart';
 
 import '../../test_helpers/prefs.dart';
@@ -45,7 +45,7 @@ void main() {
     await settings.write(SettingsService.customExternalPlayers, [customPlayer]);
     await settings.write(SettingsService.selectedExternalPlayer, customPlayer);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const ExternalPlayerScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const ExternalPlayerScreen()));
     await tester.pumpAndSettle();
 
     for (final player in await KnownPlayers.getForCurrentPlatform()) {
@@ -89,7 +89,7 @@ void main() {
     await settings.write(SettingsService.useExternalPlayer, true);
     await settings.write(SettingsService.selectedExternalPlayer, selected);
 
-    await tester.pumpWidget(MaterialApp(theme: monoTheme(MonoPalette.dark), home: const ExternalPlayerScreen()));
+    await tester.pumpWidget(MaterialApp(theme: designTheme(Brightness.dark), home: const ExternalPlayerScreen()));
     await tester.pumpAndSettle();
 
     expect(find.widgetWithText(FocusableListTile, selected.name), findsOneWidget);

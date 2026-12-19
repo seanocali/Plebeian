@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/media_progress_bar.dart';
 import 'package:plebeian/widgets/unwatched_count_badge.dart';
 import 'package:plebeian/widgets/watched_indicator.dart';
@@ -21,7 +21,7 @@ void main() {
 
   Future<void> pump(WidgetTester tester, WatchedIndicator indicator) => tester.pumpWidget(
     MaterialApp(
-      theme: monoTheme(MonoPalette.dark),
+      theme: designTheme(Brightness.dark),
       home: SizedBox(width: 200, height: 300, child: indicator),
     ),
   );

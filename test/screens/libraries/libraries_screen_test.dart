@@ -38,7 +38,7 @@ import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/library_events/library_event_service.dart';
 import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/storage_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/desktop_window_padding.dart';
 import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:plebeian/utils/library_content_notifier.dart';
@@ -879,7 +879,7 @@ final class _Harness {
         ],
         child: InputModeTracker(
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             // Production never pads this app bar for macOS traffic lights: the
             // side-nav layouts sit under MainScreen's SideNavigationScope and the
             // phone layout runs only on iOS/Android. Without the scope a macOS

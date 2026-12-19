@@ -4,7 +4,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/models/companion_remote/remote_session.dart';
 import 'package:plebeian/providers/companion_remote_provider.dart';
 import 'package:plebeian/screens/companion_remote/mobile_remote_screen.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:provider/provider.dart';
 
 /// Drives the screen through session states without a peer connection.
@@ -35,7 +35,7 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider<CompanionRemoteProvider>.value(
         value: provider,
-        child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const MobileRemoteScreen()),
+        child: MaterialApp(theme: designTheme(Brightness.dark), home: const MobileRemoteScreen()),
       ),
     );
 

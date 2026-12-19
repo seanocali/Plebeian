@@ -5,7 +5,7 @@ import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/media/media_item.dart' show CardShape;
 import 'package:plebeian/media/media_person.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/media_card_list_layout.dart';
 import 'package:plebeian/widgets/person_search_row.dart';
 
@@ -47,7 +47,7 @@ void main() {
 Future<void> _pumpRow(WidgetTester tester) {
   return tester.pumpWidget(
     MaterialApp(
-      theme: monoTheme(MonoPalette.dark),
+      theme: designTheme(Brightness.dark),
       home: Scaffold(
         body: ListView(
           children: [

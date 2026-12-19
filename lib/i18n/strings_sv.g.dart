@@ -44,9 +44,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$sv common = _Translations$common$sv._(_root);
 	@override late final _Translations$screens$sv screens = _Translations$screens$sv._(_root);
 	@override late final _Translations$update$sv update = _Translations$update$sv._(_root);
-	@override late final _Translations$supporter$sv supporter = _Translations$supporter$sv._(_root);
 	@override late final _Translations$settings$sv settings = _Translations$settings$sv._(_root);
-	@override late final _Translations$themeEditor$sv themeEditor = _Translations$themeEditor$sv._(_root);
 	@override late final _Translations$search$sv search = _Translations$search$sv._(_root);
 	@override late final _Translations$hotkeys$sv hotkeys = _Translations$hotkeys$sv._(_root);
 	@override late final _Translations$fileInfo$sv fileInfo = _Translations$fileInfo$sv._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$sv extends Translations$update$en {
 	@override String get checkFailed => 'Det gick inte att söka efter uppdateringar';
 }
 
-// Path: supporter
-class _Translations$supporter$sv extends Translations$supporter$en {
-	_Translations$supporter$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Temapaket';
-	@override String get intro => 'Ett valfritt engångsköp med kosmetiska extrafunktioner:';
-	@override String get presetThemes => 'Förinställda teman';
-	@override String get presetThemesDescription => 'Glöd, Glaciär, Skog, Plommon och Papper';
-	@override String get customTheme => 'Anpassat tema';
-	@override String get customThemeDescription => 'Välj alla färger själv';
-	@override String buy({required Object price}) => 'Köp för ${price}';
-	@override String get loadingPrice => 'Hämtar pris...';
-	@override String get restore => 'Återställ köp';
-	@override String get pending => 'Ditt köp väntar på betalning eller godkännande. Extrafunktionerna låses upp så snart butiken har slutfört det.';
-	@override String get thankYouTitle => 'Tack för ditt köp';
-	@override String get thankYouBody => 'Temapaketet är upplåst.';
-	@override String get tileSubtitleThemesOnly => 'Lås upp teman med ett engångsköp';
-	@override String get tileUnlocked => 'Upplåst — tack för ditt köp';
-	@override late final _Translations$supporter$errors$sv errors = _Translations$supporter$errors$sv._(_root);
-}
-
 // Path: settings
 class _Translations$settings$sv extends Translations$settings$en {
 	_Translations$settings$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get supportDeveloper => 'Stöd Plebeian';
 	@override String get supportDeveloperDescription => 'Donera via Liberapay för att finansiera utvecklingen';
 	@override String get language => 'Språk';
-	@override String get theme => 'Tema';
 	@override String get appearance => 'Utseende';
 	@override String get videoPlayback => 'Videouppspelning';
 	@override String get videoPlaybackDescription => 'Konfigurera uppspelningsbeteende';
@@ -266,15 +239,6 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get secondsShort => 's';
 	@override String get minutesShort => 'min';
 	@override String durationHint({required Object min, required Object max}) => 'Ange tid (${min}-${max})';
-	@override String get systemTheme => 'System';
-	@override String get lightTheme => 'Ljust';
-	@override String get darkTheme => 'Mörkt';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Glöd';
-	@override String get glacierTheme => 'Glaciär';
-	@override String get forestTheme => 'Skog';
-	@override String get plumTheme => 'Plommon';
-	@override String get paperTheme => 'Papper';
 	@override String get libraryDensity => 'Biblioteksdensitet';
 	@override String get displayScale => 'Skalning';
 	@override String get compact => 'Kompakt';
@@ -578,42 +542,6 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Per bibliotek';
 	@override String get playerScopeTitle => 'Per serie eller film';
 	@override String get exportDialogTitle => 'Exportera Plebeian-inställningar';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$sv extends Translations$themeEditor$en {
-	_Translations$themeEditor$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Inbyggda';
-	@override String get presets => 'Förinställda';
-	@override String get custom => 'Anpassat';
-	@override String get customEmpty => 'Inte skapat ännu';
-	@override String get editCustom => 'Redigera anpassat tema';
-	@override String get editCustomDescription => 'Välj alla färger själv';
-	@override String get locked => 'Lås upp med Temapaketet';
-	@override String get savedLocked => 'Sparat — låses upp med Temapaketet';
-	@override String get title => 'Anpassat tema';
-	@override String get startFrom => 'Utgå från';
-	@override String get startFromDescription => 'Kopiera alla färger från ett annat tema';
-	@override String get colors => 'Färger';
-	@override String get preview => 'Förhandsgranskning';
-	@override late final _Translations$themeEditor$slots$sv slots = _Translations$themeEditor$slots$sv._(_root);
-	@override String get opacity => 'Opacitet';
-	@override String get hexHint => '#RRGGBB eller #AARRGGBB';
-	@override String get fromOtherThemes => 'Från andra teman';
-	@override String swatchLabel({required Object color, required Object theme}) => '${color} (${theme})';
-	@override late final _Translations$themeEditor$contrast$sv contrast = _Translations$themeEditor$contrast$sv._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, under det rekommenderade ${minimum}:1';
-	@override String get discardTitle => 'Släng ändringarna?';
-	@override String get discardMessage => 'Dina osparade färgändringar går förlorade.';
-	@override String get discard => 'Släng';
-	@override String previewCardTitle({required Object number}) => 'Avsnitt ${number}';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} min kvar';
-	@override String get previewSwitch => 'Autouppspelning';
-	@override String get previewMutedText => 'Sekundär text ser ut så här';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$sv extends Translations$common$mediaKind$en
 	@override String get folder => 'Mapp';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$sv extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'Köp är inte tillgängliga. Kontrollera att du är inloggad i butiken och att köp är tillåtna på den här enheten.';
-	@override String get productNotFound => 'Temapaketet är inte tillgängligt i din butik just nu.';
-	@override String get productQueryFailed => 'Kunde inte hämta priset. Kontrollera anslutningen och försök igen.';
-	@override String get purchaseFailed => 'Köpet gick inte igenom. Försök igen.';
-	@override String get restoreFailed => 'Kunde inte nå butiken för att återställa ditt köp. Försök igen.';
-	@override String get nothingToRestore => 'Inget köp av Temapaketet hittades för det här butikskontot.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$sv extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Bakgrund';
-	@override String get surface => 'Yta';
-	@override String get outline => 'Kontur';
-	@override String get text => 'Text';
-	@override String get textMuted => 'Sekundär text';
-	@override String get accent => 'Accentfärg';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$sv extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Text på bakgrund';
-	@override String get textOnSurface => 'Text på yta';
-	@override String get textMutedOnBg => 'Sekundär text på bakgrund';
-	@override String get textMutedOnSurface => 'Sekundär text på yta';
-	@override String get accentOnBg => 'Accentfärg på bakgrund';
-	@override String get accentOnSurface => 'Accentfärg på yta';
-	@override String get labelOnAccent => 'Knapptext på accentfärg';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$sv extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsSv {
 			'update.viewRelease' => 'Visa versionsinformation',
 			'update.latestVersion' => 'Du har den senaste versionen',
 			'update.checkFailed' => 'Det gick inte att söka efter uppdateringar',
-			'supporter.title' => 'Temapaket',
-			'supporter.intro' => 'Ett valfritt engångsköp med kosmetiska extrafunktioner:',
-			'supporter.presetThemes' => 'Förinställda teman',
-			'supporter.presetThemesDescription' => 'Glöd, Glaciär, Skog, Plommon och Papper',
-			'supporter.customTheme' => 'Anpassat tema',
-			'supporter.customThemeDescription' => 'Välj alla färger själv',
-			'supporter.buy' => ({required Object price}) => 'Köp för ${price}',
-			'supporter.loadingPrice' => 'Hämtar pris...',
-			'supporter.restore' => 'Återställ köp',
-			'supporter.pending' => 'Ditt köp väntar på betalning eller godkännande. Extrafunktionerna låses upp så snart butiken har slutfört det.',
-			'supporter.thankYouTitle' => 'Tack för ditt köp',
-			'supporter.thankYouBody' => 'Temapaketet är upplåst.',
-			'supporter.tileSubtitleThemesOnly' => 'Lås upp teman med ett engångsköp',
-			'supporter.tileUnlocked' => 'Upplåst — tack för ditt köp',
-			'supporter.errors.storeUnavailable' => 'Köp är inte tillgängliga. Kontrollera att du är inloggad i butiken och att köp är tillåtna på den här enheten.',
-			'supporter.errors.productNotFound' => 'Temapaketet är inte tillgängligt i din butik just nu.',
-			'supporter.errors.productQueryFailed' => 'Kunde inte hämta priset. Kontrollera anslutningen och försök igen.',
-			'supporter.errors.purchaseFailed' => 'Köpet gick inte igenom. Försök igen.',
-			'supporter.errors.restoreFailed' => 'Kunde inte nå butiken för att återställa ditt köp. Försök igen.',
-			'supporter.errors.nothingToRestore' => 'Inget köp av Temapaketet hittades för det här butikskontot.',
 			'settings.title' => 'Inställningar',
 			'settings.supportDeveloper' => 'Stöd Plebeian',
 			'settings.supportDeveloperDescription' => 'Donera via Liberapay för att finansiera utvecklingen',
 			'settings.language' => 'Språk',
-			'settings.theme' => 'Tema',
 			'settings.appearance' => 'Utseende',
 			'settings.videoPlayback' => 'Videouppspelning',
 			'settings.videoPlaybackDescription' => 'Konfigurera uppspelningsbeteende',
@@ -3109,15 +2970,6 @@ extension on TranslationsSv {
 			'settings.secondsShort' => 's',
 			'settings.minutesShort' => 'min',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Ange tid (${min}-${max})',
-			'settings.systemTheme' => 'System',
-			'settings.lightTheme' => 'Ljust',
-			'settings.darkTheme' => 'Mörkt',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Glöd',
-			'settings.glacierTheme' => 'Glaciär',
-			'settings.forestTheme' => 'Skog',
-			'settings.plumTheme' => 'Plommon',
-			'settings.paperTheme' => 'Papper',
 			'settings.libraryDensity' => 'Biblioteksdensitet',
 			'settings.displayScale' => 'Skalning',
 			'settings.compact' => 'Kompakt',
@@ -3421,44 +3273,6 @@ extension on TranslationsSv {
 			'settings.playerScopeLibrary' => 'Per bibliotek',
 			'settings.playerScopeTitle' => 'Per serie eller film',
 			'settings.exportDialogTitle' => 'Exportera Plebeian-inställningar',
-			'themeEditor.builtIn' => 'Inbyggda',
-			'themeEditor.presets' => 'Förinställda',
-			'themeEditor.custom' => 'Anpassat',
-			'themeEditor.customEmpty' => 'Inte skapat ännu',
-			'themeEditor.editCustom' => 'Redigera anpassat tema',
-			'themeEditor.editCustomDescription' => 'Välj alla färger själv',
-			'themeEditor.locked' => 'Lås upp med Temapaketet',
-			'themeEditor.savedLocked' => 'Sparat — låses upp med Temapaketet',
-			'themeEditor.title' => 'Anpassat tema',
-			'themeEditor.startFrom' => 'Utgå från',
-			'themeEditor.startFromDescription' => 'Kopiera alla färger från ett annat tema',
-			'themeEditor.colors' => 'Färger',
-			'themeEditor.preview' => 'Förhandsgranskning',
-			'themeEditor.slots.bg' => 'Bakgrund',
-			'themeEditor.slots.surface' => 'Yta',
-			'themeEditor.slots.outline' => 'Kontur',
-			'themeEditor.slots.text' => 'Text',
-			'themeEditor.slots.textMuted' => 'Sekundär text',
-			'themeEditor.slots.accent' => 'Accentfärg',
-			'themeEditor.opacity' => 'Opacitet',
-			'themeEditor.hexHint' => '#RRGGBB eller #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Från andra teman',
-			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
-			'themeEditor.contrast.textOnBg' => 'Text på bakgrund',
-			'themeEditor.contrast.textOnSurface' => 'Text på yta',
-			'themeEditor.contrast.textMutedOnBg' => 'Sekundär text på bakgrund',
-			'themeEditor.contrast.textMutedOnSurface' => 'Sekundär text på yta',
-			'themeEditor.contrast.accentOnBg' => 'Accentfärg på bakgrund',
-			'themeEditor.contrast.accentOnSurface' => 'Accentfärg på yta',
-			'themeEditor.contrast.labelOnAccent' => 'Knapptext på accentfärg',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, under det rekommenderade ${minimum}:1',
-			'themeEditor.discardTitle' => 'Släng ändringarna?',
-			'themeEditor.discardMessage' => 'Dina osparade färgändringar går förlorade.',
-			'themeEditor.discard' => 'Släng',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Avsnitt ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min kvar',
-			'themeEditor.previewSwitch' => 'Autouppspelning',
-			'themeEditor.previewMutedText' => 'Sekundär text ser ut så här',
 			'search.hint' => 'Sök filmer, serier, musik...',
 			'search.tryDifferentTerm' => 'Prova en annan sökterm',
 			'search.searchYourMedia' => 'Sök i dina media',
@@ -3479,8 +3293,6 @@ extension on TranslationsSv {
 			'hotkeys.actions.muteToggle' => 'Växla ljud av',
 			'hotkeys.actions.subtitleToggle' => 'Växla undertexter',
 			'hotkeys.actions.audioTrackNext' => 'Nästa ljudspår',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Nästa undertextspår',
 			'hotkeys.actions.chapterNext' => 'Nästa kapitel',
 			'hotkeys.actions.chapterPrevious' => 'Föregående kapitel',
@@ -3549,6 +3361,8 @@ extension on TranslationsSv {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision-nivå',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-version',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lager',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Kompatibilitet för baslager',
 			'fileInfo.avcBitstream' => 'AVC-bitström',
 			'fileInfo.nalLengthSize' => 'NAL-längdstorlek',
@@ -3993,8 +3807,6 @@ extension on TranslationsSv {
 			'accountPreferences.subtitleAccessibility' => 'SDH-undertexter',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Föredra icke-SDH-undertexter',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Föredra SDH-undertexter',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Endast SDH-undertexter',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Endast icke-SDH-undertexter',
 			'accountPreferences.forcedSubtitles' => 'Forcerade undertexter',
@@ -4063,6 +3875,8 @@ extension on TranslationsSv {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Det gick inte att ta bort ${displayName}',
 			'errors.failedToRate' => 'Det gick inte att uppdatera betyget',
 			'errors.reasonTimedOut' => 'anslutningen tog för lång tid',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'det gick inte att nå servern',
 			'errors.reasonRefused' => 'servern nekade begäran',
 			'errors.reasonNotFound' => 'objektet finns inte längre på servern',
@@ -4507,8 +4321,6 @@ extension on TranslationsSv {
 			'playlists.created' => 'Spellistan har skapats',
 			'playlists.deleted' => 'Spellistan har tagits bort',
 			'playlists.itemAdded' => 'Objektet har lagts till i spellistan',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Objektet har tagits bort från spellistan',
 			'playlists.selectPlaylist' => 'Välj spellista',
 			'playlists.searchPlaylists' => 'Sök i spellistor...',
@@ -4577,6 +4389,8 @@ extension on TranslationsSv {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (synkroniserar ${status})',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} nedladdad – klicka för att slutföra',
 			'downloads.partialDownloadClickToComplete' => 'Delvis nedladdad – klicka för att slutföra',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Tar bort...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Tar bort ${title}... (${current} av ${total})',
 			'downloads.queuedTooltip' => 'I kö',

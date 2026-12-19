@@ -51,7 +51,7 @@ import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/services/catalog/catalog_source.dart';
 import 'package:plebeian/utils/deletion_notifier.dart';
 import 'package:plebeian/utils/external_ids.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:plebeian/utils/media_server_timeouts.dart';
 import 'package:plebeian/utils/platform_detector.dart';
@@ -1147,7 +1147,7 @@ void main() {
               ChangeNotifierProvider<MusicPlaybackService>.value(value: music),
             ],
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: Scaffold(
                 body: Center(
                   child: MediaContextMenu(
@@ -1249,7 +1249,7 @@ void main() {
               ChangeNotifierProvider<PlaybackStateProvider>.value(value: playback),
             ],
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: Scaffold(
                 body: Center(
                   child: MediaContextMenu(
@@ -1313,7 +1313,7 @@ void main() {
               ChangeNotifierProvider<ActiveProfileProvider>.value(value: stack.active),
             ],
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: Scaffold(
                 body: Center(
                   child: MediaContextMenu(
@@ -1390,7 +1390,7 @@ void main() {
             ],
             child: MaterialApp(
               navigatorKey: navigatorKey,
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: Scaffold(
                 body: Center(
                   child: ValueListenableBuilder<bool>(
@@ -1949,7 +1949,7 @@ Future<GlobalKey<MediaContextMenuState>> _pumpPlexMovieMenu(
           ChangeNotifierProvider<ActiveProfileProvider>.value(value: stack.active),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(body: Center(child: wrapMenu?.call(menu) ?? menu)),
         ),
       ),
@@ -2041,7 +2041,7 @@ Future<GlobalKey<MediaContextMenuState>> _pumpPlexItemMenu(
           ChangeNotifierProvider<OfflineModeProvider>.value(value: offlineMode),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(body: Center(child: wrapMenu?.call(menu) ?? menu)),
         ),
       ),
@@ -2234,7 +2234,7 @@ Future<GlobalKey<MediaContextMenuState>> _pumpJellyfinItemMenu(
         ],
         child: MaterialApp(
           navigatorKey: navigatorKey,
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: onPushedRoute ? const Scaffold(body: Center(child: Text('home screen'))) : menuScreen,
         ),
       ),
@@ -2444,7 +2444,7 @@ Future<_SiblingMusicMenuHarness> _pumpSiblingMusicMenu(
     TranslationProvider(
       child: MaterialApp(
         navigatorKey: rootNavigatorKey,
-        theme: monoTheme(MonoPalette.dark).copyWith(platform: TargetPlatform.macOS),
+        theme: designTheme(Brightness.dark).copyWith(platform: TargetPlatform.macOS),
         home: MultiProvider(
           providers: [
             ChangeNotifierProvider<MultiServerProvider>.value(value: multiServerProvider),
@@ -2661,7 +2661,7 @@ _pumpWatchlistMenu(WidgetTester tester, {required List<CatalogSource> sources, L
           ChangeNotifierProvider<CatalogSourcesProvider>.value(value: catalogSources),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: Center(
               child: MediaContextMenu(

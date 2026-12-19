@@ -12,7 +12,7 @@ import 'package:plebeian/screens/music/album_detail_screen.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/music/music_playback_service.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/music/track_row.dart';
 import 'package:provider/provider.dart';
 
@@ -116,7 +116,7 @@ class _AlbumHarness {
           ChangeNotifierProvider<MusicPlaybackService>(create: (_) => StubMusicPlaybackService()),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: SizedBox(width: 1280, height: 720, child: child),
         ),
       ),

@@ -44,9 +44,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$hu common = _Translations$common$hu._(_root);
 	@override late final _Translations$screens$hu screens = _Translations$screens$hu._(_root);
 	@override late final _Translations$update$hu update = _Translations$update$hu._(_root);
-	@override late final _Translations$supporter$hu supporter = _Translations$supporter$hu._(_root);
 	@override late final _Translations$settings$hu settings = _Translations$settings$hu._(_root);
-	@override late final _Translations$themeEditor$hu themeEditor = _Translations$themeEditor$hu._(_root);
 	@override late final _Translations$search$hu search = _Translations$search$hu._(_root);
 	@override late final _Translations$hotkeys$hu hotkeys = _Translations$hotkeys$hu._(_root);
 	@override late final _Translations$fileInfo$hu fileInfo = _Translations$fileInfo$hu._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$hu extends Translations$update$en {
 	@override String get checkFailed => 'Nem sikerült az újabb frissítések ellenőrzése';
 }
 
-// Path: supporter
-class _Translations$supporter$hu extends Translations$supporter$en {
-	_Translations$supporter$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Témacsomag';
-	@override String get intro => 'Opcionális, egyszeri vásárlás kozmetikai extrákkal:';
-	@override String get presetThemes => 'Előre beállított témák';
-	@override String get presetThemesDescription => 'Parázs, Gleccser, Erdő, Szilva és Papír';
-	@override String get customTheme => 'Egyéni téma';
-	@override String get customThemeDescription => 'Minden színt te választasz ki';
-	@override String buy({required Object price}) => 'Megvásárlás: ${price}';
-	@override String get loadingPrice => 'Ár betöltése...';
-	@override String get restore => 'Vásárlások visszaállítása';
-	@override String get pending => 'A vásárlásod fizetésre vagy jóváhagyásra vár. Az extrák azonnal feloldódnak, amint az áruház lezárja a folyamatot.';
-	@override String get thankYouTitle => 'Köszönjük a vásárlást';
-	@override String get thankYouBody => 'A Témacsomag fel van oldva.';
-	@override String get tileSubtitleThemesOnly => 'Témák feloldása egyszeri vásárlással';
-	@override String get tileUnlocked => 'Feloldva — köszönjük a vásárlást';
-	@override late final _Translations$supporter$errors$hu errors = _Translations$supporter$errors$hu._(_root);
-}
-
 // Path: settings
 class _Translations$settings$hu extends Translations$settings$en {
 	_Translations$settings$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get supportDeveloper => 'Plebeian támogatása';
 	@override String get supportDeveloperDescription => 'A fejlesztés támogatása Liberapay-en keresztül';
 	@override String get language => 'Nyelv';
-	@override String get theme => 'Téma';
 	@override String get appearance => 'Megjelenés';
 	@override String get videoPlayback => 'Videólejátszás';
 	@override String get videoPlaybackDescription => 'Lejátszási viselkedés beállítása';
@@ -266,15 +239,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get secondsShort => 'mp';
 	@override String get minutesShort => 'p';
 	@override String durationHint({required Object min, required Object max}) => 'Add meg az időtartamot (${min}-${max})';
-	@override String get systemTheme => 'Rendszer';
-	@override String get lightTheme => 'Világos';
-	@override String get darkTheme => 'Sötét';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Parázs';
-	@override String get glacierTheme => 'Gleccser';
-	@override String get forestTheme => 'Erdő';
-	@override String get plumTheme => 'Szilva';
-	@override String get paperTheme => 'Papír';
 	@override String get libraryDensity => 'Könyvtársűrűség';
 	@override String get displayScale => 'Kijelző méretezése';
 	@override String get compact => 'Kompakt';
@@ -578,42 +542,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Könyvtáronként';
 	@override String get playerScopeTitle => 'Sorozatonként vagy filmenként';
 	@override String get exportDialogTitle => 'Plebeian-beállítások exportálása';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$hu extends Translations$themeEditor$en {
-	_Translations$themeEditor$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Beépített';
-	@override String get presets => 'Előre beállított';
-	@override String get custom => 'Egyéni';
-	@override String get customEmpty => 'Még nincs létrehozva';
-	@override String get editCustom => 'Egyéni téma szerkesztése';
-	@override String get editCustomDescription => 'Válaszd ki magad az összes színt';
-	@override String get locked => 'A Témacsomaggal oldható fel';
-	@override String get savedLocked => 'Mentve — a Témacsomaggal oldható fel';
-	@override String get title => 'Egyéni téma';
-	@override String get startFrom => 'Kiindulási téma';
-	@override String get startFromDescription => 'Az összes szín átmásolása egy másik témából';
-	@override String get colors => 'Színek';
-	@override String get preview => 'Előnézet';
-	@override late final _Translations$themeEditor$slots$hu slots = _Translations$themeEditor$slots$hu._(_root);
-	@override String get opacity => 'Átlátszatlanság';
-	@override String get hexHint => '#RRGGBB vagy #AARRGGBB';
-	@override String get fromOtherThemes => 'Más témákból';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme} – ${color}';
-	@override late final _Translations$themeEditor$contrast$hu contrast = _Translations$themeEditor$contrast$hu._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, az ajánlott ${minimum}:1 alatt';
-	@override String get discardTitle => 'Elveted a módosításokat?';
-	@override String get discardMessage => 'A nem mentett színmódosítások elvesznek.';
-	@override String get discard => 'Elvetés';
-	@override String previewCardTitle({required Object number}) => '${number}. epizód';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} perc van hátra';
-	@override String get previewSwitch => 'Automatikus lejátszás';
-	@override String get previewMutedText => 'Így néz ki a másodlagos szöveg';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class _Translations$common$mediaKind$hu extends Translations$common$mediaKind$en
 	@override String get folder => 'Mappa';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$hu extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'A vásárlás nem érhető el. Ellenőrizd, hogy be vagy-e jelentkezve az áruházba, és engedélyezett-e a vásárlás ezen az eszközön.';
-	@override String get productNotFound => 'A Témacsomag jelenleg nem érhető el az áruházadban.';
-	@override String get productQueryFailed => 'Nem sikerült betölteni az árat. Ellenőrizd a kapcsolatot, majd próbáld újra.';
-	@override String get purchaseFailed => 'A vásárlás nem sikerült. Próbáld újra.';
-	@override String get restoreFailed => 'Nem sikerült elérni az áruházat a vásárlás visszaállításához. Próbáld újra.';
-	@override String get nothingToRestore => 'Ehhez az áruházfiókhoz nem található Témacsomag-vásárlás.';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$hu extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Háttér';
-	@override String get surface => 'Felület';
-	@override String get outline => 'Körvonal';
-	@override String get text => 'Szöveg';
-	@override String get textMuted => 'Másodlagos szöveg';
-	@override String get accent => 'Kiemelőszín';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$hu extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Szöveg a háttéren';
-	@override String get textOnSurface => 'Szöveg a felületen';
-	@override String get textMutedOnBg => 'Másodlagos szöveg a háttéren';
-	@override String get textMutedOnSurface => 'Másodlagos szöveg a felületen';
-	@override String get accentOnBg => 'Kiemelőszín a háttéren';
-	@override String get accentOnSurface => 'Kiemelőszín a felületen';
-	@override String get labelOnAccent => 'Gombfelirat a kiemelőszínen';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$hu extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsHu {
 			'update.viewRelease' => 'Kiadási megjegyzések',
 			'update.latestVersion' => 'A legújabb verziót használod',
 			'update.checkFailed' => 'Nem sikerült az újabb frissítések ellenőrzése',
-			'supporter.title' => 'Témacsomag',
-			'supporter.intro' => 'Opcionális, egyszeri vásárlás kozmetikai extrákkal:',
-			'supporter.presetThemes' => 'Előre beállított témák',
-			'supporter.presetThemesDescription' => 'Parázs, Gleccser, Erdő, Szilva és Papír',
-			'supporter.customTheme' => 'Egyéni téma',
-			'supporter.customThemeDescription' => 'Minden színt te választasz ki',
-			'supporter.buy' => ({required Object price}) => 'Megvásárlás: ${price}',
-			'supporter.loadingPrice' => 'Ár betöltése...',
-			'supporter.restore' => 'Vásárlások visszaállítása',
-			'supporter.pending' => 'A vásárlásod fizetésre vagy jóváhagyásra vár. Az extrák azonnal feloldódnak, amint az áruház lezárja a folyamatot.',
-			'supporter.thankYouTitle' => 'Köszönjük a vásárlást',
-			'supporter.thankYouBody' => 'A Témacsomag fel van oldva.',
-			'supporter.tileSubtitleThemesOnly' => 'Témák feloldása egyszeri vásárlással',
-			'supporter.tileUnlocked' => 'Feloldva — köszönjük a vásárlást',
-			'supporter.errors.storeUnavailable' => 'A vásárlás nem érhető el. Ellenőrizd, hogy be vagy-e jelentkezve az áruházba, és engedélyezett-e a vásárlás ezen az eszközön.',
-			'supporter.errors.productNotFound' => 'A Témacsomag jelenleg nem érhető el az áruházadban.',
-			'supporter.errors.productQueryFailed' => 'Nem sikerült betölteni az árat. Ellenőrizd a kapcsolatot, majd próbáld újra.',
-			'supporter.errors.purchaseFailed' => 'A vásárlás nem sikerült. Próbáld újra.',
-			'supporter.errors.restoreFailed' => 'Nem sikerült elérni az áruházat a vásárlás visszaállításához. Próbáld újra.',
-			'supporter.errors.nothingToRestore' => 'Ehhez az áruházfiókhoz nem található Témacsomag-vásárlás.',
 			'settings.title' => 'Beállítások',
 			'settings.supportDeveloper' => 'Plebeian támogatása',
 			'settings.supportDeveloperDescription' => 'A fejlesztés támogatása Liberapay-en keresztül',
 			'settings.language' => 'Nyelv',
-			'settings.theme' => 'Téma',
 			'settings.appearance' => 'Megjelenés',
 			'settings.videoPlayback' => 'Videólejátszás',
 			'settings.videoPlaybackDescription' => 'Lejátszási viselkedés beállítása',
@@ -3109,15 +2970,6 @@ extension on TranslationsHu {
 			'settings.secondsShort' => 'mp',
 			'settings.minutesShort' => 'p',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Add meg az időtartamot (${min}-${max})',
-			'settings.systemTheme' => 'Rendszer',
-			'settings.lightTheme' => 'Világos',
-			'settings.darkTheme' => 'Sötét',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Parázs',
-			'settings.glacierTheme' => 'Gleccser',
-			'settings.forestTheme' => 'Erdő',
-			'settings.plumTheme' => 'Szilva',
-			'settings.paperTheme' => 'Papír',
 			'settings.libraryDensity' => 'Könyvtársűrűség',
 			'settings.displayScale' => 'Kijelző méretezése',
 			'settings.compact' => 'Kompakt',
@@ -3421,44 +3273,6 @@ extension on TranslationsHu {
 			'settings.playerScopeLibrary' => 'Könyvtáronként',
 			'settings.playerScopeTitle' => 'Sorozatonként vagy filmenként',
 			'settings.exportDialogTitle' => 'Plebeian-beállítások exportálása',
-			'themeEditor.builtIn' => 'Beépített',
-			'themeEditor.presets' => 'Előre beállított',
-			'themeEditor.custom' => 'Egyéni',
-			'themeEditor.customEmpty' => 'Még nincs létrehozva',
-			'themeEditor.editCustom' => 'Egyéni téma szerkesztése',
-			'themeEditor.editCustomDescription' => 'Válaszd ki magad az összes színt',
-			'themeEditor.locked' => 'A Témacsomaggal oldható fel',
-			'themeEditor.savedLocked' => 'Mentve — a Témacsomaggal oldható fel',
-			'themeEditor.title' => 'Egyéni téma',
-			'themeEditor.startFrom' => 'Kiindulási téma',
-			'themeEditor.startFromDescription' => 'Az összes szín átmásolása egy másik témából',
-			'themeEditor.colors' => 'Színek',
-			'themeEditor.preview' => 'Előnézet',
-			'themeEditor.slots.bg' => 'Háttér',
-			'themeEditor.slots.surface' => 'Felület',
-			'themeEditor.slots.outline' => 'Körvonal',
-			'themeEditor.slots.text' => 'Szöveg',
-			'themeEditor.slots.textMuted' => 'Másodlagos szöveg',
-			'themeEditor.slots.accent' => 'Kiemelőszín',
-			'themeEditor.opacity' => 'Átlátszatlanság',
-			'themeEditor.hexHint' => '#RRGGBB vagy #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'Más témákból',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme} – ${color}',
-			'themeEditor.contrast.textOnBg' => 'Szöveg a háttéren',
-			'themeEditor.contrast.textOnSurface' => 'Szöveg a felületen',
-			'themeEditor.contrast.textMutedOnBg' => 'Másodlagos szöveg a háttéren',
-			'themeEditor.contrast.textMutedOnSurface' => 'Másodlagos szöveg a felületen',
-			'themeEditor.contrast.accentOnBg' => 'Kiemelőszín a háttéren',
-			'themeEditor.contrast.accentOnSurface' => 'Kiemelőszín a felületen',
-			'themeEditor.contrast.labelOnAccent' => 'Gombfelirat a kiemelőszínen',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, az ajánlott ${minimum}:1 alatt',
-			'themeEditor.discardTitle' => 'Elveted a módosításokat?',
-			'themeEditor.discardMessage' => 'A nem mentett színmódosítások elvesznek.',
-			'themeEditor.discard' => 'Elvetés',
-			'themeEditor.previewCardTitle' => ({required Object number}) => '${number}. epizód',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} perc van hátra',
-			'themeEditor.previewSwitch' => 'Automatikus lejátszás',
-			'themeEditor.previewMutedText' => 'Így néz ki a másodlagos szöveg',
 			'search.hint' => 'Keresés filmek, sorozatok és zenék között...',
 			'search.tryDifferentTerm' => 'Próbálj másik keresési kifejezést',
 			'search.searchYourMedia' => 'Keresés a saját médiatartalmak között',
@@ -3479,8 +3293,6 @@ extension on TranslationsHu {
 			'hotkeys.actions.muteToggle' => 'Némítás be- és kikapcsolása',
 			'hotkeys.actions.subtitleToggle' => 'Feliratok be- és kikapcsolása',
 			'hotkeys.actions.audioTrackNext' => 'Következő hangsáv',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Következő feliratsáv',
 			'hotkeys.actions.chapterNext' => 'Következő fejezet',
 			'hotkeys.actions.chapterPrevious' => 'Előző fejezet',
@@ -3549,6 +3361,8 @@ extension on TranslationsHu {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision szint',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision verzió',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision rétegek',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Alapréteg-kompatibilitás',
 			'fileInfo.avcBitstream' => 'AVC bitfolyam',
 			'fileInfo.nalLengthSize' => 'NAL hosszméret',
@@ -3993,8 +3807,6 @@ extension on TranslationsHu {
 			'accountPreferences.subtitleAccessibility' => 'SDH-feliratok',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Nem SDH-feliratok előnyben részesítése',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH-feliratok előnyben részesítése',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Csak SDH-feliratok',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Csak nem SDH-feliratok',
 			'accountPreferences.forcedSubtitles' => 'Kényszerített feliratok',
@@ -4063,6 +3875,8 @@ extension on TranslationsHu {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Nem sikerült törölni a következőt: ${displayName}',
 			'errors.failedToRate' => 'Nem sikerült frissíteni az értékelést',
 			'errors.reasonTimedOut' => 'időtúllépés történt a kapcsolatban',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'a médiaszerver nem érhető el',
 			'errors.reasonRefused' => 'a médiaszerver elutasította a kérést',
 			'errors.reasonNotFound' => 'az elem már nem található a médiaszerveren',
@@ -4507,8 +4321,6 @@ extension on TranslationsHu {
 			'playlists.created' => 'Lejátszási lista létrehozva',
 			'playlists.deleted' => 'Lejátszási lista törölve',
 			'playlists.itemAdded' => 'Hozzáadva a lejátszási listához',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Eltávolítva a lejátszási listáról',
 			'playlists.selectPlaylist' => 'Lejátszási lista kiválasztása',
 			'playlists.searchPlaylists' => 'Lejátszási listák keresése...',
@@ -4577,6 +4389,8 @@ extension on TranslationsHu {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (${status} szinkronizálása)',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Letöltve: ${file} - Kattints a befejezéshez',
 			'downloads.partialDownloadClickToComplete' => 'Részben letöltve - Kattints a befejezéshez',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Törlés...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} törlése... (${current}/${total})',
 			'downloads.queuedTooltip' => 'Sorban áll',

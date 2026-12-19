@@ -44,9 +44,7 @@ class TranslationsPt extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$common$pt common = Translations$common$pt.internal(_root);
 	@override late final Translations$screens$pt screens = Translations$screens$pt.internal(_root);
 	@override late final Translations$update$pt update = Translations$update$pt.internal(_root);
-	@override late final Translations$supporter$pt supporter = Translations$supporter$pt.internal(_root);
 	@override late final Translations$settings$pt settings = Translations$settings$pt.internal(_root);
-	@override late final Translations$themeEditor$pt themeEditor = Translations$themeEditor$pt.internal(_root);
 	@override late final Translations$search$pt search = Translations$search$pt.internal(_root);
 	@override late final Translations$hotkeys$pt hotkeys = Translations$hotkeys$pt.internal(_root);
 	@override late final Translations$fileInfo$pt fileInfo = Translations$fileInfo$pt.internal(_root);
@@ -216,30 +214,6 @@ class Translations$update$pt extends Translations$update$en {
 	@override String get checkFailed => 'Falha ao verificar atualizações';
 }
 
-// Path: supporter
-class Translations$supporter$pt extends Translations$supporter$en {
-	Translations$supporter$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
-
-	final TranslationsPt _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Pacote de temas';
-	@override String get intro => 'Uma compra única e opcional que adiciona extras visuais:';
-	@override String get presetThemes => 'Temas predefinidos';
-	@override String get presetThemesDescription => 'Brasa, Geleira, Floresta, Ameixa e Papel';
-	@override String get customTheme => 'Tema personalizado';
-	@override String get customThemeDescription => 'Escolha você mesmo cada cor';
-	@override String buy({required Object price}) => 'Comprar por ${price}';
-	@override String get loadingPrice => 'Carregando preço...';
-	@override String get restore => 'Restaurar compras';
-	@override String get pending => 'Sua compra está aguardando pagamento ou aprovação. Os extras serão desbloqueados assim que a loja concluí-la.';
-	@override String get thankYouTitle => 'Obrigado pela sua compra';
-	@override String get thankYouBody => 'O Pacote de temas está desbloqueado.';
-	@override String get tileSubtitleThemesOnly => 'Desbloqueie temas com uma compra única';
-	@override String get tileUnlocked => 'Desbloqueado — obrigado pela sua compra';
-	@override late final Translations$supporter$errors$pt errors = Translations$supporter$errors$pt.internal(_root);
-}
-
 // Path: settings
 class Translations$settings$pt extends Translations$settings$en {
 	Translations$settings$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get supportDeveloper => 'Apoie o Plebeian';
 	@override String get supportDeveloperDescription => 'Doe via Liberapay para financiar o desenvolvimento';
 	@override String get language => 'Idioma';
-	@override String get theme => 'Tema';
 	@override String get appearance => 'Aparência';
 	@override String get videoPlayback => 'Reprodução de Vídeo';
 	@override String get videoPlaybackDescription => 'Configurar comportamento de reprodução';
@@ -266,15 +239,6 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get secondsShort => 's';
 	@override String get minutesShort => 'm';
 	@override String durationHint({required Object min, required Object max}) => 'Insira a duração (${min}-${max})';
-	@override String get systemTheme => 'Sistema';
-	@override String get lightTheme => 'Claro';
-	@override String get darkTheme => 'Escuro';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => 'Brasa';
-	@override String get glacierTheme => 'Geleira';
-	@override String get forestTheme => 'Floresta';
-	@override String get plumTheme => 'Ameixa';
-	@override String get paperTheme => 'Papel';
 	@override String get libraryDensity => 'Densidade da Biblioteca';
 	@override String get displayScale => 'Escala de exibição';
 	@override String get compact => 'Compacto';
@@ -578,42 +542,6 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'Por biblioteca';
 	@override String get playerScopeTitle => 'Por série ou filme';
 	@override String get exportDialogTitle => 'Exportar configurações do Plebeian';
-}
-
-// Path: themeEditor
-class Translations$themeEditor$pt extends Translations$themeEditor$en {
-	Translations$themeEditor$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
-
-	final TranslationsPt _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => 'Integrados';
-	@override String get presets => 'Predefinidos';
-	@override String get custom => 'Personalizado';
-	@override String get customEmpty => 'Ainda não criado';
-	@override String get editCustom => 'Editar tema personalizado';
-	@override String get editCustomDescription => 'Escolha você mesmo cada cor';
-	@override String get locked => 'Desbloqueie com o Pacote de temas';
-	@override String get savedLocked => 'Salvo — desbloqueia com o Pacote de temas';
-	@override String get title => 'Tema personalizado';
-	@override String get startFrom => 'Começar a partir de';
-	@override String get startFromDescription => 'Copiar todas as cores de outro tema';
-	@override String get colors => 'Cores';
-	@override String get preview => 'Pré-visualização';
-	@override late final Translations$themeEditor$slots$pt slots = Translations$themeEditor$slots$pt.internal(_root);
-	@override String get opacity => 'Opacidade';
-	@override String get hexHint => '#RRGGBB ou #AARRGGBB';
-	@override String get fromOtherThemes => 'De outros temas';
-	@override String swatchLabel({required Object color, required Object theme}) => '${color} (${theme})';
-	@override late final Translations$themeEditor$contrast$pt contrast = Translations$themeEditor$contrast$pt.internal(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, abaixo dos ${minimum}:1 recomendados';
-	@override String get discardTitle => 'Descartar alterações?';
-	@override String get discardMessage => 'Suas alterações de cor não salvas serão perdidas.';
-	@override String get discard => 'Descartar';
-	@override String previewCardTitle({required Object number}) => 'Episódio ${number}';
-	@override String previewCardSubtitle({required Object minutes}) => '${minutes} min restantes';
-	@override String get previewSwitch => 'Reprodução automática';
-	@override String get previewMutedText => 'O texto secundário fica assim';
 }
 
 // Path: search
@@ -2258,52 +2186,6 @@ class Translations$common$mediaKind$pt extends Translations$common$mediaKind$en 
 	@override String get folder => 'Pasta';
 }
 
-// Path: supporter.errors
-class Translations$supporter$errors$pt extends Translations$supporter$errors$en {
-	Translations$supporter$errors$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
-
-	final TranslationsPt _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => 'As compras não estão disponíveis. Verifique se você entrou na sua conta da loja e se as compras são permitidas neste dispositivo.';
-	@override String get productNotFound => 'O Pacote de temas não está disponível na sua loja no momento.';
-	@override String get productQueryFailed => 'Não foi possível carregar o preço. Verifique sua conexão e tente novamente.';
-	@override String get purchaseFailed => 'A compra não foi concluída. Tente novamente.';
-	@override String get restoreFailed => 'Não foi possível acessar a loja para restaurar sua compra. Tente novamente.';
-	@override String get nothingToRestore => 'Nenhuma compra do Pacote de temas foi encontrada para esta conta da loja.';
-}
-
-// Path: themeEditor.slots
-class Translations$themeEditor$slots$pt extends Translations$themeEditor$slots$en {
-	Translations$themeEditor$slots$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
-
-	final TranslationsPt _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => 'Fundo';
-	@override String get surface => 'Superfície';
-	@override String get outline => 'Contorno';
-	@override String get text => 'Texto';
-	@override String get textMuted => 'Texto secundário';
-	@override String get accent => 'Destaque';
-}
-
-// Path: themeEditor.contrast
-class Translations$themeEditor$contrast$pt extends Translations$themeEditor$contrast$en {
-	Translations$themeEditor$contrast$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
-
-	final TranslationsPt _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => 'Texto sobre o fundo';
-	@override String get textOnSurface => 'Texto sobre a superfície';
-	@override String get textMutedOnBg => 'Texto secundário sobre o fundo';
-	@override String get textMutedOnSurface => 'Texto secundário sobre a superfície';
-	@override String get accentOnBg => 'Destaque sobre o fundo';
-	@override String get accentOnSurface => 'Destaque sobre a superfície';
-	@override String get labelOnAccent => 'Rótulo do botão sobre o destaque';
-}
-
 // Path: hotkeys.actions
 class Translations$hotkeys$actions$pt extends Translations$hotkeys$actions$en {
 	Translations$hotkeys$actions$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
@@ -3070,31 +2952,10 @@ extension on TranslationsPt {
 			'update.viewRelease' => 'Ver Lançamento',
 			'update.latestVersion' => 'Você está na versão mais recente',
 			'update.checkFailed' => 'Falha ao verificar atualizações',
-			'supporter.title' => 'Pacote de temas',
-			'supporter.intro' => 'Uma compra única e opcional que adiciona extras visuais:',
-			'supporter.presetThemes' => 'Temas predefinidos',
-			'supporter.presetThemesDescription' => 'Brasa, Geleira, Floresta, Ameixa e Papel',
-			'supporter.customTheme' => 'Tema personalizado',
-			'supporter.customThemeDescription' => 'Escolha você mesmo cada cor',
-			'supporter.buy' => ({required Object price}) => 'Comprar por ${price}',
-			'supporter.loadingPrice' => 'Carregando preço...',
-			'supporter.restore' => 'Restaurar compras',
-			'supporter.pending' => 'Sua compra está aguardando pagamento ou aprovação. Os extras serão desbloqueados assim que a loja concluí-la.',
-			'supporter.thankYouTitle' => 'Obrigado pela sua compra',
-			'supporter.thankYouBody' => 'O Pacote de temas está desbloqueado.',
-			'supporter.tileSubtitleThemesOnly' => 'Desbloqueie temas com uma compra única',
-			'supporter.tileUnlocked' => 'Desbloqueado — obrigado pela sua compra',
-			'supporter.errors.storeUnavailable' => 'As compras não estão disponíveis. Verifique se você entrou na sua conta da loja e se as compras são permitidas neste dispositivo.',
-			'supporter.errors.productNotFound' => 'O Pacote de temas não está disponível na sua loja no momento.',
-			'supporter.errors.productQueryFailed' => 'Não foi possível carregar o preço. Verifique sua conexão e tente novamente.',
-			'supporter.errors.purchaseFailed' => 'A compra não foi concluída. Tente novamente.',
-			'supporter.errors.restoreFailed' => 'Não foi possível acessar a loja para restaurar sua compra. Tente novamente.',
-			'supporter.errors.nothingToRestore' => 'Nenhuma compra do Pacote de temas foi encontrada para esta conta da loja.',
 			'settings.title' => 'Configurações',
 			'settings.supportDeveloper' => 'Apoie o Plebeian',
 			'settings.supportDeveloperDescription' => 'Doe via Liberapay para financiar o desenvolvimento',
 			'settings.language' => 'Idioma',
-			'settings.theme' => 'Tema',
 			'settings.appearance' => 'Aparência',
 			'settings.videoPlayback' => 'Reprodução de Vídeo',
 			'settings.videoPlaybackDescription' => 'Configurar comportamento de reprodução',
@@ -3109,15 +2970,6 @@ extension on TranslationsPt {
 			'settings.secondsShort' => 's',
 			'settings.minutesShort' => 'm',
 			'settings.durationHint' => ({required Object min, required Object max}) => 'Insira a duração (${min}-${max})',
-			'settings.systemTheme' => 'Sistema',
-			'settings.lightTheme' => 'Claro',
-			'settings.darkTheme' => 'Escuro',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => 'Brasa',
-			'settings.glacierTheme' => 'Geleira',
-			'settings.forestTheme' => 'Floresta',
-			'settings.plumTheme' => 'Ameixa',
-			'settings.paperTheme' => 'Papel',
 			'settings.libraryDensity' => 'Densidade da Biblioteca',
 			'settings.displayScale' => 'Escala de exibição',
 			'settings.compact' => 'Compacto',
@@ -3421,44 +3273,6 @@ extension on TranslationsPt {
 			'settings.playerScopeLibrary' => 'Por biblioteca',
 			'settings.playerScopeTitle' => 'Por série ou filme',
 			'settings.exportDialogTitle' => 'Exportar configurações do Plebeian',
-			'themeEditor.builtIn' => 'Integrados',
-			'themeEditor.presets' => 'Predefinidos',
-			'themeEditor.custom' => 'Personalizado',
-			'themeEditor.customEmpty' => 'Ainda não criado',
-			'themeEditor.editCustom' => 'Editar tema personalizado',
-			'themeEditor.editCustomDescription' => 'Escolha você mesmo cada cor',
-			'themeEditor.locked' => 'Desbloqueie com o Pacote de temas',
-			'themeEditor.savedLocked' => 'Salvo — desbloqueia com o Pacote de temas',
-			'themeEditor.title' => 'Tema personalizado',
-			'themeEditor.startFrom' => 'Começar a partir de',
-			'themeEditor.startFromDescription' => 'Copiar todas as cores de outro tema',
-			'themeEditor.colors' => 'Cores',
-			'themeEditor.preview' => 'Pré-visualização',
-			'themeEditor.slots.bg' => 'Fundo',
-			'themeEditor.slots.surface' => 'Superfície',
-			'themeEditor.slots.outline' => 'Contorno',
-			'themeEditor.slots.text' => 'Texto',
-			'themeEditor.slots.textMuted' => 'Texto secundário',
-			'themeEditor.slots.accent' => 'Destaque',
-			'themeEditor.opacity' => 'Opacidade',
-			'themeEditor.hexHint' => '#RRGGBB ou #AARRGGBB',
-			'themeEditor.fromOtherThemes' => 'De outros temas',
-			'themeEditor.swatchLabel' => ({required Object color, required Object theme}) => '${color} (${theme})',
-			'themeEditor.contrast.textOnBg' => 'Texto sobre o fundo',
-			'themeEditor.contrast.textOnSurface' => 'Texto sobre a superfície',
-			'themeEditor.contrast.textMutedOnBg' => 'Texto secundário sobre o fundo',
-			'themeEditor.contrast.textMutedOnSurface' => 'Texto secundário sobre a superfície',
-			'themeEditor.contrast.accentOnBg' => 'Destaque sobre o fundo',
-			'themeEditor.contrast.accentOnSurface' => 'Destaque sobre a superfície',
-			'themeEditor.contrast.labelOnAccent' => 'Rótulo do botão sobre o destaque',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1, abaixo dos ${minimum}:1 recomendados',
-			'themeEditor.discardTitle' => 'Descartar alterações?',
-			'themeEditor.discardMessage' => 'Suas alterações de cor não salvas serão perdidas.',
-			'themeEditor.discard' => 'Descartar',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'Episódio ${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '${minutes} min restantes',
-			'themeEditor.previewSwitch' => 'Reprodução automática',
-			'themeEditor.previewMutedText' => 'O texto secundário fica assim',
 			'search.hint' => 'Buscar filmes, séries, músicas...',
 			'search.tryDifferentTerm' => 'Tente um termo de busca diferente',
 			'search.searchYourMedia' => 'Buscar suas mídias',
@@ -3479,8 +3293,6 @@ extension on TranslationsPt {
 			'hotkeys.actions.muteToggle' => 'Alternar Silêncio',
 			'hotkeys.actions.subtitleToggle' => 'Alternar Legendas',
 			'hotkeys.actions.audioTrackNext' => 'Próxima Faixa de Áudio',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => 'Próxima Faixa de Legenda',
 			'hotkeys.actions.chapterNext' => 'Próximo Capítulo',
 			'hotkeys.actions.chapterPrevious' => 'Capítulo Anterior',
@@ -3549,6 +3361,8 @@ extension on TranslationsPt {
 			'fileInfo.dolbyVisionLevel' => 'Nível Dolby Vision',
 			'fileInfo.dolbyVisionVersion' => 'Versão Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Camadas Dolby Vision',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'Compatibilidade da camada base',
 			'fileInfo.avcBitstream' => 'Bitstream AVC',
 			'fileInfo.nalLengthSize' => 'Tamanho do comprimento NAL',
@@ -3993,8 +3807,6 @@ extension on TranslationsPt {
 			'accountPreferences.subtitleAccessibility' => 'Legendas SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => 'Preferir legendas não SDH',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'Preferir legendas SDH',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'Apenas legendas SDH',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => 'Apenas legendas não SDH',
 			'accountPreferences.forcedSubtitles' => 'Legendas forçadas',
@@ -4063,6 +3875,8 @@ extension on TranslationsPt {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Falha ao excluir ${displayName}',
 			'errors.failedToRate' => 'Não foi possível atualizar a classificação',
 			'errors.reasonTimedOut' => 'o tempo de conexão se esgotou',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'não foi possível alcançar o servidor',
 			'errors.reasonRefused' => 'o servidor recusou a solicitação',
 			'errors.reasonNotFound' => 'o item não está mais no servidor',
@@ -4507,8 +4321,6 @@ extension on TranslationsPt {
 			'playlists.created' => 'Playlist criada',
 			'playlists.deleted' => 'Playlist excluída',
 			'playlists.itemAdded' => 'Adicionado à playlist',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'Removido da playlist',
 			'playlists.selectPlaylist' => 'Selecionar Playlist',
 			'playlists.searchPlaylists' => 'Pesquisar playlists...',
@@ -4577,6 +4389,8 @@ extension on TranslationsPt {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file} (sincronizando ${status})',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} baixado — clique para concluir',
 			'downloads.partialDownloadClickToComplete' => 'Parcialmente baixado — clique para concluir',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => 'Excluindo...',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Excluindo ${title}... (${current} de ${total})',
 			'downloads.queuedTooltip' => 'Na fila',

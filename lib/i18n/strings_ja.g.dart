@@ -44,9 +44,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$common$ja common = _Translations$common$ja._(_root);
 	@override late final _Translations$screens$ja screens = _Translations$screens$ja._(_root);
 	@override late final _Translations$update$ja update = _Translations$update$ja._(_root);
-	@override late final _Translations$supporter$ja supporter = _Translations$supporter$ja._(_root);
 	@override late final _Translations$settings$ja settings = _Translations$settings$ja._(_root);
-	@override late final _Translations$themeEditor$ja themeEditor = _Translations$themeEditor$ja._(_root);
 	@override late final _Translations$search$ja search = _Translations$search$ja._(_root);
 	@override late final _Translations$hotkeys$ja hotkeys = _Translations$hotkeys$ja._(_root);
 	@override late final _Translations$fileInfo$ja fileInfo = _Translations$fileInfo$ja._(_root);
@@ -216,30 +214,6 @@ class _Translations$update$ja extends Translations$update$en {
 	@override String get checkFailed => 'アップデートの確認に失敗しました';
 }
 
-// Path: supporter
-class _Translations$supporter$ja extends Translations$supporter$en {
-	_Translations$supporter$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'テーマパック';
-	@override String get intro => '見た目の特典を追加する、任意の1回限りの購入です：';
-	@override String get presetThemes => 'プリセットテーマ';
-	@override String get presetThemesDescription => '残り火、氷河、森、プラム、ペーパー';
-	@override String get customTheme => 'カスタムテーマ';
-	@override String get customThemeDescription => 'すべての色を自分で選択';
-	@override String buy({required Object price}) => '${price}で購入';
-	@override String get loadingPrice => '価格を読み込み中…';
-	@override String get restore => '購入を復元';
-	@override String get pending => '購入は支払いまたは承認を待っています。ストアでの処理が完了すると、すぐに特典のロックが解除されます。';
-	@override String get thankYouTitle => 'ご購入ありがとうございます';
-	@override String get thankYouBody => 'テーマパックのロックが解除されました。';
-	@override String get tileSubtitleThemesOnly => '1回限りの購入でテーマのロックを解除';
-	@override String get tileUnlocked => 'ロック解除済み — ご購入ありがとうございます';
-	@override late final _Translations$supporter$errors$ja errors = _Translations$supporter$errors$ja._(_root);
-}
-
 // Path: settings
 class _Translations$settings$ja extends Translations$settings$en {
 	_Translations$settings$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -251,7 +225,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get supportDeveloper => 'Plebeianを支援';
 	@override String get supportDeveloperDescription => 'Liberapayで寄付して開発を支援';
 	@override String get language => '言語';
-	@override String get theme => 'テーマ';
 	@override String get appearance => '外観';
 	@override String get videoPlayback => '動画再生';
 	@override String get videoPlaybackDescription => '再生動作を設定';
@@ -266,15 +239,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get secondsShort => '秒';
 	@override String get minutesShort => '分';
 	@override String durationHint({required Object min, required Object max}) => '時間を入力 (${min}-${max})';
-	@override String get systemTheme => 'システム';
-	@override String get lightTheme => 'ライト';
-	@override String get darkTheme => 'ダーク';
-	@override String get oledTheme => 'OLED';
-	@override String get emberTheme => '残り火';
-	@override String get glacierTheme => '氷河';
-	@override String get forestTheme => '森';
-	@override String get plumTheme => 'プラム';
-	@override String get paperTheme => 'ペーパー';
 	@override String get libraryDensity => 'ライブラリの密度';
 	@override String get displayScale => '表示スケール';
 	@override String get compact => 'コンパクト';
@@ -578,42 +542,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get playerScopeLibrary => 'ライブラリごと';
 	@override String get playerScopeTitle => '作品ごと';
 	@override String get exportDialogTitle => 'Plebeianの設定をエクスポート';
-}
-
-// Path: themeEditor
-class _Translations$themeEditor$ja extends Translations$themeEditor$en {
-	_Translations$themeEditor$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get builtIn => '標準';
-	@override String get presets => 'プリセット';
-	@override String get custom => 'カスタム';
-	@override String get customEmpty => '未作成';
-	@override String get editCustom => 'カスタムテーマを編集';
-	@override String get editCustomDescription => 'すべての色を自分で選択';
-	@override String get locked => 'テーマパックでロック解除';
-	@override String get savedLocked => '保存済み — テーマパックでロック解除';
-	@override String get title => 'カスタムテーマ';
-	@override String get startFrom => '元にするテーマ';
-	@override String get startFromDescription => '別のテーマからすべての色をコピー';
-	@override String get colors => '色';
-	@override String get preview => 'プレビュー';
-	@override late final _Translations$themeEditor$slots$ja slots = _Translations$themeEditor$slots$ja._(_root);
-	@override String get opacity => '不透明度';
-	@override String get hexHint => '#RRGGBB または #AARRGGBB';
-	@override String get fromOtherThemes => '他のテーマから';
-	@override String swatchLabel({required Object theme, required Object color}) => '${theme}の${color}';
-	@override late final _Translations$themeEditor$contrast$ja contrast = _Translations$themeEditor$contrast$ja._(_root);
-	@override String lowContrast({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1（推奨値の${minimum}:1未満）';
-	@override String get discardTitle => '変更を破棄しますか？';
-	@override String get discardMessage => '保存されていない色の変更は失われます。';
-	@override String get discard => '破棄';
-	@override String previewCardTitle({required Object number}) => 'エピソード${number}';
-	@override String previewCardSubtitle({required Object minutes}) => '残り${minutes}分';
-	@override String get previewSwitch => '自動再生';
-	@override String get previewMutedText => '補助テキストはこのように表示されます';
 }
 
 // Path: search
@@ -2249,52 +2177,6 @@ class _Translations$common$mediaKind$ja extends Translations$common$mediaKind$en
 	@override String get folder => 'フォルダ';
 }
 
-// Path: supporter.errors
-class _Translations$supporter$errors$ja extends Translations$supporter$errors$en {
-	_Translations$supporter$errors$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get storeUnavailable => '購入を利用できません。ストアにサインインしていること、およびこのデバイスで購入が許可されていることを確認してください。';
-	@override String get productNotFound => '現在、お使いのストアではテーマパックを購入できません。';
-	@override String get productQueryFailed => '価格を読み込めませんでした。接続を確認してもう一度お試しください。';
-	@override String get purchaseFailed => '購入を完了できませんでした。もう一度お試しください。';
-	@override String get restoreFailed => '購入を復元するためにストアに接続できませんでした。もう一度お試しください。';
-	@override String get nothingToRestore => 'このストアアカウントではテーマパックの購入が見つかりませんでした。';
-}
-
-// Path: themeEditor.slots
-class _Translations$themeEditor$slots$ja extends Translations$themeEditor$slots$en {
-	_Translations$themeEditor$slots$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get bg => '背景';
-	@override String get surface => 'サーフェス';
-	@override String get outline => '枠線';
-	@override String get text => 'テキスト';
-	@override String get textMuted => '補助テキスト';
-	@override String get accent => 'アクセント';
-}
-
-// Path: themeEditor.contrast
-class _Translations$themeEditor$contrast$ja extends Translations$themeEditor$contrast$en {
-	_Translations$themeEditor$contrast$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get textOnBg => '背景上のテキスト';
-	@override String get textOnSurface => 'サーフェス上のテキスト';
-	@override String get textMutedOnBg => '背景上の補助テキスト';
-	@override String get textMutedOnSurface => 'サーフェス上の補助テキスト';
-	@override String get accentOnBg => '背景上のアクセント';
-	@override String get accentOnSurface => 'サーフェス上のアクセント';
-	@override String get labelOnAccent => 'アクセント上のボタンラベル';
-}
-
 // Path: hotkeys.actions
 class _Translations$hotkeys$actions$ja extends Translations$hotkeys$actions$en {
 	_Translations$hotkeys$actions$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -3059,31 +2941,10 @@ extension on TranslationsJa {
 			'update.viewRelease' => 'リリースを表示',
 			'update.latestVersion' => '最新バージョンです',
 			'update.checkFailed' => 'アップデートの確認に失敗しました',
-			'supporter.title' => 'テーマパック',
-			'supporter.intro' => '見た目の特典を追加する、任意の1回限りの購入です：',
-			'supporter.presetThemes' => 'プリセットテーマ',
-			'supporter.presetThemesDescription' => '残り火、氷河、森、プラム、ペーパー',
-			'supporter.customTheme' => 'カスタムテーマ',
-			'supporter.customThemeDescription' => 'すべての色を自分で選択',
-			'supporter.buy' => ({required Object price}) => '${price}で購入',
-			'supporter.loadingPrice' => '価格を読み込み中…',
-			'supporter.restore' => '購入を復元',
-			'supporter.pending' => '購入は支払いまたは承認を待っています。ストアでの処理が完了すると、すぐに特典のロックが解除されます。',
-			'supporter.thankYouTitle' => 'ご購入ありがとうございます',
-			'supporter.thankYouBody' => 'テーマパックのロックが解除されました。',
-			'supporter.tileSubtitleThemesOnly' => '1回限りの購入でテーマのロックを解除',
-			'supporter.tileUnlocked' => 'ロック解除済み — ご購入ありがとうございます',
-			'supporter.errors.storeUnavailable' => '購入を利用できません。ストアにサインインしていること、およびこのデバイスで購入が許可されていることを確認してください。',
-			'supporter.errors.productNotFound' => '現在、お使いのストアではテーマパックを購入できません。',
-			'supporter.errors.productQueryFailed' => '価格を読み込めませんでした。接続を確認してもう一度お試しください。',
-			'supporter.errors.purchaseFailed' => '購入を完了できませんでした。もう一度お試しください。',
-			'supporter.errors.restoreFailed' => '購入を復元するためにストアに接続できませんでした。もう一度お試しください。',
-			'supporter.errors.nothingToRestore' => 'このストアアカウントではテーマパックの購入が見つかりませんでした。',
 			'settings.title' => '設定',
 			'settings.supportDeveloper' => 'Plebeianを支援',
 			'settings.supportDeveloperDescription' => 'Liberapayで寄付して開発を支援',
 			'settings.language' => '言語',
-			'settings.theme' => 'テーマ',
 			'settings.appearance' => '外観',
 			'settings.videoPlayback' => '動画再生',
 			'settings.videoPlaybackDescription' => '再生動作を設定',
@@ -3098,15 +2959,6 @@ extension on TranslationsJa {
 			'settings.secondsShort' => '秒',
 			'settings.minutesShort' => '分',
 			'settings.durationHint' => ({required Object min, required Object max}) => '時間を入力 (${min}-${max})',
-			'settings.systemTheme' => 'システム',
-			'settings.lightTheme' => 'ライト',
-			'settings.darkTheme' => 'ダーク',
-			'settings.oledTheme' => 'OLED',
-			'settings.emberTheme' => '残り火',
-			'settings.glacierTheme' => '氷河',
-			'settings.forestTheme' => '森',
-			'settings.plumTheme' => 'プラム',
-			'settings.paperTheme' => 'ペーパー',
 			'settings.libraryDensity' => 'ライブラリの密度',
 			'settings.displayScale' => '表示スケール',
 			'settings.compact' => 'コンパクト',
@@ -3410,44 +3262,6 @@ extension on TranslationsJa {
 			'settings.playerScopeLibrary' => 'ライブラリごと',
 			'settings.playerScopeTitle' => '作品ごと',
 			'settings.exportDialogTitle' => 'Plebeianの設定をエクスポート',
-			'themeEditor.builtIn' => '標準',
-			'themeEditor.presets' => 'プリセット',
-			'themeEditor.custom' => 'カスタム',
-			'themeEditor.customEmpty' => '未作成',
-			'themeEditor.editCustom' => 'カスタムテーマを編集',
-			'themeEditor.editCustomDescription' => 'すべての色を自分で選択',
-			'themeEditor.locked' => 'テーマパックでロック解除',
-			'themeEditor.savedLocked' => '保存済み — テーマパックでロック解除',
-			'themeEditor.title' => 'カスタムテーマ',
-			'themeEditor.startFrom' => '元にするテーマ',
-			'themeEditor.startFromDescription' => '別のテーマからすべての色をコピー',
-			'themeEditor.colors' => '色',
-			'themeEditor.preview' => 'プレビュー',
-			'themeEditor.slots.bg' => '背景',
-			'themeEditor.slots.surface' => 'サーフェス',
-			'themeEditor.slots.outline' => '枠線',
-			'themeEditor.slots.text' => 'テキスト',
-			'themeEditor.slots.textMuted' => '補助テキスト',
-			'themeEditor.slots.accent' => 'アクセント',
-			'themeEditor.opacity' => '不透明度',
-			'themeEditor.hexHint' => '#RRGGBB または #AARRGGBB',
-			'themeEditor.fromOtherThemes' => '他のテーマから',
-			'themeEditor.swatchLabel' => ({required Object theme, required Object color}) => '${theme}の${color}',
-			'themeEditor.contrast.textOnBg' => '背景上のテキスト',
-			'themeEditor.contrast.textOnSurface' => 'サーフェス上のテキスト',
-			'themeEditor.contrast.textMutedOnBg' => '背景上の補助テキスト',
-			'themeEditor.contrast.textMutedOnSurface' => 'サーフェス上の補助テキスト',
-			'themeEditor.contrast.accentOnBg' => '背景上のアクセント',
-			'themeEditor.contrast.accentOnSurface' => 'サーフェス上のアクセント',
-			'themeEditor.contrast.labelOnAccent' => 'アクセント上のボタンラベル',
-			'themeEditor.lowContrast' => ({required Object pair, required Object ratio, required Object minimum}) => '${pair}: ${ratio}:1（推奨値の${minimum}:1未満）',
-			'themeEditor.discardTitle' => '変更を破棄しますか？',
-			'themeEditor.discardMessage' => '保存されていない色の変更は失われます。',
-			'themeEditor.discard' => '破棄',
-			'themeEditor.previewCardTitle' => ({required Object number}) => 'エピソード${number}',
-			'themeEditor.previewCardSubtitle' => ({required Object minutes}) => '残り${minutes}分',
-			'themeEditor.previewSwitch' => '自動再生',
-			'themeEditor.previewMutedText' => '補助テキストはこのように表示されます',
 			'search.hint' => '映画、番組、音楽を検索…',
 			'search.tryDifferentTerm' => '別の検索語をお試しください',
 			'search.searchYourMedia' => 'メディアを検索',
@@ -3468,8 +3282,6 @@ extension on TranslationsJa {
 			'hotkeys.actions.muteToggle' => 'ミュート切替',
 			'hotkeys.actions.subtitleToggle' => '字幕切替',
 			'hotkeys.actions.audioTrackNext' => '次の音声トラック',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleTrackNext' => '次の字幕トラック',
 			'hotkeys.actions.chapterNext' => '次のチャプター',
 			'hotkeys.actions.chapterPrevious' => '前のチャプター',
@@ -3538,6 +3350,8 @@ extension on TranslationsJa {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision レベル',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision バージョン',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision レイヤー',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.baseLayerCompatibility' => 'ベースレイヤー互換性',
 			'fileInfo.avcBitstream' => 'AVC ビットストリーム',
 			'fileInfo.nalLengthSize' => 'NAL 長さサイズ',
@@ -3982,8 +3796,6 @@ extension on TranslationsJa {
 			'accountPreferences.subtitleAccessibility' => 'SDH字幕',
 			'accountPreferences.subtitleAccessibilityOptions.preferNonSdh' => '非SDH字幕を優先',
 			'accountPreferences.subtitleAccessibilityOptions.preferSdh' => 'SDH字幕を優先',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleAccessibilityOptions.onlySdh' => 'SDH字幕のみ',
 			'accountPreferences.subtitleAccessibilityOptions.onlyNonSdh' => '非SDH字幕のみ',
 			'accountPreferences.forcedSubtitles' => '強制字幕',
@@ -4052,6 +3864,8 @@ extension on TranslationsJa {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName}の削除に失敗しました',
 			'errors.failedToRate' => '評価を更新できませんでした',
 			'errors.reasonTimedOut' => '接続がタイムアウトしました',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'メディアサーバーに接続できませんでした',
 			'errors.reasonRefused' => 'メディアサーバーがリクエストを拒否しました',
 			'errors.reasonNotFound' => 'この項目はメディアサーバー上に存在しません',
@@ -4496,8 +4310,6 @@ extension on TranslationsJa {
 			'playlists.created' => 'プレイリストを作成しました',
 			'playlists.deleted' => 'プレイリストを削除しました',
 			'playlists.itemAdded' => 'プレイリストに追加しました',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.itemRemoved' => 'プレイリストから削除しました',
 			'playlists.selectPlaylist' => 'プレイリストを選択',
 			'playlists.searchPlaylists' => 'プレイリストを検索…',
@@ -4566,6 +4378,8 @@ extension on TranslationsJa {
 			'downloads.syncingFile' => ({required Object file, required Object status}) => '${file}（${status}を同期中）',
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file}をダウンロード済み — クリックして完了',
 			'downloads.partialDownloadClickToComplete' => '一部ダウンロード済み — クリックして完了',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deleting' => '削除中…',
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title}を削除中…（${current}/${total}）',
 			'downloads.queuedTooltip' => 'キュー',

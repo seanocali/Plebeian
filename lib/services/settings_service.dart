@@ -41,32 +41,8 @@ import '../navigation/navigation_tabs.dart';
 import '../utils/platform_detector.dart';
 import '../profiles/profile.dart';
 import '../theme/design_language.dart';
-import '../theme/mono_theme.dart' show MonoPalette;
 
 export '../theme/design_language.dart' show DesignLanguage;
-
-/// The app theme. Value names are the persisted ids. [system] follows the
-/// platform between [light] and [dark]; every other value is one fixed palette,
-/// [custom] the one stored in [SettingsService.customThemePalette].
-enum ThemeMode {
-  system,
-  light,
-  dark,
-  oled,
-  ember,
-  glacier,
-  forest,
-  plum,
-  paper,
-  custom;
-
-  /// The presets and Custom are Supporter perks; the built-ins are free in
-  /// every build.
-  bool get isSupporterPerk => switch (this) {
-    system || light || dark || oled => false,
-    ember || glacier || forest || plum || paper || custom => true,
-  };
-}
 
 /// Library density is now an int 1–5 (1 = most compact, 5 = most comfortable).
 /// Default is 3.
@@ -969,27 +945,12 @@ class SettingsService extends BaseSharedPreferencesService {
   static final syncOffsetScope = PlayerSettingScopePref('sync_offset_scope', [audioSyncOffset, subtitleSyncOffset]);
   static final displaySwitchDelay = IntPref('display_switch_delay', transform: (v) => v.clamp(0, 10));
 
-  static ThemeMode _tvAwareThemeModeDefault() => PlatformDetector.isTV() ? ThemeMode.oled : ThemeMode.system;
-  static const themeMode = EnumPref<ThemeMode>(
-    'theme_mode',
-    values: ThemeMode.values,
-    defaultValueProvider: _tvAwareThemeModeDefault,
-  );
   static const designLanguage = EnumPref<DesignLanguage>(
     'design_language',
     values: DesignLanguage.values,
     defaultValue: DesignLanguage.auto,
   );
 
-  /// The Custom theme's colours, or null until the theme editor first saves
-  /// one. A partial or corrupt stored value also reads as null (Custom then
-  /// paints the [themeMode] default) instead of a palette with made-up colours.
-  static final customThemePalette = JsonPref<MonoPalette?>(
-    'custom_theme_palette',
-    defaultValue: null,
-    encode: (palette) => json.encode(palette?.toJson()),
-    decode: (raw) => raw == null ? null : MonoPalette.fromJson(raw),
-  );
   static const videoPlayerNavigationEnabled = BoolPref(
     'video_player_navigation_enabled',
     defaultValueProvider: PlatformDetector.isTV,
@@ -1528,9 +1489,7 @@ class SettingsService extends BaseSharedPreferencesService {
     videoZoomScope,
     syncOffsetScope,
     scopedPlayerPrefValues,
-    themeMode,
     designLanguage,
-    customThemePalette,
     videoPlayerNavigationEnabled,
     playbackBufferTier,
     libraryDensity,

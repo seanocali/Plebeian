@@ -24,7 +24,7 @@ import 'package:plebeian/services/catalog/catalog_library_matcher.dart';
 import 'package:plebeian/services/data_aggregation_service.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/external_url.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/overlay_sheet.dart';
@@ -267,7 +267,7 @@ Future<void> _pumpDetail(
           ChangeNotifierProvider<MultiServerProvider>.value(value: multiServer),
         ],
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: pushedRoute
               ? Builder(
                   builder: (context) => Scaffold(

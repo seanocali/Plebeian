@@ -4,7 +4,7 @@ import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/navigation/main_screen_scope.dart';
 import 'package:plebeian/providers/download_provider.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:provider/provider.dart';
 
 /// Pumps [tab] under the ancestors every library tab requires: [provider], an
@@ -37,7 +37,7 @@ Future<void> pumpLibraryTab(
       ],
       child: InputModeTracker(
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: MainScreenFocusScope(
             focusSidebar: focusSidebar ?? () {},
             sideNavigationWidth: 0,

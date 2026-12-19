@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/media/media_item.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/backend_badge.dart';
 import 'package:plebeian/widgets/media_card.dart';
 
@@ -47,7 +47,7 @@ MediaItem _movie({String? libraryTitle}) => testMediaItem(
 Future<void> _pumpListCard(WidgetTester tester, MediaItem item, {String? libraryName, bool showServerName = false}) {
   return tester.pumpWidget(
     MaterialApp(
-      theme: monoTheme(MonoPalette.dark),
+      theme: designTheme(Brightness.dark),
       home: Scaffold(
         body: Center(
           child: SizedBox(

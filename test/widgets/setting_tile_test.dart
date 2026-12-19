@@ -3,7 +3,7 @@ import 'package:fluent_ui/fluent_ui.dart' as fluent;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/theme/design_language.dart';
 import 'package:plebeian/widgets/focusable_list_tile.dart';
 import 'package:plebeian/widgets/setting_tile.dart';
@@ -46,7 +46,7 @@ void main() {
       var value = false;
       await tester.pumpWidget(
         MaterialApp(
-          theme: monoTheme(MonoPalette.dark, designLanguage: language),
+          theme: designTheme(Brightness.dark, designLanguage: language),
           home: Scaffold(
             body: SettingsGroup(
               children: [
@@ -96,7 +96,7 @@ double? _subtitleFontSize(WidgetTester tester, String text) =>
 
 Widget _harness(TargetPlatform platform) {
   return MaterialApp(
-    theme: monoTheme(MonoPalette.light).copyWith(platform: platform),
+    theme: designTheme(Brightness.light).copyWith(platform: platform),
     home: Scaffold(
       body: SettingsGroup(
         children: [

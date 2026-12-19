@@ -12,7 +12,7 @@ import 'package:plebeian/models/mpv_config_models.dart';
 import 'package:plebeian/screens/settings/mpv_config_screen.dart';
 import 'package:plebeian/services/base_shared_preferences_service.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/app_bar_back_button.dart';
 import 'package:plebeian/widgets/dialog_action_button.dart';
@@ -479,7 +479,7 @@ Future<_ControlledPreferences> _pumpEditor(
       child: TranslationProvider(
         child: MaterialApp(
           navigatorKey: navigatorKey,
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: const Scaffold(body: Text('home')),
         ),
       ),

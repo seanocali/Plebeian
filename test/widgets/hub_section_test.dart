@@ -9,7 +9,7 @@ import 'package:plebeian/media/media_hub.dart';
 import 'package:plebeian/media/media_item.dart';
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/media_card.dart';
 import 'package:plebeian/widgets/hub_section.dart';
@@ -116,19 +116,14 @@ void main() {
     await tester.pumpWidget(
       InputModeTracker(
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SingleChildScrollView(
               controller: scrollController,
               child: Column(
                 children: [
                   const SizedBox(height: 900),
-                  HubSection(
-                    key: hubKey,
-                    hub: _hubWith(item),
-                    focusMemory: HubFocusMemory(),
-                    icon: Icons.live_tv,
-                  ),
+                  HubSection(key: hubKey, hub: _hubWith(item), focusMemory: HubFocusMemory(), icon: Icons.live_tv),
                 ],
               ),
             ),
@@ -546,7 +541,7 @@ class _TestApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: monoTheme(MonoPalette.dark),
+      theme: designTheme(Brightness.dark),
       home: Scaffold(body: ListView(children: [child])),
     );
   }

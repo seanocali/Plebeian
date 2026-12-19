@@ -14,7 +14,7 @@ import 'package:plebeian/media/media_library.dart';
 import 'package:plebeian/providers/hidden_libraries_provider.dart';
 import 'package:plebeian/providers/libraries_provider.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
 import 'package:plebeian/services/plex_api_cache.dart';
 import 'package:plebeian/utils/platform_detector.dart';
@@ -74,7 +74,7 @@ Future<({int Function() selects, int Function() backs, LibrariesProvider librari
             ChangeNotifierProvider<MultiServerProvider>.value(value: effectiveMultiServerProvider),
           ],
           child: MaterialApp(
-            theme: monoTheme(MonoPalette.dark),
+            theme: designTheme(Brightness.dark),
             home: Focus(
               onKeyEvent: (_, event) {
                 if (event is KeyDownEvent && event.logicalKey.isSelectKey) underlyingSelects++;

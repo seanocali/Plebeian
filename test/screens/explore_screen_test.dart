@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +10,7 @@ import 'package:plebeian/providers/explore_provider.dart';
 import 'package:plebeian/screens/explore_screen.dart';
 import 'package:plebeian/services/catalog/catalog_source.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/search_input_field.dart';
 import 'package:plebeian/widgets/fitting_title_text.dart';
@@ -207,7 +206,7 @@ Future<_FakeCatalogSourcesProvider> _pumpExplore(
           ChangeNotifierProvider<CatalogSourcesProvider>.value(value: sources),
           ChangeNotifierProvider<ExploreProvider>.value(value: explore),
         ],
-        child: MaterialApp(theme: monoTheme(MonoPalette.dark), home: const ExploreScreen()),
+        child: MaterialApp(theme: designTheme(Brightness.dark), home: const ExploreScreen()),
       ),
     ),
   );
@@ -260,7 +259,12 @@ void main() {
   });
 
   testWidgets('an availability-platforms hub is not rendered as a title shelf', (tester) async {
-    final sources = await _pumpExplore(tester, tv: false, plexHubStyle: CatalogHubStyle.availabilityPlatforms, plexOnly: true);
+    final sources = await _pumpExplore(
+      tester,
+      tv: false,
+      plexHubStyle: CatalogHubStyle.availabilityPlatforms,
+      plexOnly: true,
+    );
 
     await sources.setActiveSource(CatalogSourceId.plex);
     await tester.pumpAndSettle();
@@ -310,7 +314,7 @@ void main() {
         findsOneWidget,
       );
 
-      final baseColor = monoTheme(MonoPalette.dark).scaffoldBackgroundColor;
+      final baseColor = designTheme(Brightness.dark).scaffoldBackgroundColor;
       final expectedTint = Color.alphaBlend(const Color(0xff336699).withValues(alpha: 0.18), baseColor);
       expect(Theme.of(tester.element(spotlightFinder)).scaffoldBackgroundColor, expectedTint);
     });

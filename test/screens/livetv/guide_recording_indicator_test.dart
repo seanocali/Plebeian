@@ -18,7 +18,7 @@ import 'package:plebeian/models/media_subscription.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/livetv/tabs/guide_tab.dart';
 import 'package:plebeian/services/multi_server_manager.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:provider/provider.dart';
 
@@ -88,7 +88,7 @@ void main() {
           child: ChangeNotifierProvider<MultiServerProvider>.value(
             value: provider,
             child: MaterialApp(
-              theme: monoTheme(MonoPalette.dark),
+              theme: designTheme(Brightness.dark),
               home: Scaffold(body: GuideTab(channels: [channel])),
             ),
           ),

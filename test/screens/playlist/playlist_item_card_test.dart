@@ -6,7 +6,7 @@ import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/providers/watch_state_store.dart';
 import 'package:plebeian/screens/playlist/playlist_item_card.dart';
 import 'package:plebeian/services/settings_service.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/watch_state_notifier.dart';
 import 'package:plebeian/widgets/media_progress_bar.dart';
 import 'package:plebeian/widgets/unwatched_count_badge.dart';
@@ -167,7 +167,7 @@ Future<void> _pumpCard(
       child: ChangeNotifierProvider<WatchStateStore>.value(
         value: store,
         child: MaterialApp(
-          theme: monoTheme(MonoPalette.dark),
+          theme: designTheme(Brightness.dark),
           home: Scaffold(
             body: SizedBox(
               width: 500,

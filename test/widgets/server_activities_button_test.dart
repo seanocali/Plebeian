@@ -13,7 +13,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/ids.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/services/plex_api_cache.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/widgets/server_activities_button.dart';
 import 'package:provider/provider.dart';
 
@@ -217,7 +217,7 @@ Future<_ActivitiesHarness> _pumpActivitiesHarness(
   final buttonKey = GlobalKey<ServerActivitiesButtonState>();
 
   Widget app = MaterialApp(
-    theme: monoTheme(MonoPalette.dark),
+    theme: designTheme(Brightness.dark),
     home: Scaffold(body: ServerActivitiesButton(key: buttonKey)),
   );
   if (trackInputMode) app = InputModeTracker(child: app);

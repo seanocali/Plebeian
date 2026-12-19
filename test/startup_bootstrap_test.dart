@@ -14,12 +14,11 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/main.dart';
 import 'package:plebeian/media/ids.dart';
 import 'package:plebeian/models/download_models.dart';
-import 'package:plebeian/providers/theme_provider.dart';
 import 'package:plebeian/services/base_shared_preferences_service.dart';
 import 'package:plebeian/services/prefs_recovery.dart';
 import 'package:plebeian/services/settings_service.dart' as settings;
 import 'package:plebeian/services/startup_diagnostics.dart';
-import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/dialogs.dart';
 import 'package:plebeian/utils/layout_constants.dart';
 import 'package:plebeian/widgets/startup_failure_view.dart';
@@ -118,8 +117,8 @@ void main() {
         StartupBootstrap<int>(
           initialize: () => completion.future,
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: monoTheme(MonoPalette.light),
-          darkTheme: monoTheme(MonoPalette.dark),
+          lightTheme: designTheme(Brightness.light),
+          darkTheme: designTheme(Brightness.dark),
           transparentWhileLoading: true,
         ),
       ),
@@ -140,13 +139,13 @@ void main() {
         StartupBootstrap<int>(
           initialize: () => completion.future,
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: monoTheme(MonoPalette.light),
-          darkTheme: monoTheme(MonoPalette.dark),
+          lightTheme: designTheme(Brightness.light),
+          darkTheme: designTheme(Brightness.dark),
         ),
       ),
     );
 
-    expect(await windowPixel(tester), monoTheme(MonoPalette.light).scaffoldBackgroundColor.toARGB32());
+    expect(await windowPixel(tester), designTheme(Brightness.light).scaffoldBackgroundColor.toARGB32());
 
     completion.complete(1);
     await tester.pump();
@@ -158,8 +157,8 @@ void main() {
         StartupBootstrap<int>(
           initialize: () async => throw StateError('database unavailable'),
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: monoTheme(MonoPalette.light),
-          darkTheme: monoTheme(MonoPalette.dark),
+          lightTheme: designTheme(Brightness.light),
+          darkTheme: designTheme(Brightness.dark),
           transparentWhileLoading: true,
         ),
       ),
@@ -167,50 +166,14 @@ void main() {
     await tester.pump();
 
     expect(find.byKey(startupBootstrapFailureKey), findsOneWidget);
-    expect(await windowPixel(tester), monoTheme(MonoPalette.light).scaffoldBackgroundColor.toARGB32());
+    expect(await windowPixel(tester), designTheme(Brightness.light).scaffoldBackgroundColor.toARGB32());
   });
 
-  testWidgets('adopts the persisted theme instead of platform brightness', (tester) async {
-    // What a Fire TV or Shield reports: no system dark-mode toggle, so
-    // ThemeMode.system resolves light while the app's own TV default is OLED.
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
-    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-
-    final resolved = Completer<StartupThemeResolution>();
-    final completion = Completer<int>();
-
-    await tester.pumpWidget(
-      StartupBootstrap<int>(
-        initialize: () => completion.future,
-        buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-        lightTheme: monoTheme(MonoPalette.light),
-        darkTheme: monoTheme(MonoPalette.dark),
-        resolveTheme: () => resolved.future,
-      ),
-    );
-
-    expect(bootstrapTheme(tester).scaffoldBackgroundColor, monoTheme(MonoPalette.light).scaffoldBackgroundColor);
-
-    resolved.complete((
-      themeMode: ThemeProvider.materialThemeModeFor(MonoPalette.oled),
-      lightTheme: ThemeProvider.lightThemeFor(MonoPalette.oled),
-      darkTheme: ThemeProvider.darkThemeFor(MonoPalette.oled),
-    ));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 400));
-
-    expect(bootstrapTheme(tester).brightness, Brightness.dark);
-    expect(bootstrapTheme(tester).scaffoldBackgroundColor, const Color(0xFF000000));
-
-    completion.complete(1);
-    await tester.pump();
-  });
-
-  for (final (mode, platformBrightness) in [
-    (settings.ThemeMode.ember, Brightness.light),
-    (settings.ThemeMode.paper, Brightness.dark),
+  for (final (language, platformBrightness) in [
+    (settings.DesignLanguage.fluent, Brightness.light),
+    (settings.DesignLanguage.cupertino, Brightness.dark),
   ]) {
-    testWidgets('adopts the persisted ${mode.name} preset whatever the platform brightness', (tester) async {
+    testWidgets('adopts the persisted ${language.name} design and platform brightness', (tester) async {
       tester.platformDispatcher.platformBrightnessTestValue = platformBrightness;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
@@ -221,30 +184,29 @@ void main() {
         StartupBootstrap<int>(
           initialize: () => completion.future,
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: monoTheme(MonoPalette.light),
-          darkTheme: monoTheme(MonoPalette.dark),
+          lightTheme: designTheme(Brightness.light),
+          darkTheme: designTheme(Brightness.dark),
           resolveTheme: () => resolved.future,
         ),
       );
 
-      final palette = ThemeProvider.paletteFor(mode)!;
       resolved.complete((
-        themeMode: ThemeProvider.materialThemeModeFor(palette),
-        lightTheme: ThemeProvider.lightThemeFor(palette),
-        darkTheme: ThemeProvider.darkThemeFor(palette),
+        lightTheme: designTheme(Brightness.light, designLanguage: language),
+        darkTheme: designTheme(Brightness.dark, designLanguage: language),
       ));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(bootstrapTheme(tester).brightness, palette.brightness);
-      expect(bootstrapTheme(tester).scaffoldBackgroundColor, palette.bg);
+      final expected = designTheme(platformBrightness, designLanguage: language);
+      expect(bootstrapTheme(tester).brightness, platformBrightness);
+      expect(bootstrapTheme(tester).scaffoldBackgroundColor, expected.scaffoldBackgroundColor);
 
       completion.complete(1);
       await tester.pump();
     });
   }
 
-  testWidgets('a theme preference that cannot be read does not block the gate', (tester) async {
+  testWidgets('a design preference that cannot be read does not block the gate', (tester) async {
     final completion = Completer<int>();
 
     await tester.pumpWidget(
