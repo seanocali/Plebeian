@@ -1,4 +1,8 @@
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
+import 'package:fluent_ui/fluent_ui.dart' as fluent;
 import 'package:material_ui/material_ui.dart';
+import '../theme/design_language.dart';
+import '../theme/fluent_design_scope.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/platform_detector.dart';
 import 'app_icon.dart';
@@ -12,8 +16,9 @@ import 'expressive_button_group.dart';
 /// `dense: true` and the `Focusable*ListTile`s default to it — and Flutter
 /// draws a dense [ListTile] title at 13. Match that so a settings page reads
 /// as one family instead of one size per row type.
-TextStyle? settingsOptionTitleStyle(BuildContext context) =>
-    Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 13);
+TextStyle? settingsOptionTitleStyle(BuildContext context) => tokens(context).designLanguage == DesignLanguage.material
+    ? Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 13)
+    : Theme.of(context).textTheme.bodyLarge;
 
 class SettingsSectionHeader extends StatelessWidget {
   final String title;
@@ -22,19 +27,21 @@ class SettingsSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final t = tokens(context);
+    final style = t.designLanguage == DesignLanguage.material
+        ? theme.textTheme.labelLarge?.copyWith(color: t.textMuted, fontWeight: .w600)
+        : theme.textTheme.titleMedium?.copyWith(fontWeight: .w600);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-      child: Text(
-        title,
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(color: tokens(context).textMuted, fontWeight: .w600),
-      ),
+      child: Text(title, style: style),
     );
   }
 }
 
-/// M3E grouped list section: each child gets its own rounded surface card —
-/// large radii on the section's outer corners, small radii between adjacent
-/// items, hairline gaps — with an optional [SettingsSectionHeader] above.
+/// Settings section with an optional [SettingsSectionHeader] above. Material
+/// uses connected cards, Cupertino uses an inset grouped list, and Fluent
+/// uses individually bordered cards.
 ///
 /// Corner shapes are computed from the child list index, so conditional tiles
 /// MUST be excluded with `if (...)` at list-build time. A child that renders
@@ -68,28 +75,72 @@ class SettingsGroup extends StatelessWidget {
       crossAxisAlignment: .start,
       children: [
         if (title != null) SettingsSectionHeader(title!),
-        Padding(
-          padding: margin,
-          child: ListTileTheme.merge(
-            visualDensity: PlatformDetector.isAutomotive() ? VisualDensity.standard : const VisualDensity(vertical: -3),
-            child: Column(
-              children: [
-                for (var i = 0; i < children.length; i++) ...[
-                  if (i > 0) SizedBox(height: t.groupGap),
-                  Material(
-                    color: t.surface,
-                    clipBehavior: Clip.antiAlias,
-                    shape: RoundedRectangleBorder(borderRadius: groupItemRadii(context, i, children.length)),
-                    child: children[i],
-                  ),
-                ],
-              ],
-            ),
-          ),
+        ListTileTheme.merge(
+          visualDensity: PlatformDetector.isAutomotive() || t.designLanguage != DesignLanguage.material
+              ? VisualDensity.standard
+              : const VisualDensity(vertical: -3),
+          child: switch (t.designLanguage) {
+            DesignLanguage.cupertino => _buildCupertino(t),
+            DesignLanguage.fluent => _buildFluent(t),
+            _ => _buildMaterial(context, t),
+          },
         ),
       ],
     );
   }
+
+  Widget _buildMaterial(BuildContext context, MonoTokens t) => Padding(
+    padding: margin,
+    child: Column(
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0) SizedBox(height: t.groupGap),
+          Material(
+            color: t.surface,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(borderRadius: groupItemRadii(context, i, children.length)),
+            child: children[i],
+          ),
+        ],
+      ],
+    ),
+  );
+
+  Widget _buildCupertino(MonoTokens t) => children.isEmpty
+      ? const SizedBox.shrink()
+      : cupertino.CupertinoListSection.insetGrouped(
+          margin: margin,
+          topMargin: 0,
+          backgroundColor: t.bg,
+          separatorColor: t.outline,
+          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(t.radiusLg)),
+          children: [for (final child in children) Material(type: MaterialType.transparency, child: child)],
+        );
+
+  Widget _buildFluent(MonoTokens t) => FluentDesignScope(
+    child: Padding(
+      padding: margin,
+      child: Column(
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0) SizedBox(height: t.groupGap),
+            fluent.Card(
+              padding: EdgeInsets.zero,
+              backgroundColor: t.surface,
+              borderColor: t.outline,
+              borderRadius: BorderRadius.circular(t.radiusLg),
+              child: Material(
+                type: MaterialType.transparency,
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(t.radiusLg)),
+                child: children[i],
+              ),
+            ),
+          ],
+        ],
+      ),
+    ),
+  );
 }
 
 /// A setting with a label + icon row and a full-width button group below.

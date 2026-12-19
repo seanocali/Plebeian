@@ -12,6 +12,7 @@ import '../../focus/focusable_button.dart';
 import '../../focus/key_event_utils.dart';
 import '../dialog_action_button.dart';
 import '../app_icon.dart';
+import '../settings_builder.dart';
 
 class RemoteSessionDialog extends StatefulWidget {
   const RemoteSessionDialog({super.key});
@@ -32,6 +33,7 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
   bool _isStarting = false;
   String? _errorMessage;
   final _closeFocusNode = FocusNode(debugLabel: 'RemoteSessionDialog.close');
+  final _disableFocusNode = FocusNode(debugLabel: 'RemoteSessionDialog.disable');
   final _toggleFocusNode = FocusNode(debugLabel: 'RemoteSessionDialog.toggle');
   final _minimizeFocusNode = FocusNode(debugLabel: 'RemoteSessionDialog.minimize');
   final _errorCloseFocusNode = FocusNode(debugLabel: 'RemoteSessionDialog.errorClose');
@@ -40,6 +42,7 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
   @override
   void dispose() {
     _closeFocusNode.dispose();
+    _disableFocusNode.dispose();
     _toggleFocusNode.dispose();
     _minimizeFocusNode.dispose();
     _errorCloseFocusNode.dispose();
@@ -73,6 +76,7 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
   }
 
   Future<void> _stopServer() async {
+    _toggleFocusNode.requestFocus();
     final settings = await SettingsService.getInstance();
     await settings.write(SettingsService.enableCompanionRemoteServer, false);
     if (!mounted) return;
@@ -95,8 +99,13 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
     return Focus(
       canRequestFocus: false,
       onKeyEvent: (node, event) => handleBackKeyNavigation(context, event),
-      child: Consumer<CompanionRemoteProvider>(
-        builder: (context, provider, child) {
+      child: SettingValueBuilder<bool>(
+        pref: SettingsService.enableCompanionRemoteServer,
+        builder: (context, enabled, child) {
+          final provider = context.watch<CompanionRemoteProvider>();
+          // If auto-start failed, the saved setting can still be turned off
+          // independently of retrying the start.
+          final canDisable = enabled && !provider.isHostServerRunning;
           if (_isStarting) {
             return Dialog(
               child: Padding(
@@ -182,22 +191,37 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
                     ],
 
                     const SizedBox(height: 24),
-                    Row(
-                      mainAxisAlignment: .end,
+                    Wrap(
+                      alignment: .end,
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
+                        if (canDisable)
+                          FocusableButton(
+                            focusNode: _disableFocusNode,
+                            onPressed: _stopServer,
+                            onBack: _close,
+                            onNavigateUp: () => _closeFocusNode.requestFocus(),
+                            onNavigateRight: () => _toggleFocusNode.requestFocus(),
+                            useBackgroundFocus: true,
+                            child: TextButton.icon(
+                              onPressed: _stopServer,
+                              icon: const AppIcon(Icons.stop),
+                              label: Text(t.companionRemote.session.stopServer),
+                            ),
+                          ),
                         FocusableButton(
                           autofocus: true,
                           focusNode: _toggleFocusNode,
                           onPressed: _toggleServer,
                           onBack: _close,
                           onNavigateUp: () => _closeFocusNode.requestFocus(),
+                          onNavigateLeft: canDisable ? () => _disableFocusNode.requestFocus() : null,
                           onNavigateRight: () => _minimizeFocusNode.requestFocus(),
                           useBackgroundFocus: true,
                           child: TextButton.icon(
                             onPressed: _toggleServer,
-                            icon: AppIcon(
-                              provider.isHostServerRunning ? Icons.stop : Icons.play_arrow,
-                            ),
+                            icon: AppIcon(provider.isHostServerRunning ? Icons.stop : Icons.play_arrow),
                             label: Text(
                               provider.isHostServerRunning
                                   ? t.companionRemote.session.stopServer
@@ -205,7 +229,6 @@ class _RemoteSessionDialogState extends State<RemoteSessionDialog> with MountedS
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
                         FocusableButton(
                           focusNode: _minimizeFocusNode,
                           onPressed: _close,

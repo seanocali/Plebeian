@@ -1,10 +1,18 @@
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
+import 'package:fluent_ui/fluent_ui.dart' as fluent;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../focus/dpad_navigator.dart';
 import '../focus/dpad_select_long_press_controller.dart';
 import '../focus/focusable_tile_mixin.dart';
+import '../theme/design_language.dart';
+import '../theme/fluent_design_scope.dart';
+import '../theme/mono_tokens.dart';
 import '../utils/platform_detector.dart';
 import 'clickable_cursor.dart';
+
+DesignLanguage _designLanguageOf(BuildContext context) =>
+    Theme.of(context).extension<MonoTokens>()?.designLanguage ?? DesignLanguage.material;
 
 /// A ListTile that accepts a FocusNode for keyboard/controller navigation.
 ///
@@ -128,6 +136,7 @@ class _FocusableListTileState extends State<FocusableListTile> with FocusableTil
   }
 
   Widget _buildTile(bool automotive) {
+    final useStandardDensity = automotive || _designLanguageOf(context) != DesignLanguage.material;
     return MouseRegion(
       cursor: widget.enabled && (widget.onTap != null || widget.onLongPress != null)
           ? SystemMouseCursors.click
@@ -139,11 +148,11 @@ class _FocusableListTileState extends State<FocusableListTile> with FocusableTil
         trailing: widget.trailing,
         onTap: widget.onTap,
         onLongPress: widget.onLongPress,
-        dense: automotive ? false : widget.dense,
+        dense: useStandardDensity ? false : widget.dense,
         enabled: widget.enabled,
         selected: widget.selected,
         contentPadding: widget.contentPadding,
-        visualDensity: automotive ? VisualDensity.standard : widget.visualDensity,
+        visualDensity: useStandardDensity ? VisualDensity.standard : widget.visualDensity,
         focusNode: effectiveFocusNode,
         autofocus: widget.autofocus,
         horizontalTitleGap: widget.horizontalTitleGap,
@@ -222,6 +231,45 @@ class _FocusableSwitchListTileState extends State<FocusableSwitchListTile>
   @override
   Widget build(BuildContext context) {
     final automotive = PlatformDetector.isAutomotive();
+    final designLanguage = _designLanguageOf(context);
+    if (designLanguage != DesignLanguage.material) {
+      final scheme = Theme.of(context).colorScheme;
+      final control = designLanguage == DesignLanguage.cupertino
+          ? cupertino.CupertinoSwitch(
+              value: widget.value,
+              onChanged: widget.onChanged,
+              activeTrackColor: scheme.primary,
+              thumbColor: scheme.onPrimary,
+              inactiveThumbColor: scheme.onSurface,
+              inactiveTrackColor: scheme.onSurface.withValues(alpha: 0.20),
+            )
+          : FluentDesignScope(
+              child: fluent.ToggleSwitch(checked: widget.value, onChanged: widget.onChanged),
+            );
+      final onChanged = widget.onChanged;
+      return Semantics(
+        toggled: widget.value,
+        enabled: onChanged != null,
+        child: ClickableCursor(
+          enabled: onChanged != null,
+          child: ListTile(
+            title: widget.title,
+            subtitle: widget.subtitle,
+            leading: widget.secondary,
+            trailing: ExcludeFocus(child: ExcludeSemantics(child: control)),
+            enabled: onChanged != null,
+            onTap: onChanged == null ? null : () => onChanged(!widget.value),
+            dense: false,
+            visualDensity: VisualDensity.standard,
+            contentPadding: widget.contentPadding,
+            focusNode: effectiveFocusNode,
+            autofocus: widget.autofocus,
+            horizontalTitleGap: widget.horizontalTitleGap,
+            minLeadingWidth: widget.minLeadingWidth,
+          ),
+        ),
+      );
+    }
     return ClickableCursor(
       enabled: widget.onChanged != null,
       child: SwitchListTile(

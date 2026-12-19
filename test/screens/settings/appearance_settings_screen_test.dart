@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
+import 'package:fluent_ui/fluent_ui.dart' as fluent;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/i18n/strings.g.dart';
@@ -9,6 +11,8 @@ import 'package:plebeian/services/settings_service.dart' as settings show ThemeM
 import 'package:plebeian/services/supporter/supporter_mode.dart';
 import 'package:plebeian/services/supporter/supporter_service.dart';
 import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/mono_tokens.dart';
+import 'package:plebeian/widgets/app_bar_back_button.dart';
 import 'package:provider/provider.dart';
 
 import '../../test_helpers/prefs.dart';
@@ -96,12 +100,67 @@ void main() {
     expect(screenTheme.scaffoldBackgroundColor, MonoPalette.plum.bg);
     expect(screenTheme.colorScheme.primary, MonoPalette.plum.accent);
 
-    await tester.pageBack();
+    await tester.tap(find.byType(AppBarBackButton));
     await tester.pumpAndSettle();
     // Back on Appearance, the entry's subtitle names the active preset.
     expect(
       find.descendant(of: find.byType(AppearanceSettingsScreen), matching: find.text(t.settings.plumTheme)),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Design Language persists and switches the settings UI live', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1000, 3000);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    final supporter = SupporterService.forTesting(availability: SupporterAvailability.hidden);
+    addTearDown(supporter.dispose);
+    final theme = ThemeProvider(supporter: supporter);
+    addTearDown(theme.dispose);
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ThemeProvider>.value(
+        value: theme,
+        child: Consumer<ThemeProvider>(
+          builder: (_, provider, _) => MaterialApp(
+            theme: provider.lightTheme,
+            darkTheme: provider.darkTheme,
+            themeMode: provider.materialThemeMode,
+            home: const AppearanceSettingsScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(SettingsService.instance.read(SettingsService.designLanguage), DesignLanguage.auto);
+
+    for (final language in [
+      DesignLanguage.cupertino,
+      DesignLanguage.fluent,
+      DesignLanguage.material,
+      DesignLanguage.auto,
+    ]) {
+      await tester.tap(find.text(t.settings.designLanguage));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ValueKey(language)));
+      await tester.pumpAndSettle();
+
+      expect(SettingsService.instance.read(SettingsService.designLanguage), language);
+      expect(theme.designLanguage, language);
+      final screen = tester.element(find.byType(AppearanceSettingsScreen));
+      final resolved = language.resolve(Theme.of(screen).platform);
+      expect(tokens(screen).designLanguage, resolved);
+      expect(
+        find.byType(cupertino.CupertinoListSection),
+        resolved == DesignLanguage.cupertino ? findsWidgets : findsNothing,
+      );
+      expect(
+        find.byType(cupertino.CupertinoSwitch),
+        resolved == DesignLanguage.cupertino ? findsWidgets : findsNothing,
+      );
+      expect(find.byType(fluent.Card), resolved == DesignLanguage.fluent ? findsWidgets : findsNothing);
+      expect(find.byType(fluent.ToggleSwitch), resolved == DesignLanguage.fluent ? findsWidgets : findsNothing);
+    }
   });
 }

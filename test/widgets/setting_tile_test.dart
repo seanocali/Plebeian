@@ -1,6 +1,10 @@
+import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
+import 'package:fluent_ui/fluent_ui.dart' as fluent;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/theme/mono_theme.dart';
+import 'package:plebeian/theme/design_language.dart';
 import 'package:plebeian/widgets/focusable_list_tile.dart';
 import 'package:plebeian/widgets/setting_tile.dart';
 import 'package:plebeian/widgets/settings_section.dart';
@@ -32,6 +36,51 @@ void main() {
       for (final key in ['navigation', 'switch', 'plain']) {
         expect(tester.getSize(find.byKey(ValueKey(key))).height, referenceHeight, reason: '$key row height');
       }
+    });
+  }
+
+  for (final language in [DesignLanguage.cupertino, DesignLanguage.fluent]) {
+    testWidgets('$language switch rows can be operated by pointer and keyboard', (tester) async {
+      final focusNode = FocusNode();
+      addTearDown(focusNode.dispose);
+      var value = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: monoTheme(MonoPalette.dark, designLanguage: language),
+          home: Scaffold(
+            body: SettingsGroup(
+              children: [
+                StatefulBuilder(
+                  builder: (context, setState) => FocusableSwitchListTile(
+                    focusNode: focusNode,
+                    title: const Text('Enable setting'),
+                    value: value,
+                    onChanged: (next) => setState(() => value = next),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      final control = language == DesignLanguage.cupertino
+          ? find.byType(cupertino.CupertinoSwitch)
+          : find.byType(fluent.ToggleSwitch);
+      expect(control, findsOneWidget);
+
+      await tester.tap(control);
+      await tester.pumpAndSettle();
+      expect(value, isTrue);
+
+      await tester.tap(find.text('Enable setting'));
+      await tester.pumpAndSettle();
+      expect(value, isFalse);
+
+      focusNode.requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(value, isTrue);
     });
   }
 }

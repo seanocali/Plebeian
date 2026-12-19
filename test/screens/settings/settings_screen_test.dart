@@ -19,11 +19,13 @@ import 'package:plebeian/profiles/plex_home_service.dart';
 import 'package:plebeian/profiles/profile_connection_registry.dart';
 import 'package:plebeian/profiles/profile_registry.dart';
 import 'package:plebeian/providers/account_preferences_controller.dart';
+import 'package:plebeian/providers/companion_remote_provider.dart';
 import 'package:plebeian/providers/hidden_libraries_provider.dart';
 import 'package:plebeian/providers/libraries_provider.dart';
 import 'package:plebeian/providers/download_provider.dart';
 import 'package:plebeian/providers/theme_provider.dart';
 import 'package:plebeian/screens/settings/settings_screen.dart';
+import 'package:plebeian/screens/companion_remote/mobile_remote_screen.dart';
 import 'package:plebeian/services/background_work_diagnostics_service.dart';
 import 'package:plebeian/services/donation_service.dart';
 import 'package:plebeian/services/download_storage_service.dart';
@@ -38,6 +40,7 @@ import 'package:plebeian/services/update_service.dart';
 import 'package:plebeian/theme/mono_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/app_icon.dart';
+import 'package:plebeian/widgets/companion_remote/remote_session_dialog.dart';
 import 'package:plebeian/widgets/dialog_action_button.dart';
 import 'package:plebeian/widgets/focusable_list_tile.dart';
 import 'package:plebeian/widgets/loading_indicator_box.dart';
@@ -115,6 +118,35 @@ void main() {
     expect(find.text('Maestro Movies'), findsNothing, reason: 'system back dismisses the sheet');
     expect(find.text(t.settings.general), findsOneWidget, reason: 'the settings route remains current');
     expect(find.text('Settings launcher'), findsNothing, reason: 'system back must not pop the settings route');
+  });
+
+  testWidgets('phone Controls has one Companion Remote entry that opens the mobile remote', (tester) async {
+    final harness = await _pumpSettingsScreen(tester);
+    addTearDown(() => harness.dispose(tester));
+
+    expect(find.text(t.settings.controls), findsOneWidget);
+    expect(_navigationTileFor(t.companionRemote.title), findsOneWidget);
+    expect(find.text(t.settings.companionRemoteServer), findsNothing);
+    await tester.tap(find.text(t.companionRemote.title));
+    await _pumpUi(tester);
+
+    expect(find.byType(MobileRemoteScreen), findsOneWidget);
+  });
+
+  testWidgets('TV Controls consolidates the host server switch into the remote session dialog', (tester) async {
+    TvDetectionService.debugSetAppleTVOverride(true);
+    final harness = await _pumpSettingsScreen(tester);
+    addTearDown(() => harness.dispose(tester));
+
+    expect(find.text(t.settings.controls), findsOneWidget);
+    expect(_navigationTileFor(t.companionRemote.title), findsOneWidget);
+    expect(find.text(t.settings.companionRemoteServer), findsNothing);
+    expect(find.text(t.companionRemote.session.serverStopped), findsOneWidget);
+    await tester.tap(find.text(t.companionRemote.title));
+    await _pumpUi(tester);
+
+    expect(find.byType(RemoteSessionDialog), findsOneWidget);
+    expect(find.text(t.companionRemote.session.startServer), findsOneWidget);
   });
 
   testWidgets('migrated rows retain the shared compact row geometry and activation', (tester) async {
@@ -693,7 +725,11 @@ Future<_SettingsHarness> _pumpSettingsScreen(
     TranslationProvider(
       child: MultiProvider(
         providers: [
+          Provider<ConnectionRegistry>.value(value: connections),
+          Provider<ProfileConnectionRegistry>.value(value: profileConnections),
+          Provider<PlexHomeService>.value(value: plexHome),
           ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfile),
+          ChangeNotifierProvider<CompanionRemoteProvider>(create: (_) => CompanionRemoteProvider()),
           ChangeNotifierProvider<LibrariesProvider>.value(value: libraries),
           ChangeNotifierProvider<HiddenLibrariesProvider>.value(value: hiddenLibraries),
           ChangeNotifierProvider<ThemeProvider>.value(value: theme),

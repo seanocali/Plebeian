@@ -452,6 +452,24 @@ class Translations$settings$en {
 	/// en: 'Theme'
 	String get theme => 'Theme';
 
+	/// en: 'Design Language'
+	String get designLanguage => 'Design Language';
+
+	/// en: 'Auto'
+	String get designLanguageAuto => 'Auto';
+
+	/// en: 'Follow the device's platform'
+	String get designLanguageAutoDescription => 'Follow the device\'s platform';
+
+	/// en: 'Material'
+	String get designLanguageMaterial => 'Material';
+
+	/// en: 'Cupertino'
+	String get designLanguageCupertino => 'Cupertino';
+
+	/// en: 'Fluent'
+	String get designLanguageFluent => 'Fluent';
+
 	/// en: 'Appearance'
 	String get appearance => 'Appearance';
 
@@ -7255,6 +7273,12 @@ extension on Translations {
 			'settings.supportDeveloperDescription' => 'Donate via Liberapay to fund development',
 			'settings.language' => 'Language',
 			'settings.theme' => 'Theme',
+			'settings.designLanguage' => 'Design Language',
+			'settings.designLanguageAuto' => 'Auto',
+			'settings.designLanguageAutoDescription' => 'Follow the device\'s platform',
+			'settings.designLanguageMaterial' => 'Material',
+			'settings.designLanguageCupertino' => 'Cupertino',
+			'settings.designLanguageFluent' => 'Fluent',
 			'settings.appearance' => 'Appearance',
 			'settings.videoPlayback' => 'Video Playback',
 			'settings.videoPlaybackDescription' => 'Configure playback behavior',
@@ -7633,14 +7657,14 @@ extension on Translations {
 			'hotkeys.pressToRecord' => 'Select to record a shortcut',
 			'hotkeys.recordingShortcut' => 'Press the shortcut now',
 			'hotkeys.actions.playPause' => 'Play/Pause',
+			_ => null,
+		} ?? switch (path) {
 			'hotkeys.actions.volumeUp' => 'Volume Up',
 			'hotkeys.actions.volumeDown' => 'Volume Down',
 			'hotkeys.actions.seekForward' => ({required Object seconds}) => 'Seek Forward (${seconds}s)',
 			'hotkeys.actions.seekBackward' => ({required Object seconds}) => 'Seek Backward (${seconds}s)',
 			'hotkeys.actions.fullscreenToggle' => 'Toggle Fullscreen',
 			'hotkeys.actions.muteToggle' => 'Toggle Mute',
-			_ => null,
-		} ?? switch (path) {
 			'hotkeys.actions.subtitleToggle' => 'Toggle Subtitles',
 			'hotkeys.actions.audioTrackNext' => 'Next Audio Track',
 			'hotkeys.actions.subtitleTrackNext' => 'Next Subtitle Track',
@@ -8147,14 +8171,14 @@ extension on Translations {
 			'accountPreferences.preferredAudioLanguage' => 'Preferred audio language',
 			'accountPreferences.autoSelectAudio' => 'Choose audio by language',
 			'accountPreferences.autoSelectAudioDescription' => 'Off keeps whatever audio track the file marks as default.',
+			_ => null,
+		} ?? switch (path) {
 			'accountPreferences.preferredSubtitleLanguage' => 'Preferred subtitle language',
 			'accountPreferences.subtitleMode' => 'Turn subtitles on',
 			'accountPreferences.subtitleModes.none' => 'Manually selected',
 			'accountPreferences.subtitleModes.noneDescription' => 'Never turn subtitles on by itself.',
 			'accountPreferences.subtitleModes.defaultMode' => 'Follow the track flags',
 			'accountPreferences.subtitleModes.defaultModeDescription' => 'Use the default and forced flags stored on each subtitle track.',
-			_ => null,
-		} ?? switch (path) {
 			'accountPreferences.subtitleModes.always' => 'Always enabled',
 			'accountPreferences.subtitleModes.alwaysDescription' => 'Turn on a subtitle track in the preferred language whenever one exists.',
 			'accountPreferences.subtitleModes.onlyForced' => 'Only forced subtitles',
@@ -8661,14 +8685,14 @@ extension on Translations {
 			'collections.removeFromCollection' => 'Remove from collection',
 			'collections.removeFromCollectionConfirm' => ({required Object title}) => 'Remove "${title}" from this collection?',
 			'collections.removedFromCollection' => 'Removed from collection',
+			_ => null,
+		} ?? switch (path) {
 			'collections.removeFromCollectionFailed' => 'Failed to remove from collection',
 			'collections.removeFromCollectionError' => ({required Object error}) => 'Error removing from collection: ${error}',
 			'collections.searchCollections' => 'Search collections...',
 			'playlists.title' => 'Playlists',
 			'playlists.playlist' => 'Playlist',
 			'playlists.noPlaylists' => 'No playlists found',
-			_ => null,
-		} ?? switch (path) {
 			'playlists.create' => 'Create Playlist',
 			'playlists.playlistName' => 'Playlist Name',
 			'playlists.enterPlaylistName' => 'Enter playlist name',
@@ -9175,6 +9199,8 @@ extension on Translations {
 			'deepLinks.dialogTitle' => 'Link',
 			'deepLinks.showHint' => 'Opening this link plays the next episode. Add &mode=shuffle to play the show on shuffle.',
 			'deepLinks.movieHint' => 'Opening this link plays the movie.',
+			_ => null,
+		} ?? switch (path) {
 			'deepLinks.episodeHint' => 'Opening this link plays this episode.',
 			'deepLinks.profileHint' => 'Opening this link switches to this profile.',
 			'deepLinks.openAsProfile' => ({required Object name}) => 'Open as ${name}',

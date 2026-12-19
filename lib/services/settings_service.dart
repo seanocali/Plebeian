@@ -40,7 +40,10 @@ import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
 import '../utils/platform_detector.dart';
 import '../profiles/profile.dart';
+import '../theme/design_language.dart';
 import '../theme/mono_theme.dart' show MonoPalette;
+
+export '../theme/design_language.dart' show DesignLanguage;
 
 /// The app theme. Value names are the persisted ids. [system] follows the
 /// platform between [light] and [dark]; every other value is one fixed palette,
@@ -972,6 +975,11 @@ class SettingsService extends BaseSharedPreferencesService {
     values: ThemeMode.values,
     defaultValueProvider: _tvAwareThemeModeDefault,
   );
+  static const designLanguage = EnumPref<DesignLanguage>(
+    'design_language',
+    values: DesignLanguage.values,
+    defaultValue: DesignLanguage.auto,
+  );
 
   /// The Custom theme's colours, or null until the theme editor first saves
   /// one. A partial or corrupt stored value also reads as null (Custom then
@@ -1521,6 +1529,7 @@ class SettingsService extends BaseSharedPreferencesService {
     syncOffsetScope,
     scopedPlayerPrefValues,
     themeMode,
+    designLanguage,
     customThemePalette,
     videoPlayerNavigationEnabled,
     playbackBufferTier,

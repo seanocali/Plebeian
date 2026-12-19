@@ -12,7 +12,6 @@ import 'package:plebeian/focus/covered_route_focus_boundary.dart';
 import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/connection/connection_registry.dart';
 import 'package:plebeian/database/app_database.dart';
-import 'package:plebeian/focus/focusable_action_bar.dart';
 import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/media/media_hub.dart';
@@ -47,6 +46,7 @@ import 'package:plebeian/widgets/media_card.dart';
 import 'package:plebeian/widgets/optimized_media_image.dart';
 import 'package:plebeian/widgets/tv_browse_rail.dart';
 import 'package:plebeian/widgets/system_clock.dart';
+import 'package:plebeian/widgets/toolbar_scrim.dart';
 import 'package:plebeian/widgets/tv_spotlight_background.dart';
 import 'package:provider/provider.dart';
 
@@ -70,7 +70,7 @@ void main() {
     TvDetectionService.debugSetAppleTVOverride(null);
   });
 
-  testWidgets('TV tab focus returns from the Home toolbar to the browse rail', (tester) async {
+  testWidgets('TV Home has no toolbar actions and keeps focus on the browse rail', (tester) async {
     final settings = await SettingsService.getInstance();
     await settings.write(SettingsService.libraryDensity, LibraryDensity.max);
     tester.view.devicePixelRatio = 1.0;
@@ -177,28 +177,10 @@ void main() {
     expect(find.byType(TvSpotlightBackground), findsNothing);
     expect(tester.widget<TvBrowseRail>(find.byType(TvBrowseRail)).fillAvailableHeight, isTrue);
 
-    final toolbar = tester.widget<FocusableActionBar>(find.byType(FocusableActionBar));
-    expect(toolbar.actions.map((action) => action.icon), isNot(contains(Icons.refresh)));
-
-    tester.state<FocusableActionBarState>(find.byType(FocusableActionBar)).requestFocusOnFirst();
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
-
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowDown);
+    expect(find.descendant(of: find.byType(ToolbarScrim), matching: find.byType(IconButton)), findsNothing);
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-
-    tester.state<FocusableActionBarState>(find.byType(FocusableActionBar)).requestFocusOnFirst();
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
-
-    (discoverKey.currentState! as FocusableTab).focusActiveTabIfReady();
-    (discoverKey.currentState! as TabVisibilityAware).onTabHidden();
-    await tester.pump();
-    await tester.pump();
-
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
 
     (discoverKey.currentState! as TabVisibilityAware).onTabShown();
     (discoverKey.currentState! as FocusableTab).focusActiveTabIfReady();
@@ -696,7 +678,8 @@ void main() {
     expect(find.descendant(of: banner, matching: find.textContaining('S2 E3')), findsOneWidget);
     final synopsis = find.descendant(of: banner, matching: find.text('The episode synopsis.'));
     expect(synopsis, findsOneWidget);
-    final gapAboveLogo = tester.getTopLeft(logo).dy - tester.getBottomLeft(find.byType(FocusableActionBar)).dy;
+    final toolbarRow = find.descendant(of: find.byType(ToolbarScrim), matching: find.byType(Row));
+    final gapAboveLogo = tester.getTopLeft(logo).dy - tester.getBottomLeft(toolbarRow).dy;
     final gapBelowSynopsis =
         tester.getTopLeft(find.text(t.discover.continueWatching)).dy - tester.getBottomLeft(synopsis).dy;
     expect(gapAboveLogo, closeTo(gapBelowSynopsis, 16));
@@ -757,6 +740,7 @@ void main() {
     );
 
     final profileMenu = find.byTooltip(t.connections.switchAccount);
+    expect(find.byTooltip(t.companionRemote.title), findsNothing);
     expect(tester.getCenter(profileMenu).dx, lessThan(tester.getTopLeft(find.text(t.discover.title)).dx));
     await tester.tap(profileMenu);
     expect(opened, isTrue);
@@ -781,13 +765,13 @@ void main() {
     );
   });
 
-  testWidgets('a settled-empty first load parks on the toolbar and still claims the rail when hubs land', (
+  testWidgets('a settled-empty first load parks on the empty state and still claims the rail when hubs land', (
     tester,
   ) async {
     // Startup shape: the first pass found nothing to show. Focus rests on the
-    // toolbar and the rail keeps its initial-focus claim for when hubs arrive.
+    // empty state and the rail keeps its initial-focus claim for when hubs arrive.
     final gated = await _pumpGatedDiscover(tester);
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'discover_tv_empty');
 
     await gated.landItems(tester);
 
@@ -811,9 +795,9 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
   });
 
-  testWidgets('a handoff to an empty Home parks on the toolbar and claims the rail when hubs land', (tester) async {
+  testWidgets('a handoff to an empty Home parks on the empty state and claims the rail when hubs land', (tester) async {
     // Sidebar → Home with nothing to show (#3117): the claim rests on the
-    // toolbar instead of leaving the D-pad on a bare scope. Items landing later
+    // empty state instead of leaving the D-pad on a bare scope. Items landing later
     // still honor it — focus has not moved.
     final gated = await _pumpGatedDiscover(tester);
     gated.sidebarItem.requestFocus();
@@ -821,7 +805,7 @@ void main() {
     (tester.state(find.byType(DiscoverScreen)) as FocusableTab).focusActiveTabIfReady();
     await tester.pump();
     await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'discover_tv_empty');
 
     await gated.landItems(tester);
 
@@ -865,16 +849,16 @@ void main() {
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
   });
 
-  testWidgets('an empty TV Home reaches the sidebar from the toolbar', (tester) async {
+  testWidgets('an empty TV Home reaches the sidebar from the empty state', (tester) async {
     final gated = await _pumpGatedDiscover(tester);
     expect(find.byTooltip(t.connections.switchAccount), findsNothing);
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'discover_tv_empty');
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
     expect(
       FocusManager.instance.primaryFocus?.debugLabel,
-      'ActionBar[0]',
+      'discover_tv_empty',
       reason: 'with no rail below, Down must not drop focus',
     );
 
@@ -883,7 +867,7 @@ void main() {
     expect(FocusManager.instance.primaryFocus, same(gated.sidebarItem));
   });
 
-  testWidgets('an empty first load under a root route parks on the toolbar when it pops', (tester) async {
+  testWidgets('an empty first load under a root route parks on the empty state when it pops', (tester) async {
     final gated = await _pumpGatedDiscover(tester, underRootCover: true);
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'root_cover');
 
@@ -892,18 +876,14 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
 
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
+    expect(FocusManager.instance.primaryFocus?.debugLabel, 'discover_tv_empty');
   });
 
-  testWidgets('a TV Home with no servers parks on Retry, which reaches the toolbar and the sidebar', (tester) async {
+  testWidgets('a TV Home with no servers keeps focus on Retry and can reach the sidebar', (tester) async {
     final gated = await _pumpGatedDiscover(tester, serverOnline: false);
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'discover_tv_retry');
 
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-    await tester.pump();
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'ActionBar[0]');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'discover_tv_retry');
 

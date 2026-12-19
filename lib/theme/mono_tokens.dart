@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
+import 'design_language.dart';
 
 MonoTokens tokens(BuildContext context) => Theme.of(context).extension<MonoTokens>()!;
 
@@ -16,6 +17,8 @@ BorderRadius groupItemRadii(BuildContext context, int index, int count) {
 
 @immutable
 class MonoTokens extends ThemeExtension<MonoTokens> {
+  final DesignLanguage designLanguage;
+
   /// Effectively-stadium radius for pill shapes; the renderer proportionally
   /// clamps oversized RRect radii (same trick as FocusableButton).
   static const double radiusFull = 100;
@@ -50,6 +53,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
   final Color accent;
 
   const MonoTokens({
+    this.designLanguage = DesignLanguage.material,
     required this.radiusSm,
     required this.radiusMd,
     required this.radiusLg,
@@ -70,6 +74,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
 
   @override
   MonoTokens copyWith({
+    DesignLanguage? designLanguage,
     double? radiusSm,
     double? radiusMd,
     double? radiusLg,
@@ -87,6 +92,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     Color? textMuted,
     Color? accent,
   }) => MonoTokens(
+    designLanguage: designLanguage ?? this.designLanguage,
     radiusSm: radiusSm ?? this.radiusSm,
     radiusMd: radiusMd ?? this.radiusMd,
     radiusLg: radiusLg ?? this.radiusLg,
@@ -112,6 +118,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     Duration lerpD(Duration a, Duration b) =>
         Duration(milliseconds: lerpDouble(a.inMilliseconds.toDouble(), b.inMilliseconds.toDouble(), t)!.round());
     return MonoTokens(
+      designLanguage: t < 0.5 ? designLanguage : other.designLanguage,
       radiusSm: lerpDouble(radiusSm, other.radiusSm, t)!,
       radiusMd: lerpDouble(radiusMd, other.radiusMd, t)!,
       radiusLg: lerpDouble(radiusLg, other.radiusLg, t)!,

@@ -72,6 +72,7 @@ class _CustomThemeEditorScreenState extends State<CustomThemeEditorScreen>
   final _pickerKey = GlobalKey();
 
   MonoPalette? _previewPalette;
+  settings.DesignLanguage? _previewDesignLanguage;
   ThemeData? _previewTheme;
   bool _saving = false;
   bool _leaving = false;
@@ -111,9 +112,11 @@ class _CustomThemeEditorScreenState extends State<CustomThemeEditorScreen>
   /// The preview's theme, rebuilt only when the draft changed. Uncached so a
   /// slider drag doesn't keep a theme alive for every palette it passed.
   ThemeData get _previewThemeData {
-    if (_previewPalette != _draft || _previewTheme == null) {
+    final language = tokens(context).designLanguage;
+    if (_previewPalette != _draft || _previewDesignLanguage != language || _previewTheme == null) {
       _previewPalette = _draft;
-      _previewTheme = monoThemeUncached(_draft);
+      _previewDesignLanguage = language;
+      _previewTheme = monoThemeUncached(_draft, designLanguage: language);
     }
     return _previewTheme!;
   }

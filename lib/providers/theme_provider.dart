@@ -19,6 +19,7 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
   final SupporterService _supporter;
   late final SettingsBindingOwner _settingsBinding;
   settings.ThemeMode _storedMode = settings.ThemeMode.system;
+  settings.DesignLanguage _designLanguage = settings.DesignLanguage.auto;
   MonoPalette? _customPalette;
   late ThemeChoice _choice;
   late Brightness _systemBrightness;
@@ -36,13 +37,17 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
     _choice = _resolve();
     _supporter.addListener(_apply);
     _settingsBinding = SettingsBindingOwner(
-      prefs: [settings.SettingsService.themeMode, settings.SettingsService.customThemePalette],
+      prefs: [
+        settings.SettingsService.themeMode,
+        settings.SettingsService.customThemePalette,
+        settings.SettingsService.designLanguage,
+      ],
       onRefresh: (service) {
-        final previous = (_storedMode, _customPalette);
+        final previous = (_storedMode, _customPalette, _designLanguage);
         _readStored(service);
         // A stored change that paints the same still changes what the picker
         // shows (the saved-but-locked marker, the Custom swatch).
-        _apply(pushSplash: true, forceNotify: (_storedMode, _customPalette) != previous);
+        _apply(pushSplash: true, forceNotify: (_storedMode, _customPalette, _designLanguage) != previous);
       },
     );
     unawaited(_settingsBinding.bind());
@@ -70,6 +75,7 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
   void _readStored(settings.SettingsService service) {
     _storedMode = service.read(settings.SettingsService.themeMode);
     _customPalette = service.read(settings.SettingsService.customThemePalette);
+    _designLanguage = service.read(settings.SettingsService.designLanguage);
   }
 
   ThemeChoice _resolve() => resolve(_storedMode, _customPalette, unlocked: _supporter.isUnlocked);
@@ -90,6 +96,8 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
   /// The effective theme: the stored choice, or the device's default theme
   /// (see [resolve]) while that choice is a locked Supporter perk.
   settings.ThemeMode get themeMode => _choice.mode;
+
+  settings.DesignLanguage get designLanguage => _designLanguage;
 
   /// The palette on screen right now, with System resolved against the
   /// platform brightness.
@@ -148,8 +156,11 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
   ///
   /// Static, like [darkThemeFor], so the pre-provider startup frame resolves
   /// the same theme this provider will settle on (#1833).
-  static ThemeData lightThemeFor(MonoPalette? palette) =>
-      monoTheme(palette?.brightness == Brightness.light ? palette! : MonoPalette.light);
+  static ThemeData lightThemeFor(
+    MonoPalette? palette, {
+    settings.DesignLanguage designLanguage = settings.DesignLanguage.auto,
+  }) =>
+      monoTheme(palette?.brightness == Brightness.light ? palette! : MonoPalette.light, designLanguage: designLanguage);
 
   /// Dark-slot theme for [palette]: the palette itself when it is dark,
   /// otherwise Dark (the System theme's dark half).
@@ -157,8 +168,10 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
   /// Static so the pre-provider startup frame can resolve the same theme this
   /// provider will settle on, instead of guessing from platform brightness
   /// and flashing when the two disagree (#1833).
-  static ThemeData darkThemeFor(MonoPalette? palette) =>
-      monoTheme(palette?.brightness == Brightness.dark ? palette! : MonoPalette.dark);
+  static ThemeData darkThemeFor(
+    MonoPalette? palette, {
+    settings.DesignLanguage designLanguage = settings.DesignLanguage.auto,
+  }) => monoTheme(palette?.brightness == Brightness.dark ? palette! : MonoPalette.dark, designLanguage: designLanguage);
 
   /// Material equivalent of [palette]: system for System (null), otherwise
   /// the palette's brightness.
@@ -168,8 +181,8 @@ class ThemeProvider extends ChangeNotifier with DisposableChangeNotifierMixin, W
     Brightness.dark => ThemeMode.dark,
   };
 
-  ThemeData get lightTheme => lightThemeFor(_choice.palette);
-  ThemeData get darkTheme => darkThemeFor(_choice.palette);
+  ThemeData get lightTheme => lightThemeFor(_choice.palette, designLanguage: _designLanguage);
+  ThemeData get darkTheme => darkThemeFor(_choice.palette, designLanguage: _designLanguage);
 
   ThemeMode get materialThemeMode => materialThemeModeFor(_choice.palette);
 

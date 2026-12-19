@@ -226,13 +226,14 @@ Future<StartupThemeResolution> _resolveStartupTheme() async {
   final settings = await SettingsService.getInstance();
   await TvDetectionService.getInstance(forceTv: settings.read(SettingsService.forceTvMode));
   final palette = ThemeProvider.resolveStored(settings, unlocked: SupporterService.startupUnlocked(settings)).palette;
+  final designLanguage = settings.read(SettingsService.designLanguage);
   ThemeProvider.applyWindowChromeBrightness(
     ThemeProvider.isDarkFor(palette, WidgetsBinding.instance.platformDispatcher.platformBrightness),
   );
   return (
     themeMode: ThemeProvider.materialThemeModeFor(palette),
-    lightTheme: ThemeProvider.lightThemeFor(palette),
-    darkTheme: ThemeProvider.darkThemeFor(palette),
+    lightTheme: ThemeProvider.lightThemeFor(palette, designLanguage: designLanguage),
+    darkTheme: ThemeProvider.darkThemeFor(palette, designLanguage: designLanguage),
   );
 }
 

@@ -15,6 +15,7 @@ import '../main_screen.dart';
 import '../../mixins/mounted_set_state_mixin.dart';
 import '../../mixins/refreshable.dart';
 import '../../providers/account_preferences_controller.dart';
+import '../../providers/companion_remote_provider.dart';
 import '../../providers/hidden_libraries_provider.dart';
 import '../../providers/download_provider.dart';
 import '../../providers/libraries_provider.dart';
@@ -37,6 +38,7 @@ import '../../utils/snackbar_helper.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/update_dialog.dart';
 import '../../widgets/desktop_app_bar.dart';
+import '../../widgets/companion_remote/remote_session_dialog.dart';
 import '../../widgets/dialog_action_button.dart';
 import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/library_management_sheet.dart';
@@ -55,6 +57,7 @@ import 'keyboard_shortcuts_screen.dart';
 import 'logs_screen.dart';
 import 'playback_settings_screen.dart';
 import '../profile/account_switch_screen.dart';
+import '../companion_remote/mobile_remote_screen.dart';
 import 'settings_utils.dart';
 import 'supporter_settings_tile.dart';
 import '../../widgets/loading_indicator_box.dart';
@@ -101,7 +104,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   static const _kBackgroundDownloads = 'background_downloads';
   static const _kVideoPlayerControls = 'video_player_controls';
   static const _kVideoPlayerNavigation = 'video_player_navigation';
-  static const _kCompanionRemoteServer = 'companion_remote_server';
+  static const _kCompanionRemote = 'companion_remote';
   static const _kCrashReporting = 'crash_reporting';
   static const _kDebugLogging = 'debug_logging';
   static const _kAutoHidePerformanceOverlay = 'auto_hide_performance_overlay';
@@ -219,8 +222,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
 
                   if (!PlatformDetector.isAppleTV()) _buildDownloadsSection(),
 
-                  if (_keyboardShortcutsSupported || PlatformDetector.shouldActAsRemoteHost(sheetContext))
-                    _buildControlsSection(sheetContext),
+                  _buildControlsSection(sheetContext),
 
                   _buildAdvancedSection(),
 
@@ -442,46 +444,54 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
     );
   }
 
-  /// Input devices: keyboard shortcuts on platforms with a physical keyboard,
-  /// and the companion-remote host on surfaces that can be controlled from a
-  /// phone. Either half may be absent; the caller skips the section when both
-  /// are.
   Widget _buildControlsSection(BuildContext context) {
-    final children = <Widget>[
-      if (_keyboardService != null) ...[
-        SettingNavigationTile(
-          focusNode: _focusTracker.get(_kVideoPlayerControls),
-          icon: Icons.keyboard,
-          title: t.settings.videoPlayerControls,
-          subtitle: t.settings.keyboardShortcutsDescription,
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => KeyboardShortcutsScreen(keyboardService: _keyboardService!)),
+    return SettingsGroup(
+      title: t.settings.controls,
+      children: [
+        if (_keyboardService != null) ...[
+          SettingNavigationTile(
+            focusNode: _focusTracker.get(_kVideoPlayerControls),
+            icon: Icons.keyboard,
+            title: t.settings.videoPlayerControls,
+            subtitle: t.settings.keyboardShortcutsDescription,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => KeyboardShortcutsScreen(keyboardService: _keyboardService!)),
+              );
+            },
+          ),
+          SettingSwitchTile(
+            focusNode: _focusTracker.get(_kVideoPlayerNavigation),
+            pref: settings.SettingsService.videoPlayerNavigationEnabled,
+            icon: Icons.gamepad,
+            title: t.settings.videoPlayerNavigation,
+            subtitle: t.settings.videoPlayerNavigationDescription,
+          ),
+        ],
+        Consumer<CompanionRemoteProvider>(
+          builder: (context, provider, _) {
+            final isHost = PlatformDetector.shouldActAsRemoteHost(context);
+            final device = provider.connectedDevice;
+            final subtitle = provider.isConnected && device != null
+                ? t.companionRemote.connectedTo(name: device.name)
+                : isHost
+                ? (provider.isHostServerRunning
+                      ? t.companionRemote.session.serverRunning
+                      : t.companionRemote.session.serverStopped)
+                : t.companionRemote.pairing.availableDevices;
+            return SettingNavigationTile(
+              focusNode: _focusTracker.get(_kCompanionRemote),
+              icon: Icons.phone_android,
+              title: t.companionRemote.title,
+              subtitle: subtitle,
+              onTap: isHost ? () => RemoteSessionDialog.show(context) : null,
+              destinationBuilder: isHost ? null : (_) => const MobileRemoteScreen(),
             );
           },
         ),
-        SettingSwitchTile(
-          focusNode: _focusTracker.get(_kVideoPlayerNavigation),
-          pref: settings.SettingsService.videoPlayerNavigationEnabled,
-          icon: Icons.gamepad,
-          title: t.settings.videoPlayerNavigation,
-          subtitle: t.settings.videoPlayerNavigationDescription,
-        ),
       ],
-      if (PlatformDetector.shouldActAsRemoteHost(context))
-        SettingSwitchTile(
-          focusNode: _focusTracker.get(_kCompanionRemoteServer),
-          pref: settings.SettingsService.enableCompanionRemoteServer,
-          icon: Icons.phone_android,
-          title: t.settings.companionRemoteServer,
-          subtitle: t.settings.companionRemoteServerDescription,
-        ),
-    ];
-    // Keyboard platforms render nothing until the shortcuts service loads; an
-    // empty SettingsGroup would paint a bare section title.
-    if (children.isEmpty) return const SizedBox.shrink();
-    return SettingsGroup(title: t.settings.controls, children: children);
+    );
   }
 
   Widget _buildAdvancedSection() {

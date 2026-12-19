@@ -33,6 +33,32 @@ void main() {
     }
   });
 
+  test('Auto resolves each platform without changing its platform behavior', () {
+    final languages = {
+      TargetPlatform.android: settings.DesignLanguage.material,
+      TargetPlatform.iOS: settings.DesignLanguage.cupertino,
+      TargetPlatform.macOS: settings.DesignLanguage.cupertino,
+      TargetPlatform.windows: settings.DesignLanguage.fluent,
+      TargetPlatform.linux: settings.DesignLanguage.material,
+      TargetPlatform.fuchsia: settings.DesignLanguage.material,
+    };
+    for (final entry in languages.entries) {
+      expect(settings.DesignLanguage.auto.resolve(entry.key), entry.value);
+      for (final language in settings.DesignLanguage.values.where(
+        (language) => language != settings.DesignLanguage.auto,
+      )) {
+        expect(language.resolve(entry.key), language);
+      }
+    }
+
+    for (final language in settings.DesignLanguage.values) {
+      final theme = monoTheme(MonoPalette.dark, designLanguage: language);
+      expect(theme.platform, defaultTargetPlatform);
+      expect(theme.extension<MonoTokens>()!.designLanguage, language.resolve(defaultTargetPlatform));
+      expect(theme.colorScheme.primary, MonoPalette.dark.accent);
+    }
+  });
+
   test('the three built-in palettes are distinct instances', () {
     final light = monoTheme(MonoPalette.light);
     final dark = monoTheme(MonoPalette.dark);

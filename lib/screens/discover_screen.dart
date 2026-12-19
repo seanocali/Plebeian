@@ -3,10 +3,10 @@ import 'dart:io' show Platform;
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:plebeian/widgets/app_icon.dart';
 import 'package:provider/provider.dart';
 import '../focus/covered_route_focus_boundary.dart';
-import '../focus/focusable_action_bar.dart';
+import '../focus/dpad_navigator.dart';
+import '../focus/focusable_button.dart';
 import '../focus/hub_vertical_navigation.dart';
 import '../focus/locked_hub_controller.dart';
 
@@ -39,9 +39,6 @@ import '../theme/mono_tokens.dart';
 import 'libraries/content_state_builder.dart';
 import 'libraries/state_messages.dart';
 import 'main_screen.dart';
-import '../providers/companion_remote_provider.dart';
-import '../widgets/companion_remote/remote_session_dialog.dart';
-import 'companion_remote/mobile_remote_screen.dart';
 
 class DiscoverScreen extends StatefulWidget {
   const DiscoverScreen({super.key, this.onOpenProfileMenu});
@@ -89,11 +86,11 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   final _spotlight = TvSpotlightController();
   final _hubFocusMemory = HubFocusMemory();
 
-  final _actionBarKey = GlobalKey<FocusableActionBarState>();
+  final _profileMenuFocusNode = FocusNode(debugLabel: 'discover_profile_menu');
 
-  /// The TV error state's Retry action, focusable by the rail claim and the
-  /// toolbar's Down handoff.
+  /// The TV states that can hold focus while the rail has no content.
   final _tvRetryFocusNode = FocusNode(debugLabel: 'discover_tv_retry');
+  final _tvEmptyFocusNode = FocusNode(debugLabel: 'discover_tv_empty');
 
   String _hubIdentity(MediaHub hub) => '${hub.serverId ?? ''}:${hub.identifier ?? hub.id}';
 
@@ -165,42 +162,13 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     _scrollController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
   }
 
-  void _focusTopActions() {
-    if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
-    final actionBar = _actionBarKey.currentState;
-    if (actionBar != null) {
-      actionBar.requestFocusOnFirst();
-      return;
-    }
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
-      _actionBarKey.currentState?.requestFocusOnFirst();
-    });
-  }
-
   void _focusTopBoundary() {
     if (!(ModalRoute.of(context)?.isCurrent ?? false)) return;
-    if (PlatformDetector.isTV()) {
-      _focusTopActions();
-    } else {
-      _focusTopActions();
-    }
+    if (_profileMenuFocusNode.parent != null) _profileMenuFocusNode.requestFocus();
     _scrollToTop();
   }
 
-  void _focusContentFromAppBar() {
-    if (PlatformDetector.isTV()) {
-      // Without a rail, Down reaches Retry on error and is a no-op on an empty
-      // Home; arming a claim here would later snap focus off the toolbar.
-      if (_tvBrowseHubs.isNotEmpty) {
-        _focusTvBrowseRailWhenReady(immediate: true);
-      } else if (_errorMessage != null) {
-        _tvRetryFocusNode.requestFocus();
-      }
-      return;
-    }
-
+  void _focusFirstHub() {
     final keys = _allHubKeys;
     if (keys.isEmpty) return;
     final firstRow = keys.first.currentState;
@@ -216,7 +184,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     }
   }
 
-  void _focusTvBrowseRailWhenReady({bool immediate = false, bool initial = false}) {
+  void _focusTvBrowseRailWhenReady({bool initial = false}) {
     if (!PlatformDetector.isTV()) return;
     if (!_isTabVisible || !(ModalRoute.of(context)?.isCurrent ?? false)) {
       _pendingTvBrowseRailFocus = false;
@@ -226,14 +194,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     _pendingTvBrowseRailFocus = true;
     _pendingTvBrowseRailFocusIsInitial = initial;
     _railClaimFocusOrigin = FocusManager.instance.primaryFocus;
-    if (immediate && _tvBrowseHubs.isNotEmpty) {
-      final rail = _tvBrowseRailKey.currentState;
-      if (rail != null) {
-        _claimTvBrowseRail(rail);
-        return;
-      }
-    }
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       if (!_isTabVisible || !(ModalRoute.of(context)?.isCurrent ?? false)) {
@@ -260,19 +220,18 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   }
 
   /// While the rail has nothing to show, rest the armed claim on the control
-  /// standing in for it — Retry on error, otherwise the toolbar, which holds
-  /// the profile menu (#3117) — and keep it armed so hubs landing later still
-  /// take focus. A spinner has nothing to rest on, so the claim just waits.
+  /// standing in for it (Retry on error or the empty state) and keep it armed
+  /// so hubs landing later still take focus. During loading, the claim waits.
   void _parkRailClaim() {
-    final FocusNode? node;
+    final FocusNode node;
     if (_errorMessage != null) {
       node = _tvRetryFocusNode;
     } else if (_isLoading || _areHubsLoading) {
       return;
     } else {
-      node = _actionBarKey.currentState?.firstEnabledFocusNode;
+      node = _tvEmptyFocusNode;
     }
-    if (node == null || node.context == null) return;
+    if (node.parent == null) return;
     if (_pendingTvBrowseRailFocusIsInitial) {
       CoveredRouteFocusBoundary.requestInitialFocus(context, node);
     } else {
@@ -284,7 +243,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   }
 
   /// Retry leaves the tree as soon as the pass starts, so arm the rail claim
-  /// first: whatever replaces it — the rail, Retry again, or the toolbar on an
+  /// first: whatever replaces it — the rail, Retry again, or the empty state on an
   /// empty result — inherits focus.
   void _retryTvLoad() {
     _focusTvBrowseRailWhenReady();
@@ -294,8 +253,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   /// A rail-focus request stays armed while the rail has no hubs to focus
   /// (empty first load), so hubs landing later still receive it. It must not
   /// outlive the user's own navigation: hubs arriving minutes later would
-  /// yank the remote off a control the user has since moved to — a sidebar
-  /// item, or the profile menu on the toolbar the claim parked on.
+  /// yank the remote off a control the user has since moved to, such as a sidebar item.
   ///
   /// Where focus *sits* cannot tell those apart — MainScreen hands a tab over
   /// while focus is still on the sidebar item that selected it, and that
@@ -381,7 +339,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       } else if (!PlatformDetector.isTV() && hasContent) {
         _initialLoadComplete = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) _focusContentFromAppBar();
+          if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) _focusFirstHub();
         });
       }
     }
@@ -392,7 +350,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     _discover.removeListener(_onDiscoverChanged);
     WidgetsBinding.instance.removeObserver(this);
     _scrollController.dispose();
+    _profileMenuFocusNode.dispose();
     _tvRetryFocusNode.dispose();
+    _tvEmptyFocusNode.dispose();
     _spotlight.dispose();
     super.dispose();
   }
@@ -425,13 +385,13 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       _focusTvBrowseRailWhenReady();
       return;
     }
-    if (PlatformDetector.isMobile(context)) {
+    if (PlatformDetector.isMobile(context) && _profileMenuFocusNode.parent != null) {
       _focusTopBoundary();
       return;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _isTabVisible && (ModalRoute.of(context)?.isCurrent ?? false)) {
-        _focusContentFromAppBar();
+        _focusFirstHub();
       }
     });
   }
@@ -491,94 +451,47 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final colorScheme = Theme.of(context).colorScheme;
     final foregroundColor = colorScheme.onSurface;
     return ToolbarScrim(
-      child: Row(
-        children: [
-          if (PlatformDetector.isMobile(context)) ...[
-            if (widget.onOpenProfileMenu case final openProfileMenu?)
-              Builder(
-                builder: (context) {
-                  final profiles = context.watch<ActiveProfileProvider>();
-                  final active = profiles.active;
-                  if (active == null || profiles.profiles.length < 2) return const SizedBox.shrink();
-                  return IconButton(
-                    icon: ProfileAvatar(profile: active, avatarUrl: profiles.avatarUrlFor(active.id), size: 28),
-                    tooltip: t.connections.switchAccount,
-                    onPressed: () => unawaited(openProfileMenu(context)),
-                  );
-                },
+      child: SizedBox(
+        height: kMinInteractiveDimension,
+        child: Row(
+          children: [
+            if (PlatformDetector.isMobile(context)) ...[
+              if (widget.onOpenProfileMenu case final openProfileMenu?)
+                Builder(
+                  builder: (context) {
+                    final profiles = context.watch<ActiveProfileProvider>();
+                    final active = profiles.active;
+                    if (active == null || profiles.profiles.length < 2) return const SizedBox.shrink();
+                    return FocusableButton(
+                      focusNode: _profileMenuFocusNode,
+                      onPressed: () => unawaited(openProfileMenu(context)),
+                      onNavigateDown: _focusFirstHub,
+                      child: IconButton(
+                        icon: ProfileAvatar(profile: active, avatarUrl: profiles.avatarUrlFor(active.id), size: 28),
+                        tooltip: t.connections.switchAccount,
+                        onPressed: () => unawaited(openProfileMenu(context)),
+                      ),
+                    );
+                  },
+                ),
+              Expanded(
+                child: Text(
+                  t.discover.title,
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(color: foregroundColor, fontWeight: .bold),
+                ),
               ),
-            Expanded(
-              child: Text(
-                t.discover.title,
-                maxLines: 1,
-                overflow: .ellipsis,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: foregroundColor, fontWeight: .bold),
+            ] else
+              const Spacer(),
+            // TV only: a fullscreen leanback app hides the system clock, while a
+            // phone status bar and a desktop menu bar already show one.
+            if (PlatformDetector.isTV())
+              SystemClock(
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(color: foregroundColor, fontWeight: .w500),
               ),
-            ),
-          ] else
-            const Spacer(),
-          // TV only: a fullscreen leanback app hides the system clock, while a
-          // phone status bar and a desktop menu bar already show one.
-          if (PlatformDetector.isTV()) ...[
-            SystemClock(
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(color: foregroundColor, fontWeight: .w500),
-            ),
-            const SizedBox(width: 12),
           ],
-          Consumer<CompanionRemoteProvider>(
-            builder: (context, companionRemote, _) {
-              final isDesktop = PlatformDetector.shouldActAsRemoteHost(context);
-              void openCompanionRemote() {
-                if (isDesktop) {
-                  RemoteSessionDialog.show(context);
-                } else {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => const MobileRemoteScreen()));
-                }
-              }
-
-              return FocusableActionBar(
-                key: _actionBarKey,
-                onNavigateLeft: _navigateToSidebar,
-                onNavigateDown: _focusContentFromAppBar,
-                actions: [
-                  // Companion Remote
-                  FocusableAction(
-                    onPressed: openCompanionRemote,
-                    child: Stack(
-                      children: [
-                        IconButton(
-                          icon: AppIcon(
-                            Icons.phone_android,
-                            fill: companionRemote.isConnected ? 1 : 0,
-                            color: companionRemote.isConnected ? colorScheme.primary : foregroundColor,
-                          ),
-                          onPressed: openCompanionRemote,
-                          tooltip: t.companionRemote.title,
-                        ),
-                        if (companionRemote.isConnected)
-                          Positioned(
-                            top: 6,
-                            right: 6,
-                            child: IgnorePointer(
-                              child: Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  color: Colors.green,
-                                  shape: BoxShape.circle,
-                                  border: Border.fromBorderSide(BorderSide(color: foregroundColor, width: 1)),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -752,7 +665,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               ),
               // Overlaid app bar — excluded from default focus traversal so that
               // initial/tab-switch focus lands on content (hero/hubs), not the toolbar.
-              // Toolbar buttons are still reachable via explicit UP from hero section.
+              // The mobile profile button is reachable via explicit UP from the first row.
               Positioned(top: 0, left: 0, right: 0, child: ExcludeFocusTraversal(child: _buildOverlaidAppBar())),
             ],
           );
@@ -826,7 +739,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       // Every other hub pages from its server in View All, as on phones; handing
       // it the preview items only showed that preview again.
       loadMoreItems: (hub) => hub.id == 'continue_watching' ? _discover.loadAllContinueWatching : null,
-      onNavigateUp: _focusTopActions,
       onNavigateToSidebar: _navigateToSidebar,
       tallPosterScale: TvBrowseRailLayout.compactTallPosterScale,
       widePosterScale: TvBrowseRailLayout.compactEpisodeThumbnailScale,
@@ -867,15 +779,23 @@ class _DiscoverScreenState extends State<DiscoverScreen>
               icon: Icons.error_outline,
               onRetry: _retryTvLoad,
               actionFocusNode: _tvRetryFocusNode,
-              onActionNavigateUp: _focusTopActions,
+              onActionNavigateUp: () {},
               onActionNavigateLeft: _navigateToSidebar,
               actionUseBackgroundFocus: true,
             ),
           if (!_isLoading && _errorMessage == null && browseHubs.isEmpty && !_areHubsLoading)
-            EmptyStateWidget(
-              message: t.discover.noContentAvailable,
-              subtitle: t.discover.addMediaToLibraries,
-              icon: Icons.movie,
+            Focus(
+              focusNode: _tvEmptyFocusNode,
+              skipTraversal: true,
+              onKeyEvent: (_, event) {
+                if (event.logicalKey.isLeftKey && event.isActionable) _navigateToSidebar();
+                return event.logicalKey.isDpadDirection ? KeyEventResult.handled : KeyEventResult.ignored;
+              },
+              child: EmptyStateWidget(
+                message: t.discover.noContentAvailable,
+                subtitle: t.discover.addMediaToLibraries,
+                icon: Icons.movie,
+              ),
             ),
           if (browseHubs.isNotEmpty)
             Positioned(

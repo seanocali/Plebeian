@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'design_language.dart';
 import 'gapped_track_shape.dart';
 import 'mono_tokens.dart';
 
@@ -219,15 +220,16 @@ class MonoPalette {
   int get hashCode => Object.hash(bg, surface, outline, text, textMuted, accent);
 }
 
-final Map<({MonoPalette palette, TargetPlatform platform}), ThemeData> _monoThemeCache = {};
+final Map<({MonoPalette palette, TargetPlatform platform, DesignLanguage language}), ThemeData> _monoThemeCache = {};
 
-ThemeData monoTheme(MonoPalette palette) {
+ThemeData monoTheme(MonoPalette palette, {DesignLanguage designLanguage = DesignLanguage.material}) {
   // ThemeData derives several defaults from defaultTargetPlatform.
-  final key = (palette: palette, platform: defaultTargetPlatform);
+  final platform = defaultTargetPlatform;
+  final key = (palette: palette, platform: platform, language: designLanguage.resolve(platform));
   final cached = _monoThemeCache[key];
   if (cached != null) return cached;
 
-  final theme = _buildMonoTheme(palette, platform: key.platform);
+  final theme = _buildMonoTheme(palette, platform: key.platform, language: key.language);
   _monoThemeCache[key] = theme;
   return theme;
 }
@@ -235,11 +237,23 @@ ThemeData monoTheme(MonoPalette palette) {
 /// [monoTheme] without the cache, for a palette that changes every frame: the
 /// custom theme editor's live preview would otherwise keep every intermediate
 /// palette's theme alive.
-ThemeData monoThemeUncached(MonoPalette palette) => _buildMonoTheme(palette, platform: defaultTargetPlatform);
+ThemeData monoThemeUncached(MonoPalette palette, {DesignLanguage designLanguage = DesignLanguage.material}) =>
+    _buildMonoTheme(palette, platform: defaultTargetPlatform, language: designLanguage.resolve(defaultTargetPlatform));
 
-ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
+ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform, required DesignLanguage language}) {
   final brightness = c.brightness;
   final onAccent = c.onAccent;
+  final (smallRadius, mediumRadius, largeRadius, innerRadius, groupGap) = switch (language) {
+    DesignLanguage.cupertino => (8.0, 12.0, 14.0, 0.0, 1.0),
+    DesignLanguage.fluent => (4.0, 6.0, 8.0, 4.0, 4.0),
+    _ => (8.0, 12.0, 20.0, 5.0, 2.0),
+  };
+  final cardRadius = language == DesignLanguage.fluent ? 8.0 : 14.0;
+  final buttonShape = switch (language) {
+    DesignLanguage.cupertino ||
+    DesignLanguage.fluent => RoundedRectangleBorder(borderRadius: BorderRadius.circular(mediumRadius)),
+    _ => const StadiumBorder(),
+  };
   final clickableCursor = WidgetStateProperty.resolveWith<MouseCursor>(
     (states) => states.contains(WidgetState.disabled) ? MouseCursor.defer : SystemMouseCursors.click,
   );
@@ -256,7 +270,7 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
     foregroundColor: WidgetStateProperty.resolveWith(
       (states) => states.contains(WidgetState.disabled) ? c.text.withValues(alpha: 0.38) : onAccent,
     ),
-    shape: const WidgetStatePropertyAll(StadiumBorder()),
+    shape: WidgetStatePropertyAll(buttonShape),
   );
 
   final base = ThemeData(
@@ -320,9 +334,9 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
       color: c.surface,
       elevation: 0,
       margin: .zero,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
     ),
-    inputDecorationTheme: _inputDecorationTheme(c.text, c.textMuted),
+    inputDecorationTheme: _inputDecorationTheme(c.text, c.textMuted, mediumRadius),
     elevatedButtonTheme: ElevatedButtonThemeData(style: buttonStyle),
     filledButtonTheme: FilledButtonThemeData(style: buttonStyle),
     textButtonTheme: TextButtonThemeData(style: ButtonStyle(mouseCursor: clickableCursor)),
@@ -374,14 +388,18 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
   );
 
   return base.copyWith(
-    textTheme: base.textTheme.copyWith(bodySmall: base.textTheme.bodySmall?.copyWith(color: c.textMuted)),
+    textTheme: base.textTheme.copyWith(
+      bodySmall: base.textTheme.bodySmall?.copyWith(color: c.textMuted),
+      titleLarge: language == DesignLanguage.material ? null : base.textTheme.titleLarge?.copyWith(fontWeight: .w600),
+    ),
     extensions: [
       MonoTokens(
-        radiusSm: 8,
-        radiusMd: 12,
-        radiusLg: 20,
-        radiusXs: 5,
-        groupGap: 2,
+        designLanguage: language,
+        radiusSm: smallRadius,
+        radiusMd: mediumRadius,
+        radiusLg: largeRadius,
+        radiusXs: innerRadius,
+        groupGap: groupGap,
         space: 12,
         fast: const Duration(milliseconds: 120),
         normal: const Duration(milliseconds: 200),
@@ -399,10 +417,10 @@ ThemeData _buildMonoTheme(MonoPalette c, {required TargetPlatform platform}) {
 }
 
 /// Brighter fill on focus so input focus is visible inside TV overscan.
-InputDecorationTheme _inputDecorationTheme(Color text, Color textMuted) {
+InputDecorationTheme _inputDecorationTheme(Color text, Color textMuted, double radius) {
   final unfocusedFill = text.withValues(alpha: 0.08);
   final focusedFill = text.withValues(alpha: 0.18);
-  const border = OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12)), borderSide: BorderSide.none);
+  final border = OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: BorderSide.none);
   return InputDecorationTheme(
     filled: true,
     fillColor: WidgetStateColor.resolveWith(

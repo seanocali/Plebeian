@@ -61,6 +61,26 @@ void main() {
     expect(find.text(t.companionRemote.session.startServer), findsOneWidget);
   });
 
+  testWidgets('a configured server can be disabled even if it failed to start', (tester) async {
+    final settings = await SettingsService.getInstance();
+    await settings.write(SettingsService.enableCompanionRemoteServer, true);
+    final provider = _FakeCompanionRemoteProvider();
+    addTearDown(provider.dispose);
+
+    await _pumpDialogLauncher(tester, provider);
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.companionRemote.session.serverStopped), findsWidgets);
+    expect(find.text(t.companionRemote.session.startServer), findsOneWidget);
+    await tester.tap(find.text(t.companionRemote.session.stopServer));
+    await tester.pumpAndSettle();
+
+    expect(settings.read(SettingsService.enableCompanionRemoteServer), isFalse);
+    expect(find.text(t.companionRemote.session.startServer), findsOneWidget);
+    expect(find.text(t.companionRemote.session.stopServer), findsNothing);
+  });
+
   testWidgets('D-pad can move to Minimize and close dialog', (tester) async {
     final provider = _FakeCompanionRemoteProvider();
     addTearDown(provider.dispose);

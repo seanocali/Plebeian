@@ -35,6 +35,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
           title: t.settings.display,
           children: [
             _themeSelector(),
+            _designLanguageSelector(context),
             if (PlatformDetector.isAutomotive()) _displayScaleSelector(),
             if (Platform.isAndroid) _visualEffectsSelector(context),
           ],
@@ -185,6 +186,34 @@ class AppearanceSettingsScreen extends StatelessWidget {
           destinationBuilder: (_) => const ThemeSettingsScreen(),
         );
       },
+    );
+  }
+
+  String _designLanguageLabel(DesignLanguage language) => switch (language) {
+    DesignLanguage.auto => t.settings.designLanguageAuto,
+    DesignLanguage.material => t.settings.designLanguageMaterial,
+    DesignLanguage.cupertino => t.settings.designLanguageCupertino,
+    DesignLanguage.fluent => t.settings.designLanguageFluent,
+  };
+
+  Widget _designLanguageSelector(BuildContext context) {
+    final platform = Theme.of(context).platform;
+    return SettingSelectionTile<DesignLanguage>(
+      pref: SettingsService.designLanguage,
+      icon: Icons.style,
+      title: t.settings.designLanguage,
+      subtitleBuilder: (language) => language == DesignLanguage.auto
+          ? '${_designLanguageLabel(language)} · ${_designLanguageLabel(language.resolve(platform))}'
+          : _designLanguageLabel(language),
+      options: [
+        DialogOption(
+          value: DesignLanguage.auto,
+          title: t.settings.designLanguageAuto,
+          subtitle: t.settings.designLanguageAutoDescription,
+        ),
+        for (final language in [DesignLanguage.material, DesignLanguage.cupertino, DesignLanguage.fluent])
+          DialogOption(value: language, title: _designLanguageLabel(language)),
+      ],
     );
   }
 
