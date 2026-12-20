@@ -11,7 +11,6 @@ import '../../i18n/strings.g.dart';
 import '../../models/external_player_models.dart';
 import '../../services/settings_service.dart';
 import '../../utils/dialogs.dart';
-import '../../widgets/expressive_button_group.dart';
 import '../../widgets/focusable_list_tile.dart';
 import '../../widgets/setting_tile.dart';
 import '../../widgets/settings_builder.dart';
@@ -233,7 +232,7 @@ class _AddCustomPlayerDialogState extends State<_AddCustomPlayerDialog> {
             ),
             if (!_urlSchemeOnly) ...[
               const SizedBox(height: 16),
-              ExpressiveButtonGroup<CustomPlayerType>(
+              SegmentedButton<CustomPlayerType>(
                 segments: [
                   ButtonSegment(
                     value: CustomPlayerType.command,
@@ -241,8 +240,9 @@ class _AddCustomPlayerDialogState extends State<_AddCustomPlayerDialog> {
                   ),
                   ButtonSegment(value: CustomPlayerType.urlScheme, label: Text(t.externalPlayer.playerUrlScheme)),
                 ],
-                selected: _selectedType,
-                onChanged: (value) => setState(() => _selectedType = value),
+                selected: {_selectedType},
+                expandedInsets: EdgeInsets.zero,
+                onSelectionChanged: (selection) => setState(() => _selectedType = selection.single),
               ),
             ],
             const SizedBox(height: 16),

@@ -6,7 +6,6 @@ import '../theme/fluent_design_scope.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/platform_detector.dart';
 import 'app_icon.dart';
-import 'expressive_button_group.dart';
 
 /// Standard settings-option title style, for group children that are not a
 /// [ListTile] (segmented controls, sliders) and so don't inherit its
@@ -176,7 +175,12 @@ class SegmentedSetting<T> extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          ExpressiveButtonGroup<T>(segments: segments, selected: selected, onChanged: onChanged),
+          SegmentedButton<T>(
+            segments: segments,
+            selected: {selected},
+            expandedInsets: EdgeInsets.zero,
+            onSelectionChanged: (selection) => onChanged(selection.single),
+          ),
         ],
       ),
     );

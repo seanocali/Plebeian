@@ -44,6 +44,7 @@ void main() {
     ]) {
       expect(find.text(group), findsOneWidget, reason: 'group $group missing');
     }
+    expect(find.byWidgetPredicate((widget) => widget is SegmentedButton), findsNWidgets(5));
     final scrollable = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(find.text(t.settings.liveTv), 500, scrollable: scrollable);
     expect(find.text(t.settings.liveTvDefaultFavorites), findsOneWidget);

@@ -83,6 +83,54 @@ void main() {
       expect(value, isTrue);
     });
   }
+
+  for (final language in [DesignLanguage.material, DesignLanguage.cupertino, DesignLanguage.fluent]) {
+    testWidgets('$language uses a standard segmented button with pointer and keyboard selection', (tester) async {
+      var selected = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: designTheme(Brightness.dark, designLanguage: language),
+          home: Scaffold(
+            body: Center(
+              child: SizedBox(
+                width: 320,
+                child: StatefulBuilder(
+                  builder: (context, setState) => SegmentedSetting<int>(
+                    icon: Icons.view_list,
+                    title: 'View mode',
+                    segments: const [
+                      ButtonSegment(value: 0, label: Text('First')),
+                      ButtonSegment(value: 1, label: Text('Second')),
+                      ButtonSegment(value: 2, label: Text('Third')),
+                    ],
+                    selected: selected,
+                    onChanged: (next) => setState(() => selected = next),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final control = find.byType(SegmentedButton<int>);
+      expect(control, findsOneWidget);
+      expect(tester.widget<SegmentedButton<int>>(control).selected, {0});
+
+      await tester.tap(find.text('Second'));
+      await tester.pumpAndSettle();
+      expect(selected, 1);
+
+      Focus.of(tester.element(find.text('Second'))).requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      expect(Focus.of(tester.element(find.text('Third'))).hasPrimaryFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(selected, 2);
+      expect(tester.widget<SegmentedButton<int>>(control).selected, {2});
+    });
+  }
 }
 
 double? _titleFontSize(WidgetTester tester, String text) {
