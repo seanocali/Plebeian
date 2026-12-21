@@ -98,7 +98,7 @@ function New-AppxManifest {
   <Applications>
     <Application Id="Plebeian" Executable="plebeian.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="Plebeian"
-                          Description="A modern client for Plex and Jellyfin"
+                          Description="Plex, Jellyfin, and Emby client"
                           BackgroundColor="transparent"
                           Square150x150Logo="assets\Square150x150Logo.png"
                           Square44x44Logo="assets\Square44x44Logo.png">

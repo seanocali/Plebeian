@@ -25,6 +25,7 @@ import '../../services/file_picker_service.dart';
 import '../../services/saf_storage_service.dart';
 import '../../services/settings_export_service.dart';
 import '../../providers/theme_provider.dart';
+import '../../theme/stock_material_theme.dart';
 import '../../services/account_preferences_accounts.dart';
 import '../../services/keyboard_shortcuts_service.dart';
 import '../../services/background_work_diagnostics_service.dart';
@@ -167,7 +168,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
     final hasLibraries = context.select<LibrariesProvider, bool>((p) => p.libraries.isNotEmpty);
 
     if (OverlaySheetController.maybeOf(context) != null) {
-      return _buildContent(context, hasLibraries: hasLibraries);
+      return StockMaterialTheme(child: _buildContent(context, hasLibraries: hasLibraries));
     }
 
     // Settings is hosted by MainScreen on side-navigation layouts, but it is a
@@ -176,7 +177,9 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
     // not fall back to modal routes with a competing Android back path.
     return OverlaySheetHost(
       canPop: true,
-      child: Builder(builder: (hostContext) => _buildContent(hostContext, hasLibraries: hasLibraries)),
+      child: Builder(
+        builder: (hostContext) => StockMaterialTheme(child: _buildContent(hostContext, hasLibraries: hasLibraries)),
+      ),
     );
   }
 
@@ -184,16 +187,17 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
     return Scaffold(
       body: Focus(
         onKeyEvent: _handleKeyEvent,
-        // Horizontal-only SafeArea: the groups clear a landscape notch or
-        // iPhone Duo's portrait sensor column.
-        child: SafeArea(
-          top: false,
-          bottom: false,
-          child: CustomScrollView(
-            primary: false,
-            slivers: [
-              ExcludeFocus(child: CustomAppBar(title: Text(t.settings.title), pinned: true)),
-              SliverList(
+        child: CustomScrollView(
+          primary: false,
+          slivers: [
+            ExcludeFocus(child: CustomAppBar(title: Text(t.settings.title), pinned: true)),
+            // Horizontal-only safe area: the groups clear a landscape notch or
+            // iPhone Duo's portrait sensor column. The app bar insets its own
+            // contents, so its scrolled-under tint reaches both edges.
+            SliverSafeArea(
+              top: false,
+              bottom: false,
+              sliver: SliverList(
                 delegate: SliverChildListDelegate([
                   const SizedBox(height: 8),
                   SettingsGroup(
@@ -235,9 +239,9 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
                   const SizedBox(height: 24),
                 ]),
               ),
-              const SliverSystemBottomInset(),
-            ],
-          ),
+            ),
+            const SliverSystemBottomInset(),
+          ],
         ),
       ),
     );

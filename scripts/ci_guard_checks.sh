@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Single source of truth for workflow/script guards, shared by CI and
 # scripts/ci_checks.sh. Regression tests use a glob so new test_checkers are
-# picked up automatically; checkers requiring Bun or built packages run in
+# picked up automatically; checkers requiring built packages run in
 # their owning jobs as well.
 set -euo pipefail
 shopt -s nullglob

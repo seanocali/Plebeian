@@ -31,7 +31,10 @@ class GeneralSettingsScreen extends StatelessWidget {
     return SettingsPage(
       title: Text(t.settings.general),
       children: [
-        SettingsGroup(title: t.settings.languageAndRegion, children: [_languageSelector(context)]),
+        SettingsGroup(
+          title: t.settings.languageAndRegion,
+          children: [Builder(builder: _languageSelector)],
+        ),
 
         SettingsGroup(
           title: t.settings.startup,

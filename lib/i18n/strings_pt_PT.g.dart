@@ -1342,7 +1342,6 @@ class _Translations$about$pt_PT extends Translations$about$pt {
 	@override String get title => 'Sobre';
 	@override String get openSourceLicenses => 'Licenças de código aberto';
 	@override String versionLabel({required Object version}) => 'Versão ${version}';
-	@override String get appDescription => 'Um belo cliente de Plex, Jellyfin e Emby feito com Flutter';
 	@override String get viewLicensesDescription => 'Ver as licenças de bibliotecas de terceiros';
 }
 
@@ -4042,7 +4041,6 @@ extension on TranslationsPtPt {
 			'about.title' => 'Sobre',
 			'about.openSourceLicenses' => 'Licenças de código aberto',
 			'about.versionLabel' => ({required Object version}) => 'Versão ${version}',
-			'about.appDescription' => 'Um belo cliente de Plex, Jellyfin e Emby feito com Flutter',
 			'about.viewLicensesDescription' => 'Ver as licenças de bibliotecas de terceiros',
 			'serverSelection.noServersFoundForAccount' => ({required Object username, required Object email}) => 'Nenhum servidor encontrado para ${username} (${email})',
 			'serverSelection.failedToLoadServers' => ({required Object error}) => 'Falha ao carregar servidores: ${error}',
@@ -4426,9 +4424,9 @@ extension on TranslationsPtPt {
 			'downloads.deleteCollectionDownloads' => 'Eliminar transferências',
 			'downloads.deleteCollectionDownloadsConfirm' => ({required Object title}) => 'Eliminar todas as transferências de "${title}" deste dispositivo?',
 			'downloads.collectionDownloadsDeleted' => 'Transferências eliminadas',
+			'downloads.cancelledDownloadTitle' => 'Transferência cancelada',
 			_ => null,
 		} ?? switch (path) {
-			'downloads.cancelledDownloadTitle' => 'Transferência cancelada',
 			'downloads.cancelledDownloadMessage' => 'Esta transferência foi cancelada. O que pretende fazer?',
 			'downloads.allEpisodesAlreadyDownloaded' => 'Todos os episódios já foram transferidos',
 			'downloads.resumeDownload' => 'Retomar transferência',

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/design_language.dart';
 import '../theme/fluent_design_scope.dart';
 import '../theme/mono_tokens.dart';
+import '../theme/stock_material_theme.dart';
 import '../utils/platform_detector.dart';
 import 'app_icon.dart';
 
@@ -14,10 +15,17 @@ import 'app_icon.dart';
 /// The app renders every row compactly — [ThemeData.listTileTheme] sets
 /// `dense: true` and the `Focusable*ListTile`s default to it — and Flutter
 /// draws a dense [ListTile] title at 13. Match that so a settings page reads
-/// as one family instead of one size per row type.
-TextStyle? settingsOptionTitleStyle(BuildContext context) => tokens(context).designLanguage == DesignLanguage.material
+/// as one family instead of one size per row type. Under a
+/// [StockMaterialTheme] the rows are not dense, so neither is this.
+TextStyle? settingsOptionTitleStyle(BuildContext context) =>
+    tokens(context).designLanguage == DesignLanguage.material && !usesStockMaterial(context)
     ? Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 13)
     : Theme.of(context).textTheme.bodyLarge;
+
+/// Icon colour matching a stock [ListTile]'s leading icon, for the same
+/// non-[ListTile] children. Null leaves the inherited icon colour.
+Color? settingsOptionIconColor(BuildContext context) =>
+    usesStockMaterial(context) ? Theme.of(context).colorScheme.onSurfaceVariant : null;
 
 class SettingsSectionHeader extends StatelessWidget {
   final String title;
@@ -28,7 +36,9 @@ class SettingsSectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final t = tokens(context);
-    final style = t.designLanguage == DesignLanguage.material
+    final style = usesStockMaterial(context)
+        ? theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)
+        : t.designLanguage == DesignLanguage.material
         ? theme.textTheme.labelLarge?.copyWith(color: t.textMuted, fontWeight: .w600)
         : theme.textTheme.titleMedium?.copyWith(fontWeight: .w600);
     return Padding(
@@ -38,8 +48,9 @@ class SettingsSectionHeader extends StatelessWidget {
   }
 }
 
-/// Settings section with an optional [SettingsSectionHeader] above. Material
-/// uses connected cards, Cupertino uses an inset grouped list, and Fluent
+/// Settings section with an optional [SettingsSectionHeader] above. Under a
+/// [StockMaterialTheme] rows are flat and full width. Elsewhere Material uses
+/// connected cards, Cupertino uses an inset grouped list, and Fluent
 /// uses individually bordered cards.
 ///
 /// Corner shapes are computed from the child list index, so conditional tiles
@@ -58,6 +69,8 @@ class SettingsSectionHeader extends StatelessWidget {
 class SettingsGroup extends StatelessWidget {
   final String? title;
   final List<Widget> children;
+
+  /// Inset of the cards; flat stock Material rows ignore it.
   final EdgeInsetsGeometry margin;
 
   const SettingsGroup({
@@ -70,6 +83,19 @@ class SettingsGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = tokens(context);
+    if (usesStockMaterial(context)) {
+      return Column(
+        crossAxisAlignment: .start,
+        children: [
+          if (title != null) SettingsSectionHeader(title!),
+          // Own Material so row ink is clipped to the scroll view.
+          Material(
+            type: MaterialType.transparency,
+            child: Column(children: children),
+          ),
+        ],
+      );
+    }
     return Column(
       crossAxisAlignment: .start,
       children: [
@@ -169,7 +195,7 @@ class SegmentedSetting<T> extends StatelessWidget {
         children: [
           Row(
             children: [
-              AppIcon(icon, fill: 1),
+              AppIcon(icon, fill: 1, color: settingsOptionIconColor(context)),
               const SizedBox(width: 16),
               Text(title, style: settingsOptionTitleStyle(context)),
             ],

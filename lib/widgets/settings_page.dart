@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/stock_material_theme.dart';
 import 'focused_scroll_scaffold.dart';
 
 /// Standard scaffold for settings pages made of ordinary list rows.
@@ -38,13 +39,15 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pageSlivers = slivers ?? [_buildListSliver()];
-    return FocusedScrollScaffold(
-      title: title,
-      actions: actions,
-      pinned: pinned,
-      automaticallyImplyLeading: automaticallyImplyLeading,
-      onBackPressed: onBackPressed,
-      slivers: pageSlivers,
+    return StockMaterialTheme(
+      child: FocusedScrollScaffold(
+        title: title,
+        actions: actions,
+        pinned: pinned,
+        automaticallyImplyLeading: automaticallyImplyLeading,
+        onBackPressed: onBackPressed,
+        slivers: pageSlivers,
+      ),
     );
   }
 

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../i18n/strings.g.dart';
 import '../../models/hotkey_model.dart';
 import '../../services/keyboard_shortcuts_service.dart';
+import '../../theme/stock_material_theme.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/snackbar_helper.dart';
@@ -26,48 +27,50 @@ class KeyboardShortcutsScreen extends StatelessWidget {
       builder: (context, _) {
         final hotkeys = keyboardService.hotkeys;
         final actions = hotkeys.keys.toList();
-        return FocusedScrollScaffold(
-          title: Text(t.settings.keyboardShortcuts),
-          slivers: [
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16, top: 16, right: 16),
-                child: Align(
-                  alignment: .centerRight,
-                  child: FocusableButton(
-                    onPressed: () => _resetShortcuts(context),
-                    child: TextButton(onPressed: () => _resetShortcuts(context), child: Text(t.common.reset)),
+        return StockMaterialTheme(
+          child: FocusedScrollScaffold(
+            title: Text(t.settings.keyboardShortcuts),
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 16, top: 16, right: 16),
+                  child: Align(
+                    alignment: .centerRight,
+                    child: FocusableButton(
+                      onPressed: () => _resetShortcuts(context),
+                      child: TextButton(onPressed: () => _resetShortcuts(context), child: Text(t.common.reset)),
+                    ),
                   ),
                 ),
               ),
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 8, bottom: 16),
-                child: SettingsGroup(
-                  children: [
-                    for (final action in actions)
-                      FocusableListTile(
-                        title: Text(keyboardService.getActionDisplayName(action)),
-                        subtitle: Text(action),
-                        trailing: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(
-                            border: Border.fromBorderSide(BorderSide(color: Theme.of(context).dividerColor)),
-                            borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 8, bottom: 16),
+                  child: SettingsGroup(
+                    children: [
+                      for (final action in actions)
+                        FocusableListTile(
+                          title: Text(keyboardService.getActionDisplayName(action)),
+                          subtitle: Text(action),
+                          trailing: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            decoration: BoxDecoration(
+                              border: Border.fromBorderSide(BorderSide(color: Theme.of(context).dividerColor)),
+                              borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+                            ),
+                            child: Text(
+                              keyboardService.formatHotkey(hotkeys[action]),
+                              style: const TextStyle(fontFamily: 'monospace'),
+                            ),
                           ),
-                          child: Text(
-                            keyboardService.formatHotkey(hotkeys[action]),
-                            style: const TextStyle(fontFamily: 'monospace'),
-                          ),
+                          onTap: () => _editHotkey(context, action, hotkeys[action]),
                         ),
-                        onTap: () => _editHotkey(context, action, hotkeys[action]),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

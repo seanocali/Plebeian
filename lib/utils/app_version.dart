@@ -24,6 +24,10 @@ final class AppVersion {
   /// The build number, such as `160`.
   final String? buildNumber;
 
+  /// [version] as shown to people: a zero patch is dropped, so `1.0.0` reads
+  /// `1.0`. The pubspec has to spell out all three parts.
+  String? get displayVersion => version?.replaceFirstMapped(RegExp(r'^(\d+\.\d+)\.0$'), (match) => match[1]!);
+
   /// [version] for an identity that requires one (`X-Plex-Version`, the
   /// MediaBrowser `Version`, Simkl's `app-version`, the Open Watch Party
   /// `client`), or [unknown]. Open Watch Party refuses a `client` with

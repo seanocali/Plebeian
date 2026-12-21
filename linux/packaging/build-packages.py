@@ -18,7 +18,7 @@ METADATA = {
     "vendor": "edde746",
     "maintainer": "edde746 <noreply@github.com>",
     "url": "https://github.com/seanocali/Plebeian",
-    "description": "A modern Plex and Jellyfin client for desktop and mobile",
+    "description": "Plex, Jellyfin, and Emby client",
 }
 
 ICON_SIZES = [16, 32, 48, 64, 128, 256, 512]

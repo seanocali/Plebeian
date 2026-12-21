@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plebeian/widgets/app_icon.dart';
+import '../../theme/stock_material_theme.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
 import '../../widgets/loading_indicator_box.dart';
 import '../../i18n/strings.g.dart';
@@ -47,44 +48,46 @@ class LicensesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<MergedLicenseEntry>>(
-      future: _licensesFuture,
-      builder: (context, snapshot) {
-        final mergedLicenses = snapshot.data;
-        if (mergedLicenses == null) {
-          return FocusedScrollScaffold(title: Text(t.screens.licenses), slivers: [LoadingIndicatorBox.sliver]);
-        }
+    return StockMaterialTheme(
+      child: FutureBuilder<List<MergedLicenseEntry>>(
+        future: _licensesFuture,
+        builder: (context, snapshot) {
+          final mergedLicenses = snapshot.data;
+          if (mergedLicenses == null) {
+            return FocusedScrollScaffold(title: Text(t.screens.licenses), slivers: [LoadingIndicatorBox.sliver]);
+          }
 
-        return FocusedScrollScaffold(
-          title: Text(t.screens.licenses),
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.all(16),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  final mergedLicense = mergedLicenses[index];
-                  final packageName = mergedLicense.packageName;
+          return FocusedScrollScaffold(
+            title: Text(t.screens.licenses),
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate((context, index) {
+                    final mergedLicense = mergedLicenses[index];
+                    final packageName = mergedLicense.packageName;
 
-                  return Card(
-                    margin: const EdgeInsets.only(bottom: 8),
-                    child: ListTile(
+                    final stock = usesStockMaterial(context);
+                    final tile = ListTile(
                       title: Text(
                         packageName,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .bold),
+                        style: stock ? null : Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .bold),
                       ),
                       subtitle: mergedLicense.licenseEntries.length > 1
                           ? Text(t.licenses.licensesCount(count: mergedLicense.licenseEntries.length))
                           : null,
                       trailing: const AppIcon(Icons.chevron_right, fill: 1),
                       onTap: () => _showLicenseDetail(context, mergedLicense),
-                    ),
-                  );
-                }, childCount: mergedLicenses.length),
+                    );
+                    if (stock) return Material(type: MaterialType.transparency, child: tile);
+                    return Card(margin: const EdgeInsets.only(bottom: 8), child: tile);
+                  }, childCount: mergedLicenses.length),
+                ),
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 
@@ -106,71 +109,76 @@ class _LicenseDetailScreen extends StatelessWidget {
     final packageName = mergedLicense.packageName;
     final licenseEntries = mergedLicense.licenseEntries;
 
-    return FocusedScrollScaffold(
-      title: Text(packageName),
-      slivers: [
-        SliverPadding(
-          padding: const EdgeInsets.all(16),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              if (mergedLicense.allPackageNames.length > 1)
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        Text(
-                          t.licenses.relatedPackages,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .bold),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(mergedLicense.allPackageNames.join(', '), style: Theme.of(context).textTheme.bodyMedium),
-                      ],
-                    ),
-                  ),
-                ),
-              if (mergedLicense.allPackageNames.length > 1) const SizedBox(height: 16),
-
-              ...licenseEntries.asMap().entries.map((entry) {
-                final index = entry.key;
-                final license = entry.value;
-                final isMultipleLicenses = licenseEntries.length > 1;
-
-                return Column(
-                  children: [
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: .start,
-                          children: [
-                            Text(
-                              isMultipleLicenses ? t.licenses.licenseNumber(number: index + 1) : t.licenses.license,
-                              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .bold),
-                            ),
-                            const SizedBox(height: 16),
-                            ...license.paragraphs.map((paragraph) {
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 16),
-                                child: SelectableText(
-                                  paragraph.text,
-                                  style: TextStyle(fontFamily: paragraph.indent > 0 ? 'monospace' : null, fontSize: 14),
-                                ),
-                              );
-                            }),
-                          ],
-                        ),
+    return StockMaterialTheme(
+      child: FocusedScrollScaffold(
+        title: Text(packageName),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.all(16),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([
+                if (mergedLicense.allPackageNames.length > 1)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: .start,
+                        children: [
+                          Text(
+                            t.licenses.relatedPackages,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .bold),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(mergedLicense.allPackageNames.join(', '), style: Theme.of(context).textTheme.bodyMedium),
+                        ],
                       ),
                     ),
-                    if (index < licenseEntries.length - 1) const SizedBox(height: 16),
-                  ],
-                );
-              }),
-            ]),
+                  ),
+                if (mergedLicense.allPackageNames.length > 1) const SizedBox(height: 16),
+
+                ...licenseEntries.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final license = entry.value;
+                  final isMultipleLicenses = licenseEntries.length > 1;
+
+                  return Column(
+                    children: [
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: .start,
+                            children: [
+                              Text(
+                                isMultipleLicenses ? t.licenses.licenseNumber(number: index + 1) : t.licenses.license,
+                                style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: .bold),
+                              ),
+                              const SizedBox(height: 16),
+                              ...license.paragraphs.map((paragraph) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: 16),
+                                  child: SelectableText(
+                                    paragraph.text,
+                                    style: TextStyle(
+                                      fontFamily: paragraph.indent > 0 ? 'monospace' : null,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                );
+                              }),
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (index < licenseEntries.length - 1) const SizedBox(height: 16),
+                    ],
+                  );
+                }),
+              ]),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

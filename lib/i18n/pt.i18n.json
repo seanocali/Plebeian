@@ -1251,7 +1251,6 @@
     "title": "Sobre",
     "openSourceLicenses": "Licenças de código aberto",
     "versionLabel": "Versão ${version}",
-    "appDescription": "Um belo cliente de Plex, Jellyfin e Emby feito com Flutter",
     "viewLicensesDescription": "Ver as licenças de bibliotecas de terceiros"
   },
   "serverSelection": {

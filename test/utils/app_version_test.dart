@@ -14,6 +14,13 @@ void main() {
     expect(appVersion.label, '2.26.0+160');
   });
 
+  test('the displayed version drops only a zero patch', () async {
+    for (final (version, shown) in [('1.0.0', '1.0'), ('1.2.0', '1.2'), ('1.0.3', '1.0.3'), ('1.0.10', '1.0.10')]) {
+      expect((await AppVersion.read(() async => _packageInfo(version: version))).displayVersion, shown);
+    }
+    expect((await AppVersion.read(() async => _packageInfo(version: ''))).displayVersion, isNull);
+  });
+
   test('a blank version, as a split Linux install reports, is unknown', () async {
     for (final version in ['', '   ']) {
       final appVersion = await AppVersion.read(() async => _packageInfo(version: version, buildNumber: ''));

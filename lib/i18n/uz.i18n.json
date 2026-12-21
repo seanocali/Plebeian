@@ -1251,7 +1251,6 @@
     "title": "Dastur haqida",
     "openSourceLicenses": "Ochiq kodli litsenziyalar",
     "versionLabel": "Versiya ${version}",
-    "appDescription": "Flutter asosidagi qulay Plex, Jellyfin va Emby mijozi",
     "viewLicensesDescription": "Uchinchi tomon kutubxonalarining litsenziyalarini koʻrish"
   },
   "serverSelection": {

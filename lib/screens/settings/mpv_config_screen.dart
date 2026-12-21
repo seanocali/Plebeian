@@ -11,6 +11,7 @@ import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../mixins/controller_disposer_mixin.dart';
 import '../../models/mpv_config_models.dart';
+import '../../theme/stock_material_theme.dart';
 import '../../utils/dialogs.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/debouncer.dart';
@@ -247,33 +248,35 @@ class _MpvConfigScreenState extends State<MpvConfigScreen> with ListenableBindin
               unawaited(_flushAndPop());
             }
           },
-          child: FocusedScrollScaffold(
-            title: Text(t.screens.mpvConfig),
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.all(16),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate([
-                    _buildConfigEditor(),
-                    if (Platform.isLinux) ...[
-                      const SizedBox(height: 8),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Text(
-                          t.mpvConfig.embeddedVoHint,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          child: StockMaterialTheme(
+            child: FocusedScrollScaffold(
+              title: Text(t.screens.mpvConfig),
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.all(16),
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate([
+                      _buildConfigEditor(),
+                      if (Platform.isLinux) ...[
+                        const SizedBox(height: 8),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Text(
+                            t.mpvConfig.embeddedVoHint,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          ),
                         ),
-                      ),
-                    ],
-                    const SizedBox(height: 16),
-                    _buildPresetsCard(),
-                    const SizedBox(height: 24),
-                  ]),
+                      ],
+                      const SizedBox(height: 16),
+                      _buildPresetsCard(),
+                      const SizedBox(height: 24),
+                    ]),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },

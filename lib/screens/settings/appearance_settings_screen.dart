@@ -205,7 +205,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const AppIcon(Icons.grid_view, fill: 1),
+                  AppIcon(Icons.grid_view, fill: 1, color: settingsOptionIconColor(context)),
                   const SizedBox(width: 16),
                   Text(t.settings.libraryDensity, style: settingsOptionTitleStyle(context)),
                 ],
@@ -243,7 +243,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const AppIcon(Icons.format_size, fill: 1),
+                  AppIcon(Icons.format_size, fill: 1, color: settingsOptionIconColor(context)),
                   const SizedBox(width: 16),
                   Text(t.settings.displayScale, style: settingsOptionTitleStyle(context)),
                   const Spacer(),

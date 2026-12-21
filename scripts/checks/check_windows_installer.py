@@ -63,7 +63,7 @@ require(
 )
 require(
     "OutputBaseFilename=plebeian-windows-installer" in iss,
-    "the release asset name is referenced by the appcast, winget and the website",
+    "the release asset name is referenced by the appcast and winget",
 )
 require(
     "ArchitecturesAllowed=$ArchAllowed" in iss

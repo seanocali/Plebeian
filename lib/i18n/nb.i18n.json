@@ -1251,7 +1251,6 @@
     "title": "Om",
     "openSourceLicenses": "Lisenser for åpen kildekode",
     "versionLabel": "Versjon ${version}",
-    "appDescription": "En vakker Plex-, Jellyfin- og Emby-klient for Flutter",
     "viewLicensesDescription": "Vis lisenser for tredjepartsbiblioteker"
   },
   "serverSelection": {

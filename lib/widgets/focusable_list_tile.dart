@@ -8,11 +8,25 @@ import '../focus/focusable_tile_mixin.dart';
 import '../theme/design_language.dart';
 import '../theme/fluent_design_scope.dart';
 import '../theme/mono_tokens.dart';
+import '../theme/stock_material_theme.dart';
 import '../utils/platform_detector.dart';
 import 'clickable_cursor.dart';
 
 DesignLanguage _designLanguageOf(BuildContext context) =>
     Theme.of(context).extension<MonoTokens>()?.designLanguage ?? DesignLanguage.material;
+
+/// Row density for the Material tiles below: roomy in cars, Flutter's own
+/// defaults under a [StockMaterialTheme], else the app-wide compact size the
+/// tile asked for.
+({bool dense, VisualDensity? visualDensity}) _materialDensity(
+  BuildContext context, {
+  required bool dense,
+  required VisualDensity? visualDensity,
+}) {
+  if (PlatformDetector.isAutomotive()) return (dense: false, visualDensity: VisualDensity.standard);
+  if (usesStockMaterial(context)) return (dense: false, visualDensity: null);
+  return (dense: dense, visualDensity: visualDensity);
+}
 
 /// A ListTile that accepts a FocusNode for keyboard/controller navigation.
 ///
@@ -119,8 +133,6 @@ class _FocusableListTileState extends State<FocusableListTile> with FocusableTil
 
   @override
   Widget build(BuildContext context) {
-    final automotive = PlatformDetector.isAutomotive();
-
     // Always mounted, even without onLongPress: adding/removing this wrapper
     // would remount the ListTile and drop its ink focus highlight.
     // _handleKeyEvent ignores events while onLongPress is null.
@@ -131,12 +143,14 @@ class _FocusableListTileState extends State<FocusableListTile> with FocusableTil
         if (!hasFocus) _selectLongPress.reset();
       },
       onKeyEvent: _handleKeyEvent,
-      child: _buildTile(automotive),
+      child: _buildTile(context),
     );
   }
 
-  Widget _buildTile(bool automotive) {
-    final useStandardDensity = automotive || _designLanguageOf(context) != DesignLanguage.material;
+  Widget _buildTile(BuildContext context) {
+    final density = _designLanguageOf(context) == DesignLanguage.material
+        ? _materialDensity(context, dense: widget.dense, visualDensity: widget.visualDensity)
+        : (dense: false, visualDensity: VisualDensity.standard);
     return MouseRegion(
       cursor: widget.enabled && (widget.onTap != null || widget.onLongPress != null)
           ? SystemMouseCursors.click
@@ -148,11 +162,11 @@ class _FocusableListTileState extends State<FocusableListTile> with FocusableTil
         trailing: widget.trailing,
         onTap: widget.onTap,
         onLongPress: widget.onLongPress,
-        dense: useStandardDensity ? false : widget.dense,
+        dense: density.dense,
         enabled: widget.enabled,
         selected: widget.selected,
         contentPadding: widget.contentPadding,
-        visualDensity: useStandardDensity ? VisualDensity.standard : widget.visualDensity,
+        visualDensity: density.visualDensity,
         focusNode: effectiveFocusNode,
         autofocus: widget.autofocus,
         horizontalTitleGap: widget.horizontalTitleGap,
@@ -230,7 +244,6 @@ class _FocusableSwitchListTileState extends State<FocusableSwitchListTile>
 
   @override
   Widget build(BuildContext context) {
-    final automotive = PlatformDetector.isAutomotive();
     final designLanguage = _designLanguageOf(context);
     if (designLanguage != DesignLanguage.material) {
       final control = designLanguage == DesignLanguage.cupertino
@@ -262,6 +275,7 @@ class _FocusableSwitchListTileState extends State<FocusableSwitchListTile>
         ),
       );
     }
+    final density = _materialDensity(context, dense: widget.dense, visualDensity: widget.visualDensity);
     return ClickableCursor(
       enabled: widget.onChanged != null,
       child: SwitchListTile(
@@ -270,8 +284,8 @@ class _FocusableSwitchListTileState extends State<FocusableSwitchListTile>
         secondary: widget.secondary,
         value: widget.value,
         onChanged: widget.onChanged,
-        dense: automotive ? false : widget.dense,
-        visualDensity: automotive ? VisualDensity.standard : widget.visualDensity,
+        dense: density.dense,
+        visualDensity: density.visualDensity,
         contentPadding: widget.contentPadding,
         focusNode: effectiveFocusNode,
         autofocus: widget.autofocus,
@@ -326,7 +340,7 @@ class _FocusableCheckboxListTileState extends State<FocusableCheckboxListTile>
 
   @override
   Widget build(BuildContext context) {
-    final automotive = PlatformDetector.isAutomotive();
+    final density = _materialDensity(context, dense: widget.dense, visualDensity: widget.visualDensity);
     return ClickableCursor(
       enabled: widget.onChanged != null,
       child: CheckboxListTile(
@@ -336,8 +350,8 @@ class _FocusableCheckboxListTileState extends State<FocusableCheckboxListTile>
         value: widget.value,
         onChanged: widget.onChanged,
         tristate: widget.tristate,
-        dense: automotive ? false : widget.dense,
-        visualDensity: automotive ? VisualDensity.standard : widget.visualDensity,
+        dense: density.dense,
+        visualDensity: density.visualDensity,
         contentPadding: widget.contentPadding,
         focusNode: effectiveFocusNode,
         autofocus: widget.autofocus,

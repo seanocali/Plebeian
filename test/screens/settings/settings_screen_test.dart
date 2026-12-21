@@ -147,7 +147,7 @@ void main() {
     expect(find.text(t.companionRemote.session.startServer), findsOneWidget);
   });
 
-  testWidgets('migrated rows retain the shared compact row geometry and activation', (tester) async {
+  testWidgets('migrated rows share the stock Material row geometry and activation', (tester) async {
     final harness = await _pumpSettingsScreen(tester);
     addTearDown(() => harness.dispose(tester));
 
@@ -187,10 +187,8 @@ void main() {
         find.descendant(of: focusableFinder, matching: find.byType(ListTile)),
       );
 
-      expect(focusable.dense, isTrue, reason: '${row.title} must use the shared compact row density');
-      expect(focusable.visualDensity, const VisualDensity(vertical: -3));
-      expect(materialTile.dense, isTrue);
-      expect(materialTile.visualDensity, const VisualDensity(vertical: -3));
+      expect(materialTile.dense, isFalse, reason: '${row.title} must use the stock row density');
+      expect(materialTile.visualDensity, isNull);
       expect(focusable.onTap, isNotNull, reason: '${row.title} must remain pointer activatable');
       expect(materialTile.onTap, isNotNull);
       expect(materialTile.focusNode, isNotNull, reason: '${row.title} must remain D-pad focusable');
@@ -222,7 +220,7 @@ void main() {
     expect(find.text(t.settings.clearImageCache), findsWidgets);
   });
 
-  testWidgets('special download and generic update rows keep rich content on the shared compact row', (tester) async {
+  testWidgets('special download and generic update rows keep rich content on the stock Material row', (tester) async {
     final harness = await _pumpSettingsScreen(tester);
     addTearDown(() => harness.dispose(tester));
 
@@ -237,10 +235,8 @@ void main() {
       final subtitle = downloadTile.subtitle! as Text;
 
       expect(_navigationTileFor(t.settings.downloadLocationDefault), findsNothing);
-      expect(materialDownloadTile.dense, isTrue);
-      expect(materialDownloadTile.visualDensity, const VisualDensity(vertical: -3));
-      expect(downloadTile.dense, isTrue);
-      expect(downloadTile.visualDensity, const VisualDensity(vertical: -3));
+      expect(materialDownloadTile.dense, isFalse);
+      expect(materialDownloadTile.visualDensity, isNull);
       expect(downloadTile.leading, isA<AppIcon>());
       expect(downloadTile.trailing, isA<AppIcon>());
       expect(subtitle.maxLines, 2);
@@ -272,10 +268,8 @@ void main() {
     final updateTile = tester.widget<FocusableListTile>(updateTileFinder);
 
     expect(_navigationTileFor(t.settings.checkForUpdates), findsNothing);
-    expect(updateTile.dense, isTrue);
-    expect(materialUpdateTile.dense, isTrue);
-    expect(materialUpdateTile.visualDensity, const VisualDensity(vertical: -3));
-    expect(updateTile.visualDensity, const VisualDensity(vertical: -3));
+    expect(materialUpdateTile.dense, isFalse);
+    expect(materialUpdateTile.visualDensity, isNull);
     expect(updateTile.trailing, isA<AppIcon>());
     expect(updateTile.onTap, isNotNull);
     expect(find.descendant(of: updateTileFinder, matching: find.byType(LoadingIndicatorBox)), findsNothing);

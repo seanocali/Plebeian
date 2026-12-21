@@ -50,13 +50,11 @@ resolved, delete it from this list.
      Anything that identifies the publisher, receives user data, or serves
      update and release metadata is not.
 
-5. **Privacy policy matches the shipping app.**
-   `website/src/routes/privacy/+page.svelte` must describe only what the
-   release actually does. It currently lists removed integrations (Trakt,
-   Simkl, MyAnimeList, AniList), Plebeian-hosted services that don't exist
-   (crash reporting, log upload, sign-in handoff, Discord artwork), and a wrong
-   canonical URL. Re-check it whenever a feature that sends data is added or
-   removed.
+5. **Privacy policy matches the shipping app.** `PRIVACY.md` must describe only
+   what the release actually does. It says Plebeian has no servers and sends the
+   developer no crash reports or logs, so rewrite it before releasing a build
+   with a `SENTRY_DSN` or `PLEBEIAN_SERVER_URL`. Re-check it whenever a feature
+   that sends data is added or removed.
 
 6. **GPL-3.0 compliance.** Keep the attribution to Plezy by edde746 (README and
    in-app About/licenses), keep `LICENSE`, and make sure the source for every
