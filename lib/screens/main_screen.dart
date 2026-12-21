@@ -1867,7 +1867,8 @@ class _MainScreenState extends State<MainScreen>
   }
 
   /// Mobile has no drawer, so Discover's toolbar avatar opens the same
-  /// profile list as a menu.
+  /// profile list as a menu, or the account screen when there is no other
+  /// profile to list.
   Future<void> _openProfileMenu(BuildContext anchorContext) async {
     if (_switchingProfile) return;
     final anchor = anchorContext.findRenderObject() as RenderBox?;
@@ -1875,7 +1876,10 @@ class _MainScreenState extends State<MainScreen>
 
     final profiles = context.read<ActiveProfileProvider>();
     final others = serverAccountOptions(profiles).where((option) => option.account.id != profiles.activeId).toList();
-    if (others.isEmpty) return;
+    if (others.isEmpty) {
+      _openAccounts();
+      return;
+    }
     final selection = await showAdaptiveAppMenu<Profile>(
       anchorContext,
       anchorRect: anchor.localToGlobal(Offset.zero) & anchor.size,
@@ -1895,6 +1899,16 @@ class _MainScreenState extends State<MainScreen>
       ],
     );
     if (selection != null && mounted) await _switchProfile(selection);
+  }
+
+  void _openAccounts() {
+    if (_switchingProfile) return;
+    unawaited(
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).push(MaterialPageRoute<void>(builder: (_) => const AccountSwitchScreen())),
+    );
   }
 
   Future<void> _switchProfile(Profile profile) async {
@@ -2238,6 +2252,7 @@ class _MainScreenState extends State<MainScreen>
                                 },
                                 onNavigateToContent: _focusContent,
                                 onSwitchProfile: (profile) => unawaited(_switchProfile(profile)),
+                                onOpenAccounts: _openAccounts,
                                 onFloatingPanelChanged: (floating) {
                                   if (_isSidebarFloatingPanel == floating) return;
                                   setState(() => _isSidebarFloatingPanel = floating);

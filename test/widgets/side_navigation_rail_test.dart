@@ -137,6 +137,7 @@ Future<void> _pumpBasicRail(
   ValueChanged<bool>? onFloatingPanelChanged,
   ActiveProfileProvider? activeProfiles,
   ValueChanged<Profile>? onSwitchProfile,
+  VoidCallback? onOpenAccounts,
 }) async {
   await SettingsService.getInstance();
 
@@ -164,6 +165,7 @@ Future<void> _pumpBasicRail(
     onLibrarySelected: (_) {},
     onFloatingPanelChanged: onFloatingPanelChanged,
     onSwitchProfile: onSwitchProfile,
+    onOpenAccounts: onOpenAccounts,
   );
 
   await tester.pumpWidget(
@@ -280,6 +282,34 @@ void main() {
     await tester.tap(find.text('Media · Jellyfin'));
     await tester.pumpAndSettle();
     expect(selections, [embyAccount, jellyAccount]);
+  });
+
+  testWidgets('the profile row opens the account screen when there is no other profile', (tester) async {
+    TvDetectionService.debugSetAppleTVOverride(true);
+    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    final createdAt = DateTime(2026);
+    final plex = PlexAccountConnection(
+      id: 'plex',
+      accountToken: 'token',
+      clientIdentifier: 'client',
+      accountLabel: 'Alex',
+      createdAt: createdAt,
+    );
+    final alex = Profile.plexHome(id: 'alex', displayName: 'Alex', parentConnectionId: plex.id, createdAt: createdAt);
+    final profiles = _FakeActiveProfileProvider({alex: plex});
+    addTearDown(profiles.dispose);
+    var opened = 0;
+    await _pumpBasicRail(
+      tester,
+      isSidebarFocused: true,
+      activeProfiles: profiles,
+      onSwitchProfile: (_) => fail('there is no other profile to switch to'),
+      onOpenAccounts: () => opened++,
+    );
+
+    await tester.tap(find.text(t.profiles.profile));
+    await tester.pumpAndSettle();
+    expect(opened, 1);
   });
 
   testWidgets('closed TV rail is slim and keeps primary icons centered', (tester) async {

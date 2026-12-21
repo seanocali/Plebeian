@@ -410,6 +410,10 @@ class SideNavigationRail extends StatefulWidget {
   /// submenu. Null hides the profile row.
   final ValueChanged<Profile>? onSwitchProfile;
 
+  /// Called when the profile row is tapped and there is no other profile to
+  /// offer in the submenu.
+  final VoidCallback? onOpenAccounts;
+
   /// Called when the rail starts or stops floating over the content as an
   /// M3E modal panel, so the shell can scrim the content it covers. Docked
   /// expansion (always-open, D-pad focus) displaces content and never scrims.
@@ -429,6 +433,7 @@ class SideNavigationRail extends StatefulWidget {
     this.onFloatingPanelChanged,
     this.onReconnect,
     this.onSwitchProfile,
+    this.onOpenAccounts,
   });
 
   @override
@@ -1231,7 +1236,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   }
 
   /// The active profile. Tapping it opens the submenu of the other profiles
-  /// the connected servers offer (Plex Home users, Jellyfin/Emby accounts).
+  /// the connected servers offer (Plex Home users, Jellyfin/Emby accounts), or
+  /// the account screen when there are none.
   Widget _buildProfileItem(
     Profile profile, {
     required String? avatarUrl,
@@ -1257,7 +1263,11 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
       isSelected: false,
       isCollapsed: isCollapsed,
       onTap: () {
-        if (canSwitch) setState(() => _profileMenuExpanded = !_profileMenuExpanded);
+        if (canSwitch) {
+          setState(() => _profileMenuExpanded = !_profileMenuExpanded);
+        } else {
+          widget.onOpenAccounts?.call();
+        }
       },
       focusNode: _focusTracker.get(_kProfile),
       onNavigateRight: widget.onNavigateToContent,
