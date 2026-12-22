@@ -7,18 +7,24 @@ import 'design_language.dart';
 import 'gapped_track_shape.dart';
 import 'mono_tokens.dart';
 
-final Map<({Brightness brightness, TargetPlatform platform, DesignLanguage language}), ThemeData> _themes = {};
+final Map<({Brightness brightness, TargetPlatform platform, DesignLanguage language, bool roundCorners}), ThemeData>
+_themes = {};
 
 /// Rendering colours come from the selected design system. The app's shared
 /// widgets consume those colours through Material's scheme and layout tokens.
-ThemeData designTheme(Brightness brightness, {DesignLanguage designLanguage = DesignLanguage.material}) {
+ThemeData designTheme(
+  Brightness brightness, {
+  DesignLanguage designLanguage = DesignLanguage.material,
+  bool roundCorners = true,
+}) {
   final platform = defaultTargetPlatform;
   final language = designLanguage.resolve(platform);
   return _themes.putIfAbsent((
     brightness: brightness,
     platform: platform,
     language: language,
-  ), () => _buildTheme(brightness, platform, language));
+    roundCorners: roundCorners,
+  ), () => _buildTheme(brightness, platform, language, roundCorners));
 }
 
 typedef _DesignColors = ({ColorScheme scheme, Color background, Color card});
@@ -82,7 +88,7 @@ _DesignColors _designColors(Brightness brightness, TargetPlatform platform, Desi
 Color _foregroundOn(Color background) =>
     ThemeData.estimateBrightnessForColor(background) == Brightness.dark ? Colors.white : Colors.black;
 
-ThemeData _buildTheme(Brightness brightness, TargetPlatform platform, DesignLanguage language) {
+ThemeData _buildTheme(Brightness brightness, TargetPlatform platform, DesignLanguage language, bool roundCorners) {
   final colors = _designColors(brightness, platform, language);
   final scheme = colors.scheme;
   final (smallRadius, mediumRadius, largeRadius, innerRadius, groupGap) = switch (language) {
@@ -185,6 +191,7 @@ ThemeData _buildTheme(Brightness brightness, TargetPlatform platform, DesignLang
     extensions: [
       MonoTokens(
         designLanguage: language,
+        roundCorners: roundCorners,
         radiusSm: smallRadius,
         radiusMd: mediumRadius,
         radiusLg: largeRadius,

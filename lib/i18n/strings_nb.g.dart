@@ -169,10 +169,6 @@ class _Translations$common$nb extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Kapittel ${number}';
 	@override String get reconnect => 'Koble til på nytt';
 	@override String get viewAll => 'Vis alle';
-	@override String get checkingNetwork => 'Sjekker nettverk...';
-	@override String get loadingServers => 'Laster servere...';
-	@override String get connectingToServers => 'Kobler til servere...';
-	@override String get startingOfflineMode => 'Starter frakoblet modus...';
 	@override String get loading => 'Laster...';
 	@override String get fullscreen => 'Fullskjerm';
 	@override String get exitFullscreen => 'Avslutt fullskjerm';
@@ -233,7 +229,7 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get seriesPoster => 'Serieplakat';
 	@override String get seasonPoster => 'Sesongplakat';
 	@override String get episodeThumbnail => 'Miniatyrbilde';
-	@override String get showHeroSectionDescription => 'Vis en karusell med fremhevet innhold på startskjermen';
+	@override String get showHeroSectionDescription => 'Vis bilde og detaljer for den markerte tittelen øverst på startskjermen';
 	@override String get secondsLabel => 'Sekunder';
 	@override String get minutesLabel => 'Minutter';
 	@override String get secondsShort => 's';
@@ -269,6 +265,10 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Sidefeltet forblir utvidet og innholdsområdet tilpasser seg';
 	@override String get showUnwatchedCount => 'Vis antall usette';
 	@override String get showUnwatchedCountDescription => 'Vis antall usette episoder på serier og sesonger';
+	@override String get theme => 'Tema';
+	@override String get themeDefault => 'Standard';
+	@override String get trendyRoundCorners => 'Trendy runde hjørner';
+	@override String get trendyRoundCornersDescription => 'Avrund hjørnene på plakater, miniatyrbilder og sidefeltet';
 	@override String get showWatchedIndicators => 'Vis sett-indikatorer';
 	@override String get showWatchedIndicatorsDescription => 'Vis et hakemerke på sette filmer, serier og episoder';
 	@override String get showEpisodeNumberOnCards => 'Vis episodenummer på kort';
@@ -2903,10 +2903,6 @@ extension on TranslationsNb {
 			'common.chapterNumber' => ({required Object number}) => 'Kapittel ${number}',
 			'common.reconnect' => 'Koble til på nytt',
 			'common.viewAll' => 'Vis alle',
-			'common.checkingNetwork' => 'Sjekker nettverk...',
-			'common.loadingServers' => 'Laster servere...',
-			'common.connectingToServers' => 'Kobler til servere...',
-			'common.startingOfflineMode' => 'Starter frakoblet modus...',
 			'common.loading' => 'Laster...',
 			'common.fullscreen' => 'Fullskjerm',
 			'common.exitFullscreen' => 'Avslutt fullskjerm',
@@ -2963,7 +2959,7 @@ extension on TranslationsNb {
 			'settings.seriesPoster' => 'Serieplakat',
 			'settings.seasonPoster' => 'Sesongplakat',
 			'settings.episodeThumbnail' => 'Miniatyrbilde',
-			'settings.showHeroSectionDescription' => 'Vis en karusell med fremhevet innhold på startskjermen',
+			'settings.showHeroSectionDescription' => 'Vis bilde og detaljer for den markerte tittelen øverst på startskjermen',
 			'settings.secondsLabel' => 'Sekunder',
 			'settings.minutesLabel' => 'Minutter',
 			'settings.secondsShort' => 's',
@@ -2999,6 +2995,10 @@ extension on TranslationsNb {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidefeltet forblir utvidet og innholdsområdet tilpasser seg',
 			'settings.showUnwatchedCount' => 'Vis antall usette',
 			'settings.showUnwatchedCountDescription' => 'Vis antall usette episoder på serier og sesonger',
+			'settings.theme' => 'Tema',
+			'settings.themeDefault' => 'Standard',
+			'settings.trendyRoundCorners' => 'Trendy runde hjørner',
+			'settings.trendyRoundCornersDescription' => 'Avrund hjørnene på plakater, miniatyrbilder og sidefeltet',
 			'settings.showWatchedIndicators' => 'Vis sett-indikatorer',
 			'settings.showWatchedIndicatorsDescription' => 'Vis et hakemerke på sette filmer, serier og episoder',
 			'settings.showEpisodeNumberOnCards' => 'Vis episodenummer på kort',

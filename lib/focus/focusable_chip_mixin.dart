@@ -92,7 +92,7 @@ mixin FocusableChipStateMixin<T extends StatefulWidget> on State<T> {
         _selectLongPress.reset();
       }
       // Same convention as FocusableTileStateMixin: a chip inside a
-      // scrollable strip (TabChipStrip, filter bars) reveals itself on
+      // scrollable strip (tab bars, filter bars) reveals itself on
       // focus; a no-op when no ancestor scrollable exists. Keyboard/D-pad
       // sessions only — pointer-mode focus is programmatic and invisible,
       // so revealing it would yank the strip (issue #2031).

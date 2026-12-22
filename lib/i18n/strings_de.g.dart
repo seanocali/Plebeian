@@ -169,10 +169,6 @@ class _Translations$common$de extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Kapitel ${number}';
 	@override String get reconnect => 'Erneut verbinden';
 	@override String get viewAll => 'Alle anzeigen';
-	@override String get checkingNetwork => 'Netzwerk wird geprüft...';
-	@override String get loadingServers => 'Server werden geladen...';
-	@override String get connectingToServers => 'Verbindung zu Servern wird hergestellt …';
-	@override String get startingOfflineMode => 'Offlinemodus wird gestartet...';
 	@override String get loading => 'Wird geladen …';
 	@override String get fullscreen => 'Vollbild';
 	@override String get exitFullscreen => 'Vollbild verlassen';
@@ -233,7 +229,7 @@ class _Translations$settings$de extends Translations$settings$en {
 	@override String get seriesPoster => 'Serienposter';
 	@override String get seasonPoster => 'Staffelposter';
 	@override String get episodeThumbnail => 'Vorschaubild';
-	@override String get showHeroSectionDescription => 'Bereich mit empfohlenen Inhalten auf der Startseite anzeigen';
+	@override String get showHeroSectionDescription => 'Bild und Details des ausgewählten Titels oben auf der Startseite anzeigen';
 	@override String get secondsLabel => 'Sekunden';
 	@override String get minutesLabel => 'Minuten';
 	@override String get secondsShort => 's';
@@ -269,6 +265,10 @@ class _Translations$settings$de extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Seitenleiste bleibt erweitert und Inhaltsbereich passt sich an';
 	@override String get showUnwatchedCount => 'Anzahl nicht gesehener Folgen anzeigen';
 	@override String get showUnwatchedCountDescription => 'Zeigt die Anzahl nicht gesehener Episoden bei Serien und Staffeln an';
+	@override String get theme => 'Design';
+	@override String get themeDefault => 'Standard';
+	@override String get trendyRoundCorners => 'Trendige runde Ecken';
+	@override String get trendyRoundCornersDescription => 'Ecken von Postern, Vorschaubildern und der Seitenleiste abrunden';
 	@override String get showWatchedIndicators => 'Gesehen-Markierungen anzeigen';
 	@override String get showWatchedIndicatorsDescription => 'Zeigt ein Häkchen bei gesehenen Filmen, Serien und Episoden an';
 	@override String get showEpisodeNumberOnCards => 'Episodennummer auf Karten anzeigen';
@@ -2903,10 +2903,6 @@ extension on TranslationsDe {
 			'common.chapterNumber' => ({required Object number}) => 'Kapitel ${number}',
 			'common.reconnect' => 'Erneut verbinden',
 			'common.viewAll' => 'Alle anzeigen',
-			'common.checkingNetwork' => 'Netzwerk wird geprüft...',
-			'common.loadingServers' => 'Server werden geladen...',
-			'common.connectingToServers' => 'Verbindung zu Servern wird hergestellt …',
-			'common.startingOfflineMode' => 'Offlinemodus wird gestartet...',
 			'common.loading' => 'Wird geladen …',
 			'common.fullscreen' => 'Vollbild',
 			'common.exitFullscreen' => 'Vollbild verlassen',
@@ -2963,7 +2959,7 @@ extension on TranslationsDe {
 			'settings.seriesPoster' => 'Serienposter',
 			'settings.seasonPoster' => 'Staffelposter',
 			'settings.episodeThumbnail' => 'Vorschaubild',
-			'settings.showHeroSectionDescription' => 'Bereich mit empfohlenen Inhalten auf der Startseite anzeigen',
+			'settings.showHeroSectionDescription' => 'Bild und Details des ausgewählten Titels oben auf der Startseite anzeigen',
 			'settings.secondsLabel' => 'Sekunden',
 			'settings.minutesLabel' => 'Minuten',
 			'settings.secondsShort' => 's',
@@ -2999,6 +2995,10 @@ extension on TranslationsDe {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Seitenleiste bleibt erweitert und Inhaltsbereich passt sich an',
 			'settings.showUnwatchedCount' => 'Anzahl nicht gesehener Folgen anzeigen',
 			'settings.showUnwatchedCountDescription' => 'Zeigt die Anzahl nicht gesehener Episoden bei Serien und Staffeln an',
+			'settings.theme' => 'Design',
+			'settings.themeDefault' => 'Standard',
+			'settings.trendyRoundCorners' => 'Trendige runde Ecken',
+			'settings.trendyRoundCornersDescription' => 'Ecken von Postern, Vorschaubildern und der Seitenleiste abrunden',
 			'settings.showWatchedIndicators' => 'Gesehen-Markierungen anzeigen',
 			'settings.showWatchedIndicatorsDescription' => 'Zeigt ein Häkchen bei gesehenen Filmen, Serien und Episoden an',
 			'settings.showEpisodeNumberOnCards' => 'Episodennummer auf Karten anzeigen',

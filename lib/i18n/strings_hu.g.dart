@@ -169,10 +169,6 @@ class _Translations$common$hu extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => '${number}. fejezet';
 	@override String get reconnect => 'Újracsatlakozás';
 	@override String get viewAll => 'Összes megtekintése';
-	@override String get checkingNetwork => 'Hálózat ellenőrzése...';
-	@override String get loadingServers => 'Szerverek betöltése...';
-	@override String get connectingToServers => 'Csatlakozás a szerverekhez...';
-	@override String get startingOfflineMode => 'Kapcsolat nélküli mód indítása...';
 	@override String get loading => 'Betöltés...';
 	@override String get fullscreen => 'Teljes képernyő';
 	@override String get exitFullscreen => 'Kilépés a teljes képernyőből';
@@ -233,7 +229,7 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get seriesPoster => 'Sorozatborító';
 	@override String get seasonPoster => 'Évadborító';
 	@override String get episodeThumbnail => 'Bélyegkép';
-	@override String get showHeroSectionDescription => 'Kiemelt tartalmak sávjának megjelenítése a kezdőlapon';
+	@override String get showHeroSectionDescription => 'A kijelölt cím képének és adatainak megjelenítése a kezdőlap tetején';
 	@override String get secondsLabel => 'Másodperc';
 	@override String get minutesLabel => 'Perc';
 	@override String get secondsShort => 'mp';
@@ -269,6 +265,10 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Az oldalsáv kibontva marad, a tartalom területe igazodik hozzá';
 	@override String get showUnwatchedCount => 'Nem látott elemek számának megjelenítése';
 	@override String get showUnwatchedCountDescription => 'Megjeleníti a még nem látott epizódok számát a sorozatoknál és évadoknál';
+	@override String get theme => 'Téma';
+	@override String get themeDefault => 'Alapértelmezett';
+	@override String get trendyRoundCorners => 'Divatos lekerekített sarkok';
+	@override String get trendyRoundCornersDescription => 'A poszterek, bélyegképek és az oldalsáv sarkainak lekerekítése';
 	@override String get showWatchedIndicators => 'Megtekintésjelölők megjelenítése';
 	@override String get showWatchedIndicatorsDescription => 'Pipa megjelenítése a megtekintett filmeken, sorozatokon és epizódokon';
 	@override String get showEpisodeNumberOnCards => 'Epizódszám megjelenítése a kártyákon';
@@ -2903,10 +2903,6 @@ extension on TranslationsHu {
 			'common.chapterNumber' => ({required Object number}) => '${number}. fejezet',
 			'common.reconnect' => 'Újracsatlakozás',
 			'common.viewAll' => 'Összes megtekintése',
-			'common.checkingNetwork' => 'Hálózat ellenőrzése...',
-			'common.loadingServers' => 'Szerverek betöltése...',
-			'common.connectingToServers' => 'Csatlakozás a szerverekhez...',
-			'common.startingOfflineMode' => 'Kapcsolat nélküli mód indítása...',
 			'common.loading' => 'Betöltés...',
 			'common.fullscreen' => 'Teljes képernyő',
 			'common.exitFullscreen' => 'Kilépés a teljes képernyőből',
@@ -2963,7 +2959,7 @@ extension on TranslationsHu {
 			'settings.seriesPoster' => 'Sorozatborító',
 			'settings.seasonPoster' => 'Évadborító',
 			'settings.episodeThumbnail' => 'Bélyegkép',
-			'settings.showHeroSectionDescription' => 'Kiemelt tartalmak sávjának megjelenítése a kezdőlapon',
+			'settings.showHeroSectionDescription' => 'A kijelölt cím képének és adatainak megjelenítése a kezdőlap tetején',
 			'settings.secondsLabel' => 'Másodperc',
 			'settings.minutesLabel' => 'Perc',
 			'settings.secondsShort' => 'mp',
@@ -2999,6 +2995,10 @@ extension on TranslationsHu {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Az oldalsáv kibontva marad, a tartalom területe igazodik hozzá',
 			'settings.showUnwatchedCount' => 'Nem látott elemek számának megjelenítése',
 			'settings.showUnwatchedCountDescription' => 'Megjeleníti a még nem látott epizódok számát a sorozatoknál és évadoknál',
+			'settings.theme' => 'Téma',
+			'settings.themeDefault' => 'Alapértelmezett',
+			'settings.trendyRoundCorners' => 'Divatos lekerekített sarkok',
+			'settings.trendyRoundCornersDescription' => 'A poszterek, bélyegképek és az oldalsáv sarkainak lekerekítése',
 			'settings.showWatchedIndicators' => 'Megtekintésjelölők megjelenítése',
 			'settings.showWatchedIndicatorsDescription' => 'Pipa megjelenítése a megtekintett filmeken, sorozatokon és epizódokon',
 			'settings.showEpisodeNumberOnCards' => 'Epizódszám megjelenítése a kártyákon',

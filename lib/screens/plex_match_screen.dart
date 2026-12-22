@@ -19,6 +19,7 @@ import '../widgets/focused_scroll_scaffold.dart';
 import '../widgets/pill_input_decoration.dart';
 import '../widgets/optimized_media_image.dart';
 import '../widgets/loading_indicator_box.dart';
+import '../theme/mono_tokens.dart';
 
 /// Fix / apply a metadata match on a movie or show. Plex-only feature; the
 /// underlying [PlexClient.findMatches]/[PlexClient.applyMatch] endpoints
@@ -232,7 +233,7 @@ class _PlexMatchScreenState extends State<PlexMatchScreen> with ControllerDispos
           width: 48,
           height: 72,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(trendyRadius(context, 4)),
             child: OptimizedMediaImage(
               client: _client,
               imagePath: result.thumb,

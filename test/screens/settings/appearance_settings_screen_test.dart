@@ -53,6 +53,31 @@ void main() {
     expect(find.text(t.settings.autoHidePerformanceOverlay), findsNothing);
   });
 
+  testWidgets('Theme is the first setting and offers Default', (tester) async {
+    final theme = ThemeProvider();
+    addTearDown(theme.dispose);
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ThemeProvider>.value(
+        value: theme,
+        child: MaterialApp(theme: designTheme(Brightness.dark), home: const AppearanceSettingsScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Default'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Theme')).dy,
+      lessThan(tester.getTopLeft(find.text(t.settings.designLanguage)).dy),
+    );
+
+    await tester.tap(find.text('Theme'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey(AppTheme.standard)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey(AppTheme.standard)), findsNothing);
+    expect(SettingsService.instance.read(SettingsService.appTheme), AppTheme.standard);
+  });
+
   testWidgets('Design Language persists and switches the settings UI live', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(1000, 3000);
@@ -65,17 +90,12 @@ void main() {
       ChangeNotifierProvider<ThemeProvider>.value(
         value: theme,
         child: Consumer<ThemeProvider>(
-          builder: (_, provider, _) => MaterialApp(
-            theme: provider.lightTheme,
-            darkTheme: provider.darkTheme,
-            home: const AppearanceSettingsScreen(),
-          ),
+          builder: (_, provider, _) => MaterialApp(theme: provider.theme, home: const AppearanceSettingsScreen()),
         ),
       ),
     );
     await tester.pumpAndSettle();
     expect(SettingsService.instance.read(SettingsService.designLanguage), DesignLanguage.auto);
-    expect(find.text('Theme'), findsNothing);
 
     for (final language in [
       DesignLanguage.cupertino,

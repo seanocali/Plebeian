@@ -94,7 +94,7 @@ import '../utils/tone_mapped_logo_image.dart';
 import '../widgets/episode_card.dart';
 import '../widgets/fitting_title_text.dart';
 import '../utils/media_navigation_helper.dart';
-import '../widgets/focusable_tab_chip.dart';
+import '../widgets/focusable_tab_bar.dart';
 import '../widgets/hub_section.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/rasterized_gradient.dart';
@@ -462,7 +462,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
   }
 
   final Map<int, GlobalKey<MediaContextMenuState>> _seasonContextMenuKeys = {};
-  final ScrollController _seasonTabsScrollController = ScrollController();
+  final _seasonTabsScrollController = TabBarScrollController();
   final FocusNode _firstEpisodeFocusNode = FocusNode(debugLabel: 'first_episode');
   final FocusNode _lastEpisodeFocusNode = FocusNode(debugLabel: 'last_episode');
   final FocusNode _initialEpisodeFocusNode = FocusNode(debugLabel: 'initial_episode');
@@ -2563,11 +2563,68 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     scrollContextToCenter(_seasonTabFocusNodes[index].context);
   }
 
-  /// Build inline season tab chips with LEFT/RIGHT/DOWN focus navigation
+  /// Build the inline season tab bar with LEFT/RIGHT/DOWN focus navigation
   Widget _buildSeasonTabs() {
     return SettingValueBuilder<bool>(
       pref: SettingsService.showSeasonPostersOnTabs,
       builder: (context, showPosters, _) => _buildSeasonTabsContent(context, showPosters),
+    );
+  }
+
+  /// The poster above a season tab's label, or null when the season has none.
+  Widget? _buildSeasonTabPoster(MediaItem season) {
+    final posterPath = season.thumbPath;
+    if (posterPath == null || posterPath.isEmpty) return null;
+    const posterWidth = 72.0;
+    const posterHeight = 108.0;
+    final localArtwork = _buildOfflineArtworkIfAvailable(
+      context,
+      artworkPaths: [posterPath],
+      fit: BoxFit.cover,
+      imageType: ImageType.poster,
+      placeholder: (context, url) => const PlaceholderContainer(),
+      errorWidget: (context, url, error) => const PlaceholderContainer(),
+    );
+    return SizedBox(
+      width: posterWidth,
+      height: posterHeight,
+      child:
+          localArtwork ??
+          (widget.isOffline
+              ? const PlaceholderContainer()
+              : Builder(
+                  builder: (context) {
+                    final pixelRatio = MediaImageHelper.artworkPixelRatio(context);
+                    final client = _getMediaClientForMetadata(context);
+                    final imageUrl = MediaImageHelper.getOptimizedImageUrl(
+                      client: client,
+                      thumbPath: posterPath,
+                      maxWidth: posterWidth,
+                      maxHeight: posterHeight,
+                      pixelRatio: pixelRatio,
+                      imageType: ImageType.poster,
+                    );
+                    final (memWidth, memHeight) = MediaImageHelper.getMemCacheDimensions(
+                      displayWidth: (posterWidth * pixelRatio).round(),
+                      displayHeight: (posterHeight * pixelRatio).round(),
+                      imageType: ImageType.poster,
+                    );
+                    return Image(
+                      image: MediaImageHelper.serverArtworkProvider(
+                        imageUrl: imageUrl,
+                        memWidth: memWidth,
+                        memHeight: memHeight,
+                      ),
+                      fit: BoxFit.cover,
+                      filterQuality: MediaImageHelper.artworkFilterQuality(context, ImageType.poster),
+                      errorBuilder: (context, error, stackTrace) => const PlaceholderContainer(),
+                      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+                        if (wasSynchronouslyLoaded || frame != null) return child;
+                        return const PlaceholderContainer();
+                      },
+                    );
+                  },
+                )),
     );
   }
 
@@ -2576,134 +2633,58 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
 
     return HorizontalScrollWithArrows(
       controller: _seasonTabsScrollController,
-      builder: (scrollController) => SingleChildScrollView(
-        controller: scrollController,
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: List.generate(_seasons.length, (index) {
-            final season = _seasons[index];
-            final contextMenuKey = _seasonContextMenuKeys.putIfAbsent(index, () => GlobalKey<MediaContextMenuState>());
-            Offset? tapPosition;
-            final posterPath = season.thumbPath;
-            Widget? topImage;
-            if (showSeasonPosters && posterPath != null && posterPath.isNotEmpty) {
-              const posterWidth = 72.0;
-              const posterHeight = 108.0;
-              final localArtwork = _buildOfflineArtworkIfAvailable(
-                context,
-                artworkPaths: [posterPath],
-                fit: BoxFit.cover,
-                imageType: ImageType.poster,
-                placeholder: (context, url) => const PlaceholderContainer(),
-                errorWidget: (context, url, error) => const PlaceholderContainer(),
-              );
-              topImage = SizedBox(
-                width: posterWidth,
-                height: posterHeight,
-                child:
-                    localArtwork ??
-                    (widget.isOffline
-                        ? const PlaceholderContainer()
-                        : Builder(
-                            builder: (context) {
-                              final pixelRatio = MediaImageHelper.artworkPixelRatio(context);
-                              final client = _getMediaClientForMetadata(context);
-                              final imageUrl = MediaImageHelper.getOptimizedImageUrl(
-                                client: client,
-                                thumbPath: posterPath,
-                                maxWidth: posterWidth,
-                                maxHeight: posterHeight,
-                                pixelRatio: pixelRatio,
-                                imageType: ImageType.poster,
-                              );
-                              final (memWidth, memHeight) = MediaImageHelper.getMemCacheDimensions(
-                                displayWidth: (posterWidth * pixelRatio).round(),
-                                displayHeight: (posterHeight * pixelRatio).round(),
-                                imageType: ImageType.poster,
-                              );
-                              return Image(
-                                image: MediaImageHelper.serverArtworkProvider(
-                                  imageUrl: imageUrl,
-                                  memWidth: memWidth,
-                                  memHeight: memHeight,
-                                ),
-                                fit: BoxFit.cover,
-                                filterQuality: MediaImageHelper.artworkFilterQuality(context, ImageType.poster),
-                                errorBuilder: (context, error, stackTrace) => const PlaceholderContainer(),
-                                frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-                                  if (wasSynchronouslyLoaded || frame != null) return child;
-                                  return const PlaceholderContainer();
-                                },
-                              );
-                            },
-                          )),
-              );
+      builder: (_) => FocusableTabBar(
+        scrollController: _seasonTabsScrollController,
+        selectedIndex: _selectedSeasonIndex,
+        tabWrapper: (index, tab) => MediaContextMenu(
+          key: _seasonContextMenuKeys.putIfAbsent(index, () => GlobalKey<MediaContextMenuState>()),
+          item: _seasons[index],
+          onRefresh: (source) {
+            _watchStateChanged = true;
+            unawaited(_refreshItemInPlace(source));
+          },
+          onListRefresh: () {
+            if (widget.isOffline) {
+              _loadSeasonsFromDownloads();
+            } else {
+              _loadSeasons();
             }
-            return Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: MediaContextMenu(
-                key: contextMenuKey,
-                item: season,
-                onRefresh: (source) {
-                  _watchStateChanged = true;
-                  unawaited(_refreshItemInPlace(source));
-                },
-                onListRefresh: () {
-                  if (widget.isOffline) {
-                    _loadSeasonsFromDownloads();
-                  } else {
-                    _loadSeasons();
-                  }
-                },
-                child: GestureDetector(
-                  onTapDown: (details) => tapPosition = details.globalPosition,
-                  onLongPress: () => _showSeasonTabContextMenu(index, position: tapPosition),
-                  onSecondaryTapDown: (details) => tapPosition = details.globalPosition,
-                  onSecondaryTap: () => _showSeasonTabContextMenu(index, position: tapPosition),
-                  child: FocusableTabChip(
-                    label: season.title!,
-                    isSelected: index == _selectedSeasonIndex,
-                    topImage: topImage,
-                    focusNode: _seasonTabFocusNodes.length > index ? _seasonTabFocusNodes[index] : null,
-                    onSelect: () {
-                      if (index == _selectedSeasonIndex) return;
-                      _selectSeason(index);
-                    },
-                    onNavigateLeft: index > 0
-                        ? () {
-                            final newIndex = index - 1;
-                            _selectSeason(newIndex);
-                            _seasonTabFocusNodes[newIndex].requestFocus();
-                            _scrollSeasonTabIntoView(newIndex);
-                          }
-                        : null,
-                    onNavigateRight: index < _seasons.length - 1
-                        ? () {
-                            final newIndex = index + 1;
-                            _selectSeason(newIndex);
-                            _seasonTabFocusNodes[newIndex].requestFocus();
-                            _scrollSeasonTabIntoView(newIndex);
-                          }
-                        : null,
-                    onNavigateDown: () {
-                      if (PlatformDetector.isTV()) {
-                        _tvDetailRailKey.currentState?.requestFocus();
-                        return;
-                      }
-                      _firstEpisodeFocusNode.requestFocus();
-                    },
-                    onLongPress: () => _showSeasonTabContextMenu(index),
-                    onBack: () {
-                      Navigator.of(context).maybePop();
-                    },
-                  ),
-                ),
-              ),
-            );
-          }),
+          },
+          child: tab,
         ),
+        tabs: [
+          for (final (index, season) in _seasons.indexed)
+            FocusableTabItem(
+              label: season.title!,
+              topImage: showSeasonPosters ? _buildSeasonTabPoster(season) : null,
+              focusNode: _seasonTabFocusNodes.length > index ? _seasonTabFocusNodes[index] : null,
+              onSelect: () {
+                if (index == _selectedSeasonIndex) return;
+                _selectSeason(index);
+              },
+              onNavigateLeft: index > 0 ? () => _moveToSeasonTab(index - 1) : null,
+              onNavigateRight: index < _seasons.length - 1 ? () => _moveToSeasonTab(index + 1) : null,
+              onNavigateDown: () {
+                if (PlatformDetector.isTV()) {
+                  _tvDetailRailKey.currentState?.requestFocus();
+                  return;
+                }
+                _firstEpisodeFocusNode.requestFocus();
+              },
+              onContextMenu: (position) => _showSeasonTabContextMenu(index, position: position),
+              onBack: () {
+                Navigator.of(context).maybePop();
+              },
+            ),
+        ],
       ),
     );
+  }
+
+  void _moveToSeasonTab(int index) {
+    _selectSeason(index);
+    _seasonTabFocusNodes[index].requestFocus();
+    _scrollSeasonTabIntoView(index);
   }
 
   /// Handle key events for the extras row (locked focus pattern)

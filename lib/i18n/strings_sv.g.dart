@@ -169,10 +169,6 @@ class _Translations$common$sv extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Kapitel ${number}';
 	@override String get reconnect => 'Återanslut';
 	@override String get viewAll => 'Visa alla';
-	@override String get checkingNetwork => 'Kontrollerar nätverk...';
-	@override String get loadingServers => 'Laddar servrar...';
-	@override String get connectingToServers => 'Ansluter till servrar...';
-	@override String get startingOfflineMode => 'Startar offlineläge...';
 	@override String get loading => 'Laddar...';
 	@override String get fullscreen => 'Helskärm';
 	@override String get exitFullscreen => 'Avsluta helskärm';
@@ -233,7 +229,7 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get seriesPoster => 'Serieaffisch';
 	@override String get seasonPoster => 'Säsongsaffisch';
 	@override String get episodeThumbnail => 'Miniatyr';
-	@override String get showHeroSectionDescription => 'Visa en karusell med utvalt innehåll på startsidan';
+	@override String get showHeroSectionDescription => 'Visa bild och information om den markerade titeln högst upp på startsidan';
 	@override String get secondsLabel => 'Sekunder';
 	@override String get minutesLabel => 'Minuter';
 	@override String get secondsShort => 's';
@@ -269,6 +265,10 @@ class _Translations$settings$sv extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Sidofältet förblir utfällt och innehållsytan anpassas efter det';
 	@override String get showUnwatchedCount => 'Visa antal osedda';
 	@override String get showUnwatchedCountDescription => 'Visa antal osedda avsnitt för serier och säsonger';
+	@override String get theme => 'Tema';
+	@override String get themeDefault => 'Standard';
+	@override String get trendyRoundCorners => 'Trendiga runda hörn';
+	@override String get trendyRoundCornersDescription => 'Runda av hörnen på affischer, miniatyrer och sidofältet';
 	@override String get showWatchedIndicators => 'Visa seddmarkeringar';
 	@override String get showWatchedIndicatorsDescription => 'Visa en bock på sedda filmer, serier och avsnitt';
 	@override String get showEpisodeNumberOnCards => 'Visa avsnittsnummer på kort';
@@ -2903,10 +2903,6 @@ extension on TranslationsSv {
 			'common.chapterNumber' => ({required Object number}) => 'Kapitel ${number}',
 			'common.reconnect' => 'Återanslut',
 			'common.viewAll' => 'Visa alla',
-			'common.checkingNetwork' => 'Kontrollerar nätverk...',
-			'common.loadingServers' => 'Laddar servrar...',
-			'common.connectingToServers' => 'Ansluter till servrar...',
-			'common.startingOfflineMode' => 'Startar offlineläge...',
 			'common.loading' => 'Laddar...',
 			'common.fullscreen' => 'Helskärm',
 			'common.exitFullscreen' => 'Avsluta helskärm',
@@ -2963,7 +2959,7 @@ extension on TranslationsSv {
 			'settings.seriesPoster' => 'Serieaffisch',
 			'settings.seasonPoster' => 'Säsongsaffisch',
 			'settings.episodeThumbnail' => 'Miniatyr',
-			'settings.showHeroSectionDescription' => 'Visa en karusell med utvalt innehåll på startsidan',
+			'settings.showHeroSectionDescription' => 'Visa bild och information om den markerade titeln högst upp på startsidan',
 			'settings.secondsLabel' => 'Sekunder',
 			'settings.minutesLabel' => 'Minuter',
 			'settings.secondsShort' => 's',
@@ -2999,6 +2995,10 @@ extension on TranslationsSv {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidofältet förblir utfällt och innehållsytan anpassas efter det',
 			'settings.showUnwatchedCount' => 'Visa antal osedda',
 			'settings.showUnwatchedCountDescription' => 'Visa antal osedda avsnitt för serier och säsonger',
+			'settings.theme' => 'Tema',
+			'settings.themeDefault' => 'Standard',
+			'settings.trendyRoundCorners' => 'Trendiga runda hörn',
+			'settings.trendyRoundCornersDescription' => 'Runda av hörnen på affischer, miniatyrer och sidofältet',
 			'settings.showWatchedIndicators' => 'Visa seddmarkeringar',
 			'settings.showWatchedIndicatorsDescription' => 'Visa en bock på sedda filmer, serier och avsnitt',
 			'settings.showEpisodeNumberOnCards' => 'Visa avsnittsnummer på kort',

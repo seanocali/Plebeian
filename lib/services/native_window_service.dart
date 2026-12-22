@@ -42,11 +42,4 @@ class NativeWindowService {
     if (!Platform.isWindows) return false;
     return await _channel.invokeMethod<bool>('isFullScreen') ?? false;
   }
-
-  /// Theme the window frame (title bar) dark or light. The runner follows the
-  /// OS app theme until the first call.
-  static Future<void> setDarkMode(bool dark) async {
-    if (!Platform.isWindows) return;
-    await _channel.invokeMethod<void>('setDarkMode', dark);
-  }
 }

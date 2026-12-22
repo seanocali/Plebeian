@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/gamepad_service.dart';
 import '../screens/main_screen.dart';
 import '../widgets/overlay_sheet.dart';
-import '../widgets/focusable_tab_chip.dart';
+import '../widgets/focusable_tab_bar.dart';
 
 /// Mixin that provides common tab navigation infrastructure.
 ///
@@ -100,23 +100,47 @@ mixin TabNavigationMixin<T extends StatefulWidget> on State<T>, TickerProviderSt
     MainScreenFocusScope.focusSidebarOf(context);
   }
 
-  /// Shared tab chip builder — eliminates duplication between screens.
+  /// Shared tab bar builder — eliminates duplication between screens. Takes one
+  /// label per tab, in [tabController] order.
   ///
   /// [onNavigateToActions] moves focus into the app bar's right-aligned
   /// [FocusableActionBar]. It fires both on RIGHT from the last tab and on UP
   /// from any tab, so every screen with that layout gets a consistent remote
   /// path to its app bar actions.
-  Widget buildTabChip(
+  Widget buildTabBar(
+    List<String> labels, {
+    required VoidCallback onSelectWhenActive,
+    required VoidCallback onNavigateDown,
+    VoidCallback? onNavigateToActions,
+    bool showDivider = true,
+  }) {
+    return FocusableTabBar(
+      controller: tabController,
+      showDivider: showDivider,
+      tabs: [
+        for (final (index, label) in labels.indexed)
+          _buildTab(
+            label,
+            index,
+            onSelectWhenActive: onSelectWhenActive,
+            onNavigateDown: onNavigateDown,
+            onNavigateToActions: onNavigateToActions,
+          ),
+      ],
+    );
+  }
+
+  FocusableTabItem _buildTab(
     String label,
     int index, {
     required VoidCallback onSelectWhenActive,
     required VoidCallback onNavigateDown,
-    VoidCallback? onNavigateToActions,
+    required VoidCallback? onNavigateToActions,
   }) {
+    // Read now: a tap has already moved the controller when onSelect runs.
     final isSelected = tabController.index == index;
-    return FocusableTabChip(
+    return FocusableTabItem(
       label: label,
-      isSelected: isSelected,
       focusNode: getTabChipFocusNode(index),
       onSelect: () {
         if (isSelected) {

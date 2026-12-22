@@ -4,6 +4,12 @@ import 'design_language.dart';
 
 MonoTokens tokens(BuildContext context) => Theme.of(context).extension<MonoTokens>()!;
 
+/// Corner radius for a poster, thumbnail or the navigation drawer, [rounded] by
+/// default: square while the Trendy Round Corners setting is off. Circular artwork
+/// (people, artists) and the cards and rows around artwork do not use it.
+double trendyRadius(BuildContext context, double rounded) =>
+    (Theme.of(context).extension<MonoTokens>()?.roundCorners ?? true) ? rounded : 0;
+
 /// M3E connected-group geometry for item [index] of a [count]-item group:
 /// large radii on the group's outer corners, small radii between adjacent
 /// items. Pair with `MonoTokens.groupGap` spacing for the hairline gaps.
@@ -18,6 +24,9 @@ BorderRadius groupItemRadii(BuildContext context, int index, int count) {
 @immutable
 class MonoTokens extends ThemeExtension<MonoTokens> {
   final DesignLanguage designLanguage;
+
+  /// Whether posters, thumbnails and the drawer have rounded corners; see [trendyRadius].
+  final bool roundCorners;
 
   /// Effectively-stadium radius for pill shapes; the renderer proportionally
   /// clamps oversized RRect radii (same trick as FocusableButton).
@@ -54,6 +63,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
 
   const MonoTokens({
     this.designLanguage = DesignLanguage.material,
+    this.roundCorners = true,
     required this.radiusSm,
     required this.radiusMd,
     required this.radiusLg,
@@ -75,6 +85,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
   @override
   MonoTokens copyWith({
     DesignLanguage? designLanguage,
+    bool? roundCorners,
     double? radiusSm,
     double? radiusMd,
     double? radiusLg,
@@ -93,6 +104,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
     Color? accent,
   }) => MonoTokens(
     designLanguage: designLanguage ?? this.designLanguage,
+    roundCorners: roundCorners ?? this.roundCorners,
     radiusSm: radiusSm ?? this.radiusSm,
     radiusMd: radiusMd ?? this.radiusMd,
     radiusLg: radiusLg ?? this.radiusLg,
@@ -119,6 +131,7 @@ class MonoTokens extends ThemeExtension<MonoTokens> {
         Duration(milliseconds: lerpDouble(a.inMilliseconds.toDouble(), b.inMilliseconds.toDouble(), t)!.round());
     return MonoTokens(
       designLanguage: t < 0.5 ? designLanguage : other.designLanguage,
+      roundCorners: t < 0.5 ? roundCorners : other.roundCorners,
       radiusSm: lerpDouble(radiusSm, other.radiusSm, t)!,
       radiusMd: lerpDouble(radiusMd, other.radiusMd, t)!,
       radiusLg: lerpDouble(radiusLg, other.radiusLg, t)!,

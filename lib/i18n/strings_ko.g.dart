@@ -169,10 +169,6 @@ class _Translations$common$ko extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => '챕터 ${number}';
 	@override String get reconnect => '다시 연결';
 	@override String get viewAll => '모두 보기';
-	@override String get checkingNetwork => '네트워크 확인 중...';
-	@override String get loadingServers => '서버 로딩 중...';
-	@override String get connectingToServers => '서버 연결 중...';
-	@override String get startingOfflineMode => '오프라인 모드 시작 중...';
 	@override String get loading => '로딩 중...';
 	@override String get fullscreen => '전체 화면';
 	@override String get exitFullscreen => '전체 화면 종료';
@@ -233,7 +229,7 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get seriesPoster => '시리즈 포스터';
 	@override String get seasonPoster => '시즌 포스터';
 	@override String get episodeThumbnail => '썸네일';
-	@override String get showHeroSectionDescription => '홈 화면에 주요 콘텐츠 캐러셀(슬라이드) 표시';
+	@override String get showHeroSectionDescription => '선택한 작품의 이미지와 세부 정보를 홈 화면 상단에 표시';
 	@override String get secondsLabel => '초';
 	@override String get minutesLabel => '분';
 	@override String get secondsShort => '초';
@@ -269,6 +265,10 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => '사이드바가 확장된 상태로 유지되고 콘텐츠 영역이 맞춰집니다';
 	@override String get showUnwatchedCount => '미시청 수 표시';
 	@override String get showUnwatchedCountDescription => '시리즈 및 시즌에 미시청 에피소드 수 표시';
+	@override String get theme => '테마';
+	@override String get themeDefault => '기본';
+	@override String get trendyRoundCorners => '트렌디한 둥근 모서리';
+	@override String get trendyRoundCornersDescription => '포스터, 썸네일, 사이드바의 모서리를 둥글게 표시합니다';
 	@override String get showWatchedIndicators => '시청 표시 보이기';
 	@override String get showWatchedIndicatorsDescription => '시청한 영화, 프로그램, 에피소드에 체크 표시를 표시합니다';
 	@override String get showEpisodeNumberOnCards => '카드에 에피소드 번호 표시';
@@ -2892,10 +2892,6 @@ extension on TranslationsKo {
 			'common.chapterNumber' => ({required Object number}) => '챕터 ${number}',
 			'common.reconnect' => '다시 연결',
 			'common.viewAll' => '모두 보기',
-			'common.checkingNetwork' => '네트워크 확인 중...',
-			'common.loadingServers' => '서버 로딩 중...',
-			'common.connectingToServers' => '서버 연결 중...',
-			'common.startingOfflineMode' => '오프라인 모드 시작 중...',
 			'common.loading' => '로딩 중...',
 			'common.fullscreen' => '전체 화면',
 			'common.exitFullscreen' => '전체 화면 종료',
@@ -2952,7 +2948,7 @@ extension on TranslationsKo {
 			'settings.seriesPoster' => '시리즈 포스터',
 			'settings.seasonPoster' => '시즌 포스터',
 			'settings.episodeThumbnail' => '썸네일',
-			'settings.showHeroSectionDescription' => '홈 화면에 주요 콘텐츠 캐러셀(슬라이드) 표시',
+			'settings.showHeroSectionDescription' => '선택한 작품의 이미지와 세부 정보를 홈 화면 상단에 표시',
 			'settings.secondsLabel' => '초',
 			'settings.minutesLabel' => '분',
 			'settings.secondsShort' => '초',
@@ -2988,6 +2984,10 @@ extension on TranslationsKo {
 			'settings.alwaysKeepSidebarOpenDescription' => '사이드바가 확장된 상태로 유지되고 콘텐츠 영역이 맞춰집니다',
 			'settings.showUnwatchedCount' => '미시청 수 표시',
 			'settings.showUnwatchedCountDescription' => '시리즈 및 시즌에 미시청 에피소드 수 표시',
+			'settings.theme' => '테마',
+			'settings.themeDefault' => '기본',
+			'settings.trendyRoundCorners' => '트렌디한 둥근 모서리',
+			'settings.trendyRoundCornersDescription' => '포스터, 썸네일, 사이드바의 모서리를 둥글게 표시합니다',
 			'settings.showWatchedIndicators' => '시청 표시 보이기',
 			'settings.showWatchedIndicatorsDescription' => '시청한 영화, 프로그램, 에피소드에 체크 표시를 표시합니다',
 			'settings.showEpisodeNumberOnCards' => '카드에 에피소드 번호 표시',

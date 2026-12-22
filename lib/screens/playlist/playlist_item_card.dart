@@ -194,7 +194,7 @@ class PlaylistItemCardState extends State<PlaylistItemCard> with ContextMenuTapM
           child: Stack(
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.all(Radius.circular(6)),
+                borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
                 child: OptimizedMediaImage(
                   // Backend-neutral lookup so Jellyfin items render via their own
                   // image transcoder; null falls through to the placeholder below.
@@ -221,7 +221,7 @@ class PlaylistItemCardState extends State<PlaylistItemCard> with ContextMenuTapM
     return Container(
       width: size.width,
       height: size.height,
-      decoration: BoxDecoration(color: Colors.grey[850], borderRadius: const BorderRadius.all(Radius.circular(6))),
+      decoration: BoxDecoration(color: Colors.grey[850], borderRadius: BorderRadius.circular(trendyRadius(context, 6))),
       child: AppIcon(_fallbackIcon(item), fill: 1, color: Colors.grey, size: 24),
     );
   }

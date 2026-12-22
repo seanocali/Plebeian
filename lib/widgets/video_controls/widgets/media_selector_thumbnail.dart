@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app_icon.dart';
+import '../../../theme/mono_tokens.dart';
 
 class MediaSelectorThumbnail extends StatelessWidget {
   final double width;
@@ -34,7 +35,7 @@ class MediaSelectorThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.all(Radius.circular(radius));
+    final borderRadius = BorderRadius.circular(trendyRadius(context, radius));
     final child = thumbnail != null
         ? _maybeBlurThumbnail(thumbnail!)
         : Container(

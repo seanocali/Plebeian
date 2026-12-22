@@ -29,7 +29,7 @@ import '../widgets/desktop_app_bar.dart';
 import '../widgets/loading_indicator_box.dart';
 import '../widgets/search_input_field.dart';
 import '../widgets/focusable_media_card.dart';
-import '../widgets/focusable_tab_chip.dart';
+import '../widgets/focusable_filter_chip.dart';
 import '../widgets/person_search_row.dart';
 import '../utils/focus_utils.dart';
 import 'libraries/state_messages.dart';
@@ -462,8 +462,7 @@ class _SearchScreenState extends State<SearchScreen>
 
   Widget _buildFilterChips() {
     // Chips trap RIGHT to keep focus inside the strip (see
-    // FocusableChipStateMixin), so left/right neighbors are wired explicitly,
-    // like every other tab-chip strip.
+    // FocusableChipStateMixin), so left/right neighbors are wired explicitly.
     final filters = _filterOptions;
     return SliverToBoxAdapter(
       child: Padding(
@@ -471,27 +470,30 @@ class _SearchScreenState extends State<SearchScreen>
         // results sliver below shrinks its top padding to match (16/16 visual
         // rhythm around the strip instead of the default 24/24).
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: TabChipStrip(
-          children: [
-            for (final (index, filter) in filters.indexed) ...[
-              if (index > 0) const SizedBox(width: 8),
-              FocusableTabChip(
-                label: _filterLabel(filter),
-                isSelected: _selectedFilter == filter,
-                focusNode: _chipFocusNode(filter),
-                onSelect: () => _selectFilter(filter),
-                onNavigateLeft: index == 0
-                    ? _navigateToSidebar
-                    : () => _chipFocusNode(filters[index - 1]).requestFocus(),
-                onNavigateRight: index < filters.length - 1
-                    ? () => _chipFocusNode(filters[index + 1]).requestFocus()
-                    : null,
-                onNavigateUp: focusSearchInput,
-                onNavigateDown: _focusFirstResult,
-                onBack: _navigateToSidebar,
-              ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final (index, filter) in filters.indexed) ...[
+                if (index > 0) const SizedBox(width: 8),
+                FocusableFilterChip(
+                  label: _filterLabel(filter),
+                  selected: _selectedFilter == filter,
+                  focusNode: _chipFocusNode(filter),
+                  onPressed: () => _selectFilter(filter),
+                  onNavigateLeft: index == 0
+                      ? _navigateToSidebar
+                      : () => _chipFocusNode(filters[index - 1]).requestFocus(),
+                  onNavigateRight: index < filters.length - 1
+                      ? () => _chipFocusNode(filters[index + 1]).requestFocus()
+                      : null,
+                  onNavigateUp: focusSearchInput,
+                  onNavigateDown: _focusFirstResult,
+                  onBack: _navigateToSidebar,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

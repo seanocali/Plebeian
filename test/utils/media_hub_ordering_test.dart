@@ -64,6 +64,32 @@ void main() {
       expect(hubs.map((hub) => hub.id), ['recent-tv', 'recent-movies']);
     });
 
+    test('puts Recently Added rows of every library before other rows', () {
+      final hubs = [
+        _hub('home.movies.recent', libraryId: '1'),
+        _hub('custom.collection.1.500', libraryId: '1'),
+        _hub('custom.collection.2.600', libraryId: '2'),
+        _hub('/hubs/home/recentlyAdded?type=2', items: [_item('episode', libraryId: '2')]),
+      ];
+
+      final changed = sortMediaHubsByLibraryOrder(hubs, [_library('1'), _library('2')]);
+
+      expect(changed, isTrue);
+      expect(hubs.map((hub) => hub.id), [
+        'home.movies.recent',
+        '/hubs/home/recentlyAdded?type=2',
+        'custom.collection.1.500',
+        'custom.collection.2.600',
+      ]);
+    });
+
+    test('puts Recently Added first before the library list has loaded', () {
+      final hubs = [_hub('custom.collection.1.500'), _hub('tv.recentlyadded.2')];
+
+      expect(sortMediaHubsByLibraryOrder(hubs, const []), isTrue);
+      expect(hubs.map((hub) => hub.id), ['tv.recentlyadded.2', 'custom.collection.1.500']);
+    });
+
     test('uses the earliest ordered item library within mixed hubs', () {
       final hubs = [
         _hub('later', items: [_item('later', libraryId: '3')]),

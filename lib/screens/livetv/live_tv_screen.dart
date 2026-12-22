@@ -25,7 +25,6 @@ import '../../utils/live_tv_matching.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/serial_future_queue.dart';
 import '../../utils/snackbar_helper.dart';
-import '../../widgets/focusable_tab_chip.dart';
 import '../../widgets/overlay_sheet.dart';
 import '../libraries/state_messages.dart';
 import 'guide_search_sheet.dart';
@@ -760,19 +759,14 @@ class _LiveTvScreenState extends State<LiveTvScreen>
     };
   }
 
-  List<Widget> _buildTabChipItems() {
-    return [
-      for (int i = 0; i < _visibleTabs.length; i++) ...[
-        if (i > 0) const SizedBox(width: 8),
-        buildTabChip(
-          _getTabLabel(_visibleTabs[i]),
-          i,
-          onSelectWhenActive: _focusCurrentTab,
-          onNavigateDown: _focusCurrentTab,
-          onNavigateToActions: () => _actionBarKey.currentState?.requestFocusOnFirst(),
-        ),
-      ],
-    ];
+  Widget _buildTabBar({required bool showDivider}) {
+    return buildTabBar(
+      [for (final tab in _visibleTabs) _getTabLabel(tab)],
+      showDivider: showDivider,
+      onSelectWhenActive: _focusCurrentTab,
+      onNavigateDown: _focusCurrentTab,
+      onNavigateToActions: () => _actionBarKey.currentState?.requestFocusOnFirst(),
+    );
   }
 
   @override
@@ -782,7 +776,7 @@ class _LiveTvScreenState extends State<LiveTvScreen>
     final isRecordings = _currentTab == LiveTvTab.recordings;
     return Scaffold(
       appBar: AppBar(
-        title: useSideNav ? TabChipStrip(children: _buildTabChipItems()) : Text(t.liveTv.title),
+        title: useSideNav ? _buildTabBar(showDivider: false) : Text(t.liveTv.title),
         actions: DesktopAppBarHelper.buildAdjustedActions([
           FocusableActionBar(
             key: _actionBarKey,
@@ -884,12 +878,7 @@ class _LiveTvScreenState extends State<LiveTvScreen>
 
     return Column(
       children: [
-        if (!useSideNav)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            alignment: .centerLeft,
-            child: TabChipStrip(children: _buildTabChipItems()),
-          ),
+        if (!useSideNav) _buildTabBar(showDivider: true),
         Expanded(
           child: TabBarView(
             controller: tabController,

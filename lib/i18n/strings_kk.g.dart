@@ -169,10 +169,6 @@ class _Translations$common$kk extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => '${number}-бөлім';
 	@override String get reconnect => 'Қайта қосылу';
 	@override String get viewAll => 'Барлығын көру';
-	@override String get checkingNetwork => 'Желі тексерілуде...';
-	@override String get loadingServers => 'Серверлер жүктелуде...';
-	@override String get connectingToServers => 'Серверлерге қосылуда...';
-	@override String get startingOfflineMode => 'Офлайн режим іске қосылуда...';
 	@override String get loading => 'Жүктелуде...';
 	@override String get fullscreen => 'Толық экран';
 	@override String get exitFullscreen => 'Толық экраннан шығу';
@@ -233,7 +229,7 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get seriesPoster => 'Сериал постері';
 	@override String get seasonPoster => 'Маусым постері';
 	@override String get episodeThumbnail => 'Кадр алдын ала көрінісі';
-	@override String get showHeroSectionDescription => 'Басты бетте арнайы мазмұн каруселін көрсету';
+	@override String get showHeroSectionDescription => 'Таңдалған туындының суреті мен мәліметтерін басты беттің жоғарғы жағында көрсету';
 	@override String get secondsLabel => 'Секунд';
 	@override String get minutesLabel => 'Минут';
 	@override String get secondsShort => 'сек';
@@ -269,6 +265,10 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Бүйірлік мәзір ашық күйінде қалады, мазмұн аймағы соған бейімделеді';
 	@override String get showUnwatchedCount => 'Көрілмегендер санын көрсету';
 	@override String get showUnwatchedCountDescription => 'Сериалдар мен маусымдарда көрілмеген бөлімдер санын көрсету';
+	@override String get theme => 'Тақырып';
+	@override String get themeDefault => 'Әдепкі';
+	@override String get trendyRoundCorners => 'Сәнді дөңгелек бұрыштар';
+	@override String get trendyRoundCornersDescription => 'Постерлердің, нобайлардың және бүйірлік мәзірдің бұрыштарын дөңгелектеу';
 	@override String get showWatchedIndicators => 'Көрілген белгілерді көрсету';
 	@override String get showWatchedIndicatorsDescription => 'Көрілген фильмдерде, сериалдарда және бөлімдерде құсбелгіні көрсету';
 	@override String get showEpisodeNumberOnCards => 'Карточкаларда бөлім нөмірін көрсету';
@@ -2903,10 +2903,6 @@ extension on TranslationsKk {
 			'common.chapterNumber' => ({required Object number}) => '${number}-бөлім',
 			'common.reconnect' => 'Қайта қосылу',
 			'common.viewAll' => 'Барлығын көру',
-			'common.checkingNetwork' => 'Желі тексерілуде...',
-			'common.loadingServers' => 'Серверлер жүктелуде...',
-			'common.connectingToServers' => 'Серверлерге қосылуда...',
-			'common.startingOfflineMode' => 'Офлайн режим іске қосылуда...',
 			'common.loading' => 'Жүктелуде...',
 			'common.fullscreen' => 'Толық экран',
 			'common.exitFullscreen' => 'Толық экраннан шығу',
@@ -2963,7 +2959,7 @@ extension on TranslationsKk {
 			'settings.seriesPoster' => 'Сериал постері',
 			'settings.seasonPoster' => 'Маусым постері',
 			'settings.episodeThumbnail' => 'Кадр алдын ала көрінісі',
-			'settings.showHeroSectionDescription' => 'Басты бетте арнайы мазмұн каруселін көрсету',
+			'settings.showHeroSectionDescription' => 'Таңдалған туындының суреті мен мәліметтерін басты беттің жоғарғы жағында көрсету',
 			'settings.secondsLabel' => 'Секунд',
 			'settings.minutesLabel' => 'Минут',
 			'settings.secondsShort' => 'сек',
@@ -2999,6 +2995,10 @@ extension on TranslationsKk {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Бүйірлік мәзір ашық күйінде қалады, мазмұн аймағы соған бейімделеді',
 			'settings.showUnwatchedCount' => 'Көрілмегендер санын көрсету',
 			'settings.showUnwatchedCountDescription' => 'Сериалдар мен маусымдарда көрілмеген бөлімдер санын көрсету',
+			'settings.theme' => 'Тақырып',
+			'settings.themeDefault' => 'Әдепкі',
+			'settings.trendyRoundCorners' => 'Сәнді дөңгелек бұрыштар',
+			'settings.trendyRoundCornersDescription' => 'Постерлердің, нобайлардың және бүйірлік мәзірдің бұрыштарын дөңгелектеу',
 			'settings.showWatchedIndicators' => 'Көрілген белгілерді көрсету',
 			'settings.showWatchedIndicatorsDescription' => 'Көрілген фильмдерде, сериалдарда және бөлімдерде құсбелгіні көрсету',
 			'settings.showEpisodeNumberOnCards' => 'Карточкаларда бөлім нөмірін көрсету',

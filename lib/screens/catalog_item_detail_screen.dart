@@ -55,6 +55,7 @@ import '../widgets/optimized_media_image.dart';
 import '../widgets/overlay_sheet.dart';
 import '../widgets/settings_section.dart';
 import '../widgets/stat_chip.dart';
+import '../theme/mono_tokens.dart';
 
 /// Detail screen for a catalog item (Explore tab). Renders from provider
 /// data — no media server required — and resolves library availability in
@@ -1271,7 +1272,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
                 child: OptimizedMediaImage.poster(imagePath: item.posterFor(posterTargetPx), width: 40, height: 60),
               ),
               const SizedBox(width: 12),
@@ -1410,7 +1411,7 @@ class _CatalogItemDetailScreenState extends State<CatalogItemDetailScreen> {
                                 crossAxisAlignment: .start,
                                 children: [
                                   ClipRRect(
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: BorderRadius.circular(trendyRadius(context, 12)),
                                     child: OptimizedMediaImage.poster(imagePath: posterUrl, width: 140, height: 210),
                                   ),
                                   const SizedBox(width: 20),

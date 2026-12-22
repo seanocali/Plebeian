@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/focus/focusable_wrapper.dart';
-import 'package:plebeian/widgets/focusable_tab_chip.dart';
+import 'package:plebeian/widgets/focusable_filter_chip.dart';
 
 void main() {
   // FocusableWrapper and FocusableChipStateMixin run the same d-pad activation
@@ -58,7 +58,7 @@ void main() {
       final escaped = await escapedKeysFor(
         tester,
         node,
-        FocusableTabChip(label: 'Tab', isSelected: true, focusNode: node, onSelect: () {}),
+        FocusableFilterChip(label: 'Chip', focusNode: node, onPressed: () {}),
         LogicalKeyboardKey.contextMenu,
       );
 
@@ -79,7 +79,7 @@ void main() {
     testWidgets('chip traps unmapped RIGHT/DOWN so focus cannot escape the strip', (tester) async {
       final node = FocusNode(debugLabel: 'chip');
       addTearDown(node.dispose);
-      Widget chip() => FocusableTabChip(label: 'Tab', isSelected: true, focusNode: node, onSelect: () {});
+      Widget chip() => FocusableFilterChip(label: 'Chip', focusNode: node, onPressed: () {});
 
       expect(await escapedKeysFor(tester, node, chip(), LogicalKeyboardKey.arrowRight), isEmpty);
       expect(await escapedKeysFor(tester, node, chip(), LogicalKeyboardKey.arrowDown), isEmpty);

@@ -11,11 +11,14 @@ import 'cycling_media_backdrop.dart';
 import 'fitting_title_text.dart';
 import 'optimized_media_image.dart' show ClearLogoImage;
 
-/// Artwork and information for the focused desktop Home card.
+/// Artwork and information for the focused Home card on desktop and TV.
 ///
 /// Takes [height] in layout. The artwork paints [backdropHeight] tall, past
 /// that box, so the rows below sit on its faded lower part.
 class HomeFeature extends StatelessWidget {
+  /// Space beside the text, on top of [leadingInset] on the leading side.
+  static const double horizontalPadding = 20;
+
   const HomeFeature({
     super.key,
     required this.item,
@@ -125,7 +128,7 @@ class HomeFeature extends StatelessWidget {
           ),
           Positioned.fill(
             child: Padding(
-              padding: EdgeInsets.fromLTRB(20 + leadingInset, contentTop, 20, 8),
+              padding: EdgeInsets.fromLTRB(horizontalPadding + leadingInset, contentTop, horizontalPadding, 8),
               child: Align(
                 alignment: Alignment.centerLeft,
                 // Scales the whole block down when the hero has given its

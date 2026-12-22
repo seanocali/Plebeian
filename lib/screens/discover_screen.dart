@@ -30,7 +30,6 @@ import '../mixins/refreshable.dart';
 import '../mixins/tab_visibility_aware.dart';
 import '../i18n/strings.g.dart';
 import '../utils/app_logger.dart';
-import '../utils/hub_icons.dart';
 import '../utils/snackbar_helper.dart';
 import '../utils/platform_detector.dart';
 import '../utils/layout_constants.dart';
@@ -504,6 +503,10 @@ class _DiscoverScreenState extends State<DiscoverScreen>
         SettingsService.hideSpoilers,
         SettingsService.libraryDensity,
         SettingsService.episodePosterMode,
+        SettingsService.showHeroSection,
+        // The TV hero takes the height its rail leaves over.
+        SettingsService.tvFullCardLayout,
+        SettingsService.gridSpacing,
       ],
       builder: (context) => _buildContent(context),
     );
@@ -525,6 +528,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
     final theme = Theme.of(context);
     final continueWatchingHub = _onDeck.isEmpty ? null : _continueWatchingHub;
+    final showsFeature = desktop && svc.read(SettingsService.showHeroSection) && _tvBrowseHubs.isNotEmpty;
     return Material(
       color: theme.scaffoldBackgroundColor,
       child: LayoutBuilder(
@@ -534,7 +538,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                   context,
                   constraints,
                   leadingInset: homeLeadingInset,
-                  hasFeature: _tvBrowseHubs.isNotEmpty,
+                  hasFeature: showsFeature,
                   toolbarSpace: toolbarSpace,
                 )
               : null;
@@ -542,7 +546,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
             children: [
               Column(
                 children: [
-                  if (desktop && _tvBrowseHubs.isNotEmpty)
+                  if (showsFeature)
                     ValueListenableBuilder<MediaItem?>(
                       valueListenable: _spotlight,
                       builder: (context, _, _) {
@@ -564,7 +568,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                       controller: _scrollController,
                       slivers: [
                         if (!desktop) SliverToBoxAdapter(child: SizedBox(height: toolbarSpace)),
-                        if (_isLoading) LoadingIndicatorBox.sliver,
+                        if (_isLoading && showsFeature) LoadingIndicatorBox.sliver,
                         if (_errorMessage != null) SliverErrorState(message: _errorMessage!, onRetry: _discover.load),
                         if (!_isLoading && _errorMessage == null) ...[
                           if (continueWatchingHub != null)
@@ -575,11 +579,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                 leadingInset: homeLeadingInset,
                                 focusMemory: _hubFocusMemory,
                                 onFocusedItemChanged: desktop ? _spotlight.select : null,
-                                icon: hubIconFor(continueWatchingHub),
                                 onRefresh: _discover.updateItem,
                                 onRemoveFromContinueWatching: _discover.refreshContinueWatching,
                                 isInContinueWatching: true,
-                                episodePosterModeOverride: desktop ? EpisodePosterMode.seriesPoster : null,
                                 maxPosterHeight: layout?.maxPosterHeight,
                                 loadMoreItems: _discover.loadAllContinueWatching,
                                 onVerticalNavigation: (isUp) => _handleVerticalNavigation(0, isUp),
@@ -597,7 +599,6 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                 leadingInset: homeLeadingInset,
                                 focusMemory: _hubFocusMemory,
                                 onFocusedItemChanged: desktop ? _spotlight.select : null,
-                                icon: hubIconFor(_hubs[i]),
                                 showServerName: showServerNameOnHubs || hubsSpanMultipleServers,
                                 maxPosterHeight: layout?.maxPosterHeight,
                                 onRefresh: _discover.updateItem,
@@ -638,7 +639,9 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                                               width: 140,
                                               decoration: BoxDecoration(
                                                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                                                borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+                                                borderRadius: BorderRadius.circular(
+                                                  trendyRadius(context, tokens(context).radiusSm),
+                                                ),
                                               ),
                                             );
                                           },
@@ -663,6 +666,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
                   ),
                 ],
               ),
+              if (_isLoading && !showsFeature) _buildWindowCenteredProgress(context),
               // Overlaid app bar — excluded from default focus traversal so that
               // initial/tab-switch focus lands on content (hero/hubs), not the toolbar.
               // The mobile profile button is reachable via explicit UP from the first row.
@@ -671,6 +675,21 @@ class _DiscoverScreenState extends State<DiscoverScreen>
           );
         },
       ),
+    );
+  }
+
+  /// The first-load ring, centered in the window rather than in this tab's
+  /// share of it, so it stays put when Home takes over from the startup screen.
+  /// Navigation only takes room from the bottom or the leading side, so the
+  /// tab's top trailing corner is the window's. Must be a [Stack] child.
+  Widget _buildWindowCenteredProgress(BuildContext context) {
+    final window = MediaQuery.sizeOf(context);
+    return PositionedDirectional(
+      top: 0,
+      end: 0,
+      width: window.width,
+      height: window.height,
+      child: const Center(child: CircularProgressIndicator()),
     );
   }
 
@@ -718,20 +737,21 @@ class _DiscoverScreenState extends State<DiscoverScreen>
   // geometry) hand Element.updateChild the identical widget instance and the
   // whole rail subtree is skipped. Rebuilt only when its actual inputs change.
   TvBrowseRail? _tvBrowseRailWidget;
-  (List<MediaHub>, bool)? _tvBrowseRailWidgetKey;
+  (List<MediaHub>, bool, bool)? _tvBrowseRailWidgetKey;
 
-  Widget _cachedTvBrowseRail(List<MediaHub> browseHubs, {required bool showServerName}) {
-    final key = (browseHubs, showServerName);
+  Widget _cachedTvBrowseRail(List<MediaHub> browseHubs, {required bool showServerName, required bool showHero}) {
+    final key = (browseHubs, showServerName, showHero);
     if (_tvBrowseRailWidget != null && key == _tvBrowseRailWidgetKey) return _tvBrowseRailWidget!;
     _tvBrowseRailWidgetKey = key;
     return _tvBrowseRailWidget = TvBrowseRail(
       key: _tvBrowseRailKey,
       hubs: browseHubs,
       initialHubId: 'continue_watching',
-      fillAvailableHeight: true,
+      // Under the hero the rail shows one row at a time.
+      fillAvailableHeight: !showHero,
+      onFocusedItemChanged: _spotlight.select,
       focusMemory: _hubFocusMemory,
       showServerName: showServerName,
-      iconForHub: (hub, _) => hubIconFor(hub),
       onRefresh: _discover.updateItem,
       onRemoveFromContinueWatching: _discover.refreshContinueWatching,
       isContinueWatchingHub: (hub) => hub.isContinueWatchingHub,
@@ -760,8 +780,58 @@ class _DiscoverScreenState extends State<DiscoverScreen>
     return _tvToolbarOverlayWidget = TvToolbarOverlay(child: _buildOverlaidAppBar());
   }
 
+  /// The TV hero: the desktop banner for the card the rail has selected, in
+  /// the space above the rail. Its artwork runs under the sidebar, pinned to
+  /// the screen while the content slides. Must be a [Stack] child.
+  Widget _buildTvHero(BuildContext context, List<MediaHub> browseHubs) {
+    final svc = SettingsService.instance;
+    final size = MediaQuery.sizeOf(context);
+    final railHeight = TvBrowseRailLayout.estimateHeight(
+      size: MainScreenFocusScope.foregroundSizeOf(context),
+      hubs: browseHubs,
+      density: svc.read(SettingsService.libraryDensity),
+      episodePosterMode: svc.read(SettingsService.episodePosterMode),
+      fullCardLayout: svc.read(SettingsService.tvFullCardLayout),
+      gridSpacing: svc.read(SettingsService.gridSpacing),
+      tallPosterScale: TvBrowseRailLayout.compactTallPosterScale,
+      widePosterScale: TvBrowseRailLayout.compactEpisodeThumbnailScale,
+    );
+    final heroHeight = math.max(0.0, size.height - railHeight);
+    final railInset = TvBrowseRailLayout.horizontalInsetForScale(TvLayoutConstants.scaleForSize(size));
+    return Builder(
+      builder: (context) {
+        final foregroundLeft = MainScreenFocusScope.foregroundLeftOf(context);
+        return SideNavigationBleedBuilder(
+          targetBleed: foregroundLeft,
+          builder: (context, bleed, child) => Positioned(
+            top: 0,
+            left: -bleed,
+            width: MainScreenFocusScope.fullBleedWidthOf(context),
+            height: heroHeight,
+            child: child!,
+          ),
+          child: ValueListenableBuilder<MediaItem?>(
+            valueListenable: _spotlight,
+            builder: (context, _, _) {
+              final item = _spotlight.resolve(browseHubs);
+              return HomeFeature(
+                item: item,
+                client: context.tryGetMediaClientForServer(serverIdOrNull(item?.serverId)),
+                hideSpoilers: svc.read(SettingsService.hideSpoilers),
+                height: heroHeight,
+                backdropHeight: heroHeight + railHeight * 0.7,
+                leadingInset: foregroundLeft + railInset - HomeFeature.horizontalPadding,
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
   Widget _buildTvContent(BuildContext context) {
     final svc = SettingsService.instance;
+    final showHero = svc.read(SettingsService.showHeroSection);
     final showServerNameOnHubs = svc.read(SettingsService.showServerNameOnHubs);
     final hubsSpanMultipleServers = _hubsSpanMultipleServers();
     final browseHubs = _tvBrowseHubs;
@@ -771,8 +841,10 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       color: Theme.of(context).scaffoldBackgroundColor,
       child: Stack(
         fit: StackFit.expand,
+        clipBehavior: Clip.none,
         children: [
-          if (_isLoading || (_areHubsLoading && browseHubs.isEmpty)) const Center(child: CircularProgressIndicator()),
+          if (showHero && browseHubs.isNotEmpty) _buildTvHero(context, browseHubs),
+          if (_isLoading || (_areHubsLoading && browseHubs.isEmpty)) _buildWindowCenteredProgress(context),
           if (_errorMessage != null)
             ErrorStateWidget(
               message: _errorMessage!,
@@ -801,9 +873,13 @@ class _DiscoverScreenState extends State<DiscoverScreen>
             Positioned(
               left: 0,
               right: 0,
-              top: kToolbarHeight + 16 * scale,
+              top: showHero ? null : kToolbarHeight + 16 * scale,
               bottom: 0,
-              child: _cachedTvBrowseRail(browseHubs, showServerName: showServerNameOnHubs || hubsSpanMultipleServers),
+              child: _cachedTvBrowseRail(
+                browseHubs,
+                showServerName: showServerNameOnHubs || hubsSpanMultipleServers,
+                showHero: showHero,
+              ),
             ),
           _cachedTvToolbarOverlay(),
         ],

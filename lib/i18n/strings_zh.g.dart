@@ -169,10 +169,6 @@ class Translations$common$zh extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => '第${number}章';
 	@override String get reconnect => '重新连接';
 	@override String get viewAll => '查看全部';
-	@override String get checkingNetwork => '正在检查网络…';
-	@override String get loadingServers => '正在加载服务器…';
-	@override String get connectingToServers => '正在连接服务器…';
-	@override String get startingOfflineMode => '正在启动离线模式…';
 	@override String get loading => '加载中…';
 	@override String get fullscreen => '全屏';
 	@override String get exitFullscreen => '退出全屏';
@@ -233,7 +229,7 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get seriesPoster => '剧集海报';
 	@override String get seasonPoster => '季海报';
 	@override String get episodeThumbnail => '缩略图';
-	@override String get showHeroSectionDescription => '在主屏幕上显示精选内容轮播区';
+	@override String get showHeroSectionDescription => '在主屏幕顶部显示所选内容的图片和详情';
 	@override String get secondsLabel => '秒';
 	@override String get minutesLabel => '分钟';
 	@override String get secondsShort => '秒';
@@ -269,6 +265,10 @@ class Translations$settings$zh extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => '侧边栏保持展开状态，内容区域自动调整';
 	@override String get showUnwatchedCount => '显示未观看数量';
 	@override String get showUnwatchedCountDescription => '在剧集和季上显示未观看集数';
+	@override String get theme => '主题';
+	@override String get themeDefault => '默认';
+	@override String get trendyRoundCorners => '时髦圆角';
+	@override String get trendyRoundCornersDescription => '将海报、缩略图和侧边栏的边角变为圆角';
 	@override String get showWatchedIndicators => '显示已观看标记';
 	@override String get showWatchedIndicatorsDescription => '在已观看的电影、剧集和单集上显示对勾标记';
 	@override String get showEpisodeNumberOnCards => '在卡片上显示集数';
@@ -2892,10 +2892,6 @@ extension on TranslationsZh {
 			'common.chapterNumber' => ({required Object number}) => '第${number}章',
 			'common.reconnect' => '重新连接',
 			'common.viewAll' => '查看全部',
-			'common.checkingNetwork' => '正在检查网络…',
-			'common.loadingServers' => '正在加载服务器…',
-			'common.connectingToServers' => '正在连接服务器…',
-			'common.startingOfflineMode' => '正在启动离线模式…',
 			'common.loading' => '加载中…',
 			'common.fullscreen' => '全屏',
 			'common.exitFullscreen' => '退出全屏',
@@ -2952,7 +2948,7 @@ extension on TranslationsZh {
 			'settings.seriesPoster' => '剧集海报',
 			'settings.seasonPoster' => '季海报',
 			'settings.episodeThumbnail' => '缩略图',
-			'settings.showHeroSectionDescription' => '在主屏幕上显示精选内容轮播区',
+			'settings.showHeroSectionDescription' => '在主屏幕顶部显示所选内容的图片和详情',
 			'settings.secondsLabel' => '秒',
 			'settings.minutesLabel' => '分钟',
 			'settings.secondsShort' => '秒',
@@ -2988,6 +2984,10 @@ extension on TranslationsZh {
 			'settings.alwaysKeepSidebarOpenDescription' => '侧边栏保持展开状态，内容区域自动调整',
 			'settings.showUnwatchedCount' => '显示未观看数量',
 			'settings.showUnwatchedCountDescription' => '在剧集和季上显示未观看集数',
+			'settings.theme' => '主题',
+			'settings.themeDefault' => '默认',
+			'settings.trendyRoundCorners' => '时髦圆角',
+			'settings.trendyRoundCornersDescription' => '将海报、缩略图和侧边栏的边角变为圆角',
 			'settings.showWatchedIndicators' => '显示已观看标记',
 			'settings.showWatchedIndicatorsDescription' => '在已观看的电影、剧集和单集上显示对勾标记',
 			'settings.showEpisodeNumberOnCards' => '在卡片上显示集数',

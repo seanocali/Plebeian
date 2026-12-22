@@ -124,7 +124,6 @@ flutter:
   assets:
     - assets/licenses/SpatialAudioBridge.txt
     - assets/plebeian.png
-    - assets/plebeian_adaptive_foreground.svg
     - assets/brand/
     - assets/splash/
     - assets/plex_chevron.svg

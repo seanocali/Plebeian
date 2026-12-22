@@ -117,8 +117,7 @@ void main() {
         StartupBootstrap<int>(
           initialize: () => completion.future,
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: designTheme(Brightness.light),
-          darkTheme: designTheme(Brightness.dark),
+          theme: designTheme(Brightness.dark),
           transparentWhileLoading: true,
         ),
       ),
@@ -139,13 +138,12 @@ void main() {
         StartupBootstrap<int>(
           initialize: () => completion.future,
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: designTheme(Brightness.light),
-          darkTheme: designTheme(Brightness.dark),
+          theme: designTheme(Brightness.dark),
         ),
       ),
     );
 
-    expect(await windowPixel(tester), designTheme(Brightness.light).scaffoldBackgroundColor.toARGB32());
+    expect(await windowPixel(tester), designTheme(Brightness.dark).scaffoldBackgroundColor.toARGB32());
 
     completion.complete(1);
     await tester.pump();
@@ -157,8 +155,7 @@ void main() {
         StartupBootstrap<int>(
           initialize: () async => throw StateError('database unavailable'),
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: designTheme(Brightness.light),
-          darkTheme: designTheme(Brightness.dark),
+          theme: designTheme(Brightness.dark),
           transparentWhileLoading: true,
         ),
       ),
@@ -166,39 +163,37 @@ void main() {
     await tester.pump();
 
     expect(find.byKey(startupBootstrapFailureKey), findsOneWidget);
-    expect(await windowPixel(tester), designTheme(Brightness.light).scaffoldBackgroundColor.toARGB32());
+    expect(await windowPixel(tester), designTheme(Brightness.dark).scaffoldBackgroundColor.toARGB32());
   });
 
   for (final (language, platformBrightness) in [
     (settings.DesignLanguage.fluent, Brightness.light),
     (settings.DesignLanguage.cupertino, Brightness.dark),
   ]) {
-    testWidgets('adopts the persisted ${language.name} design and platform brightness', (tester) async {
+    testWidgets('adopts the persisted ${language.name} design and stays dark on a ${platformBrightness.name} device', (
+      tester,
+    ) async {
       tester.platformDispatcher.platformBrightnessTestValue = platformBrightness;
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
 
-      final resolved = Completer<StartupThemeResolution>();
+      final resolved = Completer<ThemeData>();
       final completion = Completer<int>();
 
       await tester.pumpWidget(
         StartupBootstrap<int>(
           initialize: () => completion.future,
           buildApp: (_, value) => MaterialApp(home: Text('ready $value')),
-          lightTheme: designTheme(Brightness.light),
-          darkTheme: designTheme(Brightness.dark),
+          theme: designTheme(Brightness.dark),
           resolveTheme: () => resolved.future,
         ),
       );
 
-      resolved.complete((
-        lightTheme: designTheme(Brightness.light, designLanguage: language),
-        darkTheme: designTheme(Brightness.dark, designLanguage: language),
-      ));
+      resolved.complete(designTheme(Brightness.dark, designLanguage: language));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
-      final expected = designTheme(platformBrightness, designLanguage: language);
-      expect(bootstrapTheme(tester).brightness, platformBrightness);
+      final expected = designTheme(Brightness.dark, designLanguage: language);
+      expect(bootstrapTheme(tester).brightness, Brightness.dark);
       expect(bootstrapTheme(tester).scaffoldBackgroundColor, expected.scaffoldBackgroundColor);
 
       completion.complete(1);

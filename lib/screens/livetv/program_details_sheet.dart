@@ -343,7 +343,7 @@ class _ProgramDetailsSheetContentState extends State<_ProgramDetailsSheetContent
             children: [
               if (widget.posterUrl != null) ...[
                 ClipRRect(
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
+                  borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
                   child: blurArtwork(_buildPoster(context, widget.posterUrl!)),
                 ),
                 const SizedBox(width: 14),

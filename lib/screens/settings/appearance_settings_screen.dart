@@ -32,6 +32,7 @@ class AppearanceSettingsScreen extends StatelessWidget {
         SettingsGroup(
           title: t.settings.display,
           children: [
+            _themeSelector(),
             _designLanguageSelector(context),
             if (PlatformDetector.isAutomotive()) _displayScaleSelector(),
             if (Platform.isAndroid) _visualEffectsSelector(context),
@@ -45,6 +46,12 @@ class AppearanceSettingsScreen extends StatelessWidget {
             _densitySelector(),
             _gridSpacingSelector(),
             _episodePosterModeSelector(),
+            SettingSwitchTile(
+              pref: SettingsService.trendyRoundCorners,
+              icon: Icons.rounded_corner,
+              title: t.settings.trendyRoundCorners,
+              subtitle: t.settings.trendyRoundCornersDescription,
+            ),
             SettingSwitchTile(
               pref: SettingsService.showEpisodeNumberOnCards,
               icon: Icons.tag,
@@ -97,6 +104,13 @@ class AppearanceSettingsScreen extends StatelessWidget {
         SettingsGroup(
           title: t.settings.homeScreen,
           children: [
+            if (PlatformDetector.isTV() || PlatformDetector.isDesktop(context))
+              SettingSwitchTile(
+                pref: SettingsService.showHeroSection,
+                icon: Icons.featured_play_list,
+                title: t.settings.showHeroSection,
+                subtitle: t.settings.showHeroSectionDescription,
+              ),
             _continueWatchingActionSelector(),
             _episodeActionSelector(),
             SettingSwitchTile(
@@ -169,6 +183,14 @@ class AppearanceSettingsScreen extends StatelessWidget {
       ],
     );
   }
+
+  Widget _themeSelector() => SettingSelectionTile<AppTheme>(
+    pref: SettingsService.appTheme,
+    icon: Icons.palette,
+    title: t.settings.theme,
+    subtitleBuilder: appThemeLabel,
+    options: [for (final theme in AppTheme.values) DialogOption(value: theme, title: appThemeLabel(theme))],
+  );
 
   Widget _designLanguageSelector(BuildContext context) {
     final platform = Theme.of(context).platform;

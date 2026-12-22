@@ -175,6 +175,17 @@ void main() {
     expect(find.byType(TvBrowseRail), findsOneWidget);
 
     expect(find.byType(TvSpotlightBackground), findsNothing);
+    // The hero fills the window's width above the rail, under the sidebar.
+    final hero = find.byType(HomeFeature);
+    expect(tester.widget<HomeFeature>(hero).item?.id, item.id);
+    expect(tester.getTopLeft(hero), const Offset(-currentForegroundLeft, 0));
+    expect(tester.getSize(hero).width, 1280);
+    expect(tester.getBottomLeft(hero).dy, closeTo(tester.getTopLeft(find.byType(TvBrowseRail)).dy, 1));
+    expect(tester.getSize(hero).height, greaterThan(250));
+
+    await settings.write(SettingsService.showHeroSection, false);
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeFeature), findsNothing);
     expect(tester.widget<TvBrowseRail>(find.byType(TvBrowseRail)).fillAvailableHeight, isTrue);
 
     expect(find.descendant(of: find.byType(ToolbarScrim), matching: find.byType(IconButton)), findsNothing);
@@ -430,8 +441,10 @@ void main() {
     final continueItem = testMediaItem(
       id: 'continue',
       backend: MediaBackend.plex,
-      kind: MediaKind.movie,
+      kind: MediaKind.episode,
       title: 'Continue Watching',
+      thumbPath: '/still',
+      grandparentThumbPath: '/series-poster',
       serverId: 'server_1',
       serverName: 'Server',
     );
@@ -531,7 +544,14 @@ void main() {
     await tester.pump();
 
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'tv_browse_rail');
-    expect(tester.widget<TvBrowseRail>(find.byType(TvBrowseRail)).hubs.first.items.first.id, continueItem.id);
+    final rail = tester.widget<TvBrowseRail>(find.byType(TvBrowseRail));
+    expect(rail.hubs.first.items.first.id, continueItem.id);
+    expect(tester.widget<HomeFeature>(find.byType(HomeFeature)).item?.id, continueItem.id);
+
+    // Its episodes show series posters even though the setting is thumbnails.
+    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
+    final card = tester.widget<MediaCard>(find.byWidgetPredicate((w) => w is MediaCard && w.item == continueItem));
+    expect(card.episodePosterModeOverride, EpisodePosterMode.seriesPoster);
   });
 
   testWidgets('desktop Home shows Continue Watching posters and title logo artwork', (tester) async {
@@ -725,6 +745,99 @@ void main() {
 
     await _pumpDiscoverShell(tester, isTv: true);
     expect(find.byType(SystemClock), findsOneWidget, reason: 'a fullscreen leanback app hides the system clock');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  for (final (name, isTv, platform) in [
+    ('desktop', false, TargetPlatform.windows),
+    ('phone', false, TargetPlatform.android),
+    ('TV', true, TargetPlatform.android),
+  ]) {
+    testWidgets('the $name first-load ring sits where the startup screen had it', (tester) async {
+      await _pumpDiscoverShell(
+        tester,
+        isTv: isTv,
+        platform: platform,
+        onFirstFrame: () {
+          expect(tester.getCenter(find.byType(CircularProgressIndicator)), const Offset(640, 360));
+        },
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+
+  testWidgets('the TV hero follows the selected card', (tester) async {
+    await _pumpDiscoverShell(
+      tester,
+      isTv: true,
+      continueWatching: [
+        for (final id in ['first', 'second'])
+          testMediaItem(
+            id: id,
+            backend: MediaBackend.plex,
+            kind: MediaKind.movie,
+            title: 'Movie $id',
+            serverId: 'server_1',
+          ),
+      ],
+    );
+    await tester.pumpAndSettle();
+    MediaItem? heroItem() => tester.widget<HomeFeature>(find.byType(HomeFeature)).item;
+    expect(heroItem()?.title, 'Movie first');
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(heroItem()?.title, 'Movie second');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('desktop Home drops the hero when Show Hero Section is off', (tester) async {
+    final settings = await SettingsService.getInstance();
+    await settings.write(SettingsService.showHeroSection, false);
+    await _pumpDiscoverShell(
+      tester,
+      isTv: false,
+      platform: TargetPlatform.windows,
+      continueWatching: [
+        testMediaItem(
+          id: 'movie',
+          backend: MediaBackend.plex,
+          kind: MediaKind.movie,
+          title: 'Movie',
+          serverId: 'server_1',
+        ),
+      ],
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(MediaCard), findsOneWidget);
+    expect(find.byType(HomeFeature), findsNothing);
+
+    await settings.write(SettingsService.showHeroSection, true);
+    await tester.pumpAndSettle();
+    expect(find.byType(HomeFeature), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+  testWidgets('phone Home shows Continue Watching as series posters', (tester) async {
+    await _pumpDiscoverShell(
+      tester,
+      isTv: false,
+      platform: TargetPlatform.android,
+      continueWatching: [
+        testMediaItem(
+          id: 'episode',
+          kind: MediaKind.episode,
+          title: 'Episode',
+          thumbPath: '/still',
+          grandparentThumbPath: '/series-poster',
+          serverId: 'server_1',
+        ),
+      ],
+    );
+    await tester.pumpAndSettle();
+
+    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
+    expect(tester.widget<MediaCard>(find.byType(MediaCard)).episodePosterModeOverride, EpisodePosterMode.seriesPoster);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -1108,6 +1221,8 @@ Future<void> _pumpDiscoverShell(
   required bool isTv,
   TargetPlatform? platform,
   Future<void> Function(BuildContext)? onOpenProfileMenu,
+  VoidCallback? onFirstFrame,
+  List<MediaItem> continueWatching = const [],
 }) async {
   TvDetectionService.debugSetAppleTVOverride(isTv);
   await SettingsService.getInstance();
@@ -1118,7 +1233,7 @@ Future<void> _pumpDiscoverShell(
     tester.view.resetPhysicalSize();
   });
 
-  final client = _FakeMediaServerClient(hubs: const []);
+  final client = _FakeMediaServerClient(hubs: const [], continueWatching: continueWatching);
   final manager = MultiServerManager()..debugRegisterClientForTesting(client);
   final multiServerProvider = testMultiServerProvider(manager);
   final hiddenLibrariesProvider = HiddenLibrariesProvider();
@@ -1197,6 +1312,8 @@ Future<void> _pumpDiscoverShell(
       ),
     ),
   );
+
+  onFirstFrame?.call();
 
   // Bounded pumps only: the hero runs periodic auto-scroll timers, so
   // pumpAndSettle would never settle.

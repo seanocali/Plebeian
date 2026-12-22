@@ -614,7 +614,7 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
     onLongPress: showContextMenuFromTap,
     onSecondaryTapDown: storeTapPosition,
     onSecondaryTap: showContextMenuFromTap,
-    borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+    borderRadius: BorderRadius.circular(trendyRadius(context, tokens(context).radiusSm)),
     child: child,
   );
 
@@ -1075,12 +1075,12 @@ bool _isArtist(Object item) => item is MediaItem && item.kind == MediaKind.artis
 /// rounded rect.
 Widget _clipPosterImage(BuildContext context, Object item, Widget image) {
   if (_isArtist(item)) return ClipOval(child: image);
-  return ClipRRect(borderRadius: BorderRadius.circular(tokens(context).radiusSm), child: image);
+  return ClipRRect(borderRadius: BorderRadius.circular(trendyRadius(context, tokens(context).radiusSm)), child: image);
 }
 
 /// Focus border radius matching [_clipPosterImage]'s clip shape.
 double _posterFocusRadius(BuildContext context, Object item) =>
-    _isArtist(item) ? _circularFocusRadius : tokens(context).radiusSm;
+    _isArtist(item) ? _circularFocusRadius : trendyRadius(context, tokens(context).radiusSm);
 
 /// Watched/progress overlays are suppressed for artists: a corner checkmark
 /// sits outside the circular artwork and play-state on an artist is noise.
@@ -1619,7 +1619,7 @@ class SkeletonLoader extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.075),
-        borderRadius: borderRadius ?? BorderRadius.circular(tokens(context).radiusSm),
+        borderRadius: borderRadius ?? BorderRadius.circular(trendyRadius(context, tokens(context).radiusSm)),
       ),
       child: child,
     );

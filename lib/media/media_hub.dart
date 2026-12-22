@@ -1,3 +1,4 @@
+import '../services/settings_service.dart' show EpisodePosterMode;
 import 'media_item.dart';
 
 /// A named, ordered list of items grouped on the home screen (Plex `Hub`,
@@ -53,6 +54,18 @@ class MediaHub {
   /// inheriting remove-from-Continue-Watching menu semantics.
   bool get usesContinueWatchingAction => isContinueWatchingHub || _anySemanticKey(_usesContinueWatchingActionKey);
 
+  /// True for "Recently Added" rows, whichever backend and library they cover.
+  bool get isRecentlyAddedHub => _anySemanticKey(_isRecentlyAddedKey);
+
+  /// Episode artwork for this row, given the user's [setting]. Continue
+  /// Watching always shows series posters; Recently Added shows them in place
+  /// of episode thumbnails.
+  EpisodePosterMode episodePosterMode(EpisodePosterMode setting) {
+    if (isContinueWatchingHub) return EpisodePosterMode.seriesPoster;
+    if (isRecentlyAddedHub && setting == EpisodePosterMode.episodeThumbnail) return EpisodePosterMode.seriesPoster;
+    return setting;
+  }
+
   bool _anySemanticKey(bool Function(String key) matches) {
     if (matches(id)) return true;
     final hubIdentifier = identifier;
@@ -80,6 +93,7 @@ class MediaHub {
 // session sees is small, so the maps stay small too.
 final Map<String, bool> _continueWatchingKeys = <String, bool>{};
 final Map<String, bool> _continueWatchingActionKeys = <String, bool>{};
+final Map<String, bool> _recentlyAddedKeys = <String, bool>{};
 final RegExp _hubKeySeparators = RegExp(r'[^a-z0-9]+');
 
 bool _isContinueWatchingKey(String rawKey) => _continueWatchingKeys.putIfAbsent(rawKey, () {
@@ -93,6 +107,13 @@ bool _isContinueWatchingKey(String rawKey) => _continueWatchingKeys.putIfAbsent(
 bool _usesContinueWatchingActionKey(String rawKey) => _continueWatchingActionKeys.putIfAbsent(rawKey, () {
   final tokens = _hubKeyTokens(rawKey);
   return _hasTailToken(tokens, 'nextup') || tokens.contains('ondeck');
+});
+
+// Plex: `home.television.recent`, `tv.recentlyadded.2`, `/hubs/home/recentlyAdded?type=2`.
+// Jellyfin/Emby: `library.{id}.recent`, `library.{id}.latestalbums`.
+bool _isRecentlyAddedKey(String rawKey) => _recentlyAddedKeys.putIfAbsent(rawKey, () {
+  final tokens = _hubKeyTokens(rawKey);
+  return tokens.contains('recentlyadded') || _hasTailToken(tokens, 'recent') || _hasTailToken(tokens, 'latestalbums');
 });
 
 List<String> _hubKeyTokens(String rawKey) {

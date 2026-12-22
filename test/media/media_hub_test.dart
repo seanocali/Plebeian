@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/media/media_hub.dart';
+import 'package:plebeian/services/settings_service.dart';
 
 MediaHub _hub({required String id, String? identifier}) {
   return MediaHub(id: id, identifier: identifier, title: 'Hub', type: 'mixed', items: const []);
@@ -56,6 +57,48 @@ void main() {
       expect(recent.usesContinueWatchingAction, isFalse);
       expect(libraryNamedNextUp.isContinueWatchingHub, isFalse);
       expect(libraryNamedNextUp.usesContinueWatchingAction, isFalse);
+    });
+
+    test('Continue Watching rows always use series posters', () {
+      for (final id in ['continue_watching', 'home.continue', 'tv.inprogress.2']) {
+        for (final setting in EpisodePosterMode.values) {
+          expect(_hub(id: id).episodePosterMode(setting), EpisodePosterMode.seriesPoster, reason: '$id $setting');
+        }
+      }
+    });
+
+    test('Recently Added rows use posters in place of episode thumbnails', () {
+      final recent = _hub(id: 'home.television.recent');
+      expect(recent.episodePosterMode(EpisodePosterMode.episodeThumbnail), EpisodePosterMode.seriesPoster);
+      expect(recent.episodePosterMode(EpisodePosterMode.seasonPoster), EpisodePosterMode.seasonPoster);
+      expect(
+        _hub(id: 'tv.ondeck.1').episodePosterMode(EpisodePosterMode.episodeThumbnail),
+        EpisodePosterMode.episodeThumbnail,
+      );
+    });
+
+    test('recognizes Recently Added rows from every backend', () {
+      for (final key in [
+        'home.television.recent',
+        'home.movies.recent',
+        'tv.recentlyadded.2',
+        '/hubs/home/recentlyAdded?type=2&sectionID=2',
+        'music.recent',
+        'library.lib-1.recent',
+        'library.lib-1.latestalbums',
+      ]) {
+        expect(_hub(id: key).isRecentlyAddedHub, isTrue, reason: key);
+      }
+      for (final key in [
+        'custom.collection.1.500',
+        '/library/collections/500/children',
+        'movie.recentlyreleased.1',
+        'tv.recentlyviewed.2',
+        'library.lib-1.recentlyplayed',
+        'home.continue',
+      ]) {
+        expect(_hub(id: key).isRecentlyAddedHub, isFalse, reason: key);
+      }
     });
   });
 }

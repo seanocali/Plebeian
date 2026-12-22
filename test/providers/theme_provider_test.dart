@@ -26,9 +26,26 @@ void main() {
     provider.addListener(() => notified++);
     await SettingsService.instance.write(SettingsService.designLanguage, DesignLanguage.fluent);
     expect(provider.designLanguage, DesignLanguage.fluent);
-    expect(provider.darkTheme.extension<MonoTokens>()!.designLanguage, DesignLanguage.fluent);
-    expect(provider.lightTheme.extension<MonoTokens>()!.designLanguage, DesignLanguage.fluent);
+    expect(provider.theme.extension<MonoTokens>()!.designLanguage, DesignLanguage.fluent);
     expect(notified, 1);
+  });
+
+  test('Trendy Round Corners is on by default and reaches the theme when switched off', () async {
+    final provider = ThemeProvider();
+    addTearDown(provider.dispose);
+    await Future.delayed(Duration.zero);
+    bool rounded(material.ThemeData theme) => theme.extension<MonoTokens>()!.roundCorners;
+    expect(rounded(provider.theme), isTrue);
+
+    var notified = 0;
+    provider.addListener(() => notified++);
+    await SettingsService.instance.write(SettingsService.trendyRoundCorners, false);
+    expect(rounded(provider.theme), isFalse);
+    expect(notified, 1);
+
+    final restarted = ThemeProvider();
+    addTearDown(restarted.dispose);
+    expect(rounded(restarted.theme), isFalse, reason: 'the saved choice applies from the first frame');
   });
 
   test('the saved language is available immediately on startup', () async {
@@ -37,11 +54,7 @@ void main() {
     addTearDown(provider.dispose);
     expect(provider.designLanguage, DesignLanguage.cupertino);
     expect(
-      identical(provider.lightTheme, designTheme(material.Brightness.light, designLanguage: DesignLanguage.cupertino)),
-      isTrue,
-    );
-    expect(
-      identical(provider.darkTheme, designTheme(material.Brightness.dark, designLanguage: DesignLanguage.cupertino)),
+      identical(provider.theme, designTheme(material.Brightness.dark, designLanguage: DesignLanguage.cupertino)),
       isTrue,
     );
   });

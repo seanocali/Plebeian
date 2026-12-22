@@ -169,10 +169,6 @@ class _Translations$common$ja extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'チャプター${number}';
 	@override String get reconnect => '再接続';
 	@override String get viewAll => 'すべて表示';
-	@override String get checkingNetwork => 'ネットワークを確認中…';
-	@override String get loadingServers => 'サーバーを読み込み中…';
-	@override String get connectingToServers => 'サーバーに接続中…';
-	@override String get startingOfflineMode => 'オフラインモードを開始中…';
 	@override String get loading => '読み込み中…';
 	@override String get fullscreen => 'フルスクリーン';
 	@override String get exitFullscreen => 'フルスクリーンを終了';
@@ -233,7 +229,7 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get seriesPoster => 'シリーズポスター';
 	@override String get seasonPoster => 'シーズンポスター';
 	@override String get episodeThumbnail => 'サムネイル';
-	@override String get showHeroSectionDescription => 'ホーム画面に注目コンテンツのカルーセルを表示';
+	@override String get showHeroSectionDescription => '選択中の作品のアートワークと詳細をホーム画面の上部に表示';
 	@override String get secondsLabel => '秒';
 	@override String get minutesLabel => '分';
 	@override String get secondsShort => '秒';
@@ -269,6 +265,10 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'サイドバーを展開したままにし、コンテンツ領域を幅に合わせて調整します';
 	@override String get showUnwatchedCount => '未視聴数を表示';
 	@override String get showUnwatchedCountDescription => '番組とシーズンに未視聴エピソード数を表示';
+	@override String get theme => 'テーマ';
+	@override String get themeDefault => 'デフォルト';
+	@override String get trendyRoundCorners => 'トレンディな角丸';
+	@override String get trendyRoundCornersDescription => 'ポスター、サムネイル、サイドバーの角を丸くします';
 	@override String get showWatchedIndicators => '視聴済みマークを表示';
 	@override String get showWatchedIndicatorsDescription => '視聴済みの映画、番組、エピソードにチェックマークを表示します';
 	@override String get showEpisodeNumberOnCards => 'カードにエピソード番号を表示';
@@ -2892,10 +2892,6 @@ extension on TranslationsJa {
 			'common.chapterNumber' => ({required Object number}) => 'チャプター${number}',
 			'common.reconnect' => '再接続',
 			'common.viewAll' => 'すべて表示',
-			'common.checkingNetwork' => 'ネットワークを確認中…',
-			'common.loadingServers' => 'サーバーを読み込み中…',
-			'common.connectingToServers' => 'サーバーに接続中…',
-			'common.startingOfflineMode' => 'オフラインモードを開始中…',
 			'common.loading' => '読み込み中…',
 			'common.fullscreen' => 'フルスクリーン',
 			'common.exitFullscreen' => 'フルスクリーンを終了',
@@ -2952,7 +2948,7 @@ extension on TranslationsJa {
 			'settings.seriesPoster' => 'シリーズポスター',
 			'settings.seasonPoster' => 'シーズンポスター',
 			'settings.episodeThumbnail' => 'サムネイル',
-			'settings.showHeroSectionDescription' => 'ホーム画面に注目コンテンツのカルーセルを表示',
+			'settings.showHeroSectionDescription' => '選択中の作品のアートワークと詳細をホーム画面の上部に表示',
 			'settings.secondsLabel' => '秒',
 			'settings.minutesLabel' => '分',
 			'settings.secondsShort' => '秒',
@@ -2988,6 +2984,10 @@ extension on TranslationsJa {
 			'settings.alwaysKeepSidebarOpenDescription' => 'サイドバーを展開したままにし、コンテンツ領域を幅に合わせて調整します',
 			'settings.showUnwatchedCount' => '未視聴数を表示',
 			'settings.showUnwatchedCountDescription' => '番組とシーズンに未視聴エピソード数を表示',
+			'settings.theme' => 'テーマ',
+			'settings.themeDefault' => 'デフォルト',
+			'settings.trendyRoundCorners' => 'トレンディな角丸',
+			'settings.trendyRoundCornersDescription' => 'ポスター、サムネイル、サイドバーの角を丸くします',
 			'settings.showWatchedIndicators' => '視聴済みマークを表示',
 			'settings.showWatchedIndicatorsDescription' => '視聴済みの映画、番組、エピソードにチェックマークを表示します',
 			'settings.showEpisodeNumberOnCards' => 'カードにエピソード番号を表示',

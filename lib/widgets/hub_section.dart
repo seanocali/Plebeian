@@ -39,7 +39,7 @@ enum HubCardSizing {
 }
 
 /// Shared hub section widget used in both discover and library screens
-/// Displays a hub title with icon and a horizontal scrollable list of items
+/// Displays a hub title with an optional icon and a horizontal scrollable list of items
 ///
 /// Uses a "locked" focus pattern where:
 /// - A single Focus widget at the hub level intercepts ALL arrow keys
@@ -49,7 +49,9 @@ enum HubCardSizing {
 class HubSection extends StatefulWidget {
   final MediaHub hub;
   final HubFocusMemory focusMemory;
-  final IconData icon;
+
+  /// Shown before the title when set.
+  final IconData? icon;
   final void Function(MediaItem source)? onRefresh;
   final VoidCallback? onRemoveFromContinueWatching;
   final bool isInContinueWatching;
@@ -125,7 +127,7 @@ class HubSection extends StatefulWidget {
     super.key,
     required this.hub,
     required this.focusMemory,
-    required this.icon,
+    this.icon,
     this.onRefresh,
     this.onRemoveFromContinueWatching,
     this.isInContinueWatching = false,
@@ -551,8 +553,10 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                   child: Row(
                     mainAxisSize: .min,
                     children: [
-                      AppIcon(widget.icon, fill: 1, size: isTv ? 28 : null),
-                      SizedBox(width: isTv ? 12 : 8),
+                      if (widget.icon case final icon?) ...[
+                        AppIcon(icon, fill: 1, size: isTv ? 28 : null),
+                        SizedBox(width: isTv ? 12 : 8),
+                      ],
                       Flexible(
                         child: Text(widget.hub.title, style: titleStyle, overflow: .ellipsis, maxLines: 1),
                       ),
@@ -611,7 +615,8 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                     if (svc == null) return const SizedBox.shrink();
                     final density = svc.read(SettingsService.libraryDensity);
                     final EpisodePosterMode episodePosterMode =
-                        widget.episodePosterModeOverride ?? svc.read(SettingsService.episodePosterMode);
+                        widget.episodePosterModeOverride ??
+                        widget.hub.episodePosterMode(svc.read(SettingsService.episodePosterMode));
 
                     final hasEpisodes = widget.hub.items.any((item) => item.usesWideAspectRatio(episodePosterMode));
                     final hasNonEpisodes = widget.hub.items.any((item) => !item.usesWideAspectRatio(episodePosterMode));

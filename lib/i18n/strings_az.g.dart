@@ -169,10 +169,6 @@ class _Translations$common$az extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Hissə ${number}';
 	@override String get reconnect => 'Yenidən qoşul';
 	@override String get viewAll => 'Hamısına bax';
-	@override String get checkingNetwork => 'Şəbəkə yoxlanılır...';
-	@override String get loadingServers => 'Serverlər yüklənir...';
-	@override String get connectingToServers => 'Serverlərə qoşulunur...';
-	@override String get startingOfflineMode => 'Oflayn rejim başladılır...';
 	@override String get loading => 'Yüklənir...';
 	@override String get fullscreen => 'Tam ekran';
 	@override String get exitFullscreen => 'Tam ekrandan çıx';
@@ -233,7 +229,7 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get seriesPoster => 'Serial posteri';
 	@override String get seasonPoster => 'Mövsüm posteri';
 	@override String get episodeThumbnail => 'Kadr önizləməsi';
-	@override String get showHeroSectionDescription => 'Ana səhifədə xüsusi məzmun karuselini göstər';
+	@override String get showHeroSectionDescription => 'Seçilmiş başlığın təsvirini və məlumatlarını ana səhifənin yuxarısında göstər';
 	@override String get secondsLabel => 'Saniyə';
 	@override String get minutesLabel => 'Dəqiqə';
 	@override String get secondsShort => 'san';
@@ -269,6 +265,10 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Yan menyu genişlənmiş qalır və məzmun sahəsi buna uyğunlaşır';
 	@override String get showUnwatchedCount => 'Baxılmamış sayını göstər';
 	@override String get showUnwatchedCountDescription => 'Seriallarda və mövsümlərdə baxılmamış seriya sayını göstər';
+	@override String get theme => 'Mövzu';
+	@override String get themeDefault => 'Defolt';
+	@override String get trendyRoundCorners => 'Dəbli yuvarlaq künclər';
+	@override String get trendyRoundCornersDescription => 'Posterlərin, miniatürlərin və yan menyunun künclərini yuvarlaqlaşdır';
 	@override String get showWatchedIndicators => 'Baxılmış göstəriciləri göstər';
 	@override String get showWatchedIndicatorsDescription => 'Baxılmış kinolarda, seriallarda və seriyalarda quşçuq göstər';
 	@override String get showEpisodeNumberOnCards => 'Kartlarda seriya nömrəsini göstər';
@@ -2903,10 +2903,6 @@ extension on TranslationsAz {
 			'common.chapterNumber' => ({required Object number}) => 'Hissə ${number}',
 			'common.reconnect' => 'Yenidən qoşul',
 			'common.viewAll' => 'Hamısına bax',
-			'common.checkingNetwork' => 'Şəbəkə yoxlanılır...',
-			'common.loadingServers' => 'Serverlər yüklənir...',
-			'common.connectingToServers' => 'Serverlərə qoşulunur...',
-			'common.startingOfflineMode' => 'Oflayn rejim başladılır...',
 			'common.loading' => 'Yüklənir...',
 			'common.fullscreen' => 'Tam ekran',
 			'common.exitFullscreen' => 'Tam ekrandan çıx',
@@ -2963,7 +2959,7 @@ extension on TranslationsAz {
 			'settings.seriesPoster' => 'Serial posteri',
 			'settings.seasonPoster' => 'Mövsüm posteri',
 			'settings.episodeThumbnail' => 'Kadr önizləməsi',
-			'settings.showHeroSectionDescription' => 'Ana səhifədə xüsusi məzmun karuselini göstər',
+			'settings.showHeroSectionDescription' => 'Seçilmiş başlığın təsvirini və məlumatlarını ana səhifənin yuxarısında göstər',
 			'settings.secondsLabel' => 'Saniyə',
 			'settings.minutesLabel' => 'Dəqiqə',
 			'settings.secondsShort' => 'san',
@@ -2999,6 +2995,10 @@ extension on TranslationsAz {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Yan menyu genişlənmiş qalır və məzmun sahəsi buna uyğunlaşır',
 			'settings.showUnwatchedCount' => 'Baxılmamış sayını göstər',
 			'settings.showUnwatchedCountDescription' => 'Seriallarda və mövsümlərdə baxılmamış seriya sayını göstər',
+			'settings.theme' => 'Mövzu',
+			'settings.themeDefault' => 'Defolt',
+			'settings.trendyRoundCorners' => 'Dəbli yuvarlaq künclər',
+			'settings.trendyRoundCornersDescription' => 'Posterlərin, miniatürlərin və yan menyunun künclərini yuvarlaqlaşdır',
 			'settings.showWatchedIndicators' => 'Baxılmış göstəriciləri göstər',
 			'settings.showWatchedIndicatorsDescription' => 'Baxılmış kinolarda, seriallarda və seriyalarda quşçuq göstər',
 			'settings.showEpisodeNumberOnCards' => 'Kartlarda seriya nömrəsini göstər',

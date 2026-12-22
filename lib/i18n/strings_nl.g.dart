@@ -169,10 +169,6 @@ class _Translations$common$nl extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Hoofdstuk ${number}';
 	@override String get reconnect => 'Opnieuw verbinden';
 	@override String get viewAll => 'Alles weergeven';
-	@override String get checkingNetwork => 'Netwerk controleren...';
-	@override String get loadingServers => 'Servers laden...';
-	@override String get connectingToServers => 'Verbinden met servers...';
-	@override String get startingOfflineMode => 'Offlinemodus starten...';
 	@override String get loading => 'Laden...';
 	@override String get fullscreen => 'Volledig scherm';
 	@override String get exitFullscreen => 'Volledig scherm verlaten';
@@ -233,7 +229,7 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get seriesPoster => 'Serieposter';
 	@override String get seasonPoster => 'Seizoensposter';
 	@override String get episodeThumbnail => 'Miniatuur';
-	@override String get showHeroSectionDescription => 'Toon de carrousel met uitgelichte inhoud op het startscherm';
+	@override String get showHeroSectionDescription => 'Toon afbeelding en details van de geselecteerde titel bovenaan het startscherm';
 	@override String get secondsLabel => 'Seconden';
 	@override String get minutesLabel => 'Minuten';
 	@override String get secondsShort => 's';
@@ -269,6 +265,10 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Zijbalk blijft uitgevouwen en inhoudsgebied past zich aan';
 	@override String get showUnwatchedCount => 'Aantal ongekeken tonen';
 	@override String get showUnwatchedCountDescription => 'Toon aantal ongekeken afleveringen bij series en seizoenen';
+	@override String get theme => 'Thema';
+	@override String get themeDefault => 'Standaard';
+	@override String get trendyRoundCorners => 'Trendy ronde hoeken';
+	@override String get trendyRoundCornersDescription => 'Rond de hoeken van posters, miniaturen en de zijbalk af';
 	@override String get showWatchedIndicators => 'Bekeken-markeringen tonen';
 	@override String get showWatchedIndicatorsDescription => 'Toon een vinkje op bekeken films, series en afleveringen';
 	@override String get showEpisodeNumberOnCards => 'Afleveringsnummer op kaarten tonen';
@@ -2903,10 +2903,6 @@ extension on TranslationsNl {
 			'common.chapterNumber' => ({required Object number}) => 'Hoofdstuk ${number}',
 			'common.reconnect' => 'Opnieuw verbinden',
 			'common.viewAll' => 'Alles weergeven',
-			'common.checkingNetwork' => 'Netwerk controleren...',
-			'common.loadingServers' => 'Servers laden...',
-			'common.connectingToServers' => 'Verbinden met servers...',
-			'common.startingOfflineMode' => 'Offlinemodus starten...',
 			'common.loading' => 'Laden...',
 			'common.fullscreen' => 'Volledig scherm',
 			'common.exitFullscreen' => 'Volledig scherm verlaten',
@@ -2963,7 +2959,7 @@ extension on TranslationsNl {
 			'settings.seriesPoster' => 'Serieposter',
 			'settings.seasonPoster' => 'Seizoensposter',
 			'settings.episodeThumbnail' => 'Miniatuur',
-			'settings.showHeroSectionDescription' => 'Toon de carrousel met uitgelichte inhoud op het startscherm',
+			'settings.showHeroSectionDescription' => 'Toon afbeelding en details van de geselecteerde titel bovenaan het startscherm',
 			'settings.secondsLabel' => 'Seconden',
 			'settings.minutesLabel' => 'Minuten',
 			'settings.secondsShort' => 's',
@@ -2999,6 +2995,10 @@ extension on TranslationsNl {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Zijbalk blijft uitgevouwen en inhoudsgebied past zich aan',
 			'settings.showUnwatchedCount' => 'Aantal ongekeken tonen',
 			'settings.showUnwatchedCountDescription' => 'Toon aantal ongekeken afleveringen bij series en seizoenen',
+			'settings.theme' => 'Thema',
+			'settings.themeDefault' => 'Standaard',
+			'settings.trendyRoundCorners' => 'Trendy ronde hoeken',
+			'settings.trendyRoundCornersDescription' => 'Rond de hoeken van posters, miniaturen en de zijbalk af',
 			'settings.showWatchedIndicators' => 'Bekeken-markeringen tonen',
 			'settings.showWatchedIndicatorsDescription' => 'Toon een vinkje op bekeken films, series en afleveringen',
 			'settings.showEpisodeNumberOnCards' => 'Afleveringsnummer op kaarten tonen',

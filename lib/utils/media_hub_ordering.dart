@@ -3,10 +3,13 @@ import '../media/ids.dart';
 import '../media/media_library.dart';
 import 'global_key_utils.dart';
 
-/// Sorts home hubs by the user's library order. Hubs without a known library
-/// stay after known-library hubs, preserving their relative server order.
+/// Sorts home hubs: Recently Added rows first, then everything else, each group
+/// in the user's library order. Without the first rule every row of one library
+/// (its collections included) would precede the next library's Recently Added.
+/// Hubs without a known library stay after known-library hubs in their group,
+/// preserving their relative server order.
 bool sortMediaHubsByLibraryOrder(List<MediaHub> hubs, List<MediaLibrary> libraryOrder) {
-  if (hubs.length < 2 || libraryOrder.isEmpty) return false;
+  if (hubs.length < 2) return false;
 
   final orderByGlobalKey = <String, int>{};
   for (var i = 0; i < libraryOrder.length; i++) {
@@ -15,6 +18,9 @@ bool sortMediaHubsByLibraryOrder(List<MediaHub> hubs, List<MediaLibrary> library
 
   final indexedHubs = [for (var i = 0; i < hubs.length; i++) (index: i, hub: hubs[i])];
   indexedHubs.sort((a, b) {
+    final aRecent = a.hub.isRecentlyAddedHub;
+    if (aRecent != b.hub.isRecentlyAddedHub) return aRecent ? -1 : 1;
+
     final aIndex = _hubLibraryOrderIndex(a.hub, orderByGlobalKey);
     final bIndex = _hubLibraryOrderIndex(b.hub, orderByGlobalKey);
     if (aIndex == null && bIndex == null) return a.index.compareTo(b.index);

@@ -138,10 +138,8 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
   /// would offer actions that don't apply to them.
   Future<void> _showFolderMenu() async {
     final entries = <AppMenuEntry<String>>[
-      if (widget.onPlayAll != null)
-        AppMenuItem<String>(value: 'play', icon: Icons.play_arrow, label: t.common.play),
-      if (widget.onShuffle != null)
-        AppMenuItem<String>(value: 'shuffle', icon: Icons.shuffle, label: t.common.shuffle),
+      if (widget.onPlayAll != null) AppMenuItem<String>(value: 'play', icon: Icons.play_arrow, label: t.common.play),
+      if (widget.onShuffle != null) AppMenuItem<String>(value: 'shuffle', icon: Icons.shuffle, label: t.common.shuffle),
     ];
     if (entries.isEmpty) return;
 
@@ -272,7 +270,7 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
             child: Stack(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
                   child: _buildThumbnail(context, episodePosterMode, hideSpoilers, thumbWidth, thumbHeight),
                 ),
                 // Watch progress overlay

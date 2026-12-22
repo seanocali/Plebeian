@@ -193,7 +193,7 @@ class CastMemberStripState extends State<CastMemberStrip> {
                 child: FocusBuilders.buildLockedFocusWrapper(
                   context: context,
                   isFocused: _focusNode.hasFocus && index == _focusedIndex,
-                  borderRadius: tokens(context).radiusSm,
+                  borderRadius: trendyRadius(context, tokens(context).radiusSm),
                   onTap: widget.onMemberTap == null ? null : () => _activateMember(index),
                   delegateFocusBorder: true,
                   child: Padding(
@@ -204,9 +204,9 @@ class CastMemberStripState extends State<CastMemberStrip> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CardFocusBorder(
-                            borderRadius: tokens(context).radiusSm,
+                            borderRadius: trendyRadius(context, tokens(context).radiusSm),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+                              borderRadius: BorderRadius.circular(trendyRadius(context, tokens(context).radiusSm)),
                               child: OptimizedMediaImage(
                                 client: widget.imageClient,
                                 imagePath: member.imagePath,

@@ -170,7 +170,7 @@ class _EpisodeCardState extends State<EpisodeCard> with ContextMenuTapMixin<Epis
                       child: Stack(
                         children: [
                           ClipRRect(
-                            borderRadius: const BorderRadius.all(Radius.circular(6)),
+                            borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
                             child: AspectRatio(
                               aspectRatio: 16 / 9,
                               child: shouldBlur
@@ -187,7 +187,7 @@ class _EpisodeCardState extends State<EpisodeCard> with ContextMenuTapMixin<Epis
                           Positioned.fill(
                             child: Container(
                               decoration: BoxDecoration(
-                                borderRadius: const BorderRadius.all(Radius.circular(6)),
+                                borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
                                 gradient: LinearGradient(
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter,
@@ -201,12 +201,7 @@ class _EpisodeCardState extends State<EpisodeCard> with ContextMenuTapMixin<Epis
                                     color: Colors.black.withValues(alpha: 0.6),
                                     shape: BoxShape.circle,
                                   ),
-                                  child: const AppIcon(
-                                    Icons.play_arrow,
-                                    fill: 1,
-                                    color: Colors.white,
-                                    size: 20,
-                                  ),
+                                  child: const AppIcon(Icons.play_arrow, fill: 1, color: Colors.white, size: 20),
                                 ),
                               ),
                             ),

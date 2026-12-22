@@ -4,6 +4,7 @@ import '../focus/focus_theme.dart';
 import '../focus/focusable_wrapper.dart';
 import '../media/media_item.dart';
 import '../services/settings_service.dart';
+import '../theme/mono_tokens.dart';
 import '../utils/platform_detector.dart';
 import 'media_card.dart';
 
@@ -40,6 +41,9 @@ class FocusableMediaCard extends StatefulWidget {
 
   /// True when in a hub with mixed content (movies + episodes)
   final bool mixedHubContext;
+
+  /// Overrides the global episode artwork mode for this card.
+  final EpisodePosterMode? episodePosterModeOverride;
 
   /// Render grid cards as image-only full-bleed cards.
   final bool fullBleedImage;
@@ -101,6 +105,7 @@ class FocusableMediaCard extends StatefulWidget {
     this.collectionId,
     this.isOffline = false,
     this.mixedHubContext = false,
+    this.episodePosterModeOverride,
     this.fullBleedImage = false,
     this.cardShapeOverride,
     this.showServerName = false,
@@ -141,6 +146,7 @@ class _FocusableMediaCardState extends State<FocusableMediaCard> {
       enableLongPress: true,
       disableScale: widget.disableScale,
       focusScale: widget.fullBleedImage ? FocusTheme.fullCardFocusScale : FocusTheme.focusScale,
+      borderRadius: trendyRadius(context, FocusTheme.defaultBorderRadius),
       useFocusGlow: widget.fullBleedImage,
       // MediaCard draws the focus border itself, on the rect its layout
       // highlights (poster for standard grid cards, whole card otherwise).
@@ -161,6 +167,7 @@ class _FocusableMediaCardState extends State<FocusableMediaCard> {
         collectionId: widget.collectionId,
         isOffline: widget.isOffline,
         mixedHubContext: widget.mixedHubContext,
+        episodePosterModeOverride: widget.episodePosterModeOverride,
         fullBleedImage: widget.fullBleedImage,
         cardShapeOverride: widget.cardShapeOverride,
         showServerName: widget.showServerName,

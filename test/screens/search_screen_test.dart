@@ -31,7 +31,7 @@ import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:plebeian/widgets/backend_badge.dart';
 import 'package:plebeian/widgets/focusable_media_card.dart';
-import 'package:plebeian/widgets/focusable_tab_chip.dart';
+import 'package:plebeian/widgets/focusable_filter_chip.dart';
 import 'package:plebeian/widgets/loading_indicator_box.dart';
 import 'package:plebeian/widgets/person_search_row.dart';
 import 'package:provider/provider.dart';
@@ -570,7 +570,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Single-kind results have nothing to filter.
-    expect(find.byType(FocusableTabChip), findsNothing);
+    expect(find.byType(FocusableFilterChip), findsNothing);
 
     client.items
       ..clear()
@@ -578,10 +578,10 @@ void main() {
     (key.currentState! as SearchInputFocusable).submitSearchQuery('paw');
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.all), findsOneWidget);
-    expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.movies), findsOneWidget);
-    expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.episodes), findsOneWidget);
-    expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.tracks), findsOneWidget);
+    expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.all), findsOneWidget);
+    expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.movies), findsOneWidget);
+    expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.episodes), findsOneWidget);
+    expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.tracks), findsOneWidget);
   });
 
   testWidgets('selecting a kind chip filters the list and All restores it', (tester) async {
@@ -593,14 +593,14 @@ void main() {
     expect(find.text('Paw Patrol: The Movie'), findsOneWidget);
     expect(find.text('Paw Patrol Rescue'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FocusableTabChip, t.libraries.groupings.movies));
+    await tester.tap(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.movies));
     await tester.pumpAndSettle();
     expect(find.text('Paw Patrol: The Movie'), findsOneWidget);
     expect(find.text('Paw Patrol Rescue'), findsNothing);
     expect(find.text('Paw Patrol Theme'), findsNothing);
     expect(find.byType(FocusableMediaCard), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FocusableTabChip, t.libraries.groupings.all));
+    await tester.tap(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.all));
     await tester.pumpAndSettle();
     expect(find.byType(FocusableMediaCard), findsNWidgets(3));
   });
@@ -635,7 +635,7 @@ void main() {
 
     // The track lost the ranked top-100, but its chip derives from the
     // pre-rank pool, so it must still be offered and show its rows.
-    final tracksChip = find.widgetWithText(FocusableTabChip, t.libraries.groupings.tracks);
+    final tracksChip = find.widgetWithText(FocusableFilterChip, t.libraries.groupings.tracks);
     expect(tracksChip, findsOneWidget);
 
     await tester.tap(tracksChip);
@@ -650,7 +650,7 @@ void main() {
 
     (key.currentState! as SearchInputFocusable).submitSearchQuery('paw');
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FocusableTabChip, t.libraries.groupings.episodes));
+    await tester.tap(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.episodes));
     await tester.pumpAndSettle();
     expect(find.byType(FocusableMediaCard), findsOneWidget);
 
@@ -659,7 +659,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Episodes are gone: the chip disappears and every remaining row shows.
-    expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.episodes), findsNothing);
+    expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.episodes), findsNothing);
     expect(find.byType(FocusableMediaCard), findsNWidgets(2));
   });
 
@@ -757,7 +757,7 @@ void main() {
     searchInput.submitSearchQuery('waltz');
     await tester.pumpAndSettle();
     expect(find.byType(PersonSearchRow), findsOneWidget);
-    expect(find.byType(FocusableTabChip), findsNothing);
+    expect(find.byType(FocusableFilterChip), findsNothing);
 
     client.items.add(
       testMediaItem(
@@ -771,9 +771,9 @@ void main() {
     );
     searchInput.submitSearchQuery('waltz with');
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.all), findsOneWidget);
-    expect(find.widgetWithText(FocusableTabChip, t.libraries.groupings.movies), findsOneWidget);
-    expect(find.widgetWithText(FocusableTabChip, t.search.people), findsOneWidget);
+    expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.all), findsOneWidget);
+    expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.movies), findsOneWidget);
+    expect(find.widgetWithText(FocusableFilterChip, t.search.people), findsOneWidget);
     expect(find.byType(FocusableMediaCard), findsOneWidget);
     expect(find.byType(PersonSearchRow), findsOneWidget);
 
@@ -803,7 +803,10 @@ void main() {
     // The filter holds across a refined query while people remain...
     searchInput.submitSearchQuery('waltz with b');
     await tester.pumpAndSettle();
-    expect(tester.widget<FocusableTabChip>(find.widgetWithText(FocusableTabChip, t.search.people)).isSelected, isTrue);
+    expect(
+      tester.widget<FocusableFilterChip>(find.widgetWithText(FocusableFilterChip, t.search.people)).selected,
+      isTrue,
+    );
     expect(find.byType(FocusableMediaCard), findsNothing);
     expect(find.byType(PersonSearchRow), findsOneWidget);
 
@@ -811,7 +814,7 @@ void main() {
     client.people = [];
     searchInput.submitSearchQuery('waltz with bashir');
     await tester.pumpAndSettle();
-    expect(find.byType(FocusableTabChip), findsNothing);
+    expect(find.byType(FocusableFilterChip), findsNothing);
     expect(find.byType(PersonSearchRow), findsNothing);
     expect(find.widgetWithText(FocusableMediaCard, 'Waltz with Bashir'), findsOneWidget);
   });

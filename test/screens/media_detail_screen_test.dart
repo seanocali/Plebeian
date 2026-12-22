@@ -52,7 +52,7 @@ import 'package:plebeian/widgets/cycling_media_backdrop.dart';
 import 'package:plebeian/widgets/episode_card.dart';
 import 'package:plebeian/widgets/fitted_metadata_line.dart';
 import 'package:plebeian/widgets/fitting_title_text.dart';
-import 'package:plebeian/widgets/focusable_tab_chip.dart';
+import 'package:plebeian/widgets/focusable_tab_bar.dart';
 import 'package:plebeian/widgets/tv_browse_rail.dart';
 import 'package:plebeian/widgets/media_card.dart';
 import 'package:plebeian/widgets/media_details_sheet.dart';
@@ -2757,10 +2757,8 @@ void main() {
       expect(find.text('Season 1'), findsNothing);
       expect(episodeCardFor('1. Episode S1E1'), findsNothing);
       expect(episodeCardFor('1. Episode S2E1'), findsOneWidget);
-      final season2Chip = tester.widget<FocusableTabChip>(
-        find.ancestor(of: find.text('Season 2'), matching: find.byType(FocusableTabChip)),
-      );
-      expect(season2Chip.isSelected, isTrue);
+      final seasonTabs = tester.widget<FocusableTabBar>(find.byType(FocusableTabBar));
+      expect(seasonTabs.tabs[seasonTabs.selectedIndex].label, 'Season 2');
     });
   });
 

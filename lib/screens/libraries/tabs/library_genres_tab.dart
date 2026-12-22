@@ -245,7 +245,7 @@ class _GenreTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = tokens(context).radiusSm;
+    final radius = trendyRadius(context, tokens(context).radiusSm);
     final accent = Color(0xFF000000 | ((genre.accentRgb ?? _fallbackAccent(genre.title)) & 0xFFFFFF));
     final textTheme = Theme.of(context).textTheme;
     final titleStyle = (compact ? textTheme.titleMedium : textTheme.titleLarge)?.copyWith(

@@ -80,8 +80,8 @@ class WatchedIndicator extends StatelessWidget {
     final hasActiveProgress = item.hasActiveProgress;
     final unwatched = item.unwatchedCount;
     final barRadius = BorderRadius.only(
-      bottomLeft: Radius.circular(size.barRadius),
-      bottomRight: Radius.circular(size.barRadius),
+      bottomLeft: Radius.circular(trendyRadius(context, size.barRadius)),
+      bottomRight: Radius.circular(trendyRadius(context, size.barRadius)),
     );
 
     return Stack(

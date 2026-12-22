@@ -282,18 +282,6 @@ class Translations$common$en {
 	/// en: 'View All'
 	String get viewAll => 'View All';
 
-	/// en: 'Checking network...'
-	String get checkingNetwork => 'Checking network...';
-
-	/// en: 'Loading servers...'
-	String get loadingServers => 'Loading servers...';
-
-	/// en: 'Connecting to servers...'
-	String get connectingToServers => 'Connecting to servers...';
-
-	/// en: 'Starting offline mode...'
-	String get startingOfflineMode => 'Starting offline mode...';
-
 	/// en: 'Loading...'
 	String get loading => 'Loading...';
 
@@ -394,6 +382,12 @@ class Translations$settings$en {
 	/// en: 'Language'
 	String get language => 'Language';
 
+	/// en: 'Theme'
+	String get theme => 'Theme';
+
+	/// en: 'Default'
+	String get themeDefault => 'Default';
+
 	/// en: 'Design Language'
 	String get designLanguage => 'Design Language';
 
@@ -436,8 +430,8 @@ class Translations$settings$en {
 	/// en: 'Thumbnail'
 	String get episodeThumbnail => 'Thumbnail';
 
-	/// en: 'Display featured content carousel on home screen'
-	String get showHeroSectionDescription => 'Display featured content carousel on home screen';
+	/// en: 'Show artwork and details for the highlighted title at the top of Home'
+	String get showHeroSectionDescription => 'Show artwork and details for the highlighted title at the top of Home';
 
 	/// en: 'Seconds'
 	String get secondsLabel => 'Seconds';
@@ -543,6 +537,12 @@ class Translations$settings$en {
 
 	/// en: 'Display unwatched episode count on shows and seasons'
 	String get showUnwatchedCountDescription => 'Display unwatched episode count on shows and seasons';
+
+	/// en: 'Trendy Round Corners'
+	String get trendyRoundCorners => 'Trendy Round Corners';
+
+	/// en: 'Round the corners of posters, thumbnails and the sidebar'
+	String get trendyRoundCornersDescription => 'Round the corners of posters, thumbnails and the sidebar';
 
 	/// en: 'Show Watched Indicators'
 	String get showWatchedIndicators => 'Show Watched Indicators';
@@ -6940,10 +6940,6 @@ extension on Translations {
 			'common.chapterNumber' => ({required Object number}) => 'Chapter ${number}',
 			'common.reconnect' => 'Reconnect',
 			'common.viewAll' => 'View All',
-			'common.checkingNetwork' => 'Checking network...',
-			'common.loadingServers' => 'Loading servers...',
-			'common.connectingToServers' => 'Connecting to servers...',
-			'common.startingOfflineMode' => 'Starting offline mode...',
 			'common.loading' => 'Loading...',
 			'common.fullscreen' => 'Fullscreen',
 			'common.exitFullscreen' => 'Exit fullscreen',
@@ -6992,6 +6988,8 @@ extension on Translations {
 			'settings.supportDeveloper' => 'Support Plebeian',
 			'settings.supportDeveloperDescription' => 'Donate via Liberapay to fund development',
 			'settings.language' => 'Language',
+			'settings.theme' => 'Theme',
+			'settings.themeDefault' => 'Default',
 			'settings.designLanguage' => 'Design Language',
 			'settings.designLanguageAuto' => 'Auto',
 			'settings.designLanguageAutoDescription' => 'Follow the device\'s platform',
@@ -7006,7 +7004,7 @@ extension on Translations {
 			'settings.seriesPoster' => 'Series Poster',
 			'settings.seasonPoster' => 'Season Poster',
 			'settings.episodeThumbnail' => 'Thumbnail',
-			'settings.showHeroSectionDescription' => 'Display featured content carousel on home screen',
+			'settings.showHeroSectionDescription' => 'Show artwork and details for the highlighted title at the top of Home',
 			'settings.secondsLabel' => 'Seconds',
 			'settings.minutesLabel' => 'Minutes',
 			'settings.secondsShort' => 's',
@@ -7042,6 +7040,8 @@ extension on Translations {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidebar stays expanded and content area adjusts to fit',
 			'settings.showUnwatchedCount' => 'Show Unwatched Count',
 			'settings.showUnwatchedCountDescription' => 'Display unwatched episode count on shows and seasons',
+			'settings.trendyRoundCorners' => 'Trendy Round Corners',
+			'settings.trendyRoundCornersDescription' => 'Round the corners of posters, thumbnails and the sidebar',
 			'settings.showWatchedIndicators' => 'Show Watched Indicators',
 			'settings.showWatchedIndicatorsDescription' => 'Display a checkmark on watched movies, shows, and episodes',
 			'settings.showEpisodeNumberOnCards' => 'Show Episode Number on Cards',

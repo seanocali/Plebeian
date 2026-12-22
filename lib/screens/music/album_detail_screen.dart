@@ -280,7 +280,7 @@ class _AlbumDetailScreenState extends BaseMediaListDetailScreen<AlbumDetailScree
     ];
 
     Widget cover(double size) => ClipRRect(
-      borderRadius: BorderRadius.circular(tk.radiusLg),
+      borderRadius: BorderRadius.circular(trendyRadius(context, tk.radiusLg)),
       child: OptimizedMediaImage(
         client: client,
         imagePath: widget.album.thumbPath,

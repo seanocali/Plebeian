@@ -242,7 +242,7 @@ class TvBrowseRailLayout {
         hub: hub,
         availableWidth: availableWidth,
         density: density,
-        episodePosterMode: episodePosterModeForHub?.call(hub) ?? episodePosterMode,
+        episodePosterMode: episodePosterModeForHub?.call(hub) ?? hub.episodePosterMode(episodePosterMode),
         scale: scale,
         fullCardLayout: fullCardLayout,
         gridSpacing: gridSpacing,
@@ -346,7 +346,9 @@ enum TvRailTrailing { none, loading, error, viewAll }
 class TvBrowseRail extends StatefulWidget {
   final List<MediaHub> hubs;
   final HubFocusMemory focusMemory;
-  final IconData Function(MediaHub hub, int index) iconForHub;
+
+  /// Icon shown before each hub's title; null leaves the titles bare.
+  final IconData Function(MediaHub hub, int index)? iconForHub;
 
   /// Whether to show each hub's originating server name in its header. Used when
   /// the loaded hubs span more than one connected server so their origin stays
@@ -406,7 +408,7 @@ class TvBrowseRail extends StatefulWidget {
     super.key,
     required this.hubs,
     required this.focusMemory,
-    required this.iconForHub,
+    this.iconForHub,
     this.showServerName = false,
     this.onFocusedItemChanged,
     this.onFocusedHubItemChanged,
@@ -1256,7 +1258,10 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
           final episodePosterMode = svc.read(SettingsService.episodePosterMode);
           final fullCardLayout = svc.read(SettingsService.tvFullCardLayout);
           final gridSpacing = svc.read(SettingsService.gridSpacing);
-          final modes = [for (final hub in widget.hubs) widget.episodePosterModeForHub?.call(hub) ?? episodePosterMode];
+          final modes = [
+            for (final hub in widget.hubs)
+              widget.episodePosterModeForHub?.call(hub) ?? hub.episodePosterMode(episodePosterMode),
+          ];
           final wideScales = [
             for (final hub in widget.hubs) widget.widePosterScaleForHub?.call(hub) ?? widget.widePosterScale,
           ];
@@ -1564,8 +1569,10 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
           alignment: .centerLeft,
           child: Row(
             children: [
-              AppIcon(widget.iconForHub(hub, hubIndex), fill: 1, size: 20 * scale, color: iconColor),
-              SizedBox(width: 8 * scale),
+              if (widget.iconForHub case final iconForHub?) ...[
+                AppIcon(iconForHub(hub, hubIndex), fill: 1, size: 20 * scale, color: iconColor),
+                SizedBox(width: 8 * scale),
+              ],
               Expanded(
                 child: Row(
                   children: [
@@ -1820,7 +1827,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
       builder: (context, focus, child) => FocusBuilders.buildLockedFocusWrapper(
         context: context,
         isFocused: focus.$1,
-        borderRadius: tokens(context).radiusSm,
+        borderRadius: trendyRadius(context, tokens(context).radiusSm),
         focusScale: fullCardLayout ? TvBrowseRailLayout.fullCardFocusScale : FocusTheme.focusScale,
         useFocusGlow: fullCardLayout,
         showGlow: focus.$2,
@@ -1940,9 +1947,9 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
         width: cardWidth,
         height: imageSize,
         child: CardFocusBorder(
-          borderRadius: tokens(context).radiusSm,
+          borderRadius: trendyRadius(context, tokens(context).radiusSm),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+            borderRadius: BorderRadius.circular(trendyRadius(context, tokens(context).radiusSm)),
             child: Stack(
               fit: StackFit.expand,
               children: [
@@ -2011,9 +2018,9 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
           crossAxisAlignment: .start,
           children: [
             CardFocusBorder(
-              borderRadius: tokens(context).radiusSm,
+              borderRadius: trendyRadius(context, tokens(context).radiusSm),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+                borderRadius: BorderRadius.circular(trendyRadius(context, tokens(context).radiusSm)),
                 child: OptimizedMediaImage(
                   client: context.tryGetMediaClientWithFallback(serverIdOrNull(item.serverId)),
                   imagePath: item.thumbPath,
@@ -2188,7 +2195,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
         height: metrics.posterHeight,
         decoration: BoxDecoration(
           color: background,
-          borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+          borderRadius: BorderRadius.circular(trendyRadius(context, tokens(context).radiusSm)),
           border: Border.all(
             color: isFocused ? theme.colorScheme.primary : Colors.transparent,
             width: FocusTheme.focusBorderWidth,

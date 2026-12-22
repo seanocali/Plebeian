@@ -99,13 +99,18 @@ void main() {
 
     // From the first chip, RIGHT and DOWN must escape the chip row — the chip
     // mixin consumes both keys, so this regresses if the callbacks are dropped.
-    for (var i = 0; i < 12; i++) {
+    final firstChip = FocusManager.instance.primaryFocus;
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
+    expect(FocusManager.instance.primaryFocus, isNot(firstChip), reason: 'RIGHT must leave the first chip');
+    // DOWN crosses the wrapped chip rows, then RIGHT crosses Cancel.
+    for (var i = 0; i < 3; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await tester.pump();
-      if (_saveHasFocus(tester)) break;
+    }
+    if (!_saveHasFocus(tester)) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       await tester.pump();
-      if (_saveHasFocus(tester)) break;
     }
 
     expect(_saveHasFocus(tester), isTrue, reason: 'D-pad must reach Save past the chip row');

@@ -18,6 +18,10 @@ import '../../widgets/scroll_ink_boundary.dart';
 import '../../widgets/tv_color_picker.dart';
 import '../../widgets/tv_number_spinner.dart';
 
+String appThemeLabel(settings.AppTheme theme) => switch (theme) {
+  settings.AppTheme.standard => t.settings.themeDefault,
+};
+
 String designLanguageLabel(settings.DesignLanguage language) => switch (language) {
   settings.DesignLanguage.auto => t.settings.designLanguageAuto,
   settings.DesignLanguage.material => t.settings.designLanguageMaterial,

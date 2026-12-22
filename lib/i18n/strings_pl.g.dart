@@ -169,10 +169,6 @@ class _Translations$common$pl extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Rozdział ${number}';
 	@override String get reconnect => 'Połącz ponownie';
 	@override String get viewAll => 'Pokaż wszystko';
-	@override String get checkingNetwork => 'Sprawdzanie sieci...';
-	@override String get loadingServers => 'Ładowanie serwerów...';
-	@override String get connectingToServers => 'Łączenie z serwerami...';
-	@override String get startingOfflineMode => 'Uruchamianie trybu offline...';
 	@override String get loading => 'Ładowanie...';
 	@override String get fullscreen => 'Pełny ekran';
 	@override String get exitFullscreen => 'Wyjdź z pełnego ekranu';
@@ -233,7 +229,7 @@ class _Translations$settings$pl extends Translations$settings$en {
 	@override String get seriesPoster => 'Plakat serialu';
 	@override String get seasonPoster => 'Plakat sezonu';
 	@override String get episodeThumbnail => 'Miniatura';
-	@override String get showHeroSectionDescription => 'Wyświetl karuzelę wyróżnionych treści na ekranie głównym';
+	@override String get showHeroSectionDescription => 'Pokazuj grafikę i szczegóły zaznaczonego tytułu u góry ekranu głównego';
 	@override String get secondsLabel => 'Sekundy';
 	@override String get minutesLabel => 'Minuty';
 	@override String get secondsShort => 's';
@@ -269,6 +265,10 @@ class _Translations$settings$pl extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Panel boczny jest rozwinięty, a obszar treści dostosowuje się';
 	@override String get showUnwatchedCount => 'Pokaż liczbę nieobejrzanych';
 	@override String get showUnwatchedCountDescription => 'Wyświetl liczbę nieobejrzanych odcinków w serialach i sezonach';
+	@override String get theme => 'Motyw';
+	@override String get themeDefault => 'Domyślny';
+	@override String get trendyRoundCorners => 'Modne zaokrąglone rogi';
+	@override String get trendyRoundCornersDescription => 'Zaokrąglaj rogi plakatów, miniatur i panelu bocznego';
 	@override String get showWatchedIndicators => 'Pokaż wskaźniki obejrzenia';
 	@override String get showWatchedIndicatorsDescription => 'Wyświetlaj znacznik na obejrzanych filmach, serialach i odcinkach';
 	@override String get showEpisodeNumberOnCards => 'Pokaż numer odcinka na kartach';
@@ -2925,10 +2925,6 @@ extension on TranslationsPl {
 			'common.chapterNumber' => ({required Object number}) => 'Rozdział ${number}',
 			'common.reconnect' => 'Połącz ponownie',
 			'common.viewAll' => 'Pokaż wszystko',
-			'common.checkingNetwork' => 'Sprawdzanie sieci...',
-			'common.loadingServers' => 'Ładowanie serwerów...',
-			'common.connectingToServers' => 'Łączenie z serwerami...',
-			'common.startingOfflineMode' => 'Uruchamianie trybu offline...',
 			'common.loading' => 'Ładowanie...',
 			'common.fullscreen' => 'Pełny ekran',
 			'common.exitFullscreen' => 'Wyjdź z pełnego ekranu',
@@ -2985,7 +2981,7 @@ extension on TranslationsPl {
 			'settings.seriesPoster' => 'Plakat serialu',
 			'settings.seasonPoster' => 'Plakat sezonu',
 			'settings.episodeThumbnail' => 'Miniatura',
-			'settings.showHeroSectionDescription' => 'Wyświetl karuzelę wyróżnionych treści na ekranie głównym',
+			'settings.showHeroSectionDescription' => 'Pokazuj grafikę i szczegóły zaznaczonego tytułu u góry ekranu głównego',
 			'settings.secondsLabel' => 'Sekundy',
 			'settings.minutesLabel' => 'Minuty',
 			'settings.secondsShort' => 's',
@@ -3021,6 +3017,10 @@ extension on TranslationsPl {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Panel boczny jest rozwinięty, a obszar treści dostosowuje się',
 			'settings.showUnwatchedCount' => 'Pokaż liczbę nieobejrzanych',
 			'settings.showUnwatchedCountDescription' => 'Wyświetl liczbę nieobejrzanych odcinków w serialach i sezonach',
+			'settings.theme' => 'Motyw',
+			'settings.themeDefault' => 'Domyślny',
+			'settings.trendyRoundCorners' => 'Modne zaokrąglone rogi',
+			'settings.trendyRoundCornersDescription' => 'Zaokrąglaj rogi plakatów, miniatur i panelu bocznego',
 			'settings.showWatchedIndicators' => 'Pokaż wskaźniki obejrzenia',
 			'settings.showWatchedIndicatorsDescription' => 'Wyświetlaj znacznik na obejrzanych filmach, serialach i odcinkach',
 			'settings.showEpisodeNumberOnCards' => 'Pokaż numer odcinka na kartach',

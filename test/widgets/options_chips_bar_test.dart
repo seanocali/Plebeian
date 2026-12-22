@@ -1,19 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plebeian/widgets/focusable_filter_chip.dart';
 import 'package:plebeian/widgets/options_chips_bar.dart';
 
 import '../test_helpers/theme.dart';
 
 void main() {
-  OptionsChipDescriptor chip(String label, FocusNode node, {GlobalKey? anchor}) => OptionsChipDescriptor(
-    icon: Icons.category,
-    label: label,
-    onPressed: () {},
-    focusNode: node,
-    anchorKey: anchor,
-  );
+  OptionsChipDescriptor chip(String label, FocusNode node, {GlobalKey? anchor}) =>
+      OptionsChipDescriptor(icon: Icons.category, label: label, onPressed: () {}, focusNode: node, anchorKey: anchor);
 
   testWidgets('chips render and dpad traversal follows adjacency with edge handoff', (tester) async {
     final nodes = [FocusNode(), FocusNode(), FocusNode()];
@@ -40,7 +34,8 @@ void main() {
       ),
     );
 
-    expect(find.byType(FocusableFilterChip), findsNWidgets(3));
+    expect(find.byType(ActionChip), findsNWidgets(3));
+    expect(tester.getSize(find.byType(ActionChip).first).height, lessThanOrEqualTo(optionsChipsBarHeight));
     expect(find.text('Grouping'), findsOneWidget);
 
     nodes[0].requestFocus();

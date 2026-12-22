@@ -170,10 +170,6 @@ class _Translations$common$zh_Hant extends Translations$common$zh {
 	@override String chapterNumber({required Object number}) => '第 ${number} 章';
 	@override String get reconnect => '重新連線';
 	@override String get viewAll => '查看全部';
-	@override String get checkingNetwork => '正在檢查網路…';
-	@override String get loadingServers => '正在載入伺服器…';
-	@override String get connectingToServers => '正在連線伺服器…';
-	@override String get startingOfflineMode => '正在啟動離線模式…';
 	@override String get loading => '載入中…';
 	@override String get fullscreen => '全螢幕';
 	@override String get exitFullscreen => '退出全螢幕';
@@ -234,7 +230,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get seriesPoster => '影集海報';
 	@override String get seasonPoster => '單季海報';
 	@override String get episodeThumbnail => '縮圖';
-	@override String get showHeroSectionDescription => '在主畫面上顯示精選內容輪播區';
+	@override String get showHeroSectionDescription => '在主畫面頂端顯示所選項目的圖片與詳細資訊';
 	@override String get secondsLabel => '秒';
 	@override String get minutesLabel => '分鐘';
 	@override String get secondsShort => '秒';
@@ -270,6 +266,10 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get alwaysKeepSidebarOpenDescription => '側邊欄保持展開狀態，內容區域自動調整';
 	@override String get showUnwatchedCount => '顯示未觀看數量';
 	@override String get showUnwatchedCountDescription => '在影集和單季上顯示未觀看的集數';
+	@override String get theme => '主題';
+	@override String get themeDefault => '預設';
+	@override String get trendyRoundCorners => '時髦圓角';
+	@override String get trendyRoundCornersDescription => '將海報、縮圖和側邊欄的邊角變為圓角';
 	@override String get showWatchedIndicators => '顯示已觀看指示';
 	@override String get showWatchedIndicatorsDescription => '在已觀看的電影、影集和單集上顯示勾選標記';
 	@override String get showEpisodeNumberOnCards => '在卡片上顯示集數';
@@ -2893,10 +2893,6 @@ extension on TranslationsZhHant {
 			'common.chapterNumber' => ({required Object number}) => '第 ${number} 章',
 			'common.reconnect' => '重新連線',
 			'common.viewAll' => '查看全部',
-			'common.checkingNetwork' => '正在檢查網路…',
-			'common.loadingServers' => '正在載入伺服器…',
-			'common.connectingToServers' => '正在連線伺服器…',
-			'common.startingOfflineMode' => '正在啟動離線模式…',
 			'common.loading' => '載入中…',
 			'common.fullscreen' => '全螢幕',
 			'common.exitFullscreen' => '退出全螢幕',
@@ -2953,7 +2949,7 @@ extension on TranslationsZhHant {
 			'settings.seriesPoster' => '影集海報',
 			'settings.seasonPoster' => '單季海報',
 			'settings.episodeThumbnail' => '縮圖',
-			'settings.showHeroSectionDescription' => '在主畫面上顯示精選內容輪播區',
+			'settings.showHeroSectionDescription' => '在主畫面頂端顯示所選項目的圖片與詳細資訊',
 			'settings.secondsLabel' => '秒',
 			'settings.minutesLabel' => '分鐘',
 			'settings.secondsShort' => '秒',
@@ -2989,6 +2985,10 @@ extension on TranslationsZhHant {
 			'settings.alwaysKeepSidebarOpenDescription' => '側邊欄保持展開狀態，內容區域自動調整',
 			'settings.showUnwatchedCount' => '顯示未觀看數量',
 			'settings.showUnwatchedCountDescription' => '在影集和單季上顯示未觀看的集數',
+			'settings.theme' => '主題',
+			'settings.themeDefault' => '預設',
+			'settings.trendyRoundCorners' => '時髦圓角',
+			'settings.trendyRoundCornersDescription' => '將海報、縮圖和側邊欄的邊角變為圓角',
 			'settings.showWatchedIndicators' => '顯示已觀看指示',
 			'settings.showWatchedIndicatorsDescription' => '在已觀看的電影、影集和單集上顯示勾選標記',
 			'settings.showEpisodeNumberOnCards' => '在卡片上顯示集數',

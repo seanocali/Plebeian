@@ -40,8 +40,10 @@ import '../models/transcode_quality_preset.dart';
 import '../navigation/navigation_tabs.dart';
 import '../utils/platform_detector.dart';
 import '../profiles/profile.dart';
+import '../theme/app_theme.dart';
 import '../theme/design_language.dart';
 
+export '../theme/app_theme.dart' show AppTheme;
 export '../theme/design_language.dart' show DesignLanguage;
 
 /// Library density is now an int 1–5 (1 = most compact, 5 = most comfortable).
@@ -623,6 +625,10 @@ class SettingsService extends BaseSharedPreferencesService {
   static const seekTimeSmall = IntPref('seek_time_small', defaultValue: 10);
   static const seekTimeLarge = IntPref('seek_time_large', defaultValue: 30);
   static const rewindOnResume = IntPref('rewind_on_resume');
+
+  /// The artwork and details of the selected title above Home's rows, on the
+  /// desktop and TV layouts.
+  static const showHeroSection = BoolPref('show_hero_section', defaultValue: true);
   static const tvFullCardLayout = BoolPref('tv_full_card_layout', defaultValue: false);
   static const focusGlow = BoolPref('focus_glow', defaultValue: true);
   static const useGlobalHubs = BoolPref('use_global_hubs', defaultValue: true);
@@ -855,6 +861,10 @@ class SettingsService extends BaseSharedPreferencesService {
 
   static const showUnwatchedCount = BoolPref('show_unwatched_count', defaultValue: true);
 
+  /// Rounded corners on posters, thumbnails and the navigation drawer. Off
+  /// makes them square; the theme carries it to them, see `trendyRadius`.
+  static const trendyRoundCorners = BoolPref('trendy_round_corners', defaultValue: true);
+
   /// The corner checkmark on watched posters/thumbnails (#1998). Progress bars
   /// and unwatched counts are unaffected.
   static const showWatchedIndicators = BoolPref('show_watched_indicators', defaultValue: true);
@@ -944,6 +954,8 @@ class SettingsService extends BaseSharedPreferencesService {
   /// wants per-title subtitle offsets wants per-title audio offsets too.
   static final syncOffsetScope = PlayerSettingScopePref('sync_offset_scope', [audioSyncOffset, subtitleSyncOffset]);
   static final displaySwitchDelay = IntPref('display_switch_delay', transform: (v) => v.clamp(0, 10));
+
+  static const appTheme = EnumPref<AppTheme>('app_theme', values: AppTheme.values, defaultValue: AppTheme.standard);
 
   static const designLanguage = EnumPref<DesignLanguage>(
     'design_language',
@@ -1413,6 +1425,7 @@ class SettingsService extends BaseSharedPreferencesService {
     viewMode,
     seekTimeSmall,
     seekTimeLarge,
+    showHeroSection,
     sleepTimerDuration,
     audioSyncOffset,
     subtitleSyncOffset,
@@ -1458,6 +1471,7 @@ class SettingsService extends BaseSharedPreferencesService {
     showExploreTab,
     alwaysKeepSidebarOpen,
     showUnwatchedCount,
+    trendyRoundCorners,
     showWatchedIndicators,
     showEpisodeNumberOnCards,
     showSeasonPostersOnTabs,
@@ -1489,6 +1503,7 @@ class SettingsService extends BaseSharedPreferencesService {
     videoZoomScope,
     syncOffsetScope,
     scopedPlayerPrefValues,
+    appTheme,
     designLanguage,
     videoPlayerNavigationEnabled,
     playbackBufferTier,

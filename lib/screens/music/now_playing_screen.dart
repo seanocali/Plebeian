@@ -206,12 +206,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
       builder: (context) => AppMenuSheet<String>(
         title: t.music.sleepTimer,
         entries: [
-          AppMenuItem(
-            value: 'off',
-            icon: Icons.timer_off,
-            label: t.common.off,
-            selected: !service.sleepTimerActive,
-          ),
+          AppMenuItem(value: 'off', icon: Icons.timer_off, label: t.common.off, selected: !service.sleepTimerActive),
           for (final minutes in const [15, 30, 60])
             AppMenuItem(
               value: '$minutes',
@@ -545,12 +540,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
         FocusableButton(
           onPressed: _toggleLyrics,
           child: IconButton(
-            icon: AppIcon(
-              Icons.lyrics,
-              fill: 1,
-              size: 22,
-              color: _showLyrics ? colorScheme.primary : tk.textMuted,
-            ),
+            icon: AppIcon(Icons.lyrics, fill: 1, size: 22, color: _showLyrics ? colorScheme.primary : tk.textMuted),
             tooltip: t.music.lyrics,
             onPressed: _toggleLyrics,
           ),
@@ -888,7 +878,9 @@ class _Artwork extends StatelessWidget {
             width: side,
             height: side,
             clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(isPlaying ? tk.radiusLg : 28)),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(trendyRadius(context, isPlaying ? tk.radiusLg : 28)),
+            ),
             child: OptimizedMediaImage(
               client: client,
               imagePath: track.thumbPath,

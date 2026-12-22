@@ -127,6 +127,32 @@ void main() {
     expect(find.text('Visible Movie'), findsOneWidget);
   });
 
+  for (final (rounded, radius) in [(true, 8.0), (false, 0.0)]) {
+    testWidgets('poster corners are ${rounded ? 'rounded' : 'square'} with round artwork $rounded', (tester) async {
+      await tester.pumpWidget(
+        _TestApp(
+          roundCorners: rounded,
+          child: SizedBox(
+            width: 180,
+            height: 270,
+            child: MediaCard(
+              item: testMediaItem(id: 'movie_1', backend: MediaBackend.plex, kind: MediaKind.movie, title: 'Movie'),
+              viewModeOverride: ViewMode.grid,
+              isOffline: true,
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final clips = tester.widgetList<ClipRRect>(
+        find.descendant(of: find.byType(MediaCard), matching: find.byType(ClipRRect)),
+      );
+      expect(clips, isNotEmpty);
+      expect(clips.map((clip) => clip.borderRadius), everyElement(BorderRadius.circular(radius)));
+    });
+  }
+
   testWidgets('catalog grid metadata leads with the rating and omits certification', (tester) async {
     // Measured on a Pixel 7: at shelf width the full list composition renders
     // `PG-13 • 2006 • 2h 10mi…` and ellipsizes the rating away — the one value
@@ -866,13 +892,14 @@ class _ReadCountingMap extends MapBase<String, Object?> {
 
 class _TestApp extends StatelessWidget {
   final Widget child;
+  final bool roundCorners;
 
-  const _TestApp({required this.child});
+  const _TestApp({required this.child, this.roundCorners = true});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: designTheme(Brightness.dark),
+      theme: designTheme(Brightness.dark, roundCorners: roundCorners),
       home: Scaffold(body: Center(child: child)),
     );
   }

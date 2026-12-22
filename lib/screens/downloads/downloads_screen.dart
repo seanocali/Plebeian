@@ -15,7 +15,6 @@ import '../../utils/music_navigation.dart';
 import '../../models/download_models.dart';
 import '../../widgets/app_icon.dart';
 import '../../widgets/background_download_warning_banner.dart';
-import '../../widgets/focusable_tab_chip.dart';
 import '../../widgets/music/mini_player.dart';
 import '../../widgets/music/track_row.dart';
 import '../../services/settings_service.dart';
@@ -132,10 +131,10 @@ class DownloadsScreenState extends State<DownloadsScreen>
     });
   }
 
-  Widget _buildTabChip(String label, int index) {
-    return buildTabChip(
-      label,
-      index,
+  Widget _buildTabBar({required bool showDivider}) {
+    return buildTabBar(
+      [t.downloads.manage, t.downloads.tvShows, t.downloads.movies, t.downloads.music],
+      showDivider: showDivider,
       onSelectWhenActive: _focusCurrentTab,
       onNavigateDown: _focusCurrentTab,
       onNavigateToActions: () => _actionBarKey.currentState?.requestFocusOnFirst(),
@@ -145,17 +144,7 @@ class DownloadsScreenState extends State<DownloadsScreen>
   /// Build the app bar title - either tabs on desktop or simple title on mobile
   Widget _buildAppBarTitle() {
     if (PlatformDetector.shouldUseSideNavigation(context)) {
-      return TabChipStrip(
-        children: [
-          _buildTabChip(t.downloads.manage, 0),
-          const SizedBox(width: 8),
-          _buildTabChip(t.downloads.tvShows, 1),
-          const SizedBox(width: 8),
-          _buildTabChip(t.downloads.movies, 2),
-          const SizedBox(width: 8),
-          _buildTabChip(t.downloads.music, 3),
-        ],
-      );
+      return _buildTabBar(showDivider: false);
     }
 
     return Text(t.downloads.title);
@@ -239,25 +228,7 @@ class DownloadsScreenState extends State<DownloadsScreen>
                     builder: (context, hasPendingDownloads, _) =>
                         BackgroundDownloadWarningBanner(hasPendingDownloads: hasPendingDownloads),
                   ),
-                  if (!PlatformDetector.shouldUseSideNavigation(context))
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      alignment: .centerLeft,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            _buildTabChip(t.downloads.manage, 0),
-                            const SizedBox(width: 8),
-                            _buildTabChip(t.downloads.tvShows, 1),
-                            const SizedBox(width: 8),
-                            _buildTabChip(t.downloads.movies, 2),
-                            const SizedBox(width: 8),
-                            _buildTabChip(t.downloads.music, 3),
-                          ],
-                        ),
-                      ),
-                    ),
+                  if (!PlatformDetector.shouldUseSideNavigation(context)) _buildTabBar(showDivider: true),
                   Expanded(
                     child: TabBarView(
                       controller: tabController,
@@ -661,7 +632,7 @@ class _DownloadedMusicContentState extends State<_DownloadedMusicContent>
       child: Row(
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(tk.radiusSm),
+            borderRadius: BorderRadius.circular(trendyRadius(context, tk.radiusSm)),
             child: localCoverImage != null
                 ? Image(
                     image: localCoverImage,

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// The saved design preference, independent of the light/dark colour palette.
+/// The saved design preference.
 enum DesignLanguage {
   material,
   cupertino,

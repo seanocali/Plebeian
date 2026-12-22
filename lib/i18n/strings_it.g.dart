@@ -169,10 +169,6 @@ class _Translations$common$it extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Capitolo ${number}';
 	@override String get reconnect => 'Riconnetti';
 	@override String get viewAll => 'Mostra tutto';
-	@override String get checkingNetwork => 'Controllo della rete...';
-	@override String get loadingServers => 'Caricamento server...';
-	@override String get connectingToServers => 'Connessione ai server...';
-	@override String get startingOfflineMode => 'Avvio modalità offline...';
 	@override String get loading => 'Caricamento...';
 	@override String get fullscreen => 'Schermo intero';
 	@override String get exitFullscreen => 'Esci dalla modalità a schermo intero';
@@ -233,7 +229,7 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get seriesPoster => 'Poster della serie';
 	@override String get seasonPoster => 'Poster della stagione';
 	@override String get episodeThumbnail => 'Miniatura';
-	@override String get showHeroSectionDescription => 'Visualizza il carosello dei contenuti in primo piano sulla schermata iniziale';
+	@override String get showHeroSectionDescription => 'Mostra l\'immagine e i dettagli del titolo selezionato nella parte superiore della home';
 	@override String get secondsLabel => 'Secondi';
 	@override String get minutesLabel => 'Minuti';
 	@override String get secondsShort => 's';
@@ -269,6 +265,10 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'La barra laterale rimane espansa e l\'area del contenuto si adatta';
 	@override String get showUnwatchedCount => 'Mostra il numero di episodi non visti';
 	@override String get showUnwatchedCountDescription => 'Mostra il numero di episodi non visti per serie e stagioni';
+	@override String get theme => 'Tema';
+	@override String get themeDefault => 'Predefinito';
+	@override String get trendyRoundCorners => 'Angoli arrotondati alla moda';
+	@override String get trendyRoundCornersDescription => 'Arrotonda gli angoli di locandine, miniature e barra laterale';
 	@override String get showWatchedIndicators => 'Mostra indicatori di visione';
 	@override String get showWatchedIndicatorsDescription => 'Mostra un segno di spunta su film, serie TV ed episodi già visti';
 	@override String get showEpisodeNumberOnCards => 'Mostra il numero dell\'episodio sulle schede';
@@ -2903,10 +2903,6 @@ extension on TranslationsIt {
 			'common.chapterNumber' => ({required Object number}) => 'Capitolo ${number}',
 			'common.reconnect' => 'Riconnetti',
 			'common.viewAll' => 'Mostra tutto',
-			'common.checkingNetwork' => 'Controllo della rete...',
-			'common.loadingServers' => 'Caricamento server...',
-			'common.connectingToServers' => 'Connessione ai server...',
-			'common.startingOfflineMode' => 'Avvio modalità offline...',
 			'common.loading' => 'Caricamento...',
 			'common.fullscreen' => 'Schermo intero',
 			'common.exitFullscreen' => 'Esci dalla modalità a schermo intero',
@@ -2963,7 +2959,7 @@ extension on TranslationsIt {
 			'settings.seriesPoster' => 'Poster della serie',
 			'settings.seasonPoster' => 'Poster della stagione',
 			'settings.episodeThumbnail' => 'Miniatura',
-			'settings.showHeroSectionDescription' => 'Visualizza il carosello dei contenuti in primo piano sulla schermata iniziale',
+			'settings.showHeroSectionDescription' => 'Mostra l\'immagine e i dettagli del titolo selezionato nella parte superiore della home',
 			'settings.secondsLabel' => 'Secondi',
 			'settings.minutesLabel' => 'Minuti',
 			'settings.secondsShort' => 's',
@@ -2999,6 +2995,10 @@ extension on TranslationsIt {
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barra laterale rimane espansa e l\'area del contenuto si adatta',
 			'settings.showUnwatchedCount' => 'Mostra il numero di episodi non visti',
 			'settings.showUnwatchedCountDescription' => 'Mostra il numero di episodi non visti per serie e stagioni',
+			'settings.theme' => 'Tema',
+			'settings.themeDefault' => 'Predefinito',
+			'settings.trendyRoundCorners' => 'Angoli arrotondati alla moda',
+			'settings.trendyRoundCornersDescription' => 'Arrotonda gli angoli di locandine, miniature e barra laterale',
 			'settings.showWatchedIndicators' => 'Mostra indicatori di visione',
 			'settings.showWatchedIndicatorsDescription' => 'Mostra un segno di spunta su film, serie TV ed episodi già visti',
 			'settings.showEpisodeNumberOnCards' => 'Mostra il numero dell\'episodio sulle schede',

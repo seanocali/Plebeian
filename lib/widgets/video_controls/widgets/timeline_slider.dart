@@ -11,6 +11,7 @@ import '../helpers/eager_horizontal_drag_recognizer.dart';
 import '../helpers/render_geometry.dart';
 import '../painters/buffer_range_painter.dart';
 import 'player_focus_disc.dart';
+import '../../../theme/mono_tokens.dart';
 
 /// Timeline slider with chapter markers for video playback
 ///
@@ -271,7 +272,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
                 height: tooltipHeight,
                 decoration: BoxDecoration(
                   color: Colors.black,
-                  borderRadius: const BorderRadius.all(Radius.circular(6)),
+                  borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
                   boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 8, spreadRadius: 1)],
                 ),
                 clipBehavior: Clip.antiAlias,

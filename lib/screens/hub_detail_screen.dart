@@ -86,9 +86,7 @@ class _HubDetailScreenState extends State<HubDetailScreen>
 
   @override
   List<FocusableAction> getAppBarActions() {
-    return [
-      FocusableAction(icon: Icons.swap_vert, tooltip: t.libraries.sort, onPressed: _showSortBottomSheet),
-    ];
+    return [FocusableAction(icon: Icons.swap_vert, tooltip: t.libraries.sort, onPressed: _showSortBottomSheet)];
   }
 
   FocusNode _focusNodeForIndex(int index) => focusNodeForIndex(
@@ -531,7 +529,9 @@ class _HubDetailScreenState extends State<HubDetailScreen>
                     builder: (context) {
                       final svc = SettingsService.instance;
                       final viewMode = svc.read(SettingsService.viewMode);
-                      final episodePosterMode = svc.read(SettingsService.episodePosterMode);
+                      final episodePosterMode = widget.hub.episodePosterMode(
+                        svc.read(SettingsService.episodePosterMode),
+                      );
                       final libraryDensity = svc.read(SettingsService.libraryDensity);
                       final fullCardLayout = PlatformDetector.isTV() && svc.read(SettingsService.tvFullCardLayout);
 
@@ -595,6 +595,7 @@ class _HubDetailScreenState extends State<HubDetailScreen>
                               isLastRow: position.index >= position.itemCount - position.columnCount,
                             ),
                             mixedHubContext: isMixedHub,
+                            episodePosterModeOverride: episodePosterMode,
                             fullBleedImage: fullCardLayout && position.isGrid,
                           );
                         },

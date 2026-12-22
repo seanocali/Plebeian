@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/widgets/video_controls/video_control_button.dart';
+import 'package:plebeian/widgets/video_controls/widgets/player_focus_disc.dart';
 
 import '../test_helpers/theme.dart';
 
@@ -17,14 +18,15 @@ void main() {
   setUp(() => node = FocusNode(debugLabel: 'control'));
   tearDown(() => node.dispose());
 
-  Widget shell({Color? color, VoidCallback? onPressed}) => InputModeTracker(
+  Widget shell({Color? color, VoidCallback? onPressed, bool isActive = false, ThemeData? theme}) => InputModeTracker(
     child: MaterialApp(
-      theme: ThemeData(extensions: const [testMonoTokens]),
+      theme: theme ?? ThemeData(extensions: const [testMonoTokens]),
       home: Scaffold(
         body: Center(
           child: VideoControlButton(
             icon: Icons.pause,
             color: color,
+            isActive: isActive,
             focusNode: node,
             onPressed: onPressed ?? () {},
             semanticLabel: 'Pause',
@@ -69,6 +71,22 @@ void main() {
     final color = iconColor(tester)!;
     expect(color.a, closeTo(Colors.white54.a, 0.01), reason: 'dimming must survive the inversion');
     expect((color.r, color.g, color.b), (0.0, 0.0, 0.0));
+  });
+
+  testWidgets('an active control uses the accent color, idle and focused', (tester) async {
+    final theme = ThemeData(brightness: Brightness.dark, extensions: const [testMonoTokens]);
+    final accent = theme.colorScheme.primary;
+    await tester.pumpWidget(shell(isActive: true, theme: theme));
+    expect(iconColor(tester), accent);
+
+    await enterKeyboardMode(tester);
+    node.requestFocus();
+    await tester.pumpAndSettle();
+    expect(iconColor(tester), Colors.black);
+    final disc = tester.widget<AnimatedContainer>(
+      find.descendant(of: find.byType(PlayerFocusDisc), matching: find.byType(AnimatedContainer)),
+    );
+    expect((disc.decoration! as BoxDecoration).color, accent);
   });
 
   testWidgets('focus in pointer mode draws no inversion', (tester) async {

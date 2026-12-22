@@ -169,10 +169,6 @@ class Translations$common$pt extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Capítulo ${number}';
 	@override String get reconnect => 'Reconectar';
 	@override String get viewAll => 'Ver tudo';
-	@override String get checkingNetwork => 'Verificando rede...';
-	@override String get loadingServers => 'Carregando servidores...';
-	@override String get connectingToServers => 'Conectando aos servidores...';
-	@override String get startingOfflineMode => 'Iniciando modo offline...';
 	@override String get loading => 'Carregando...';
 	@override String get fullscreen => 'Tela cheia';
 	@override String get exitFullscreen => 'Sair da tela cheia';
@@ -233,7 +229,7 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get seriesPoster => 'Pôster da série';
 	@override String get seasonPoster => 'Pôster da temporada';
 	@override String get episodeThumbnail => 'Miniatura';
-	@override String get showHeroSectionDescription => 'Exibir carrossel de conteúdo em destaque na tela inicial';
+	@override String get showHeroSectionDescription => 'Mostrar a imagem e os detalhes do título selecionado no topo da tela inicial';
 	@override String get secondsLabel => 'Segundos';
 	@override String get minutesLabel => 'Minutos';
 	@override String get secondsShort => 's';
@@ -269,6 +265,10 @@ class Translations$settings$pt extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'A barra lateral fica expandida e a área de conteúdo se ajusta';
 	@override String get showUnwatchedCount => 'Mostrar Contagem de Não Assistidos';
 	@override String get showUnwatchedCountDescription => 'Exibir contagem de episódios não assistidos em séries e temporadas';
+	@override String get theme => 'Tema';
+	@override String get themeDefault => 'Padrão';
+	@override String get trendyRoundCorners => 'Cantos arredondados da moda';
+	@override String get trendyRoundCornersDescription => 'Arredonda os cantos dos pôsteres, das miniaturas e da barra lateral';
 	@override String get showWatchedIndicators => 'Mostrar Indicadores de Assistidos';
 	@override String get showWatchedIndicatorsDescription => 'Exibir uma marca de verificação em filmes, séries e episódios assistidos';
 	@override String get showEpisodeNumberOnCards => 'Mostrar Número do Episódio nos Cards';
@@ -2903,10 +2903,6 @@ extension on TranslationsPt {
 			'common.chapterNumber' => ({required Object number}) => 'Capítulo ${number}',
 			'common.reconnect' => 'Reconectar',
 			'common.viewAll' => 'Ver tudo',
-			'common.checkingNetwork' => 'Verificando rede...',
-			'common.loadingServers' => 'Carregando servidores...',
-			'common.connectingToServers' => 'Conectando aos servidores...',
-			'common.startingOfflineMode' => 'Iniciando modo offline...',
 			'common.loading' => 'Carregando...',
 			'common.fullscreen' => 'Tela cheia',
 			'common.exitFullscreen' => 'Sair da tela cheia',
@@ -2963,7 +2959,7 @@ extension on TranslationsPt {
 			'settings.seriesPoster' => 'Pôster da série',
 			'settings.seasonPoster' => 'Pôster da temporada',
 			'settings.episodeThumbnail' => 'Miniatura',
-			'settings.showHeroSectionDescription' => 'Exibir carrossel de conteúdo em destaque na tela inicial',
+			'settings.showHeroSectionDescription' => 'Mostrar a imagem e os detalhes do título selecionado no topo da tela inicial',
 			'settings.secondsLabel' => 'Segundos',
 			'settings.minutesLabel' => 'Minutos',
 			'settings.secondsShort' => 's',
@@ -2999,6 +2995,10 @@ extension on TranslationsPt {
 			'settings.alwaysKeepSidebarOpenDescription' => 'A barra lateral fica expandida e a área de conteúdo se ajusta',
 			'settings.showUnwatchedCount' => 'Mostrar Contagem de Não Assistidos',
 			'settings.showUnwatchedCountDescription' => 'Exibir contagem de episódios não assistidos em séries e temporadas',
+			'settings.theme' => 'Tema',
+			'settings.themeDefault' => 'Padrão',
+			'settings.trendyRoundCorners' => 'Cantos arredondados da moda',
+			'settings.trendyRoundCornersDescription' => 'Arredonda os cantos dos pôsteres, das miniaturas e da barra lateral',
 			'settings.showWatchedIndicators' => 'Mostrar Indicadores de Assistidos',
 			'settings.showWatchedIndicatorsDescription' => 'Exibir uma marca de verificação em filmes, séries e episódios assistidos',
 			'settings.showEpisodeNumberOnCards' => 'Mostrar Número do Episódio nos Cards',

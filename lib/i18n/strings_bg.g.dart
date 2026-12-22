@@ -169,10 +169,6 @@ class _Translations$common$bg extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Глава ${number}';
 	@override String get reconnect => 'Свържи отново';
 	@override String get viewAll => 'Виж всички';
-	@override String get checkingNetwork => 'Проверка на мрежата...';
-	@override String get loadingServers => 'Зареждане на сървърите...';
-	@override String get connectingToServers => 'Свързване със сървърите...';
-	@override String get startingOfflineMode => 'Стартиране на офлайн режим...';
 	@override String get loading => 'Зареждане...';
 	@override String get fullscreen => 'На цял екран';
 	@override String get exitFullscreen => 'Изход от цял екран';
@@ -233,7 +229,7 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get seriesPoster => 'Постер на сериала';
 	@override String get seasonPoster => 'Постер на сезона';
 	@override String get episodeThumbnail => 'Миниатюра';
-	@override String get showHeroSectionDescription => 'Показване на карусел с избрано съдържание на началния екран';
+	@override String get showHeroSectionDescription => 'Показване на изображение и информация за избраното заглавие в горната част на началния екран';
 	@override String get secondsLabel => 'Секунди';
 	@override String get minutesLabel => 'Минути';
 	@override String get secondsShort => 'сек.';
@@ -269,6 +265,10 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Страничната лента остава разгъната и зоната със съдържание се наглася да пасне';
 	@override String get showUnwatchedCount => 'Показвай броя негледани';
 	@override String get showUnwatchedCountDescription => 'Показвай броя негледани епизоди при сериали и сезони';
+	@override String get theme => 'Тема';
+	@override String get themeDefault => 'По подразбиране';
+	@override String get trendyRoundCorners => 'Модерни заоблени ъгли';
+	@override String get trendyRoundCornersDescription => 'Заобляне на ъглите на постерите, миниатюрите и страничната лента';
 	@override String get showWatchedIndicators => 'Показвай индикатори за гледано';
 	@override String get showWatchedIndicatorsDescription => 'Показвай отметка върху гледани филми, сериали и епизоди';
 	@override String get showEpisodeNumberOnCards => 'Показвай номера на епизода върху картите';
@@ -2903,10 +2903,6 @@ extension on TranslationsBg {
 			'common.chapterNumber' => ({required Object number}) => 'Глава ${number}',
 			'common.reconnect' => 'Свържи отново',
 			'common.viewAll' => 'Виж всички',
-			'common.checkingNetwork' => 'Проверка на мрежата...',
-			'common.loadingServers' => 'Зареждане на сървърите...',
-			'common.connectingToServers' => 'Свързване със сървърите...',
-			'common.startingOfflineMode' => 'Стартиране на офлайн режим...',
 			'common.loading' => 'Зареждане...',
 			'common.fullscreen' => 'На цял екран',
 			'common.exitFullscreen' => 'Изход от цял екран',
@@ -2963,7 +2959,7 @@ extension on TranslationsBg {
 			'settings.seriesPoster' => 'Постер на сериала',
 			'settings.seasonPoster' => 'Постер на сезона',
 			'settings.episodeThumbnail' => 'Миниатюра',
-			'settings.showHeroSectionDescription' => 'Показване на карусел с избрано съдържание на началния екран',
+			'settings.showHeroSectionDescription' => 'Показване на изображение и информация за избраното заглавие в горната част на началния екран',
 			'settings.secondsLabel' => 'Секунди',
 			'settings.minutesLabel' => 'Минути',
 			'settings.secondsShort' => 'сек.',
@@ -2999,6 +2995,10 @@ extension on TranslationsBg {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Страничната лента остава разгъната и зоната със съдържание се наглася да пасне',
 			'settings.showUnwatchedCount' => 'Показвай броя негледани',
 			'settings.showUnwatchedCountDescription' => 'Показвай броя негледани епизоди при сериали и сезони',
+			'settings.theme' => 'Тема',
+			'settings.themeDefault' => 'По подразбиране',
+			'settings.trendyRoundCorners' => 'Модерни заоблени ъгли',
+			'settings.trendyRoundCornersDescription' => 'Заобляне на ъглите на постерите, миниатюрите и страничната лента',
 			'settings.showWatchedIndicators' => 'Показвай индикатори за гледано',
 			'settings.showWatchedIndicatorsDescription' => 'Показвай отметка върху гледани филми, сериали и епизоди',
 			'settings.showEpisodeNumberOnCards' => 'Показвай номера на епизода върху картите',

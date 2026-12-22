@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'focusable_filter_chip.dart';
 
 /// Height of an [OptionsChipsBar] (padding + chip + padding).
-const double optionsChipsBarHeight = 32.0;
+const double optionsChipsBarHeight = 48.0;
 
 /// Describes one chip in an [OptionsChipsBar].
 ///

@@ -323,7 +323,7 @@ class _MiniPlayerCardState extends State<_MiniPlayerCard> with ContextMenuTapMix
                         child: Row(
                           children: [
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(tk.radiusSm),
+                              borderRadius: BorderRadius.circular(trendyRadius(context, tk.radiusSm)),
                               child: OptimizedMediaImage(
                                 client: client,
                                 imagePath: widget.track.thumbPath,

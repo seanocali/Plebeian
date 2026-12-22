@@ -132,6 +132,7 @@ Future<void> _pumpBasicRail(
   List<MediaLibrary> libraries = const [],
   bool isSidebarFocused = false,
   bool alwaysExpanded = false,
+  bool roundCorners = true,
   double? height,
   CatalogSourcesProvider? catalogSources,
   ValueChanged<bool>? onFloatingPanelChanged,
@@ -179,7 +180,7 @@ Future<void> _pumpBasicRail(
           if (activeProfiles != null) ChangeNotifierProvider<ActiveProfileProvider>.value(value: activeProfiles),
         ],
         child: MaterialApp(
-          theme: ThemeData(extensions: const [testMonoTokens]),
+          theme: ThemeData(extensions: [testMonoTokens.copyWith(roundCorners: roundCorners)]),
           home: Scaffold(
             body: height == null ? rail : SizedBox(height: height, child: rail),
           ),
@@ -391,6 +392,26 @@ void main() {
     expect(tester.getSize(rail).width, SideNavigationRailState.expandedWidth);
     expect(_railSurfaceOpacity(tester).opacity, 1);
   });
+
+  for (final roundCorners in [true, false]) {
+    testWidgets('drawer and its handle have ${roundCorners ? 'rounded' : 'square'} corners', (tester) async {
+      await _pumpBasicRail(tester, roundCorners: roundCorners);
+
+      final rail = tester.element(find.byType(SideNavigationRail));
+      final handle = find.byTooltip(MaterialLocalizations.of(rail).openAppDrawerTooltip);
+      final tab = tester.widget<Material>(find.descendant(of: handle, matching: find.byType(Material)));
+      expect(tab.borderRadius, BorderRadius.horizontal(right: Radius.circular(roundCorners ? 12 : 0)));
+
+      await tester.tap(handle);
+      await tester.pumpAndSettle();
+
+      final surface = _railSurfaceOpacity(tester).child! as AnimatedContainer;
+      expect(
+        (surface.decoration! as BoxDecoration).borderRadius,
+        BorderRadius.horizontal(right: Radius.circular(roundCorners ? SideNavigationRailState.overlayCornerRadius : 0)),
+      );
+    });
+  }
 
   testWidgets('expanded rail destination uses a full-width stadium indicator', (tester) async {
     await _pumpBasicRail(tester, alwaysExpanded: true);

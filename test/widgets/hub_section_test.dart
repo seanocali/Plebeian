@@ -241,6 +241,36 @@ void main() {
     expect(mediaCard.width, 240);
   });
 
+  testWidgets('Recently Added episodes show posters while other rows keep thumbnails', (tester) async {
+    final episode = testMediaItem(
+      id: 'episode',
+      backend: MediaBackend.plex,
+      kind: MediaKind.episode,
+      title: 'Episode',
+      thumbPath: '/still.jpg',
+      grandparentThumbPath: '/poster.jpg',
+    );
+    Future<MediaCard> cardIn(String hubId) async {
+      await tester.pumpWidget(
+        _TestApp(
+          child: HubSection(
+            key: ValueKey(hubId),
+            hub: MediaHub(id: hubId, title: 'Row', type: 'episode', items: [episode], size: 1),
+            focusMemory: HubFocusMemory(),
+          ),
+        ),
+      );
+      return tester.widget<MediaCard>(find.byType(MediaCard));
+    }
+
+    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
+    final recent = await cardIn('home.television.recent');
+    expect(recent.episodePosterModeOverride, EpisodePosterMode.seriesPoster);
+    final other = await cardIn('tv.ondeck.1');
+    expect(other.episodePosterModeOverride, EpisodePosterMode.episodeThumbnail);
+    expect(recent.width, lessThan(other.width!));
+  });
+
   testWidgets('hub row cards follow the grid-spacing setting and re-lay out live', (tester) async {
     // #2226: the home rows honour the same setting as the library grid. A
     // row is one row of the grid: its card is the grid's packed cell, and

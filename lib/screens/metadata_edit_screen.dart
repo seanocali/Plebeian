@@ -27,6 +27,7 @@ import '../widgets/loading_indicator_box.dart';
 import '../widgets/optimized_media_image.dart';
 import '../widgets/tag_edit_dialog.dart';
 import 'settings/settings_utils.dart';
+import '../theme/mono_tokens.dart';
 
 class MetadataEditScreen extends StatefulWidget {
   final MediaItem metadata;
@@ -416,7 +417,7 @@ class _MetadataEditScreenState extends State<MetadataEditScreen> {
         width: artwork.previewWidth,
         height: artwork.previewHeight,
         child: ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(4)),
+          borderRadius: BorderRadius.circular(trendyRadius(context, 4)),
           child: OptimizedMediaImage(
             client: adapter.mediaClient,
             imagePath: imagePath,
@@ -583,7 +584,7 @@ class _ArtworkPickerDialogState extends State<ArtworkPickerDialog> {
         final artwork = _artworkList![index];
         final VoidCallback? onSelect = _isApplying ? null : () => _selectArtwork(artwork);
         return FocusableWrapper(
-          borderRadius: 8,
+          borderRadius: trendyRadius(context, 8),
           semanticLabel: artwork.selected
               ? t.metadataEdit.selectedArtworkOption(index: index + 1)
               : t.metadataEdit.artworkOption(index: index + 1),
@@ -597,10 +598,10 @@ class _ArtworkPickerDialogState extends State<ArtworkPickerDialog> {
                 Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    borderRadius: BorderRadius.circular(trendyRadius(context, 8)),
                   ),
                   child: ClipRRect(
-                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                    borderRadius: BorderRadius.circular(trendyRadius(context, 8)),
                     child: OptimizedMediaImage(
                       client: widget.adapter.mediaClient,
                       imagePath: artwork.thumbnailPath,

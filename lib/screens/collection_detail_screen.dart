@@ -281,7 +281,7 @@ class _CollectionDetailScreenState extends BaseMediaListDetailScreen<CollectionD
   Widget _buildArtwork(double height) {
     final square = _isMusic;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(trendyRadius(context, 16)),
       child: OptimizedMediaImage(
         client: widget.isOffline ? null : mediaClient,
         imagePath: widget.collection.thumbPath,

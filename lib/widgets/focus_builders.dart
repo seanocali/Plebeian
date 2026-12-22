@@ -9,59 +9,6 @@ import 'clickable_cursor.dart';
 /// These builders provide consistent focus decoration patterns across
 /// different focusable widgets (chips, cards, etc.).
 class FocusBuilders {
-  /// Builds a chip-style focusable widget with background color changes.
-  ///
-  /// Used by FocusableTabChip and FocusableFilterChip.
-  ///
-  /// Parameters:
-  /// - [context]: Build context for theming
-  /// - [focusNode]: The focus node for this widget
-  /// - [isFocused]: Whether this widget currently has focus
-  /// - [onKeyEvent]: Callback for handling key events
-  /// - [onTap]: Callback for tap/click events
-  /// - [padding]: Padding inside the chip
-  /// - [backgroundColor]: Background color for the chip
-  /// - [borderRadius]: Border radius for the chip (defaults to 20)
-  /// - [child]: The content to display inside the chip
-  static Widget buildFocusableChip({
-    required BuildContext context,
-    required FocusNode focusNode,
-    required KeyEventResult Function(FocusNode, KeyEvent) onKeyEvent,
-    required VoidCallback onTap,
-    required String semanticLabel,
-    bool? selected,
-    required EdgeInsetsGeometry padding,
-    required Color backgroundColor,
-    double borderRadius = 20,
-    required Widget child,
-  }) {
-    final duration = FocusTheme.getAnimationDuration(context);
-
-    return Focus(
-      focusNode: focusNode,
-      onKeyEvent: onKeyEvent,
-      child: Semantics(
-        label: semanticLabel,
-        button: true,
-        selected: selected,
-        onTap: onTap,
-        excludeSemantics: true,
-        child: ClickableCursor(
-          child: GestureDetector(
-            onTap: onTap,
-            child: AnimatedContainer(
-              duration: duration,
-              curve: Curves.easeOutCubic,
-              padding: padding,
-              decoration: BoxDecoration(color: backgroundColor, borderRadius: BorderRadius.circular(borderRadius)),
-              child: child,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
   /// Builds a card-style wrapper with scale and border decoration but no [Focus]
   /// node — focus lives on an enclosing rail or screen that passes [isFocused]
   /// down.

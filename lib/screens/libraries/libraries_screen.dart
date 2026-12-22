@@ -21,10 +21,8 @@ import '../../widgets/settings_builder.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/platform_detector.dart';
 import '../../utils/content_utils.dart';
-import '../../utils/layout_constants.dart';
 import '../../widgets/app_menu.dart';
 import '../../widgets/desktop_app_bar.dart';
-import '../../widgets/focusable_tab_chip.dart';
 import '../../widgets/library_management_sheet.dart';
 import '../../services/media_list_playback_launcher.dart';
 import '../../services/storage_service.dart';
@@ -51,9 +49,6 @@ List<LibraryTabType> visibleLibraryTabs(MediaLibrary library) {
       if (tab != LibraryTabType.genres || hasGenres) tab,
   ];
 }
-
-/// Entries of the narrow-phone toolbar's ⋮ menu.
-enum _LibrariesToolbarAction { manageLibraries, refresh }
 
 class LibrariesScreen extends StatefulWidget {
   final VoidCallback? onLibraryOrderChanged;
@@ -96,7 +91,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
   bool _browseFiltersActive = false;
 
   final _libraryDropdownKey = GlobalKey<AppMenuButtonState<String>>();
-  final _toolbarMenuKey = GlobalKey<AppMenuButtonState<_LibrariesToolbarAction>>();
 
   List<LibraryTabType> _visibleTabs = LibraryTabType.values;
   List<FocusNode> _tabFocusNodes = List.generate(
@@ -571,7 +565,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
   /// Refetch content in place (stale-resume sweep from MainScreen, #2043).
   ///
   /// With a library on screen this refetches its instantiated tabs — the same
-  /// action as the toolbar refresh button. Selecting the saved library again
+  /// action as [manualRefresh]. Selecting the saved library again
   /// would not: the tab widgets are keyed on stable GlobalKeys and only reload
   /// when the library's globalKey changes. Without a selection yet (provider
   /// was empty at startup) it re-runs initialization instead.
@@ -598,7 +592,7 @@ class _LibrariesScreenState extends State<LibrariesScreen>
   // ignore: no-empty-block - visibility mixin contract; nothing to pause.
   void onTabHidden() {}
 
-  /// The toolbar refresh. Without a selected library the screen is showing the
+  /// The refresh shortcut and Retry. Without a selected library the screen is showing the
   /// provider's empty or error state, and there are no tabs to refetch: reload
   /// the library list itself (the build selects one once they arrive).
   @override
@@ -667,39 +661,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
     );
   }
 
-  /// The narrow-phone ⋮ holding Manage Libraries and Refresh. The action owns
-  /// keyboard and D-pad Select; the menu button inside it owns pointer taps.
-  FocusableAction _buildToolbarMenuAction() {
-    return FocusableAction(
-      debugLabel: 'libraries_more',
-      tooltip: t.common.options,
-      onPressed: () => _toolbarMenuKey.currentState?.showButtonMenu(focusFirstItem: true),
-      child: AppMenuButton<_LibrariesToolbarAction>(
-        key: _toolbarMenuKey,
-        icon: const AppIcon(Icons.more_vert, fill: 1),
-        tooltip: t.common.options,
-        adaptiveSheet: true,
-        anchorAlignment: AppMenuAnchorAlignment.end,
-        onSelected: (action) {
-          switch (action) {
-            case _LibrariesToolbarAction.manageLibraries:
-              _showLibraryManagementSheet();
-            case _LibrariesToolbarAction.refresh:
-              manualRefresh();
-          }
-        },
-        entriesBuilder: (_) => [
-          AppMenuItem(
-            value: _LibrariesToolbarAction.manageLibraries,
-            icon: Icons.edit,
-            label: t.libraries.manageLibraries,
-          ),
-          AppMenuItem(value: _LibrariesToolbarAction.refresh, icon: Icons.refresh, label: t.common.refresh),
-        ],
-      ),
-    );
-  }
-
   AppMenuHeader<String> _buildLibraryServerHeaderMenuItem(MediaLibrary library, String serverKey) {
     return AppMenuHeader<String>(
       child: LibraryServerLabel(
@@ -760,24 +721,21 @@ class _LibrariesScreenState extends State<LibrariesScreen>
 
     // On desktop/TV with side nav, show tabs in app bar (library name is in side nav)
     if (PlatformDetector.shouldUseSideNavigation(context)) {
-      return TabChipStrip(
-        children: [
-          for (int i = 0; i < _visibleTabs.length; i++) ...[
-            if (i > 0) const SizedBox(width: 8),
-            buildTabChip(
-              _getTabLabel(_visibleTabs[i]),
-              i,
-              onSelectWhenActive: _focusCurrentTab,
-              onNavigateDown: _focusCurrentTabFromTabBar,
-              onNavigateToActions: () => _actionBarKey.currentState?.requestFocusOnFirst(),
-            ),
-          ],
-        ],
-      );
+      return _buildTabBar(showDivider: false);
     }
 
     // On mobile, show the dropdown
     return _buildLibraryDropdownTitle(visibleLibraries, groupByServer: groupByServer);
+  }
+
+  Widget _buildTabBar({required bool showDivider}) {
+    return buildTabBar(
+      [for (final tab in _visibleTabs) _getTabLabel(tab)],
+      showDivider: showDivider,
+      onSelectWhenActive: _focusCurrentTab,
+      onNavigateDown: _focusCurrentTabFromTabBar,
+      onNavigateToActions: () => _actionBarKey.currentState?.requestFocusOnFirst(),
+    );
   }
 
   Widget _buildLibraryDropdownTitle(List<MediaLibrary> visibleLibraries, {required bool groupByServer}) {
@@ -885,18 +843,10 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       return provider.getClientForServer(serverId)?.capabilities.folderGrouping ?? false;
     });
 
-    // Narrow phones fold Manage Libraries and Refresh into a ⋮ menu so the
-    // library picker keeps room for its name (#3021); Library options and
-    // Shuffle stay direct. With no libraries the menu would hold Refresh
-    // alone, so the empty and error states keep it as a button.
-    final collapseSecondaryActions =
-        !useSideNavigation && MediaQuery.sizeOf(context).width < ScreenBreakpoints.mobile && allLibraries.isNotEmpty;
-
     // Stable labels let the action bar keep focus on a surviving action when
-    // the list changes shape: Library options comes and goes with Browse, and
-    // Manage and Refresh with the window width.
+    // the list changes shape: Library options comes and goes with Browse.
     List<FocusableAction> appBarActions() => [
-      if (allLibraries.isNotEmpty && !collapseSecondaryActions)
+      if (allLibraries.isNotEmpty)
         FocusableAction(
           debugLabel: 'libraries_manage',
           icon: Icons.edit,
@@ -942,15 +892,6 @@ class _LibrariesScreenState extends State<LibrariesScreen>
           icon: Icons.shuffle,
           tooltip: t.libraries.shuffleLibrary,
           onPressed: () => unawaited(MediaListPlaybackLauncher.shuffleLibrary(context, selectedLibrary)),
-        ),
-      if (collapseSecondaryActions)
-        _buildToolbarMenuAction()
-      else
-        FocusableAction(
-          debugLabel: 'libraries_refresh',
-          icon: Icons.refresh,
-          tooltip: t.common.refresh,
-          onPressed: manualRefresh,
         ),
     ];
 
@@ -1014,16 +955,18 @@ class _LibrariesScreenState extends State<LibrariesScreen>
       body = buildSimpleScroll(body: const Center(child: CircularProgressIndicator()));
     } else if (librariesErrorMessage != null && visibleLibraries.isEmpty && selectedLibrary == null) {
       body = buildSimpleScroll(
-        body: ErrorStateWidget(
-          message: librariesErrorMessage,
-          icon: Icons.error_outline,
-          onRetry: manualRefresh,
-        ),
+        body: ErrorStateWidget(message: librariesErrorMessage, icon: Icons.error_outline, onRetry: manualRefresh),
       );
     } else if (visibleLibraries.isEmpty && selectedLibrary == null) {
       body = buildSimpleScroll(
         body: allLibraries.isEmpty
-            ? EmptyStateWidget(message: t.libraries.noLibrariesFound, icon: Icons.video_library)
+            ? EmptyStateWidget(
+                message: t.libraries.noLibrariesFound,
+                icon: Icons.video_library,
+                onAction: manualRefresh,
+                actionLabel: t.common.retry,
+                actionIcon: Icons.refresh,
+              )
             : EmptyStateWidget(
                 message: t.libraries.allLibrariesHidden,
                 icon: Icons.visibility_off,
@@ -1085,31 +1028,10 @@ class _LibrariesScreenState extends State<LibrariesScreen>
                   SliverToBoxAdapter(
                     child: Container(
                       color: Theme.of(context).scaffoldBackgroundColor,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                       // Horizontal-only SafeArea: the strip's background
-                      // stays full-bleed; its chips clear a landscape notch
+                      // stays full-bleed; its tabs clear a landscape notch
                       // or iPhone Duo's portrait sensor column.
-                      child: SafeArea(
-                        top: false,
-                        bottom: false,
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              for (int i = 0; i < _visibleTabs.length; i++) ...[
-                                if (i > 0) const SizedBox(width: 8),
-                                buildTabChip(
-                                  _getTabLabel(_visibleTabs[i]),
-                                  i,
-                                  onSelectWhenActive: _focusCurrentTab,
-                                  onNavigateDown: _focusCurrentTabFromTabBar,
-                                  onNavigateToActions: () => _actionBarKey.currentState?.requestFocusOnFirst(),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
+                      child: SafeArea(top: false, bottom: false, child: _buildTabBar(showDivider: true)),
                     ),
                   ),
               ],

@@ -3,16 +3,19 @@ import 'package:plebeian/widgets/app_icon.dart';
 
 import '../focus/focusable_chip_mixin.dart';
 import '../focus/input_mode_tracker.dart';
-import 'focus_builders.dart';
 
-/// A focusable filter chip that shows a color change when focused.
+/// A standard Material chip that a remote or keyboard can focus and drive:
+/// an [ActionChip], or a [ChoiceChip] when [selected] is set.
 ///
-/// Unlike FocusableWrapper which uses scale + border, this widget
-/// uses a background color change to indicate focus state.
+/// While focused by a remote or keyboard it fills with the primary color.
 class FocusableFilterChip extends StatefulWidget {
-  final IconData icon;
+  /// Leading icon. Unused by a choice chip, which shows a checkmark there.
+  final IconData? icon;
   final String label;
   final VoidCallback onPressed;
+
+  /// Non-null for one of a set of choices, saying whether it is the current one.
+  final bool? selected;
 
   /// Optional external focus node for programmatic focus control.
   final FocusNode? focusNode;
@@ -34,9 +37,10 @@ class FocusableFilterChip extends StatefulWidget {
 
   const FocusableFilterChip({
     super.key,
-    required this.icon,
+    this.icon,
     required this.label,
     required this.onPressed,
+    this.selected,
     this.focusNode,
     this.onNavigateDown,
     this.onNavigateUp,
@@ -77,28 +81,38 @@ class _FocusableFilterChipState extends State<FocusableFilterChip> with Focusabl
     // Only show focus effects during keyboard/d-pad navigation
     final showFocus = isFocused && InputModeTracker.isKeyboardMode(context);
 
-    // Use primary color when focused, surface color when not
-    final backgroundColor = showFocus ? colorScheme.primary : colorScheme.surfaceContainerHighest;
-    final foregroundColor = showFocus ? colorScheme.onPrimary : colorScheme.onSurfaceVariant;
+    // Null leaves the chip's own default in place.
+    final focusFill = showFocus ? WidgetStatePropertyAll<Color?>(colorScheme.primary) : null;
+    final focusSide = showFocus ? BorderSide(color: colorScheme.primary) : null;
+    final focusForeground = showFocus ? colorScheme.onPrimary : null;
+    final label = Text(widget.label, style: TextStyle(color: focusForeground));
+    final selected = widget.selected;
+    final icon = widget.icon;
 
-    return FocusBuilders.buildFocusableChip(
-      context: context,
-      focusNode: focusNode,
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
       onKeyEvent: _handleKeyEvent,
-      onTap: widget.onPressed,
-      semanticLabel: widget.label,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      backgroundColor: backgroundColor,
-      child: Row(
-        mainAxisSize: .min,
-        children: [
-          AppIcon(icon, fill: 1, size: 16, color: foregroundColor),
-          const SizedBox(width: 6),
-          Text(widget.label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: foregroundColor)),
-        ],
-      ),
+      child: selected != null
+          ? ChoiceChip(
+              focusNode: focusNode,
+              label: label,
+              selected: selected,
+              onSelected: (_) => widget.onPressed(),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              color: focusFill,
+              side: focusSide,
+              checkmarkColor: focusForeground,
+            )
+          : ActionChip(
+              focusNode: focusNode,
+              avatar: icon == null ? null : AppIcon(icon, fill: 1, color: focusForeground),
+              label: label,
+              onPressed: widget.onPressed,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              color: focusFill,
+              side: focusSide,
+            ),
     );
   }
-
-  IconData get icon => widget.icon;
 }

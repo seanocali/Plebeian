@@ -169,10 +169,6 @@ class _Translations$common$uz extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => '${number}-boʻlim';
 	@override String get reconnect => 'Qayta ulanish';
 	@override String get viewAll => 'Barchasini koʻrish';
-	@override String get checkingNetwork => 'Tarmoq tekshirilmoqda...';
-	@override String get loadingServers => 'Serverlar yuklanmoqda...';
-	@override String get connectingToServers => 'Serverlarga ulanmoqda...';
-	@override String get startingOfflineMode => 'Oflayn rejim ishga tushmoqda...';
 	@override String get loading => 'Yuklanmoqda...';
 	@override String get fullscreen => 'Toʻliq ekran';
 	@override String get exitFullscreen => 'Toʻliq ekrandan chiqish';
@@ -233,7 +229,7 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get seriesPoster => 'Serial posteri';
 	@override String get seasonPoster => 'Mavsum posteri';
 	@override String get episodeThumbnail => 'Kadr koʻrinishi';
-	@override String get showHeroSectionDescription => 'Bosh sahifada tanlangan kontent karuselini koʻrsatish';
+	@override String get showHeroSectionDescription => 'Tanlangan asar rasmi va tafsilotlarini bosh sahifaning yuqorisida koʻrsatish';
 	@override String get secondsLabel => 'Soniya';
 	@override String get minutesLabel => 'Daqiqa';
 	@override String get secondsShort => 'son';
@@ -269,6 +265,10 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Yon menyu ochiq holatda qoladi, kontent maydoni unga moslashadi';
 	@override String get showUnwatchedCount => 'Koʻrilmaganlar sonini koʻrsatish';
 	@override String get showUnwatchedCountDescription => 'Seriallar va mavsumlarda koʻrilmagan qismlar sonini koʻrsatish';
+	@override String get theme => 'Mavzu';
+	@override String get themeDefault => 'Standart';
+	@override String get trendyRoundCorners => 'Zamonaviy yumaloq burchaklar';
+	@override String get trendyRoundCornersDescription => 'Posterlar, miniatyuralar va yon menyuning burchaklarini yumaloqlash';
 	@override String get showWatchedIndicators => 'Koʻrilgan belgilarni koʻrsatish';
 	@override String get showWatchedIndicatorsDescription => 'Koʻrilgan filmlar, seriallar va qismlarda tasdiq belgisi koʻrsatish';
 	@override String get showEpisodeNumberOnCards => 'Kartochkalarda qism raqamini koʻrsatish';
@@ -2903,10 +2903,6 @@ extension on TranslationsUz {
 			'common.chapterNumber' => ({required Object number}) => '${number}-boʻlim',
 			'common.reconnect' => 'Qayta ulanish',
 			'common.viewAll' => 'Barchasini koʻrish',
-			'common.checkingNetwork' => 'Tarmoq tekshirilmoqda...',
-			'common.loadingServers' => 'Serverlar yuklanmoqda...',
-			'common.connectingToServers' => 'Serverlarga ulanmoqda...',
-			'common.startingOfflineMode' => 'Oflayn rejim ishga tushmoqda...',
 			'common.loading' => 'Yuklanmoqda...',
 			'common.fullscreen' => 'Toʻliq ekran',
 			'common.exitFullscreen' => 'Toʻliq ekrandan chiqish',
@@ -2963,7 +2959,7 @@ extension on TranslationsUz {
 			'settings.seriesPoster' => 'Serial posteri',
 			'settings.seasonPoster' => 'Mavsum posteri',
 			'settings.episodeThumbnail' => 'Kadr koʻrinishi',
-			'settings.showHeroSectionDescription' => 'Bosh sahifada tanlangan kontent karuselini koʻrsatish',
+			'settings.showHeroSectionDescription' => 'Tanlangan asar rasmi va tafsilotlarini bosh sahifaning yuqorisida koʻrsatish',
 			'settings.secondsLabel' => 'Soniya',
 			'settings.minutesLabel' => 'Daqiqa',
 			'settings.secondsShort' => 'son',
@@ -2999,6 +2995,10 @@ extension on TranslationsUz {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Yon menyu ochiq holatda qoladi, kontent maydoni unga moslashadi',
 			'settings.showUnwatchedCount' => 'Koʻrilmaganlar sonini koʻrsatish',
 			'settings.showUnwatchedCountDescription' => 'Seriallar va mavsumlarda koʻrilmagan qismlar sonini koʻrsatish',
+			'settings.theme' => 'Mavzu',
+			'settings.themeDefault' => 'Standart',
+			'settings.trendyRoundCorners' => 'Zamonaviy yumaloq burchaklar',
+			'settings.trendyRoundCornersDescription' => 'Posterlar, miniatyuralar va yon menyuning burchaklarini yumaloqlash',
 			'settings.showWatchedIndicators' => 'Koʻrilgan belgilarni koʻrsatish',
 			'settings.showWatchedIndicatorsDescription' => 'Koʻrilgan filmlar, seriallar va qismlarda tasdiq belgisi koʻrsatish',
 			'settings.showEpisodeNumberOnCards' => 'Kartochkalarda qism raqamini koʻrsatish',

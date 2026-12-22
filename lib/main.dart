@@ -9,7 +9,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fvp/fvp.dart' as fvp;
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'connection/connection.dart';
@@ -26,7 +25,6 @@ import 'profiles/profile_registry.dart';
 import 'profiles/profile_activation.dart';
 import 'profiles/profile_selection_policy.dart';
 import 'models/external_player_models.dart';
-import 'mixins/mounted_set_state_mixin.dart';
 import 'theme/design_theme.dart';
 import 'profiles/plex_home_service.dart';
 import 'screens/auth_screen.dart';
@@ -89,7 +87,6 @@ import 'utils/orientation_helper.dart';
 import 'utils/watch_state_notifier.dart';
 import 'i18n/app_locale_utils.dart';
 import 'i18n/strings.g.dart';
-import 'widgets/app_icon.dart';
 import 'widgets/app_system_ui_style.dart';
 import 'focus/input_mode_tracker.dart';
 import 'focus/key_event_utils.dart';
@@ -191,8 +188,7 @@ void _bootstrapApp() {
       ),
       discard: (dependencies) => dependencies.appDatabase.close(),
       onCommitted: (dependencies) => _startNonessentialInitialization(dependencies.settings),
-      lightTheme: designTheme(Brightness.light, designLanguage: DesignLanguage.auto),
-      darkTheme: designTheme(Brightness.dark, designLanguage: DesignLanguage.auto),
+      theme: designTheme(Brightness.dark, designLanguage: DesignLanguage.auto),
       resolveTheme: _resolveStartupTheme,
       // Android runs the Flutter surface in transparent mode over a window
       // whose background PlebeianActivity already restored, so the loading frame
@@ -204,20 +200,9 @@ void _bootstrapApp() {
 }
 
 /// Resolves the theme the app will settle on, for the frames that precede it.
-///
-/// Also themes the native window frame, which is already on screen and would
-/// otherwise keep the platform theme until [ThemeProvider] exists.
-///
-Future<StartupThemeResolution> _resolveStartupTheme() async {
+Future<ThemeData> _resolveStartupTheme() async {
   final settings = await SettingsService.getInstance();
-  final designLanguage = settings.read(SettingsService.designLanguage);
-  ThemeProvider.applyWindowChromeBrightness(
-    WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark,
-  );
-  return (
-    lightTheme: designTheme(Brightness.light, designLanguage: designLanguage),
-    darkTheme: designTheme(Brightness.dark, designLanguage: designLanguage),
-  );
+  return designTheme(Brightness.dark, designLanguage: settings.read(SettingsService.designLanguage));
 }
 
 /// Wraps [step] so a failure names the gate phase it came from.
@@ -614,9 +599,6 @@ Future<void> showRepairOutcomeDialog(
   );
 }
 
-/// Rendering data for the persisted design language once it is readable.
-typedef StartupThemeResolution = ({ThemeData lightTheme, ThemeData darkTheme});
-
 /// Mounts a Flutter-owned startup frame before invoking the asynchronous
 /// initialization gate. The generic seam keeps frame ordering, failure, and
 /// retry behavior testable without constructing platform services.
@@ -630,8 +612,7 @@ class StartupBootstrap<T> extends StatefulWidget {
     this.onCommitted,
     this.describeFailure = describeStartupFailure,
     this.repair = repairStartupStorage,
-    this.lightTheme,
-    this.darkTheme,
+    this.theme,
     this.resolveTheme,
     this.transparentWhileLoading = false,
   });
@@ -656,12 +637,10 @@ class StartupBootstrap<T> extends StatefulWidget {
   /// `ScaffoldMessenger` from it.
   final Future<StartupRepairResult> Function(BuildContext context, StartupFailureRecord record, Object error)? repair;
 
-  final ThemeData? lightTheme;
-  final ThemeData? darkTheme;
+  final ThemeData? theme;
 
-  /// Reads the persisted design language for the startup frames. Brightness
-  /// follows the platform throughout the startup sequence.
-  final Future<StartupThemeResolution> Function()? resolveTheme;
+  /// Reads the persisted design language for the startup frames.
+  final Future<ThemeData> Function()? resolveTheme;
 
   /// Whether the platform window behind Flutter already paints the launch
   /// background, so the loading frame must not cover it.
@@ -692,7 +671,7 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
   int _generation = 0;
 
   /// Persisted theme for the startup frames, null until [StartupBootstrap.resolveTheme] answers.
-  StartupThemeResolution? _resolvedTheme;
+  ThemeData? _resolvedTheme;
 
   @override
   void initState() {
@@ -815,7 +794,6 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
   Widget build(BuildContext context) {
     if (_completed) return widget.buildApp(context, _value as T);
 
-    final resolved = _resolvedTheme;
     return TranslationProvider(
       child: Builder(
         builder: (context) => InputModeTracker(
@@ -824,8 +802,7 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
             locale: TranslationProvider.of(context).locale.localizationsLocale,
             supportedLocales: supportedLocalizationsLocales,
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            theme: resolved?.lightTheme ?? widget.lightTheme,
-            darkTheme: resolved?.darkTheme ?? widget.darkTheme,
+            theme: _resolvedTheme ?? widget.theme,
             builder: (context, child) => AppSystemUiStyle(child: _withLegacyMaterial(child!)),
             home: Builder(builder: _buildBootstrapHome),
           ),
@@ -1914,8 +1891,7 @@ class _AppShell extends StatelessWidget {
                     locale: TranslationProvider.of(context).locale.localizationsLocale,
                     supportedLocales: supportedLocalizationsLocales,
                     localizationsDelegates: GlobalMaterialLocalizations.delegates,
-                    theme: themeProvider.lightTheme,
-                    darkTheme: themeProvider.darkTheme,
+                    theme: themeProvider.theme,
                     navigatorKey: rootNavigatorKey,
                     navigatorObservers: [BackKeySuppressorObserver()],
                     home: SetupScreen(databaseRecoveryOutcome: databaseRecoveryOutcome),
@@ -2078,12 +2054,8 @@ class SetupScreen extends StatefulWidget {
   State<SetupScreen> createState() => _SetupScreenState();
 }
 
-class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
-  String _statusMessage = '';
+class _SetupScreenState extends State<SetupScreen> {
   bool _enteringOffline = false;
-
-  // Per-server connection status: serverId -> (name, connected?)
-  final Map<String, (String name, bool? connected)> _serverStatus = {};
 
   @override
   void initState() {
@@ -2094,14 +2066,9 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
     unawaited(OrientationHelper.restoreDefaultOrientations());
   }
 
-  void _setStatus(String message) {
-    setStateIfMounted(() => _statusMessage = message);
-  }
-
   Future<void> _enterOfflineMode({bool initialPromptHandled = false}) async {
     if (_enteringOffline) return;
     _enteringOffline = true;
-    _setStatus(t.common.startingOfflineMode);
     await context.read<DownloadProvider>().ensureInitialized();
     if (!mounted) return;
     AndroidExitDiagnostics.markStartupPhase(AndroidStartupPhase.mainScreen);
@@ -2138,8 +2105,6 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
       }
       return;
     }
-
-    _setStatus(t.common.checkingNetwork);
 
     final storage = await StorageService.getInstance();
     final registry = ServerRegistry(storage);
@@ -2192,8 +2157,6 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
       Sentry.addBreadcrumb(Breadcrumb(message: 'Network check done: hasNetwork=$hasNetwork', category: 'setup')),
     );
 
-    _setStatus(t.common.loadingServers);
-
     if (!mounted) return;
 
     // Snapshot ConnectionRegistry before we cross any awaits — Provider lookups
@@ -2226,20 +2189,6 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
 
     if (!mounted) return;
 
-    if (mounted) {
-      setState(() {
-        for (final conn in allConnections) {
-          if (conn is PlexAccountConnection) {
-            for (final s in conn.servers) {
-              _serverStatus[s.clientIdentifier] = (s.name, null);
-            }
-          } else if (conn is JellyfinConnection) {
-            _serverStatus[conn.serverMachineId] = (conn.serverName, null);
-          }
-        }
-      });
-    }
-
     final plexCount = allConnections.whereType<PlexAccountConnection>().fold<int>(0, (n, c) => n + c.servers.length);
     final mediaBrowserCount = allConnections.whereType<JellyfinConnection>().length;
     unawaited(
@@ -2250,7 +2199,6 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
         ),
       ),
     );
-    _setStatus(t.common.connectingToServers);
 
     // Snapshot Provider refs before further awaits.
     final activeProfile = context.read<ActiveProfileProvider>();
@@ -2271,10 +2219,6 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
       unawaited(Navigator.pushReplacement(context, fadeRoute(const AuthScreen())));
       return;
     }
-
-    // Wire the per-server status listener before either branch so the splash
-    // checkmarks fill in even while the user is choosing a profile.
-    _bindServerStatusListener();
 
     // A launch link that names a profile chooses it, in place of both the
     // previously active profile (the binder defers that bind, see
@@ -2321,8 +2265,7 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
         bindingSucceeded = activeProfile.active != null && activeProfile.lastBindingSucceeded;
       } else if (!linkSwitches) {
         // Now wait for the binder to settle. This is the media-server client
-        // race: per-server status flips on the splash list as each client comes
-        // online, and we don't push MainScreen until they're all done (success
+        // race: we don't push MainScreen until they're all done (success
         // or fail). Eliminates the "Failed to load discover content: No servers
         // available" race the old eager-navigate flow caused. Without a network
         // the wait is capped so airplane mode reaches the offline shell fast.
@@ -2359,157 +2302,15 @@ class _SetupScreenState extends State<SetupScreen> with MountedSetStateMixin {
     }
   }
 
-  /// Wire per-server status updates from [MultiServerManager] into the
-  /// splash list so the user sees check/cross marks land as the binder
-  /// brings each client online. [MultiServerManager.connectProgressStream]
-  /// fires as each individual server settles; [MultiServerManager.statusStream]
-  /// emits once per connect pass and back-fills anything the progress stream
-  /// missed (e.g. servers torn down by the binder's visibility sweep).
-  /// Best-effort: stops listening when the state goes away.
-  StreamSubscription<Map<String, bool>>? _statusSub;
-  StreamSubscription<({String serverId, bool online})>? _connectProgressSub;
-
-  void _bindServerStatusListener() {
-    _statusSub?.cancel();
-    _connectProgressSub?.cancel();
-    final manager = _serverManagerFromContext();
-    _connectProgressSub = manager.connectProgressStream.listen((progress) {
-      if (!mounted) return;
-      final existing = _serverStatus[progress.serverId];
-      if (existing == null) return;
-      setState(() {
-        _serverStatus[progress.serverId] = (existing.$1, progress.online);
-      });
-    });
-    _statusSub = manager.statusStream.listen((status) {
-      if (!mounted) return;
-      setState(() {
-        for (final entry in status.entries) {
-          final existing = _serverStatus[entry.key];
-          if (existing != null) {
-            _serverStatus[entry.key] = (existing.$1, entry.value);
-          }
-        }
-      });
-    });
-  }
-
   MultiServerManager _serverManagerFromContext() => context.read<MultiServerProvider>().serverManager;
 
-  @override
-  void dispose() {
-    _statusSub?.cancel();
-    _connectProgressSub?.cancel();
-    super.dispose();
-  }
-
-  Widget _buildStatusText(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 200),
-      child: Text(
-        _statusMessage,
-        key: ValueKey(_statusMessage),
-        textAlign: TextAlign.center,
-        style: Theme.of(
-          context,
-        ).textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
-      ),
-    );
-  }
-
-  Widget _buildServerStatusList(BuildContext context) {
-    if (_serverStatus.isEmpty) return const SizedBox.shrink();
-    final textTheme = Theme.of(context).textTheme;
-    final dimColor = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5);
-    const successColor = Color(0xFF4CAF50);
-    const failColor = Color(0xFFEF5350);
-
-    return Column(
-      mainAxisSize: .min,
-      children: _serverStatus.entries.map((entry) {
-        final (name, connected) = entry.value;
-        final Widget statusIcon;
-        if (connected == null) {
-          statusIcon = AppIcon(Icons.circle, size: 10, color: dimColor);
-        } else if (connected) {
-          statusIcon = const AppIcon(Icons.check_circle, size: 14, color: successColor);
-        } else {
-          statusIcon = const AppIcon(Icons.cancel, size: 14, color: failColor);
-        }
-        return Padding(
-          key: ValueKey(entry.key),
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(
-            mainAxisSize: .min,
-            children: [
-              statusIcon,
-              const SizedBox(width: 8),
-              Text(name, style: textTheme.bodySmall?.copyWith(color: dimColor)),
-            ],
-          ),
-        );
-      }).toList(),
-    );
-  }
-
+  /// Only a progress ring, the same one [StartupBootstrap] shows before this
+  /// screen, so the whole launch reads as a single wait.
   @override
   Widget build(BuildContext context) {
-    const coralColor = Color(0xFFE5A00D);
-    final height = MediaQuery.sizeOf(context).height;
-    // The stacked layout below hangs its two rows off fixed ±170/180 offsets from the middle, which
-    // needs roughly 700 logical pixels of height. A car at a large interface scale — and a phone in
-    // landscape — has less than that, and the rows would collide or fall outside the Stack's clip.
-    if (height < 700) {
-      return ColoredBox(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SvgPicture.asset('assets/plebeian_adaptive_foreground.svg', width: 160, height: 160),
-                  _buildStatusText(context),
-                  const SizedBox(height: 16),
-                  Center(
-                    child: _serverStatus.isEmpty
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: coralColor),
-                          )
-                        : _buildServerStatusList(context),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    }
     return ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
-      child: Stack(
-        children: [
-          Center(child: SvgPicture.asset('assets/plebeian_adaptive_foreground.svg', width: 288, height: 288)),
-          Positioned(left: 0, right: 0, bottom: height * 0.5 - 170, child: _buildStatusText(context)),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: height * 0.5 + 180,
-            child: Center(
-              child: _serverStatus.isEmpty
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: coralColor),
-                    )
-                  : _buildServerStatusList(context),
-            ),
-          ),
-        ],
-      ),
+      child: const Center(child: CircularProgressIndicator()),
     );
   }
 }

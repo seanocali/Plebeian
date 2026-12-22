@@ -3,6 +3,9 @@ import FlutterMacOS
 
 class MainFlutterWindow: NSWindow {
   override func awakeFromNib() {
+    // The app is dark whatever the system setting, and so are its native menus and panels.
+    NSApp.appearance = NSAppearance(named: .darkAqua)
+
     let flutterViewController = FlutterViewController()
 
     // Keep the window itself opaque so WindowServer does not have to blend the

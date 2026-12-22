@@ -169,10 +169,6 @@ class _Translations$common$tr extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Kısım ${number}';
 	@override String get reconnect => 'Yeniden Bağlan';
 	@override String get viewAll => 'Tümünü Gör';
-	@override String get checkingNetwork => 'Ağ kontrol ediliyor...';
-	@override String get loadingServers => 'Sunucular yükleniyor...';
-	@override String get connectingToServers => 'Sunuculara bağlanılıyor...';
-	@override String get startingOfflineMode => 'Çevrimdışı mod başlatılıyor...';
 	@override String get loading => 'Yükleniyor...';
 	@override String get fullscreen => 'Tam Ekran';
 	@override String get exitFullscreen => 'Tam Ekrandan Çık';
@@ -233,7 +229,7 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get seriesPoster => 'Dizi Afişi';
 	@override String get seasonPoster => 'Sezon Afişi';
 	@override String get episodeThumbnail => 'Küçük Resim';
-	@override String get showHeroSectionDescription => 'Ana ekranda öne çıkan içerik atlıkarıncasını göster';
+	@override String get showHeroSectionDescription => 'Seçili içeriğin görselini ve ayrıntılarını ana ekranın üstünde göster';
 	@override String get secondsLabel => 'Saniye';
 	@override String get minutesLabel => 'Dakika';
 	@override String get secondsShort => 'sn';
@@ -269,6 +265,10 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Yan menü genişletilmiş kalır ve içerik alanı buna göre ayarlanır';
 	@override String get showUnwatchedCount => 'İzlenmemiş Sayısını Göster';
 	@override String get showUnwatchedCountDescription => 'Dizilerde ve sezonlarda izlenmemiş bölüm sayısını göster';
+	@override String get theme => 'Tema';
+	@override String get themeDefault => 'Varsayılan';
+	@override String get trendyRoundCorners => 'Modaya Uygun Yuvarlak Köşeler';
+	@override String get trendyRoundCornersDescription => 'Posterlerin, küçük resimlerin ve yan menünün köşelerini yuvarlat';
 	@override String get showWatchedIndicators => 'İzlendi İşaretlerini Göster';
 	@override String get showWatchedIndicatorsDescription => 'İzlenen film, dizi ve bölümlerde onay işareti göster';
 	@override String get showEpisodeNumberOnCards => 'Kartlarda Bölüm Numarasını Göster';
@@ -2903,10 +2903,6 @@ extension on TranslationsTr {
 			'common.chapterNumber' => ({required Object number}) => 'Kısım ${number}',
 			'common.reconnect' => 'Yeniden Bağlan',
 			'common.viewAll' => 'Tümünü Gör',
-			'common.checkingNetwork' => 'Ağ kontrol ediliyor...',
-			'common.loadingServers' => 'Sunucular yükleniyor...',
-			'common.connectingToServers' => 'Sunuculara bağlanılıyor...',
-			'common.startingOfflineMode' => 'Çevrimdışı mod başlatılıyor...',
 			'common.loading' => 'Yükleniyor...',
 			'common.fullscreen' => 'Tam Ekran',
 			'common.exitFullscreen' => 'Tam Ekrandan Çık',
@@ -2963,7 +2959,7 @@ extension on TranslationsTr {
 			'settings.seriesPoster' => 'Dizi Afişi',
 			'settings.seasonPoster' => 'Sezon Afişi',
 			'settings.episodeThumbnail' => 'Küçük Resim',
-			'settings.showHeroSectionDescription' => 'Ana ekranda öne çıkan içerik atlıkarıncasını göster',
+			'settings.showHeroSectionDescription' => 'Seçili içeriğin görselini ve ayrıntılarını ana ekranın üstünde göster',
 			'settings.secondsLabel' => 'Saniye',
 			'settings.minutesLabel' => 'Dakika',
 			'settings.secondsShort' => 'sn',
@@ -2999,6 +2995,10 @@ extension on TranslationsTr {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Yan menü genişletilmiş kalır ve içerik alanı buna göre ayarlanır',
 			'settings.showUnwatchedCount' => 'İzlenmemiş Sayısını Göster',
 			'settings.showUnwatchedCountDescription' => 'Dizilerde ve sezonlarda izlenmemiş bölüm sayısını göster',
+			'settings.theme' => 'Tema',
+			'settings.themeDefault' => 'Varsayılan',
+			'settings.trendyRoundCorners' => 'Modaya Uygun Yuvarlak Köşeler',
+			'settings.trendyRoundCornersDescription' => 'Posterlerin, küçük resimlerin ve yan menünün köşelerini yuvarlat',
 			'settings.showWatchedIndicators' => 'İzlendi İşaretlerini Göster',
 			'settings.showWatchedIndicatorsDescription' => 'İzlenen film, dizi ve bölümlerde onay işareti göster',
 			'settings.showEpisodeNumberOnCards' => 'Kartlarda Bölüm Numarasını Göster',

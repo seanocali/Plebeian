@@ -453,7 +453,8 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   static const double _itemGap = 4.0;
   static const Duration _collapseDelay = Duration(milliseconds: 150);
 
-  /// Trailing corner radius of the open rail, docked or floating.
+  /// Trailing corner radius of the open rail, docked or floating, while the
+  /// Trendy Round Corners setting is on.
   static const double overlayCornerRadius = 10.0;
 
   /// Collapse/expand morph timing, shared by the rail width, every item's
@@ -883,7 +884,7 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
   /// Collapsed desktop rail: a small tab attached to the window's left edge.
   Widget _buildDrawerHandle(BuildContext context) {
     final t = tokens(context);
-    const tabShape = BorderRadius.horizontal(right: Radius.circular(12));
+    final tabShape = BorderRadius.horizontal(right: Radius.circular(trendyRadius(context, 12)));
     return Align(
       alignment: Alignment.centerLeft,
       child: MouseRegion(
@@ -1063,7 +1064,9 @@ class SideNavigationRailState extends State<SideNavigationRail> with MountedSetS
                             // instead of pushing it.
                             borderRadius: isCollapsed
                                 ? BorderRadius.zero
-                                : BorderRadius.horizontal(right: Radius.circular(overlayCornerRadius)),
+                                : BorderRadius.horizontal(
+                                    right: Radius.circular(trendyRadius(context, overlayCornerRadius)),
+                                  ),
                             boxShadow: _isFloatingPanel
                                 ? [BoxShadow(color: Colors.black.withValues(alpha: 0.35), blurRadius: 24)]
                                 : const [],

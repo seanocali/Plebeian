@@ -44,6 +44,9 @@ void main() {
     await tester.pump();
 
     expect(routedMessage, t.auth.localDataRecoveryRequired);
+    // The startup screen is a progress ring and nothing else.
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(Text), findsNothing);
     expect(prefs.getString('plex_token'), 'LEGACY-TOKEN-MUST-REMAIN');
     expect(prefs.getString('current_user_uuid'), 'legacy-user');
   });

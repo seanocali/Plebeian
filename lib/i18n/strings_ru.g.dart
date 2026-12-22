@@ -169,10 +169,6 @@ class _Translations$common$ru extends Translations$common$en {
 	@override String chapterNumber({required Object number}) => 'Глава ${number}';
 	@override String get reconnect => 'Переподключить';
 	@override String get viewAll => 'Показать все';
-	@override String get checkingNetwork => 'Проверка сети...';
-	@override String get loadingServers => 'Загрузка серверов...';
-	@override String get connectingToServers => 'Подключение к серверам...';
-	@override String get startingOfflineMode => 'Запуск автономного режима...';
 	@override String get loading => 'Загрузка...';
 	@override String get fullscreen => 'Полноэкранный режим';
 	@override String get exitFullscreen => 'Выйти из полноэкранного режима';
@@ -233,7 +229,7 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get seriesPoster => 'Постер сериала';
 	@override String get seasonPoster => 'Постер сезона';
 	@override String get episodeThumbnail => 'Миниатюра';
-	@override String get showHeroSectionDescription => 'Показывать карусель избранного контента на главном экране';
+	@override String get showHeroSectionDescription => 'Показывать изображение и сведения о выбранном произведении вверху главного экрана';
 	@override String get secondsLabel => 'Секунды';
 	@override String get minutesLabel => 'Минуты';
 	@override String get secondsShort => 'с';
@@ -269,6 +265,10 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Боковая панель остаётся развёрнутой, область контента подстраивается';
 	@override String get showUnwatchedCount => 'Показывать количество непросмотренных';
 	@override String get showUnwatchedCountDescription => 'Отображать количество непросмотренных эпизодов для сериалов и сезонов';
+	@override String get theme => 'Тема';
+	@override String get themeDefault => 'По умолчанию';
+	@override String get trendyRoundCorners => 'Модные скруглённые углы';
+	@override String get trendyRoundCornersDescription => 'Скруглять углы постеров, миниатюр и боковой панели';
 	@override String get showWatchedIndicators => 'Показывать индикаторы просмотра';
 	@override String get showWatchedIndicatorsDescription => 'Отображать галочку на просмотренных фильмах, сериалах и эпизодах';
 	@override String get showEpisodeNumberOnCards => 'Показывать номер эпизода на карточках';
@@ -2925,10 +2925,6 @@ extension on TranslationsRu {
 			'common.chapterNumber' => ({required Object number}) => 'Глава ${number}',
 			'common.reconnect' => 'Переподключить',
 			'common.viewAll' => 'Показать все',
-			'common.checkingNetwork' => 'Проверка сети...',
-			'common.loadingServers' => 'Загрузка серверов...',
-			'common.connectingToServers' => 'Подключение к серверам...',
-			'common.startingOfflineMode' => 'Запуск автономного режима...',
 			'common.loading' => 'Загрузка...',
 			'common.fullscreen' => 'Полноэкранный режим',
 			'common.exitFullscreen' => 'Выйти из полноэкранного режима',
@@ -2985,7 +2981,7 @@ extension on TranslationsRu {
 			'settings.seriesPoster' => 'Постер сериала',
 			'settings.seasonPoster' => 'Постер сезона',
 			'settings.episodeThumbnail' => 'Миниатюра',
-			'settings.showHeroSectionDescription' => 'Показывать карусель избранного контента на главном экране',
+			'settings.showHeroSectionDescription' => 'Показывать изображение и сведения о выбранном произведении вверху главного экрана',
 			'settings.secondsLabel' => 'Секунды',
 			'settings.minutesLabel' => 'Минуты',
 			'settings.secondsShort' => 'с',
@@ -3021,6 +3017,10 @@ extension on TranslationsRu {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Боковая панель остаётся развёрнутой, область контента подстраивается',
 			'settings.showUnwatchedCount' => 'Показывать количество непросмотренных',
 			'settings.showUnwatchedCountDescription' => 'Отображать количество непросмотренных эпизодов для сериалов и сезонов',
+			'settings.theme' => 'Тема',
+			'settings.themeDefault' => 'По умолчанию',
+			'settings.trendyRoundCorners' => 'Модные скруглённые углы',
+			'settings.trendyRoundCornersDescription' => 'Скруглять углы постеров, миниатюр и боковой панели',
 			'settings.showWatchedIndicators' => 'Показывать индикаторы просмотра',
 			'settings.showWatchedIndicatorsDescription' => 'Отображать галочку на просмотренных фильмах, сериалах и эпизодах',
 			'settings.showEpisodeNumberOnCards' => 'Показывать номер эпизода на карточках',
