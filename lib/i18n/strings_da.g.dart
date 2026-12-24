@@ -56,7 +56,6 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$da videoControls = _Translations$videoControls$da._(_root);
 	@override late final _Translations$messages$da messages = _Translations$messages$da._(_root);
 	@override late final _Translations$subtitlingStyling$da subtitlingStyling = _Translations$subtitlingStyling$da._(_root);
-	@override late final _Translations$mpvConfig$da mpvConfig = _Translations$mpvConfig$da._(_root);
 	@override late final _Translations$dialog$da dialog = _Translations$dialog$da._(_root);
 	@override late final _Translations$profiles$da profiles = _Translations$profiles$da._(_root);
 	@override late final _Translations$connections$da connections = _Translations$connections$da._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$da extends Translations$screens$en {
 	@override String get licenses => 'Licenser';
 	@override String get switchProfile => 'Skift profil';
 	@override String get subtitleStyling => 'Undertekststil';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Logfiler';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$da extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Gengivelsesopløsning';
 	@override String get renderResolutionScreen => 'Skærmopløsning';
 	@override String get renderResolutionVideo => 'Videoopløsning';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$da extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$da._(TranslationsDa root) : this._root = root, super.internal(root);
-
-	final TranslationsDa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Avancerede videoafspillerindstillinger';
-	@override String get presets => 'Forudindstillinger';
-	@override String get noPresets => 'Ingen gemte forudindstillinger';
-	@override String get saveAsPreset => 'Gem som forudindstilling...';
-	@override String get presetName => 'Forudindstillingsnavn';
-	@override String get presetNameHint => 'Indtast et navn for denne forudindstilling';
-	@override String get loadPreset => 'Indlæs';
-	@override String get deletePreset => 'Slet';
-	@override String get presetSaved => 'Forudindstilling gemt';
-	@override String get presetLoaded => 'Forudindstilling indlæst';
-	@override String get presetDeleted => 'Forudindstilling slettet';
-	@override String get confirmDeletePreset => 'Er du sikker på, at du vil slette denne forudindstilling?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Tilføj linje';
-	@override String get removeLine => 'Fjern linje';
-	@override String get embeddedVoHint => 'vo, gpu-context og gpu-api ignoreres på Linux: indlejret video renderes altid via vo=libmpv på videoplanen, og gpu-next (som compute-shaders som ArtCNN kræver) kan ikke køre indlejret.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsDa {
 			'screens.licenses' => 'Licenser',
 			'screens.switchProfile' => 'Skift profil',
 			'screens.subtitleStyling' => 'Undertekststil',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Logfiler',
 			'update.available' => 'Opdatering tilgængelig',
 			'update.versionAvailable' => ({required Object version}) => 'Version ${version} er tilgængelig',
@@ -3360,9 +3330,9 @@ extension on TranslationsDa {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision-niveau',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-version',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lag',
+			'fileInfo.baseLayerCompatibility' => 'Basislagskompatibilitet',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Basislagskompatibilitet',
 			'fileInfo.avcBitstream' => 'AVC-bitstrøm',
 			'fileInfo.nalLengthSize' => 'NAL-længdestørrelse',
 			'fileInfo.scalingMatrix' => 'Brugerdefineret skaleringsmatrix',
@@ -3679,24 +3649,6 @@ extension on TranslationsDa {
 			'subtitlingStyling.renderResolution' => 'Gengivelsesopløsning',
 			'subtitlingStyling.renderResolutionScreen' => 'Skærmopløsning',
 			'subtitlingStyling.renderResolutionVideo' => 'Videoopløsning',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Avancerede videoafspillerindstillinger',
-			'mpvConfig.presets' => 'Forudindstillinger',
-			'mpvConfig.noPresets' => 'Ingen gemte forudindstillinger',
-			'mpvConfig.saveAsPreset' => 'Gem som forudindstilling...',
-			'mpvConfig.presetName' => 'Forudindstillingsnavn',
-			'mpvConfig.presetNameHint' => 'Indtast et navn for denne forudindstilling',
-			'mpvConfig.loadPreset' => 'Indlæs',
-			'mpvConfig.deletePreset' => 'Slet',
-			'mpvConfig.presetSaved' => 'Forudindstilling gemt',
-			'mpvConfig.presetLoaded' => 'Forudindstilling indlæst',
-			'mpvConfig.presetDeleted' => 'Forudindstilling slettet',
-			'mpvConfig.confirmDeletePreset' => 'Er du sikker på, at du vil slette denne forudindstilling?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Tilføj linje',
-			'mpvConfig.removeLine' => 'Fjern linje',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context og gpu-api ignoreres på Linux: indlejret video renderes altid via vo=libmpv på videoplanen, og gpu-next (som compute-shaders som ArtCNN kræver) kan ikke køre indlejret.',
 			'dialog.confirmAction' => 'Bekræft handling',
 			'profiles.addPlebeianProfile' => 'Tilføj Plebeian-profil',
 			'profiles.switchingProfile' => 'Skifter profil…',
@@ -3874,8 +3826,6 @@ extension on TranslationsDa {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Kunne ikke slette ${displayName}',
 			'errors.failedToRate' => 'Kunne ikke opdatere bedømmelsen',
 			'errors.reasonTimedOut' => 'forbindelsen fik timeout',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'medieserveren kunne ikke nås',
 			'errors.reasonRefused' => 'medieserveren afviste anmodningen',
 			'errors.reasonNotFound' => 'elementet findes ikke længere på medieserveren',
@@ -3895,6 +3845,8 @@ extension on TranslationsDa {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Kunne ikke tømme papirkurv: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyserer "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse startet for "${title}"',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kunne ikke analysere bibliotek: ${error}',
 			'libraries.noLibrariesFound' => 'Ingen biblioteker fundet',
 			'libraries.allLibrariesHidden' => 'Alle biblioteker er skjult',
@@ -4388,8 +4340,6 @@ extension on TranslationsDa {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} downloadet — klik for at fuldføre',
 			'downloads.partialDownloadClickToComplete' => 'Delvist downloadet — klik for at fuldføre',
 			'downloads.deleting' => 'Sletter...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Sletter ${title}... (${current} af ${total})',
 			'downloads.queuedTooltip' => 'I kø',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'I kø: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsDa {
 			'downloads.includeSpecials' => 'Medtag specialafsnit',
 			'downloads.howManyEpisodes' => 'Hvor mange episoder?',
 			'downloads.invalidEpisodeCount' => 'Indtast et gyldigt antal episoder.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Synkroniser løbende',
 			'downloads.downloadOnce' => 'Download én gang',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Behold ${count} usete',

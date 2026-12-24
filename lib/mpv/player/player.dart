@@ -399,34 +399,26 @@ abstract class Player {
   /// Creates a new player instance.
   ///
   /// [engine] picks the playback engine. [PlayerEngine.fvp] (the default)
-  /// returns [PlayerFvp] on every platform; [PlayerEngine.mpv] returns the
-  /// platform's original backend:
+  /// returns [PlayerFvp] on every platform, [PlayerEngine.exoPlayer] returns
+  /// [PlayerAndroid] (Android only; mpv elsewhere), and [PlayerEngine.mpv]
+  /// returns the platform's mpv player:
   /// - macOS/iOS: [PlayerNative] using MPVKit/libmpv with the AVFoundation video output
-  /// - Android: [PlayerNative] using MPV (default) or [PlayerAndroid] using ExoPlayer (opt-in)
+  /// - Android: [PlayerNative] using libmpv
   /// - Windows: [PlayerWindows] using libmpv with media_kit_hdr
   /// - Linux: [PlayerLinux] using libmpv on a native Wayland video plane
-  ///
-  /// On Android, pass [useExoPlayer] to override the default:
-  /// - false: Use MPV (default, more features, ASS subtitle rendering)
-  /// - true: Use ExoPlayer (the escape hatch for devices MPV mishandles)
   ///
   /// [hardwareDecoding] is the session's hardware-decoding setting. The
   /// Android mpv backend uses it to pick its initial video output — the fork's
   /// vo=mediacodec (with gpu behind it) for hardware sessions, gpu-next for
   /// software ones, where DV reshaping can actually happen (see
   /// MpvPlayerCore.initialVideoOutput; #2010).
-  factory Player({PlayerEngine engine = PlayerEngine.fvp, bool? useExoPlayer, bool hardwareDecoding = true}) {
+  factory Player({PlayerEngine engine = PlayerEngine.fvp, bool hardwareDecoding = true}) {
     if (engine == PlayerEngine.fvp) {
       return PlayerFvp(hardwareDecoding: hardwareDecoding);
     }
     if (Platform.isAndroid) {
-      // Default to MPV on Android, with ExoPlayer as the opt-in alternative.
-      // The caller should pass useExoPlayer based on SettingsService.useExoPlayer.
-      final useExo = useExoPlayer ?? false;
-      if (useExo) {
-        return PlayerAndroid(); // ExoPlayer (opt-in)
-      }
-      return PlayerNative(hardwareDecoding: hardwareDecoding); // MPV (default)
+      if (engine == PlayerEngine.exoPlayer) return PlayerAndroid();
+      return PlayerNative(hardwareDecoding: hardwareDecoding);
     }
     if (Platform.isMacOS || Platform.isIOS) {
       return PlayerNative();

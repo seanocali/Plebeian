@@ -100,7 +100,6 @@
     "licenses": "授權條款",
     "switchProfile": "切換使用者",
     "subtitleStyling": "字幕樣式",
-    "mpvConfig": "mpv.conf 設定",
     "logs": "日誌"
   },
   "update": {
@@ -882,26 +881,6 @@
     "renderResolution": "渲染解析度",
     "renderResolutionScreen": "螢幕解析度",
     "renderResolutionVideo": "影片解析度"
-  },
-  "mpvConfig": {
-    "title": "mpv 設定",
-    "description": "進階影片播放器設定",
-    "presets": "預設組",
-    "noPresets": "沒有儲存的預設組",
-    "saveAsPreset": "儲存為預設組…",
-    "presetName": "預設組名稱",
-    "presetNameHint": "輸入此預設組的名稱",
-    "loadPreset": "載入",
-    "deletePreset": "刪除",
-    "presetSaved": "預設組已儲存",
-    "presetLoaded": "預設組已載入",
-    "presetDeleted": "預設組已刪除",
-    "confirmDeletePreset": "確定要刪除此預設組嗎？",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# 註解",
-    "lineHint": "option=value",
-    "addLine": "新增行",
-    "removeLine": "移除行",
-    "embeddedVoHint": "在 Linux 上會忽略 vo、gpu-context 和 gpu-api：嵌入式影片一律透過影片平面上的 vo=libmpv 轉譯，而 gpu-next（ArtCNN 等計算著色器需要它）無法以嵌入式方式執行。"
   },
   "dialog": {
     "confirmAction": "確認操作"

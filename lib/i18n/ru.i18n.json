@@ -100,7 +100,6 @@
     "licenses": "Лицензии",
     "switchProfile": "Сменить профиль",
     "subtitleStyling": "Стиль субтитров",
-    "mpvConfig": "mpv.conf",
     "logs": "Логи"
   },
   "update": {
@@ -894,26 +893,6 @@
     "renderResolution": "Разрешение отрисовки",
     "renderResolutionScreen": "Разрешение экрана",
     "renderResolutionVideo": "Разрешение видео"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Расширенные настройки видеоплеера",
-    "presets": "Пресеты",
-    "noPresets": "Нет сохранённых пресетов",
-    "saveAsPreset": "Сохранить как пресет...",
-    "presetName": "Название пресета",
-    "presetNameHint": "Введите название для пресета",
-    "loadPreset": "Загрузить",
-    "deletePreset": "Удалить",
-    "presetSaved": "Пресет сохранён",
-    "presetLoaded": "Пресет загружен",
-    "presetDeleted": "Пресет удалён",
-    "confirmDeletePreset": "Вы уверены, что хотите удалить этот пресет?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Добавить строку",
-    "removeLine": "Удалить строку",
-    "embeddedVoHint": "vo, gpu-context и gpu-api игнорируются в Linux: встроенное видео всегда отображается через vo=libmpv на видеоплоскости, а gpu-next (нужный для compute-шейдеров вроде ArtCNN) не может работать во встроенном режиме."
   },
   "dialog": {
     "confirmAction": "Подтвердить действие"

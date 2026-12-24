@@ -100,7 +100,6 @@
     "licenses": "Lisenser",
     "switchProfile": "Bytt profil",
     "subtitleStyling": "Undertekststil",
-    "mpvConfig": "mpv.conf",
     "logs": "Logger"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Gjengivelsesoppløsning",
     "renderResolutionScreen": "Skjermoppløsning",
     "renderResolutionVideo": "Videooppløsning"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Avanserte videospillerinnstillinger",
-    "presets": "Forhåndsinnstillinger",
-    "noPresets": "Ingen lagrede forhåndsinnstillinger",
-    "saveAsPreset": "Lagre som forhåndsinnstilling...",
-    "presetName": "Forhåndsinnstillingsnavn",
-    "presetNameHint": "Skriv inn et navn for denne forhåndsinnstillingen",
-    "loadPreset": "Last inn",
-    "deletePreset": "Slett",
-    "presetSaved": "Forhåndsinnstilling lagret",
-    "presetLoaded": "Forhåndsinnstilling lastet inn",
-    "presetDeleted": "Forhåndsinnstilling slettet",
-    "confirmDeletePreset": "Er du sikker på at du vil slette denne forhåndsinnstillingen?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# kommentar",
-    "lineHint": "option=value",
-    "addLine": "Legg til linje",
-    "removeLine": "Fjern linje",
-    "embeddedVoHint": "vo, gpu-context og gpu-api ignoreres på Linux: innebygd video renderes alltid via vo=libmpv på videoplanet, og gpu-next (som compute-shadere som ArtCNN trenger) kan ikke kjøre innebygd."
   },
   "dialog": {
     "confirmAction": "Bekreft handling"

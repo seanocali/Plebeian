@@ -56,7 +56,6 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$ru videoControls = _Translations$videoControls$ru._(_root);
 	@override late final _Translations$messages$ru messages = _Translations$messages$ru._(_root);
 	@override late final _Translations$subtitlingStyling$ru subtitlingStyling = _Translations$subtitlingStyling$ru._(_root);
-	@override late final _Translations$mpvConfig$ru mpvConfig = _Translations$mpvConfig$ru._(_root);
 	@override late final _Translations$dialog$ru dialog = _Translations$dialog$ru._(_root);
 	@override late final _Translations$profiles$ru profiles = _Translations$profiles$ru._(_root);
 	@override late final _Translations$connections$ru connections = _Translations$connections$ru._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$ru extends Translations$screens$en {
 	@override String get licenses => 'Лицензии';
 	@override String get switchProfile => 'Сменить профиль';
 	@override String get subtitleStyling => 'Стиль субтитров';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Логи';
 }
 
@@ -1035,33 +1033,6 @@ class _Translations$subtitlingStyling$ru extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Разрешение отрисовки';
 	@override String get renderResolutionScreen => 'Разрешение экрана';
 	@override String get renderResolutionVideo => 'Разрешение видео';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$ru extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Расширенные настройки видеоплеера';
-	@override String get presets => 'Пресеты';
-	@override String get noPresets => 'Нет сохранённых пресетов';
-	@override String get saveAsPreset => 'Сохранить как пресет...';
-	@override String get presetName => 'Название пресета';
-	@override String get presetNameHint => 'Введите название для пресета';
-	@override String get loadPreset => 'Загрузить';
-	@override String get deletePreset => 'Удалить';
-	@override String get presetSaved => 'Пресет сохранён';
-	@override String get presetLoaded => 'Пресет загружен';
-	@override String get presetDeleted => 'Пресет удалён';
-	@override String get confirmDeletePreset => 'Вы уверены, что хотите удалить этот пресет?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Добавить строку';
-	@override String get removeLine => 'Удалить строку';
-	@override String get embeddedVoHint => 'vo, gpu-context и gpu-api игнорируются в Linux: встроенное видео всегда отображается через vo=libmpv на видеоплоскости, а gpu-next (нужный для compute-шейдеров вроде ArtCNN) не может работать во встроенном режиме.';
 }
 
 // Path: dialog
@@ -2960,7 +2931,6 @@ extension on TranslationsRu {
 			'screens.licenses' => 'Лицензии',
 			'screens.switchProfile' => 'Сменить профиль',
 			'screens.subtitleStyling' => 'Стиль субтитров',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Логи',
 			'update.available' => 'Доступно обновление',
 			'update.versionAvailable' => ({required Object version}) => 'Доступна версия ${version}',
@@ -3382,9 +3352,9 @@ extension on TranslationsRu {
 			'fileInfo.dolbyVisionLevel' => 'Уровень Dolby Vision',
 			'fileInfo.dolbyVisionVersion' => 'Версия Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Слои Dolby Vision',
+			'fileInfo.baseLayerCompatibility' => 'Совместимость базового слоя',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Совместимость базового слоя',
 			'fileInfo.avcBitstream' => 'Битовый поток AVC',
 			'fileInfo.nalLengthSize' => 'Размер длины NAL',
 			'fileInfo.scalingMatrix' => 'Пользовательская матрица масштабирования',
@@ -3701,24 +3671,6 @@ extension on TranslationsRu {
 			'subtitlingStyling.renderResolution' => 'Разрешение отрисовки',
 			'subtitlingStyling.renderResolutionScreen' => 'Разрешение экрана',
 			'subtitlingStyling.renderResolutionVideo' => 'Разрешение видео',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Расширенные настройки видеоплеера',
-			'mpvConfig.presets' => 'Пресеты',
-			'mpvConfig.noPresets' => 'Нет сохранённых пресетов',
-			'mpvConfig.saveAsPreset' => 'Сохранить как пресет...',
-			'mpvConfig.presetName' => 'Название пресета',
-			'mpvConfig.presetNameHint' => 'Введите название для пресета',
-			'mpvConfig.loadPreset' => 'Загрузить',
-			'mpvConfig.deletePreset' => 'Удалить',
-			'mpvConfig.presetSaved' => 'Пресет сохранён',
-			'mpvConfig.presetLoaded' => 'Пресет загружен',
-			'mpvConfig.presetDeleted' => 'Пресет удалён',
-			'mpvConfig.confirmDeletePreset' => 'Вы уверены, что хотите удалить этот пресет?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Добавить строку',
-			'mpvConfig.removeLine' => 'Удалить строку',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context и gpu-api игнорируются в Linux: встроенное видео всегда отображается через vo=libmpv на видеоплоскости, а gpu-next (нужный для compute-шейдеров вроде ArtCNN) не может работать во встроенном режиме.',
 			'dialog.confirmAction' => 'Подтвердить действие',
 			'profiles.addPlebeianProfile' => 'Добавить профиль Plebeian',
 			'profiles.switchingProfile' => 'Переключение профиля…',
@@ -3896,8 +3848,6 @@ extension on TranslationsRu {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Не удалось удалить ${displayName}',
 			'errors.failedToRate' => 'Не удалось обновить оценку',
 			'errors.reasonTimedOut' => 'истекло время ожидания подключения',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'не удалось связаться с сервером',
 			'errors.reasonRefused' => 'сервер отклонил запрос',
 			'errors.reasonNotFound' => 'элемента больше нет на сервере',
@@ -3917,6 +3867,8 @@ extension on TranslationsRu {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Не удалось очистить корзину: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Анализ "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Анализ начат для "${title}"',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Не удалось проанализировать библиотеку: ${error}',
 			'libraries.noLibrariesFound' => 'Библиотеки не найдены',
 			'libraries.allLibrariesHidden' => 'Все библиотеки скрыты',
@@ -4410,8 +4362,6 @@ extension on TranslationsRu {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} загружен — нажмите, чтобы завершить',
 			'downloads.partialDownloadClickToComplete' => 'Частично загружено — нажмите, чтобы завершить',
 			'downloads.deleting' => 'Удаление...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Удаление ${title}... (${current} из ${total})',
 			'downloads.queuedTooltip' => 'В очереди',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'В очереди: ${files}',
@@ -4431,6 +4381,8 @@ extension on TranslationsRu {
 			'downloads.includeSpecials' => 'Включить спецвыпуски',
 			'downloads.howManyEpisodes' => 'Сколько эпизодов?',
 			'downloads.invalidEpisodeCount' => 'Введите допустимое количество эпизодов.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Синхронизировать',
 			'downloads.downloadOnce' => 'Скачать один раз',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Хранить ${count} непросмотренных',

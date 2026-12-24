@@ -38,7 +38,6 @@ class AgentSettingsCommands {
   static final _prefs = {for (final pref in SettingsService.editableAppPrefs) pref.key: pref};
   static const _resources = {
     'keyboard_hotkeys',
-    'mpv_config_presets',
     'custom_shaders',
     'global_shader_preset',
     'external_players',
@@ -220,7 +219,7 @@ class AgentSettingsCommands {
         if (!PlatformDetector.supportsExternalPlayers()) return 'External players are unavailable on this device.';
       case 'audio_passthrough':
         if (!PlatformDetector.supportsAudioPassthrough()) return 'Audio passthrough is unavailable on this device.';
-      case 'android_use_exoplayer' || 'match_content_frame_rate' || 'dv_conversion_mode':
+      case 'match_content_frame_rate' || 'dv_conversion_mode':
         if (!Platform.isAndroid) return 'This setting is Android-only.';
       case 'match_content_resolution':
         if (!Platform.isAndroid || !tv) return 'Content resolution matching requires Android TV.';
@@ -242,9 +241,7 @@ class AgentSettingsCommands {
         }
       case 'tunneled_playback' || 'playback_buffer_tier' || 'subtitle_anchor_to_screen':
         if (!exo) return 'This setting requires the existing Android ExoPlayer backend.';
-      case 'mpv_config_text' ||
-          'mpv_config_presets' ||
-          'deinterlace_mode' ||
+      case 'deinterlace_mode' ||
           'subtitle_use_margins' ||
           'ambient_lighting' ||
           'custom_shaders' ||
@@ -272,10 +269,7 @@ class AgentSettingsCommands {
     return null;
   }
 
-  static bool get _exoActive =>
-      Platform.isAndroid &&
-      SettingsService.instance.read(SettingsService.playerEngine) == PlayerEngine.mpv &&
-      SettingsService.instance.read(SettingsService.useExoPlayer);
+  static bool get _exoActive => SettingsService.instance.read(SettingsService.playerEngine) == PlayerEngine.exoPlayer;
 
   static void _validatePlatformValue(String key, Object? value) {
     if (key == 'subtitle_render_resolution') {
@@ -356,12 +350,10 @@ class AgentSettingsCommands {
     'default_video_zoom',
     'global_shader_preset',
     'custom_shaders',
-    'mpv_config_text',
-    'mpv_config_presets',
     'use_external_player',
     'external_players',
     'selected_external_player',
-    'android_use_exoplayer',
+    'player_engine',
     'playback_buffer_tier',
     'deinterlace_mode',
     'player_always_on_top',
@@ -423,7 +415,6 @@ class AgentSettingsCommands {
       if (pref == SettingsService.crashReporting)
         'note': 'Controls event submission; reporting must also be compiled into this build.',
       if (pref == SettingsService.directPlayCoveredQuality) 'note': 'Only Plex uses this startup quality decision.',
-      if (pref == SettingsService.mpvConfigText) 'valueRequiresExplicitGet': true,
     };
   }
 
@@ -439,20 +430,6 @@ class AgentSettingsCommands {
           'nullDisables': true,
           'missingUsesDefault': true,
           'uniqueBindings': true,
-        },
-      ),
-      'mpv_config_presets' => (
-        'object',
-        {
-          'presets': [
-            for (final p in SettingsService.mpvPresets.resolvedDefault) {'name': p.name, 'text': p.text},
-          ],
-        },
-        {
-          'presets': [
-            {'name': 'unique nonempty string', 'text': 'full mpv document'},
-          ],
-          'maxTextBytes': maxResourceBytes,
         },
       ),
       'custom_shaders' => (
@@ -536,13 +513,6 @@ class AgentSettingsCommands {
         case 'keyboard_hotkeys':
           value = _hotkeysJson(settings.read(SettingsService.keyboardHotkeys));
           hasOverride = settings.prefs.containsKey(SettingsService.keyboardHotkeys.key);
-        case 'mpv_config_presets':
-          value = {
-            'presets': [
-              for (final p in settings.read(SettingsService.mpvPresets)) {'name': p.name, 'text': p.text},
-            ],
-          };
-          hasOverride = settings.prefs.containsKey(SettingsService.mpvPresets.key);
         case 'external_players':
           value = {
             'players': [for (final p in settings.read(SettingsService.customExternalPlayers)) _playerJson(p)],
@@ -690,28 +660,6 @@ class AgentSettingsCommands {
             await owner.replaceHotkeys(value, checkCurrent: context.checkCurrent);
           }
         });
-      case 'mpv_config_presets':
-        final values = <({String name, String text})>[];
-        if (!reset) {
-          final map = _object(raw, {'presets'});
-          final names = <String>{};
-          for (final item in map['presets'] as List) {
-            final preset = _object(item, {'name', 'text'});
-            final name = agentString(preset, 'name').trim();
-            final text = preset['text'] as String;
-            if (!names.add(name) || utf8.encode(text).length > maxResourceBytes) {
-              throw const FormatException('Invalid preset');
-            }
-            values.add((name: name, text: text));
-          }
-        }
-        return _mutation(
-          key,
-          context,
-          () => reset
-              ? settings.reset(SettingsService.mpvPresets, checkCurrent: context.checkCurrent)
-              : settings.replaceMpvPresets(values, checkCurrent: context.checkCurrent),
-        );
       case 'external_players':
         final players = <ExternalPlayer>[];
         if (!reset) {

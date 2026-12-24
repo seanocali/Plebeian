@@ -13,7 +13,6 @@ import 'image_cache_service.dart';
 import 'package:plebeian/utils/app_logger.dart';
 import '../i18n/app_locale_utils.dart';
 import '../i18n/strings.g.dart';
-import '../models/mpv_config_models.dart';
 import '../models/player_setting_scope.dart';
 import '../models/external_player_models.dart';
 import '../utils/language_codes.dart';
@@ -219,8 +218,9 @@ const String _bufferSizeMigratedKey = 'buffer_size_migrated_to_auto';
 const String _legacyBufferSizeKey = 'buffer_size';
 const String _legacyDemuxerModeKey = 'demuxer_mode';
 const String _legacyUseSeasonPosterKey = 'use_season_poster';
-const String _legacyMpvConfigEntriesKey = 'mpv_config_entries';
+const List<String> _removedMpvConfigKeys = ['mpv_config_text', 'mpv_config_presets', 'mpv_config_entries'];
 const String _legacyUseExoPlayerKey = 'use_exoplayer';
+const String _legacyAndroidUseExoPlayerKey = 'android_use_exoplayer';
 const String _legacyCustomRelayUrlKey = 'custom_relay_url';
 const String _legacyWatchPartyRelayUrlKey = 'watch_party_relay_url';
 const String _legacyAutoSkipIntroKey = 'auto_skip_intro';
@@ -448,6 +448,24 @@ class _AutoPipPref extends Pref<bool> {
   Future<void> writeTo(BaseSharedPreferencesService svc, bool value) => svc.writeBool(key, value);
 }
 
+/// ExoPlayer exists on Android only, so a choice imported from an Android
+/// device reads as mpv everywhere else.
+class _PlayerEnginePref extends EnumPref<PlayerEngine> {
+  const _PlayerEnginePref() : super('player_engine', values: PlayerEngine.values, defaultValue: PlayerEngine.fvp);
+
+  @override
+  List<Object?> get jsonChoices => [
+    for (final engine in values)
+      if (Platform.isAndroid || engine != PlayerEngine.exoPlayer) engine.name,
+  ];
+
+  @override
+  PlayerEngine readFrom(BaseSharedPreferencesService svc) {
+    final engine = super.readFrom(svc);
+    return engine == PlayerEngine.exoPlayer && !Platform.isAndroid ? PlayerEngine.mpv : engine;
+  }
+}
+
 class _UseExternalPlayerPref extends Pref<bool> {
   const _UseExternalPlayerPref() : super('use_external_player');
   @override
@@ -496,60 +514,6 @@ class _AudioPassthroughPref extends Pref<bool> {
 String? _trimEmptyAsNull(String? v) {
   final t = v?.trim();
   return (t == null || t.isEmpty) ? null : t;
-}
-
-String _legacyMpvEntriesToText(List<dynamic> entries) {
-  final lines = <String>[];
-  for (final item in entries) {
-    if (item is Map<String, dynamic>) {
-      final k = item['key'] as String? ?? '';
-      final v = item['value'] as String? ?? '';
-      final enabled = item['isEnabled'] as bool? ?? true;
-      if (k.isNotEmpty) {
-        lines.add(enabled ? '$k=$v' : '#$k=$v');
-      }
-    }
-  }
-  return lines.join('\n');
-}
-
-class _MpvConfigTextPref extends StringPref {
-  const _MpvConfigTextPref() : super('mpv_config_text');
-
-  @override
-  Future<void> removeFrom(BaseSharedPreferencesService svc, {void Function()? checkCurrent}) async {
-    checkCurrent?.call();
-    await svc.prefs.remove(_legacyMpvConfigEntriesKey);
-    await super.removeFrom(svc, checkCurrent: checkCurrent);
-  }
-
-  @override
-  String readFrom(BaseSharedPreferencesService svc) {
-    final text = svc.readNullableString(key);
-    if (text != null) return text;
-
-    final legacyJson = svc.readNullableString(_legacyMpvConfigEntriesKey);
-    if (legacyJson == null) return '';
-
-    try {
-      final migrated = _legacyMpvEntriesToText(json.decode(legacyJson) as List<dynamic>);
-      svc.prefs.setString(key, migrated);
-      return migrated;
-    } catch (e, st) {
-      appLogger.w('SettingsService: failed to migrate mpv config', error: e, stackTrace: st);
-      return '';
-    }
-  }
-}
-
-List<MpvPreset> _decodeMpvPresets(dynamic raw) {
-  return (raw as List).map((e) {
-    final map = e as Map<String, dynamic>;
-    if (map.containsKey('entries') && !map.containsKey('text')) {
-      map['text'] = _legacyMpvEntriesToText(map['entries'] as List);
-    }
-    return MpvPreset.fromJson(map);
-  }).toList();
 }
 
 Map<String, HotKey> _defaultKeyboardHotkeys() => {
@@ -829,24 +793,9 @@ class SettingsService extends BaseSharedPreferencesService {
     defaultValue: SpecialsOrdering.respectServer,
   );
 
-  /// mpv is the Android backend; ExoPlayer stays selectable as the escape
-  /// hatch while it still ships.
-  ///
-  /// Deliberately a different key from the `use_exoplayer` it replaces. That
-  /// key only ever holds an explicit pick made while ExoPlayer was the
-  /// default, and honoring those picks would leave the devices that most
-  /// need the new backend on the old one. Dropping it ([onInit]) puts every
-  /// install on mpv; choosing ExoPlayer again writes this key and sticks.
-  static const useExoPlayer = BoolPref('android_use_exoplayer');
-
-  /// The engine behind the built-in video player on every platform. fvp is
-  /// the default; mpv brings back the original backends, including the
-  /// Android ExoPlayer choice above.
-  static const playerEngine = EnumPref<PlayerEngine>(
-    'player_engine',
-    values: PlayerEngine.values,
-    defaultValue: PlayerEngine.fvp,
-  );
+  /// The engine behind the built-in video player. ExoPlayer is offered on
+  /// Android only.
+  static const playerEngine = _PlayerEnginePref();
   static const startupSection = EnumPref<NavigationTabId>(
     'startup_section',
     values: NavigationTabId.values,
@@ -999,7 +948,6 @@ class SettingsService extends BaseSharedPreferencesService {
     values: EpisodeAction.values,
     defaultValue: EpisodeAction.play,
   );
-  static const mpvConfigText = _MpvConfigTextPref();
 
   static final keyboardHotkeys = JsonPref<Map<String, HotKey?>>(
     'keyboard_hotkeys',
@@ -1053,13 +1001,6 @@ class SettingsService extends BaseSharedPreferencesService {
     encode: (v) => json.encode(v.map((p) => p.toJson()).toList()),
     decode: (raw) => (raw as List).map((e) => ExternalPlayer.fromJson(e as Map<String, dynamic>)).toList(),
   );
-  static final mpvPresets = JsonPref<List<MpvPreset>>(
-    'mpv_config_presets',
-    defaultValue: const [],
-    encode: (v) => json.encode(v.map((p) => p.toJson()).toList()),
-    decode: _decodeMpvPresets,
-  );
-
   static IntPref watchedThresholdPref(ServerId serverId) => IntPref('watched_threshold_$serverId', defaultValue: 90);
 
   /// Library section the user last picked as a DVR recording target, keyed by
@@ -1117,14 +1058,29 @@ class SettingsService extends BaseSharedPreferencesService {
 
     const legacyRecentRoomsKey = 'watch_together_recent_rooms';
     await prefs.remove(legacyRecentRoomsKey);
-    // One-way move to the mpv default: the pre-`android_use_exoplayer` pick is
-    // dropped rather than carried over, and nothing reads the old key.
+    // Picks made while ExoPlayer was the default are dropped, not carried over.
     await prefs.remove(_legacyUseExoPlayerKey);
+    await _mergeExoPlayerIntoPlayerEngine();
     await _resetGlobalsOfKeyedPlayerScopes();
 
     // Watch Together was removed; drop its relay settings.
     await prefs.remove(_legacyCustomRelayUrlKey);
     await prefs.remove(_legacyWatchPartyRelayUrlKey);
+
+    // The custom mpv.conf option was removed; drop its text and presets.
+    for (final key in _removedMpvConfigKeys) {
+      await prefs.remove(key);
+    }
+  }
+
+  /// ExoPlayer used to be a second switch that only counted while the engine
+  /// was mpv. Fold that pair into [playerEngine]; under fvp it had no effect.
+  Future<void> _mergeExoPlayerIntoPlayerEngine() async {
+    if (!prefs.containsKey(_legacyAndroidUseExoPlayerKey)) return;
+    if (prefs.get(_legacyAndroidUseExoPlayerKey) == true && prefs.get(playerEngine.key) == PlayerEngine.mpv.name) {
+      await prefs.setString(playerEngine.key, PlayerEngine.exoPlayer.name);
+    }
+    await prefs.remove(_legacyAndroidUseExoPlayerKey);
   }
 
   /// One-time repair for #2722: a scope switched to per-library or per-title
@@ -1216,58 +1172,6 @@ class SettingsService extends BaseSharedPreferencesService {
 
   Future<void> removeCustomExternalPlayer(String id) =>
       replaceCustomExternalPlayers(read(customExternalPlayers).where((p) => p.id != id).toList());
-
-  /// Parse raw config text into a `Map<String, String>` (skip blanks and # comments).
-  ///
-  /// Like mpv's own config-file parser, one pair of matching quotes around the
-  /// whole value is stripped (`sub-font = 'Netflix Sans'`). These values are
-  /// applied through the property API, which takes strings verbatim, so an
-  /// unstripped quote silently selects a nonexistent font family or fails a
-  /// numeric parse (#2025).
-  static Map<String, String> parseMpvConfigText(String text) {
-    final result = <String, String>{};
-    for (final line in text.split('\n')) {
-      final trimmed = line.trim();
-      if (trimmed.isEmpty || trimmed.startsWith('#')) continue;
-      final eqIndex = trimmed.indexOf('=');
-      if (eqIndex <= 0) continue;
-      final k = trimmed.substring(0, eqIndex).trim();
-      var v = trimmed.substring(eqIndex + 1).trim();
-      if (v.length >= 2 && (v[0] == "'" || v[0] == '"') && v[v.length - 1] == v[0]) {
-        v = v.substring(1, v.length - 1);
-      }
-      if (k.isNotEmpty) result[k] = v;
-    }
-    return result;
-  }
-
-  /// Save a new preset (overwrites existing with same name).
-  Future<void> saveMpvPreset(String name, String text) async {
-    if (name.trim().isEmpty) throw const FormatException('A preset name is required');
-    final presets = read(mpvPresets).where((p) => p.name != name).toList();
-    presets.add(MpvPreset(name: name, text: text, createdAt: DateTime.now()));
-    await write(mpvPresets, presets);
-  }
-
-  Future<void> deleteMpvPreset(String name) async {
-    final presets = read(mpvPresets).where((p) => p.name != name).toList();
-    await write(mpvPresets, presets);
-  }
-
-  Future<void> replaceMpvPresets(List<({String name, String text})> values, {void Function()? checkCurrent}) async {
-    final names = <String>{};
-    for (final value in values) {
-      if (value.name.trim().isEmpty || !names.add(value.name)) throw const FormatException('Invalid preset name');
-    }
-    final previous = {for (final preset in read(mpvPresets)) preset.name: preset};
-    final now = DateTime.now();
-    final presets = [
-      for (final value in values)
-        MpvPreset(name: value.name, text: value.text, createdAt: previous[value.name]?.createdAt ?? now),
-    ];
-    checkCurrent?.call();
-    await write(mpvPresets, presets, checkCurrent: checkCurrent);
-  }
 
   static const _modifierMap = <String, HotKeyModifier>{
     'alt': HotKeyModifier.alt,
@@ -1465,7 +1369,6 @@ class SettingsService extends BaseSharedPreferencesService {
     deinterlaceMode,
     playerAlwaysOnTop,
     specialsOrdering,
-    useExoPlayer,
     playerEngine,
     startupSection,
     showExploreTab,
@@ -1561,8 +1464,6 @@ class SettingsService extends BaseSharedPreferencesService {
     mediaVersionPreferences,
     localLastPlayedAt,
     customDownloadPath,
-    mpvConfigText,
-    mpvPresets,
     customShaderPresets,
     selectedExternalPlayer,
     customExternalPlayers,
@@ -1588,7 +1489,6 @@ class SettingsService extends BaseSharedPreferencesService {
           pref != globalShaderPreset)
         pref,
     crashReporting,
-    mpvConfigText,
     rememberedBrightnessLevel,
   ]);
 
@@ -1672,7 +1572,6 @@ class SettingsService extends BaseSharedPreferencesService {
       ..._resettablePrefs.map((p) => prefs.remove(p.key)),
       // Legacy migration sentinels — removed alongside the keys they guarded.
       prefs.remove(_legacyUseSeasonPosterKey),
-      prefs.remove(_legacyMpvConfigEntriesKey),
       prefs.remove(_legacyBufferSizeKey),
       prefs.remove(_legacyDemuxerModeKey),
       prefs.remove(_bufferSizeMigratedKey),

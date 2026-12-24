@@ -56,7 +56,6 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$sv videoControls = _Translations$videoControls$sv._(_root);
 	@override late final _Translations$messages$sv messages = _Translations$messages$sv._(_root);
 	@override late final _Translations$subtitlingStyling$sv subtitlingStyling = _Translations$subtitlingStyling$sv._(_root);
-	@override late final _Translations$mpvConfig$sv mpvConfig = _Translations$mpvConfig$sv._(_root);
 	@override late final _Translations$dialog$sv dialog = _Translations$dialog$sv._(_root);
 	@override late final _Translations$profiles$sv profiles = _Translations$profiles$sv._(_root);
 	@override late final _Translations$connections$sv connections = _Translations$connections$sv._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$sv extends Translations$screens$en {
 	@override String get licenses => 'Licenser';
 	@override String get switchProfile => 'Byt profil';
 	@override String get subtitleStyling => 'Utseende för undertexter';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Loggar';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$sv extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Renderingsupplösning';
 	@override String get renderResolutionScreen => 'Skärmupplösning';
 	@override String get renderResolutionVideo => 'Videoupplösning';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$sv extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$sv._(TranslationsSv root) : this._root = root, super.internal(root);
-
-	final TranslationsSv _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Avancerade inställningar för videospelaren';
-	@override String get presets => 'Förval';
-	@override String get noPresets => 'Inga sparade förval';
-	@override String get saveAsPreset => 'Spara som förval...';
-	@override String get presetName => 'Förvalnamn';
-	@override String get presetNameHint => 'Ange ett namn för detta förval';
-	@override String get loadPreset => 'Ladda';
-	@override String get deletePreset => 'Ta bort';
-	@override String get presetSaved => 'Förval sparat';
-	@override String get presetLoaded => 'Förval laddat';
-	@override String get presetDeleted => 'Förval borttaget';
-	@override String get confirmDeletePreset => 'Är du säker på att du vill ta bort detta förval?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Lägg till rad';
-	@override String get removeLine => 'Ta bort rad';
-	@override String get embeddedVoHint => 'vo, gpu-context och gpu-api ignoreras på Linux: inbäddad video renderas alltid via vo=libmpv på videoplanet, och gpu-next (som compute-shaders som ArtCNN behöver) kan inte köras inbäddat.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsSv {
 			'screens.licenses' => 'Licenser',
 			'screens.switchProfile' => 'Byt profil',
 			'screens.subtitleStyling' => 'Utseende för undertexter',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Loggar',
 			'update.available' => 'Uppdatering tillgänglig',
 			'update.versionAvailable' => ({required Object version}) => 'Version ${version} är tillgänglig',
@@ -3360,9 +3330,9 @@ extension on TranslationsSv {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision-nivå',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-version',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lager',
+			'fileInfo.baseLayerCompatibility' => 'Kompatibilitet för baslager',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Kompatibilitet för baslager',
 			'fileInfo.avcBitstream' => 'AVC-bitström',
 			'fileInfo.nalLengthSize' => 'NAL-längdstorlek',
 			'fileInfo.scalingMatrix' => 'Anpassad skalningsmatris',
@@ -3679,24 +3649,6 @@ extension on TranslationsSv {
 			'subtitlingStyling.renderResolution' => 'Renderingsupplösning',
 			'subtitlingStyling.renderResolutionScreen' => 'Skärmupplösning',
 			'subtitlingStyling.renderResolutionVideo' => 'Videoupplösning',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Avancerade inställningar för videospelaren',
-			'mpvConfig.presets' => 'Förval',
-			'mpvConfig.noPresets' => 'Inga sparade förval',
-			'mpvConfig.saveAsPreset' => 'Spara som förval...',
-			'mpvConfig.presetName' => 'Förvalnamn',
-			'mpvConfig.presetNameHint' => 'Ange ett namn för detta förval',
-			'mpvConfig.loadPreset' => 'Ladda',
-			'mpvConfig.deletePreset' => 'Ta bort',
-			'mpvConfig.presetSaved' => 'Förval sparat',
-			'mpvConfig.presetLoaded' => 'Förval laddat',
-			'mpvConfig.presetDeleted' => 'Förval borttaget',
-			'mpvConfig.confirmDeletePreset' => 'Är du säker på att du vill ta bort detta förval?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Lägg till rad',
-			'mpvConfig.removeLine' => 'Ta bort rad',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context och gpu-api ignoreras på Linux: inbäddad video renderas alltid via vo=libmpv på videoplanet, och gpu-next (som compute-shaders som ArtCNN behöver) kan inte köras inbäddat.',
 			'dialog.confirmAction' => 'Bekräfta åtgärd',
 			'profiles.addPlebeianProfile' => 'Lägg till Plebeian-profil',
 			'profiles.switchingProfile' => 'Byter profil…',
@@ -3874,8 +3826,6 @@ extension on TranslationsSv {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Det gick inte att ta bort ${displayName}',
 			'errors.failedToRate' => 'Det gick inte att uppdatera betyget',
 			'errors.reasonTimedOut' => 'anslutningen tog för lång tid',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'det gick inte att nå servern',
 			'errors.reasonRefused' => 'servern nekade begäran',
 			'errors.reasonNotFound' => 'objektet finns inte längre på servern',
@@ -3895,6 +3845,8 @@ extension on TranslationsSv {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Det gick inte att tömma papperskorgen: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyserar "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analysen har startat för "${title}"',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Det gick inte att analysera biblioteket: ${error}',
 			'libraries.noLibrariesFound' => 'Inga bibliotek hittades',
 			'libraries.allLibrariesHidden' => 'Alla bibliotek är dolda',
@@ -4388,8 +4340,6 @@ extension on TranslationsSv {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} nedladdad – klicka för att slutföra',
 			'downloads.partialDownloadClickToComplete' => 'Delvis nedladdad – klicka för att slutföra',
 			'downloads.deleting' => 'Tar bort...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Tar bort ${title}... (${current} av ${total})',
 			'downloads.queuedTooltip' => 'I kö',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'I kö: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsSv {
 			'downloads.includeSpecials' => 'Inkludera specialavsnitt',
 			'downloads.howManyEpisodes' => 'Hur många avsnitt?',
 			'downloads.invalidEpisodeCount' => 'Ange ett giltigt antal avsnitt.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Håll synkroniserad',
 			'downloads.downloadOnce' => 'Ladda ner en gång',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Behåll ${count} osedda',

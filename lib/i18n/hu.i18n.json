@@ -100,7 +100,6 @@
     "licenses": "Licencek",
     "switchProfile": "Profilváltás",
     "subtitleStyling": "Feliratok stílusa",
-    "mpvConfig": "mpv.conf",
     "logs": "Naplók"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Renderelési felbontás",
     "renderResolutionScreen": "Képernyőfelbontás",
     "renderResolutionVideo": "Videófelbontás"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Haladó videólejátszó beállítások",
-    "presets": "Előbeállítások",
-    "noPresets": "Nincsenek mentett előbeállítások",
-    "saveAsPreset": "Mentés előbeállításként...",
-    "presetName": "Előbeállítás neve",
-    "presetNameHint": "Add meg az előbeállítás nevét",
-    "loadPreset": "Betöltés",
-    "deletePreset": "Törlés",
-    "presetSaved": "Előbeállítás mentve",
-    "presetLoaded": "Előbeállítás betöltve",
-    "presetDeleted": "Előbeállítás törölve",
-    "confirmDeletePreset": "Biztosan törölni szeretnéd ezt az előbeállítást?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# megjegyzés",
-    "lineHint": "option=value",
-    "addLine": "Sor hozzáadása",
-    "removeLine": "Sor eltávolítása",
-    "embeddedVoHint": "A vo, gpu-context és gpu-api beállítások Linuxon figyelmen kívül maradnak: a beágyazott videó mindig a vo=libmpv-n keresztül jelenik meg a videósíkon, a gpu-next (amelyre az ArtCNN-hez hasonló compute shadereknek szükségük van) pedig nem futhat beágyazva."
   },
   "dialog": {
     "confirmAction": "Művelet megerősítése"

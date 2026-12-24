@@ -56,7 +56,6 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$nl videoControls = _Translations$videoControls$nl._(_root);
 	@override late final _Translations$messages$nl messages = _Translations$messages$nl._(_root);
 	@override late final _Translations$subtitlingStyling$nl subtitlingStyling = _Translations$subtitlingStyling$nl._(_root);
-	@override late final _Translations$mpvConfig$nl mpvConfig = _Translations$mpvConfig$nl._(_root);
 	@override late final _Translations$dialog$nl dialog = _Translations$dialog$nl._(_root);
 	@override late final _Translations$profiles$nl profiles = _Translations$profiles$nl._(_root);
 	@override late final _Translations$connections$nl connections = _Translations$connections$nl._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$nl extends Translations$screens$en {
 	@override String get licenses => 'Licenties';
 	@override String get switchProfile => 'Wissel van profiel';
 	@override String get subtitleStyling => 'Ondertitelopmaak';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Logbestanden';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$nl extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Renderresolutie';
 	@override String get renderResolutionScreen => 'Schermresolutie';
 	@override String get renderResolutionVideo => 'Videoresolutie';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$nl extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$nl._(TranslationsNl root) : this._root = root, super.internal(root);
-
-	final TranslationsNl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Geavanceerde videospelerinstellingen';
-	@override String get presets => 'Voorinstellingen';
-	@override String get noPresets => 'Geen opgeslagen voorinstellingen';
-	@override String get saveAsPreset => 'Opslaan als voorinstelling...';
-	@override String get presetName => 'Naam voorinstelling';
-	@override String get presetNameHint => 'Voer een naam in voor deze voorinstelling';
-	@override String get loadPreset => 'Laden';
-	@override String get deletePreset => 'Verwijderen';
-	@override String get presetSaved => 'Voorinstelling opgeslagen';
-	@override String get presetLoaded => 'Voorinstelling geladen';
-	@override String get presetDeleted => 'Voorinstelling verwijderd';
-	@override String get confirmDeletePreset => 'Weet je zeker dat je deze voorinstelling wilt verwijderen?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Regel toevoegen';
-	@override String get removeLine => 'Regel verwijderen';
-	@override String get embeddedVoHint => 'vo, gpu-context en gpu-api worden genegeerd op Linux: ingebedde video wordt altijd weergegeven via vo=libmpv op het videovlak, en gpu-next (nodig voor compute-shaders zoals ArtCNN) kan niet ingebed draaien.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsNl {
 			'screens.licenses' => 'Licenties',
 			'screens.switchProfile' => 'Wissel van profiel',
 			'screens.subtitleStyling' => 'Ondertitelopmaak',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Logbestanden',
 			'update.available' => 'Update beschikbaar',
 			'update.versionAvailable' => ({required Object version}) => 'Versie ${version} is beschikbaar',
@@ -3360,9 +3330,9 @@ extension on TranslationsNl {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision-niveau',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-versie',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lagen',
+			'fileInfo.baseLayerCompatibility' => 'Compatibiliteit basislaag',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Compatibiliteit basislaag',
 			'fileInfo.avcBitstream' => 'AVC-bitstroom',
 			'fileInfo.nalLengthSize' => 'NAL-lengte',
 			'fileInfo.scalingMatrix' => 'Aangepaste schalingsmatrix',
@@ -3679,24 +3649,6 @@ extension on TranslationsNl {
 			'subtitlingStyling.renderResolution' => 'Renderresolutie',
 			'subtitlingStyling.renderResolutionScreen' => 'Schermresolutie',
 			'subtitlingStyling.renderResolutionVideo' => 'Videoresolutie',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Geavanceerde videospelerinstellingen',
-			'mpvConfig.presets' => 'Voorinstellingen',
-			'mpvConfig.noPresets' => 'Geen opgeslagen voorinstellingen',
-			'mpvConfig.saveAsPreset' => 'Opslaan als voorinstelling...',
-			'mpvConfig.presetName' => 'Naam voorinstelling',
-			'mpvConfig.presetNameHint' => 'Voer een naam in voor deze voorinstelling',
-			'mpvConfig.loadPreset' => 'Laden',
-			'mpvConfig.deletePreset' => 'Verwijderen',
-			'mpvConfig.presetSaved' => 'Voorinstelling opgeslagen',
-			'mpvConfig.presetLoaded' => 'Voorinstelling geladen',
-			'mpvConfig.presetDeleted' => 'Voorinstelling verwijderd',
-			'mpvConfig.confirmDeletePreset' => 'Weet je zeker dat je deze voorinstelling wilt verwijderen?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Regel toevoegen',
-			'mpvConfig.removeLine' => 'Regel verwijderen',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context en gpu-api worden genegeerd op Linux: ingebedde video wordt altijd weergegeven via vo=libmpv op het videovlak, en gpu-next (nodig voor compute-shaders zoals ArtCNN) kan niet ingebed draaien.',
 			'dialog.confirmAction' => 'Bevestig actie',
 			'profiles.addPlebeianProfile' => 'Plebeian-profiel toevoegen',
 			'profiles.switchingProfile' => 'Profiel wisselen…',
@@ -3874,8 +3826,6 @@ extension on TranslationsNl {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Kon ${displayName} niet verwijderen',
 			'errors.failedToRate' => 'Beoordeling kon niet worden bijgewerkt',
 			'errors.reasonTimedOut' => 'de verbinding is verlopen',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'de server kon niet worden bereikt',
 			'errors.reasonRefused' => 'de server heeft het verzoek geweigerd',
 			'errors.reasonNotFound' => 'het item staat niet meer op de server',
@@ -3895,6 +3845,8 @@ extension on TranslationsNl {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Kon prullenbak niet legen: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyseren "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse gestart voor "${title}"',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kon bibliotheek niet analyseren: ${error}',
 			'libraries.noLibrariesFound' => 'Geen bibliotheken gevonden',
 			'libraries.allLibrariesHidden' => 'Alle bibliotheken zijn verborgen',
@@ -4388,8 +4340,6 @@ extension on TranslationsNl {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} gedownload — klik om te voltooien',
 			'downloads.partialDownloadClickToComplete' => 'Gedeeltelijk gedownload — klik om te voltooien',
 			'downloads.deleting' => 'Verwijderen...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Verwijderen van ${title}... (${current} van ${total})',
 			'downloads.queuedTooltip' => 'In wachtrij',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'In wachtrij: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsNl {
 			'downloads.includeSpecials' => 'Specials meenemen',
 			'downloads.howManyEpisodes' => 'Hoeveel afleveringen?',
 			'downloads.invalidEpisodeCount' => 'Voer een geldig aantal afleveringen in.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Gesynchroniseerd houden',
 			'downloads.downloadOnce' => 'Eenmalig downloaden',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} ongekeken afleveringen behouden',

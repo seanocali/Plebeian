@@ -56,7 +56,6 @@ class TranslationsKk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$kk videoControls = _Translations$videoControls$kk._(_root);
 	@override late final _Translations$messages$kk messages = _Translations$messages$kk._(_root);
 	@override late final _Translations$subtitlingStyling$kk subtitlingStyling = _Translations$subtitlingStyling$kk._(_root);
-	@override late final _Translations$mpvConfig$kk mpvConfig = _Translations$mpvConfig$kk._(_root);
 	@override late final _Translations$dialog$kk dialog = _Translations$dialog$kk._(_root);
 	@override late final _Translations$profiles$kk profiles = _Translations$profiles$kk._(_root);
 	@override late final _Translations$connections$kk connections = _Translations$connections$kk._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$kk extends Translations$screens$en {
 	@override String get licenses => 'Лицензиялар';
 	@override String get switchProfile => 'Профильді ауыстыру';
 	@override String get subtitleStyling => 'Субтитр баптаулары';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Журналдар';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$kk extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Рендеринг ажыратымдылығы';
 	@override String get renderResolutionScreen => 'Экран ажыратымдылығы';
 	@override String get renderResolutionVideo => 'Видео ажыратымдылығы';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$kk extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$kk._(TranslationsKk root) : this._root = root, super.internal(root);
-
-	final TranslationsKk _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Кеңейтілген видео ойнатқыш баптаулары';
-	@override String get presets => 'Дайын баптаулар';
-	@override String get noPresets => 'Сақталған баптаулар жоқ';
-	@override String get saveAsPreset => 'Баптау ретінде сақтау...';
-	@override String get presetName => 'Баптау атауы';
-	@override String get presetNameHint => 'Осы баптау үшін атау енгізіңіз';
-	@override String get loadPreset => 'Жүктеу';
-	@override String get deletePreset => 'Өшіру';
-	@override String get presetSaved => 'Баптау сақталды';
-	@override String get presetLoaded => 'Баптау жүктелді';
-	@override String get presetDeleted => 'Баптау өшірілді';
-	@override String get confirmDeletePreset => 'Осы баптауды өшіргіңіз келетініне сенімдісіз бе?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# түсініктеме';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Жол қосу';
-	@override String get removeLine => 'Жолды өшіру';
-	@override String get embeddedVoHint => 'vo, gpu-context және gpu-api Linux-те еленбейді: ендірілген бейне әрқашан бейне жазықтығында vo=libmpv арқылы көрсетіледі, ал gpu-next (ArtCNN сияқты compute шейдерлеріне қажет) ендірілген режимде жұмыс істей алмайды.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsKk {
 			'screens.licenses' => 'Лицензиялар',
 			'screens.switchProfile' => 'Профильді ауыстыру',
 			'screens.subtitleStyling' => 'Субтитр баптаулары',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Журналдар',
 			'update.available' => 'Жаңарту қолжетімді',
 			'update.versionAvailable' => ({required Object version}) => '${version} нұсқасы қолжетімді',
@@ -3360,9 +3330,9 @@ extension on TranslationsKk {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision деңгейі',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision нұсқасы',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision қабаттары',
+			'fileInfo.baseLayerCompatibility' => 'Базалық қабат үйлесімділігі',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Базалық қабат үйлесімділігі',
 			'fileInfo.avcBitstream' => 'AVC бит ағыны',
 			'fileInfo.nalLengthSize' => 'NAL ұзындық өлшемі',
 			'fileInfo.scalingMatrix' => 'Теңшелетін масштабтау матрицасы',
@@ -3679,24 +3649,6 @@ extension on TranslationsKk {
 			'subtitlingStyling.renderResolution' => 'Рендеринг ажыратымдылығы',
 			'subtitlingStyling.renderResolutionScreen' => 'Экран ажыратымдылығы',
 			'subtitlingStyling.renderResolutionVideo' => 'Видео ажыратымдылығы',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Кеңейтілген видео ойнатқыш баптаулары',
-			'mpvConfig.presets' => 'Дайын баптаулар',
-			'mpvConfig.noPresets' => 'Сақталған баптаулар жоқ',
-			'mpvConfig.saveAsPreset' => 'Баптау ретінде сақтау...',
-			'mpvConfig.presetName' => 'Баптау атауы',
-			'mpvConfig.presetNameHint' => 'Осы баптау үшін атау енгізіңіз',
-			'mpvConfig.loadPreset' => 'Жүктеу',
-			'mpvConfig.deletePreset' => 'Өшіру',
-			'mpvConfig.presetSaved' => 'Баптау сақталды',
-			'mpvConfig.presetLoaded' => 'Баптау жүктелді',
-			'mpvConfig.presetDeleted' => 'Баптау өшірілді',
-			'mpvConfig.confirmDeletePreset' => 'Осы баптауды өшіргіңіз келетініне сенімдісіз бе?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# түсініктеме',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Жол қосу',
-			'mpvConfig.removeLine' => 'Жолды өшіру',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context және gpu-api Linux-те еленбейді: ендірілген бейне әрқашан бейне жазықтығында vo=libmpv арқылы көрсетіледі, ал gpu-next (ArtCNN сияқты compute шейдерлеріне қажет) ендірілген режимде жұмыс істей алмайды.',
 			'dialog.confirmAction' => 'Әрекетті растау',
 			'profiles.addPlebeianProfile' => 'Plebeian профилін қосу',
 			'profiles.switchingProfile' => 'Профильді ауыстыру…',
@@ -3874,8 +3826,6 @@ extension on TranslationsKk {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} профилін өшіру мүмкін болмады',
 			'errors.failedToRate' => 'Рейтингті жаңарту мүмкін болмады',
 			'errors.reasonTimedOut' => 'қосылу уақыты өтті',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'серверге қосылу мүмкін болмады',
 			'errors.reasonRefused' => 'сервер сұрауды қабылдамады',
 			'errors.reasonNotFound' => 'бұл нысан серверде қазір жоқ',
@@ -3895,6 +3845,8 @@ extension on TranslationsKk {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Себетті тазалау мүмкін болмады: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" талдануда...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" үшін талдау басталды',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Талдау жасау мүмкін болмады: ${error}',
 			'libraries.noLibrariesFound' => 'Кітапханалар табылмады',
 			'libraries.allLibrariesHidden' => 'Барлық кітапханалар жасырылған',
@@ -4388,8 +4340,6 @@ extension on TranslationsKk {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Жүктелді ${file} - Аяқтау үшін түртіңіз',
 			'downloads.partialDownloadClickToComplete' => 'Жартылай жүктелді - Аяқтау үшін түртіңіз',
 			'downloads.deleting' => 'Өшірілуде...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} өшірілуде... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Кезекте',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Кезектегі файлдар: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsKk {
 			'downloads.includeSpecials' => 'Арнайы бөлімдерді қосу',
 			'downloads.howManyEpisodes' => 'Қанша бөлім?',
 			'downloads.invalidEpisodeCount' => 'Дұрыс бөлім санын енгізіңіз.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Синхрондалған күйде ұстау',
 			'downloads.downloadOnce' => 'Бір рет жүктеу',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} көрілмеген бөлімді сақтау',

@@ -100,7 +100,6 @@
     "licenses": "Licenses",
     "switchProfile": "Switch Profile",
     "subtitleStyling": "Subtitle Styling",
-    "mpvConfig": "mpv.conf",
     "logs": "Logs"
   },
   "update": {
@@ -189,7 +188,6 @@
     "visualEffectsReducedDescription": "Fewer animations and lower-resolution artwork",
     "hideSpoilers": "Hide Spoilers for Unwatched Episodes",
     "hideSpoilersDescription": "Blur thumbnails and descriptions for unwatched episodes",
-    "playerEngine": "Player Engine",
     "fvp": "fvp",
     "playerBackend": "Player Backend",
     "exoPlayer": "ExoPlayer",
@@ -894,26 +892,6 @@
     "renderResolution": "Render Resolution",
     "renderResolutionScreen": "Screen resolution",
     "renderResolutionVideo": "Video resolution"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Advanced video player settings",
-    "presets": "Presets",
-    "noPresets": "No saved presets",
-    "saveAsPreset": "Save as Preset...",
-    "presetName": "Preset Name",
-    "presetNameHint": "Enter a name for this preset",
-    "loadPreset": "Load",
-    "deletePreset": "Delete",
-    "presetSaved": "Preset saved",
-    "presetLoaded": "Preset loaded",
-    "presetDeleted": "Preset deleted",
-    "confirmDeletePreset": "Are you sure you want to delete this preset?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Add line",
-    "removeLine": "Remove line",
-    "embeddedVoHint": "vo, gpu-context and gpu-api are ignored on Linux: embedded video always renders through vo=libmpv on the video plane, and gpu-next (which compute shaders like ArtCNN need) cannot run embedded."
   },
   "dialog": {
     "confirmAction": "Confirm Action"

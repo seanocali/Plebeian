@@ -100,7 +100,6 @@
     "licenses": "Licenser",
     "switchProfile": "Byt profil",
     "subtitleStyling": "Utseende för undertexter",
-    "mpvConfig": "mpv.conf",
     "logs": "Loggar"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Renderingsupplösning",
     "renderResolutionScreen": "Skärmupplösning",
     "renderResolutionVideo": "Videoupplösning"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Avancerade inställningar för videospelaren",
-    "presets": "Förval",
-    "noPresets": "Inga sparade förval",
-    "saveAsPreset": "Spara som förval...",
-    "presetName": "Förvalnamn",
-    "presetNameHint": "Ange ett namn för detta förval",
-    "loadPreset": "Ladda",
-    "deletePreset": "Ta bort",
-    "presetSaved": "Förval sparat",
-    "presetLoaded": "Förval laddat",
-    "presetDeleted": "Förval borttaget",
-    "confirmDeletePreset": "Är du säker på att du vill ta bort detta förval?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Lägg till rad",
-    "removeLine": "Ta bort rad",
-    "embeddedVoHint": "vo, gpu-context och gpu-api ignoreras på Linux: inbäddad video renderas alltid via vo=libmpv på videoplanet, och gpu-next (som compute-shaders som ArtCNN behöver) kan inte köras inbäddat."
   },
   "dialog": {
     "confirmAction": "Bekräfta åtgärd"

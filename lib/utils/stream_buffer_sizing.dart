@@ -32,27 +32,16 @@ const _iosAppContainerPrefixes = [
 ];
 
 /// mpv `demuxer-hysteresis-secs` for an open: half a second for a file mpv
-/// reads uncached ([readsUncachedLocalFile]), mpv's default (off) for
-/// everything else, and null (leave it alone) when [customMpvConfig] names
-/// the option.
+/// reads uncached ([readsUncachedLocalFile]), and mpv's default (off)
+/// for everything else.
 ///
 /// Without it the demuxer thread wakes for every packet the decoders take, to
 /// read one more and keep the read-ahead (`demuxer-readahead-secs`, a second
 /// for an uncached file) full. With it the thread sleeps until half a second
 /// is left and then reads the next half second in one go. The value is
 /// absolute, so it stays off wherever mpv caches: there the read-ahead is the
-/// cache, which would drain to half a second before every refill. A
-/// `cache=yes` line in [customMpvConfig] puts the cache in front of every
-/// file, local ones included.
-///
-/// The custom mpv config is applied when the player is set up, before any
-/// open. A line for this option there stays the user's, for every stream, as
-/// it was before the app wrote the property at all.
-String? demuxerHysteresisSecs({required bool uncachedLocalFile, required Map<String, String> customMpvConfig}) {
-  if (customMpvConfig.containsKey('demuxer-hysteresis-secs')) return null;
-  final cacheForced = customMpvConfig['cache'] == 'yes';
-  return uncachedLocalFile && !cacheForced ? '0.5' : '0';
-}
+/// cache, which would drain to half a second before every refill.
+String demuxerHysteresisSecs({required bool uncachedLocalFile}) => uncachedLocalFile ? '0.5' : '0';
 
 /// QuickTime/MP4 muxer family. Apple capture muxers (iPhone recordings and
 /// friends) can store audio packets seconds away from coeval video packets —

@@ -56,7 +56,6 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$de videoControls = _Translations$videoControls$de._(_root);
 	@override late final _Translations$messages$de messages = _Translations$messages$de._(_root);
 	@override late final _Translations$subtitlingStyling$de subtitlingStyling = _Translations$subtitlingStyling$de._(_root);
-	@override late final _Translations$mpvConfig$de mpvConfig = _Translations$mpvConfig$de._(_root);
 	@override late final _Translations$dialog$de dialog = _Translations$dialog$de._(_root);
 	@override late final _Translations$profiles$de profiles = _Translations$profiles$de._(_root);
 	@override late final _Translations$connections$de connections = _Translations$connections$de._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$de extends Translations$screens$en {
 	@override String get licenses => 'Lizenzen';
 	@override String get switchProfile => 'Profil wechseln';
 	@override String get subtitleStyling => 'Untertitel-Stil';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Protokolle';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$de extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Render-Auflösung';
 	@override String get renderResolutionScreen => 'Bildschirmauflösung';
 	@override String get renderResolutionVideo => 'Videoauflösung';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$de extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$de._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv-Konfiguration';
-	@override String get description => 'Erweiterte Videoplayer-Einstellungen';
-	@override String get presets => 'Voreinstellungen';
-	@override String get noPresets => 'Keine gespeicherten Voreinstellungen';
-	@override String get saveAsPreset => 'Als Voreinstellung speichern …';
-	@override String get presetName => 'Name der Voreinstellung';
-	@override String get presetNameHint => 'Namen für diese Voreinstellung eingeben';
-	@override String get loadPreset => 'Laden';
-	@override String get deletePreset => 'Löschen';
-	@override String get presetSaved => 'Voreinstellung gespeichert';
-	@override String get presetLoaded => 'Voreinstellung geladen';
-	@override String get presetDeleted => 'Voreinstellung gelöscht';
-	@override String get confirmDeletePreset => 'Diese Voreinstellung wirklich löschen?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Zeile hinzufügen';
-	@override String get removeLine => 'Zeile entfernen';
-	@override String get embeddedVoHint => 'vo, gpu-context und gpu-api werden unter Linux ignoriert: eingebettetes Video wird immer über vo=libmpv auf der Videoebene gerendert, und gpu-next (das Compute-Shader wie ArtCNN benötigen) kann nicht eingebettet ausgeführt werden.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsDe {
 			'screens.licenses' => 'Lizenzen',
 			'screens.switchProfile' => 'Profil wechseln',
 			'screens.subtitleStyling' => 'Untertitel-Stil',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Protokolle',
 			'update.available' => 'Update verfügbar',
 			'update.versionAvailable' => ({required Object version}) => 'Version ${version} ist verfügbar',
@@ -3360,9 +3330,9 @@ extension on TranslationsDe {
 			'fileInfo.dolbyVisionLevel' => 'Dolby-Vision-Level',
 			'fileInfo.dolbyVisionVersion' => 'Dolby-Vision-Version',
 			'fileInfo.dolbyVisionLayers' => 'Dolby-Vision-Ebenen',
+			'fileInfo.baseLayerCompatibility' => 'Kompatibilität der Basisebene',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Kompatibilität der Basisebene',
 			'fileInfo.avcBitstream' => 'AVC-Bitstream',
 			'fileInfo.nalLengthSize' => 'NAL-Längengröße',
 			'fileInfo.scalingMatrix' => 'Benutzerdefinierte Skalierungsmatrix',
@@ -3679,24 +3649,6 @@ extension on TranslationsDe {
 			'subtitlingStyling.renderResolution' => 'Render-Auflösung',
 			'subtitlingStyling.renderResolutionScreen' => 'Bildschirmauflösung',
 			'subtitlingStyling.renderResolutionVideo' => 'Videoauflösung',
-			'mpvConfig.title' => 'mpv-Konfiguration',
-			'mpvConfig.description' => 'Erweiterte Videoplayer-Einstellungen',
-			'mpvConfig.presets' => 'Voreinstellungen',
-			'mpvConfig.noPresets' => 'Keine gespeicherten Voreinstellungen',
-			'mpvConfig.saveAsPreset' => 'Als Voreinstellung speichern …',
-			'mpvConfig.presetName' => 'Name der Voreinstellung',
-			'mpvConfig.presetNameHint' => 'Namen für diese Voreinstellung eingeben',
-			'mpvConfig.loadPreset' => 'Laden',
-			'mpvConfig.deletePreset' => 'Löschen',
-			'mpvConfig.presetSaved' => 'Voreinstellung gespeichert',
-			'mpvConfig.presetLoaded' => 'Voreinstellung geladen',
-			'mpvConfig.presetDeleted' => 'Voreinstellung gelöscht',
-			'mpvConfig.confirmDeletePreset' => 'Diese Voreinstellung wirklich löschen?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Zeile hinzufügen',
-			'mpvConfig.removeLine' => 'Zeile entfernen',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context und gpu-api werden unter Linux ignoriert: eingebettetes Video wird immer über vo=libmpv auf der Videoebene gerendert, und gpu-next (das Compute-Shader wie ArtCNN benötigen) kann nicht eingebettet ausgeführt werden.',
 			'dialog.confirmAction' => 'Aktion bestätigen',
 			'profiles.addPlebeianProfile' => 'Plebeian-Profil hinzufügen',
 			'profiles.switchingProfile' => 'Profil wird gewechselt…',
@@ -3874,8 +3826,6 @@ extension on TranslationsDe {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Löschen von ${displayName} fehlgeschlagen',
 			'errors.failedToRate' => 'Bewertung konnte nicht aktualisiert werden',
 			'errors.reasonTimedOut' => 'Zeitüberschreitung bei der Verbindung',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'der Medienserver konnte nicht erreicht werden',
 			'errors.reasonRefused' => 'der Medienserver hat die Anfrage abgelehnt',
 			'errors.reasonNotFound' => 'das Element befindet sich nicht mehr auf dem Medienserver',
@@ -3895,6 +3845,8 @@ extension on TranslationsDe {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Papierkorb konnte nicht geleert werden: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analysiere „${title}“...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse gestartet für „${title}“',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Analyse der Mediathek fehlgeschlagen: ${error}',
 			'libraries.noLibrariesFound' => 'Keine Mediatheken gefunden',
 			'libraries.allLibrariesHidden' => 'Alle Mediatheken sind ausgeblendet',
@@ -4388,8 +4340,6 @@ extension on TranslationsDe {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} heruntergeladen — zum Abschließen klicken',
 			'downloads.partialDownloadClickToComplete' => 'Teilweise heruntergeladen — zum Abschließen klicken',
 			'downloads.deleting' => 'Wird gelöscht …',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} wird gelöscht … (${current} von ${total})',
 			'downloads.queuedTooltip' => 'In Warteschlange',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'In Warteschlange: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsDe {
 			'downloads.includeSpecials' => 'Sonderfolgen einschließen',
 			'downloads.howManyEpisodes' => 'Wie viele Episoden?',
 			'downloads.invalidEpisodeCount' => 'Gib eine gültige Episodenanzahl ein.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Synchronisiert halten',
 			'downloads.downloadOnce' => 'Einmal herunterladen',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} ungesehene behalten',

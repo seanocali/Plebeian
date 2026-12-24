@@ -307,8 +307,8 @@ class ExoPlayerPlugin :
     val audioPassthroughEnabled = call.argument<Boolean>("audioPassthroughEnabled") ?: false
     val assVideoLatencyFrames = call.argument<Int>("assVideoLatencyFrames") ?: 0
     val subtitleRenderScale = call.argument<Double>("subtitleRenderScale")?.toFloat() ?: 1.0f
-    // ExoPlayer-only: mpv's read-ahead is owned by the mpv.conf editor, so there is no
-    // fallback replay for this one. Resolved in the core; unrecognised means Auto (#1816).
+    // ExoPlayer-only: mpv has no matching setting, so there is no fallback replay for
+    // this one. Resolved in the core; unrecognised means Auto (#1816).
     val bufferTier = call.argument<String>("bufferTier") ?: "auto"
     // Seed the request here rather than waiting for Dart's separate setAudioPassthrough
     // call, so a fallback raised before that arrives still derives audio-spdif correctly.

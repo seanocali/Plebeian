@@ -56,7 +56,6 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$pl videoControls = _Translations$videoControls$pl._(_root);
 	@override late final _Translations$messages$pl messages = _Translations$messages$pl._(_root);
 	@override late final _Translations$subtitlingStyling$pl subtitlingStyling = _Translations$subtitlingStyling$pl._(_root);
-	@override late final _Translations$mpvConfig$pl mpvConfig = _Translations$mpvConfig$pl._(_root);
 	@override late final _Translations$dialog$pl dialog = _Translations$dialog$pl._(_root);
 	@override late final _Translations$profiles$pl profiles = _Translations$profiles$pl._(_root);
 	@override late final _Translations$connections$pl connections = _Translations$connections$pl._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$pl extends Translations$screens$en {
 	@override String get licenses => 'Licencje';
 	@override String get switchProfile => 'Zmień profil';
 	@override String get subtitleStyling => 'Styl napisów';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Logi';
 }
 
@@ -1035,33 +1033,6 @@ class _Translations$subtitlingStyling$pl extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Rozdzielczość renderowania';
 	@override String get renderResolutionScreen => 'Rozdzielczość ekranu';
 	@override String get renderResolutionVideo => 'Rozdzielczość wideo';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$pl extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$pl._(TranslationsPl root) : this._root = root, super.internal(root);
-
-	final TranslationsPl _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Zaawansowane ustawienia odtwarzacza wideo';
-	@override String get presets => 'Ustawienia wstępne';
-	@override String get noPresets => 'Brak zapisanych ustawień wstępnych';
-	@override String get saveAsPreset => 'Zapisz jako ustawienie wstępne...';
-	@override String get presetName => 'Nazwa ustawienia wstępnego';
-	@override String get presetNameHint => 'Wprowadź nazwę tego ustawienia wstępnego';
-	@override String get loadPreset => 'Wczytaj';
-	@override String get deletePreset => 'Usuń';
-	@override String get presetSaved => 'Zapisano ustawienie wstępne';
-	@override String get presetLoaded => 'Wczytano ustawienie wstępne';
-	@override String get presetDeleted => 'Usunięto ustawienie wstępne';
-	@override String get confirmDeletePreset => 'Czy na pewno chcesz usunąć to ustawienie wstępne?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Dodaj wiersz';
-	@override String get removeLine => 'Usuń wiersz';
-	@override String get embeddedVoHint => 'vo, gpu-context i gpu-api są ignorowane w systemie Linux: wbudowane wideo jest zawsze renderowane przez vo=libmpv na płaszczyźnie wideo, a gpu-next (wymagany przez shadery obliczeniowe takie jak ArtCNN) nie może działać w trybie wbudowanym.';
 }
 
 // Path: dialog
@@ -2960,7 +2931,6 @@ extension on TranslationsPl {
 			'screens.licenses' => 'Licencje',
 			'screens.switchProfile' => 'Zmień profil',
 			'screens.subtitleStyling' => 'Styl napisów',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Logi',
 			'update.available' => 'Dostępna aktualizacja',
 			'update.versionAvailable' => ({required Object version}) => 'Dostępna wersja ${version}',
@@ -3382,9 +3352,9 @@ extension on TranslationsPl {
 			'fileInfo.dolbyVisionLevel' => 'Poziom Dolby Vision',
 			'fileInfo.dolbyVisionVersion' => 'Wersja Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Warstwy Dolby Vision',
+			'fileInfo.baseLayerCompatibility' => 'Zgodność warstwy bazowej',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Zgodność warstwy bazowej',
 			'fileInfo.avcBitstream' => 'Strumień bitowy AVC',
 			'fileInfo.nalLengthSize' => 'Rozmiar długości NAL',
 			'fileInfo.scalingMatrix' => 'Własna macierz skalowania',
@@ -3701,24 +3671,6 @@ extension on TranslationsPl {
 			'subtitlingStyling.renderResolution' => 'Rozdzielczość renderowania',
 			'subtitlingStyling.renderResolutionScreen' => 'Rozdzielczość ekranu',
 			'subtitlingStyling.renderResolutionVideo' => 'Rozdzielczość wideo',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Zaawansowane ustawienia odtwarzacza wideo',
-			'mpvConfig.presets' => 'Ustawienia wstępne',
-			'mpvConfig.noPresets' => 'Brak zapisanych ustawień wstępnych',
-			'mpvConfig.saveAsPreset' => 'Zapisz jako ustawienie wstępne...',
-			'mpvConfig.presetName' => 'Nazwa ustawienia wstępnego',
-			'mpvConfig.presetNameHint' => 'Wprowadź nazwę tego ustawienia wstępnego',
-			'mpvConfig.loadPreset' => 'Wczytaj',
-			'mpvConfig.deletePreset' => 'Usuń',
-			'mpvConfig.presetSaved' => 'Zapisano ustawienie wstępne',
-			'mpvConfig.presetLoaded' => 'Wczytano ustawienie wstępne',
-			'mpvConfig.presetDeleted' => 'Usunięto ustawienie wstępne',
-			'mpvConfig.confirmDeletePreset' => 'Czy na pewno chcesz usunąć to ustawienie wstępne?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Dodaj wiersz',
-			'mpvConfig.removeLine' => 'Usuń wiersz',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context i gpu-api są ignorowane w systemie Linux: wbudowane wideo jest zawsze renderowane przez vo=libmpv na płaszczyźnie wideo, a gpu-next (wymagany przez shadery obliczeniowe takie jak ArtCNN) nie może działać w trybie wbudowanym.',
 			'dialog.confirmAction' => 'Potwierdź działanie',
 			'profiles.addPlebeianProfile' => 'Dodaj profil Plebeian',
 			'profiles.switchingProfile' => 'Przełączanie profilu…',
@@ -3896,8 +3848,6 @@ extension on TranslationsPl {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Nie udało się usunąć ${displayName}',
 			'errors.failedToRate' => 'Nie udało się zaktualizować oceny',
 			'errors.reasonTimedOut' => 'upłynął limit czasu połączenia',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'nie można połączyć się z serwerem',
 			'errors.reasonRefused' => 'serwer odrzucił żądanie',
 			'errors.reasonNotFound' => 'elementu nie ma już na serwerze',
@@ -3917,6 +3867,8 @@ extension on TranslationsPl {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Nie udało się opróżnić kosza: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analizowanie "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analiza rozpoczęta dla "${title}"',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Nie udało się przeanalizować biblioteki: ${error}',
 			'libraries.noLibrariesFound' => 'Nie znaleziono bibliotek',
 			'libraries.allLibrariesHidden' => 'Wszystkie biblioteki są ukryte',
@@ -4410,8 +4362,6 @@ extension on TranslationsPl {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Pobrano ${file} — kliknij, aby dokończyć',
 			'downloads.partialDownloadClickToComplete' => 'Pobrano częściowo — kliknij, aby dokończyć',
 			'downloads.deleting' => 'Usuwanie...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Usuwanie ${title}... (${current} z ${total})',
 			'downloads.queuedTooltip' => 'W kolejce',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'W kolejce: ${files}',
@@ -4431,6 +4381,8 @@ extension on TranslationsPl {
 			'downloads.includeSpecials' => 'Uwzględnij odcinki specjalne',
 			'downloads.howManyEpisodes' => 'Ile odcinków?',
 			'downloads.invalidEpisodeCount' => 'Wprowadź prawidłową liczbę odcinków.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Synchronizuj na bieżąco',
 			'downloads.downloadOnce' => 'Pobierz raz',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Zachowaj ${count} nieobejrzanych',

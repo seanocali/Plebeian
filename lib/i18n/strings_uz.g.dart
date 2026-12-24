@@ -56,7 +56,6 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$uz videoControls = _Translations$videoControls$uz._(_root);
 	@override late final _Translations$messages$uz messages = _Translations$messages$uz._(_root);
 	@override late final _Translations$subtitlingStyling$uz subtitlingStyling = _Translations$subtitlingStyling$uz._(_root);
-	@override late final _Translations$mpvConfig$uz mpvConfig = _Translations$mpvConfig$uz._(_root);
 	@override late final _Translations$dialog$uz dialog = _Translations$dialog$uz._(_root);
 	@override late final _Translations$profiles$uz profiles = _Translations$profiles$uz._(_root);
 	@override late final _Translations$connections$uz connections = _Translations$connections$uz._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$uz extends Translations$screens$en {
 	@override String get licenses => 'Litsenziyalar';
 	@override String get switchProfile => 'Profilni almashtirish';
 	@override String get subtitleStyling => 'Subtitr sozlamalari';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Jurnallar';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$uz extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Renderlash oʻlchamlari';
 	@override String get renderResolutionScreen => 'Ekran oʻlchamlari';
 	@override String get renderResolutionVideo => 'Video oʻlchamlari';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$uz extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$uz._(TranslationsUz root) : this._root = root, super.internal(root);
-
-	final TranslationsUz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Kengaytirilgan video pleyer sozlamalari';
-	@override String get presets => 'Tayyor sozlamalar';
-	@override String get noPresets => 'Saqlangan sozlamalar yoʻq';
-	@override String get saveAsPreset => 'Sozlama sifatida saqlash...';
-	@override String get presetName => 'Sozlama nomi';
-	@override String get presetNameHint => 'Ushbu sozlama uchun nom kiriting';
-	@override String get loadPreset => 'Yuklash';
-	@override String get deletePreset => 'Oʻchirish';
-	@override String get presetSaved => 'Sozlama saqlandi';
-	@override String get presetLoaded => 'Sozlama yuklandi';
-	@override String get presetDeleted => 'Sozlama oʻchirildi';
-	@override String get confirmDeletePreset => 'Ushbu sozlamani oʻchirishga ishonchingiz komilmi?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# izoh';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Qator qoʻshish';
-	@override String get removeLine => 'Qatorni oʻchirish';
-	@override String get embeddedVoHint => 'Linux-da vo, gpu-context va gpu-api e\'tiborga olinmaydi: ichki video har doim video tekisligida vo=libmpv orqali ko\'rsatiladi va gpu-next (ArtCNN kabi compute shaderlar uchun zarur) ichki rejimda ishlay olmaydi.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsUz {
 			'screens.licenses' => 'Litsenziyalar',
 			'screens.switchProfile' => 'Profilni almashtirish',
 			'screens.subtitleStyling' => 'Subtitr sozlamalari',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Jurnallar',
 			'update.available' => 'Yangilanish mavjud',
 			'update.versionAvailable' => ({required Object version}) => '${version} versiyasi mavjud',
@@ -3360,9 +3330,9 @@ extension on TranslationsUz {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision darajasi',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision versiyasi',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision qatlamlari',
+			'fileInfo.baseLayerCompatibility' => 'Asosiy qatlam mosligi',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Asosiy qatlam mosligi',
 			'fileInfo.avcBitstream' => 'AVC bit oqimi',
 			'fileInfo.nalLengthSize' => 'NAL uzunlik oʻlchami',
 			'fileInfo.scalingMatrix' => 'Maxsus masshtablash matritsasi',
@@ -3679,24 +3649,6 @@ extension on TranslationsUz {
 			'subtitlingStyling.renderResolution' => 'Renderlash oʻlchamlari',
 			'subtitlingStyling.renderResolutionScreen' => 'Ekran oʻlchamlari',
 			'subtitlingStyling.renderResolutionVideo' => 'Video oʻlchamlari',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Kengaytirilgan video pleyer sozlamalari',
-			'mpvConfig.presets' => 'Tayyor sozlamalar',
-			'mpvConfig.noPresets' => 'Saqlangan sozlamalar yoʻq',
-			'mpvConfig.saveAsPreset' => 'Sozlama sifatida saqlash...',
-			'mpvConfig.presetName' => 'Sozlama nomi',
-			'mpvConfig.presetNameHint' => 'Ushbu sozlama uchun nom kiriting',
-			'mpvConfig.loadPreset' => 'Yuklash',
-			'mpvConfig.deletePreset' => 'Oʻchirish',
-			'mpvConfig.presetSaved' => 'Sozlama saqlandi',
-			'mpvConfig.presetLoaded' => 'Sozlama yuklandi',
-			'mpvConfig.presetDeleted' => 'Sozlama oʻchirildi',
-			'mpvConfig.confirmDeletePreset' => 'Ushbu sozlamani oʻchirishga ishonchingiz komilmi?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# izoh',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Qator qoʻshish',
-			'mpvConfig.removeLine' => 'Qatorni oʻchirish',
-			'mpvConfig.embeddedVoHint' => 'Linux-da vo, gpu-context va gpu-api e\'tiborga olinmaydi: ichki video har doim video tekisligida vo=libmpv orqali ko\'rsatiladi va gpu-next (ArtCNN kabi compute shaderlar uchun zarur) ichki rejimda ishlay olmaydi.',
 			'dialog.confirmAction' => 'Harakatni tasdiqlash',
 			'profiles.addPlebeianProfile' => 'Plebeian profilini qoʻshish',
 			'profiles.switchingProfile' => 'Profil almashtirilmoqda…',
@@ -3874,8 +3826,6 @@ extension on TranslationsUz {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profilini oʻchirib boʻlmadi',
 			'errors.failedToRate' => 'Reytingni yangilab boʻlmadi',
 			'errors.reasonTimedOut' => 'ulanish vaqti tugadi',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'serverga ulanib boʻlmadi',
 			'errors.reasonRefused' => 'server soʻrovni rad etdi',
 			'errors.reasonNotFound' => 'element endi serverda yoʻq',
@@ -3895,6 +3845,8 @@ extension on TranslationsUz {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Savatni tozalab boʻlmadi: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" tahlil qilinmoqda...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" uchun tahlil boshlandi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Tahlil qilib boʻlmadi: ${error}',
 			'libraries.noLibrariesFound' => 'Kutubxonalar topilmadi',
 			'libraries.allLibrariesHidden' => 'Barcha kutubxonalar yashirilgan',
@@ -4388,8 +4340,6 @@ extension on TranslationsUz {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Yuklab olindi ${file} - Yakunlash uchun bosing',
 			'downloads.partialDownloadClickToComplete' => 'Qisman yuklandi - Yakunlash uchun bosing',
 			'downloads.deleting' => 'Oʻchirilmoqda...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} oʻchirilmoqda... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Navbatda',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Navbatdagi fayllar: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsUz {
 			'downloads.includeSpecials' => 'Maxsus qismlarni qoʻshish',
 			'downloads.howManyEpisodes' => 'Nechta qism?',
 			'downloads.invalidEpisodeCount' => 'Toʻgʻri qismlar sonini kiriting.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Sinxronlangan holatda ushlash',
 			'downloads.downloadOnce' => 'Bir marta yuklab olish',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} koʻrilmagan qismni saqlash',

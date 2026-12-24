@@ -100,7 +100,6 @@
     "licenses": "라이선스",
     "switchProfile": "프로필 전환",
     "subtitleStyling": "자막 스타일 설정",
-    "mpvConfig": "mpv.conf",
     "logs": "로그"
   },
   "update": {
@@ -882,26 +881,6 @@
     "renderResolution": "렌더링 해상도",
     "renderResolutionScreen": "화면 해상도",
     "renderResolutionVideo": "영상 해상도"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "고급 비디오 플레이어 설정",
-    "presets": "프리셋",
-    "noPresets": "저장된 프리셋이 없습니다",
-    "saveAsPreset": "프리셋으로 저장...",
-    "presetName": "프리셋 이름",
-    "presetNameHint": "이 프리셋의 이름을 입력하세요",
-    "loadPreset": "불러오기",
-    "deletePreset": "삭제",
-    "presetSaved": "프리셋이 저장되었습니다",
-    "presetLoaded": "프리셋을 불러왔습니다",
-    "presetDeleted": "프리셋이 삭제되었습니다",
-    "confirmDeletePreset": "이 프리셋을 삭제하시겠습니까?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "줄 추가",
-    "removeLine": "줄 제거",
-    "embeddedVoHint": "Linux에서는 vo, gpu-context, gpu-api가 무시됩니다. 내장 동영상은 항상 비디오 평면에서 vo=libmpv로 렌더링되며, gpu-next(ArtCNN 같은 컴퓨트 셰이더에 필요)는 내장 방식으로 실행할 수 없습니다."
   },
   "dialog": {
     "confirmAction": "작업 확인"

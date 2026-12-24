@@ -100,7 +100,6 @@
     "licenses": "Licenties",
     "switchProfile": "Wissel van profiel",
     "subtitleStyling": "Ondertitelopmaak",
-    "mpvConfig": "mpv.conf",
     "logs": "Logbestanden"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Renderresolutie",
     "renderResolutionScreen": "Schermresolutie",
     "renderResolutionVideo": "Videoresolutie"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Geavanceerde videospelerinstellingen",
-    "presets": "Voorinstellingen",
-    "noPresets": "Geen opgeslagen voorinstellingen",
-    "saveAsPreset": "Opslaan als voorinstelling...",
-    "presetName": "Naam voorinstelling",
-    "presetNameHint": "Voer een naam in voor deze voorinstelling",
-    "loadPreset": "Laden",
-    "deletePreset": "Verwijderen",
-    "presetSaved": "Voorinstelling opgeslagen",
-    "presetLoaded": "Voorinstelling geladen",
-    "presetDeleted": "Voorinstelling verwijderd",
-    "confirmDeletePreset": "Weet je zeker dat je deze voorinstelling wilt verwijderen?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Regel toevoegen",
-    "removeLine": "Regel verwijderen",
-    "embeddedVoHint": "vo, gpu-context en gpu-api worden genegeerd op Linux: ingebedde video wordt altijd weergegeven via vo=libmpv op het videovlak, en gpu-next (nodig voor compute-shaders zoals ArtCNN) kan niet ingebed draaien."
   },
   "dialog": {
     "confirmAction": "Bevestig actie"

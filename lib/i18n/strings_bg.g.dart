@@ -56,7 +56,6 @@ class TranslationsBg extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$bg videoControls = _Translations$videoControls$bg._(_root);
 	@override late final _Translations$messages$bg messages = _Translations$messages$bg._(_root);
 	@override late final _Translations$subtitlingStyling$bg subtitlingStyling = _Translations$subtitlingStyling$bg._(_root);
-	@override late final _Translations$mpvConfig$bg mpvConfig = _Translations$mpvConfig$bg._(_root);
 	@override late final _Translations$dialog$bg dialog = _Translations$dialog$bg._(_root);
 	@override late final _Translations$profiles$bg profiles = _Translations$profiles$bg._(_root);
 	@override late final _Translations$connections$bg connections = _Translations$connections$bg._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$bg extends Translations$screens$en {
 	@override String get licenses => 'Лицензи';
 	@override String get switchProfile => 'Смяна на профил';
 	@override String get subtitleStyling => 'Стил на субтитрите';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Логове';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$bg extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Резолюция на изобразяване';
 	@override String get renderResolutionScreen => 'Резолюция на екрана';
 	@override String get renderResolutionVideo => 'Резолюция на видеото';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$bg extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$bg._(TranslationsBg root) : this._root = root, super.internal(root);
-
-	final TranslationsBg _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Разширени настройки на видео плейъра';
-	@override String get presets => 'Пресети';
-	@override String get noPresets => 'Няма запазени пресети';
-	@override String get saveAsPreset => 'Запази като пресет...';
-	@override String get presetName => 'Име на пресет';
-	@override String get presetNameHint => 'Въведете име за този пресет';
-	@override String get loadPreset => 'Зареди';
-	@override String get deletePreset => 'Изтрий';
-	@override String get presetSaved => 'Пресетът е запазен';
-	@override String get presetLoaded => 'Пресетът е зареден';
-	@override String get presetDeleted => 'Пресетът е изтрит';
-	@override String get confirmDeletePreset => 'Сигурни ли сте, че искате да изтриете този пресет?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Добави ред';
-	@override String get removeLine => 'Премахни ред';
-	@override String get embeddedVoHint => 'vo, gpu-context и gpu-api се игнорират на Linux: вграденото видео винаги се рендерира през vo=libmpv върху видео равнината, а gpu-next (който е нужен за compute шейдъри като ArtCNN) не може да работи вградено.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsBg {
 			'screens.licenses' => 'Лицензи',
 			'screens.switchProfile' => 'Смяна на профил',
 			'screens.subtitleStyling' => 'Стил на субтитрите',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Логове',
 			'update.available' => 'Налична е актуализация',
 			'update.versionAvailable' => ({required Object version}) => 'Налична е версия ${version}',
@@ -3360,9 +3330,9 @@ extension on TranslationsBg {
 			'fileInfo.dolbyVisionLevel' => 'Ниво на Dolby Vision',
 			'fileInfo.dolbyVisionVersion' => 'Версия на Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Слоеве на Dolby Vision',
+			'fileInfo.baseLayerCompatibility' => 'Съвместимост на базовия слой',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Съвместимост на базовия слой',
 			'fileInfo.avcBitstream' => 'AVC битов поток',
 			'fileInfo.nalLengthSize' => 'Размер на дължината на NAL',
 			'fileInfo.scalingMatrix' => 'Персонализирана матрица за мащабиране',
@@ -3679,24 +3649,6 @@ extension on TranslationsBg {
 			'subtitlingStyling.renderResolution' => 'Резолюция на изобразяване',
 			'subtitlingStyling.renderResolutionScreen' => 'Резолюция на екрана',
 			'subtitlingStyling.renderResolutionVideo' => 'Резолюция на видеото',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Разширени настройки на видео плейъра',
-			'mpvConfig.presets' => 'Пресети',
-			'mpvConfig.noPresets' => 'Няма запазени пресети',
-			'mpvConfig.saveAsPreset' => 'Запази като пресет...',
-			'mpvConfig.presetName' => 'Име на пресет',
-			'mpvConfig.presetNameHint' => 'Въведете име за този пресет',
-			'mpvConfig.loadPreset' => 'Зареди',
-			'mpvConfig.deletePreset' => 'Изтрий',
-			'mpvConfig.presetSaved' => 'Пресетът е запазен',
-			'mpvConfig.presetLoaded' => 'Пресетът е зареден',
-			'mpvConfig.presetDeleted' => 'Пресетът е изтрит',
-			'mpvConfig.confirmDeletePreset' => 'Сигурни ли сте, че искате да изтриете този пресет?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Добави ред',
-			'mpvConfig.removeLine' => 'Премахни ред',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context и gpu-api се игнорират на Linux: вграденото видео винаги се рендерира през vo=libmpv върху видео равнината, а gpu-next (който е нужен за compute шейдъри като ArtCNN) не може да работи вградено.',
 			'dialog.confirmAction' => 'Потвърждение на действие',
 			'profiles.addPlebeianProfile' => 'Добави Plebeian профил',
 			'profiles.switchingProfile' => 'Смяна на профил…',
@@ -3874,8 +3826,6 @@ extension on TranslationsBg {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Неуспешно изтриване на ${displayName}',
 			'errors.failedToRate' => 'Оценката не можа да бъде обновена',
 			'errors.reasonTimedOut' => 'времето за връзка изтече',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'сървърът не може да бъде достигнат',
 			'errors.reasonRefused' => 'сървърът отхвърли заявката',
 			'errors.reasonNotFound' => 'елементът вече не е на сървъра',
@@ -3895,6 +3845,8 @@ extension on TranslationsBg {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Неуспешно изпразване на кошчето: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Анализиране на "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Анализът е стартиран за "${title}"',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Неуспешен анализ на библиотеката: ${error}',
 			'libraries.noLibrariesFound' => 'Не са намерени библиотеки',
 			'libraries.allLibrariesHidden' => 'Всички библиотеки са скрити',
@@ -4388,8 +4340,6 @@ extension on TranslationsBg {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} е изтеглен — щракнете, за да завършите',
 			'downloads.partialDownloadClickToComplete' => 'Частично изтеглено — щракнете, за да завършите',
 			'downloads.deleting' => 'Изтриване...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Изтриване на ${title}... (${current} от ${total})',
 			'downloads.queuedTooltip' => 'В опашката',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'В опашката: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsBg {
 			'downloads.includeSpecials' => 'Включи специалните',
 			'downloads.howManyEpisodes' => 'Колко епизода?',
 			'downloads.invalidEpisodeCount' => 'Въведете валиден брой епизоди.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Поддържай синхронизирано',
 			'downloads.downloadOnce' => 'Изтегли еднократно',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Пази ${count} негледани',

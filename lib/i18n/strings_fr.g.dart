@@ -56,7 +56,6 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$fr videoControls = _Translations$videoControls$fr._(_root);
 	@override late final _Translations$messages$fr messages = _Translations$messages$fr._(_root);
 	@override late final _Translations$subtitlingStyling$fr subtitlingStyling = _Translations$subtitlingStyling$fr._(_root);
-	@override late final _Translations$mpvConfig$fr mpvConfig = _Translations$mpvConfig$fr._(_root);
 	@override late final _Translations$dialog$fr dialog = _Translations$dialog$fr._(_root);
 	@override late final _Translations$profiles$fr profiles = _Translations$profiles$fr._(_root);
 	@override late final _Translations$connections$fr connections = _Translations$connections$fr._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$fr extends Translations$screens$en {
 	@override String get licenses => 'Licences';
 	@override String get switchProfile => 'Changer de profil';
 	@override String get subtitleStyling => 'Configuration des sous-titres';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Journaux';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$fr extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Résolution de rendu';
 	@override String get renderResolutionScreen => 'Résolution de l\'écran';
 	@override String get renderResolutionVideo => 'Résolution de la vidéo';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$fr extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$fr._(TranslationsFr root) : this._root = root, super.internal(root);
-
-	final TranslationsFr _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Configuration mpv';
-	@override String get description => 'Paramètres avancés du lecteur vidéo';
-	@override String get presets => 'Préréglages';
-	@override String get noPresets => 'Aucun préréglage enregistré';
-	@override String get saveAsPreset => 'Enregistrer comme préréglage...';
-	@override String get presetName => 'Nom du préréglage';
-	@override String get presetNameHint => 'Entrez un nom pour ce préréglage';
-	@override String get loadPreset => 'Charger';
-	@override String get deletePreset => 'Supprimer';
-	@override String get presetSaved => 'Préréglage enregistré';
-	@override String get presetLoaded => 'Préréglage chargé';
-	@override String get presetDeleted => 'Préréglage supprimé';
-	@override String get confirmDeletePreset => 'Êtes-vous sûr de vouloir supprimer ce préréglage ?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Ajouter une ligne';
-	@override String get removeLine => 'Supprimer la ligne';
-	@override String get embeddedVoHint => 'vo, gpu-context et gpu-api sont ignorés sous Linux : la vidéo intégrée est toujours rendue via vo=libmpv sur le plan vidéo, et gpu-next (dont les shaders de calcul comme ArtCNN ont besoin) ne peut pas fonctionner en mode intégré.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsFr {
 			'screens.licenses' => 'Licences',
 			'screens.switchProfile' => 'Changer de profil',
 			'screens.subtitleStyling' => 'Configuration des sous-titres',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Journaux',
 			'update.available' => 'Mise à jour disponible',
 			'update.versionAvailable' => ({required Object version}) => 'Version ${version} disponible',
@@ -3360,9 +3330,9 @@ extension on TranslationsFr {
 			'fileInfo.dolbyVisionLevel' => 'Niveau Dolby Vision',
 			'fileInfo.dolbyVisionVersion' => 'Version Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Couches Dolby Vision',
+			'fileInfo.baseLayerCompatibility' => 'Compatibilité de la couche de base',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Compatibilité de la couche de base',
 			'fileInfo.avcBitstream' => 'Flux binaire AVC',
 			'fileInfo.nalLengthSize' => 'Taille de longueur NAL',
 			'fileInfo.scalingMatrix' => 'Matrice de mise à l\'échelle personnalisée',
@@ -3679,24 +3649,6 @@ extension on TranslationsFr {
 			'subtitlingStyling.renderResolution' => 'Résolution de rendu',
 			'subtitlingStyling.renderResolutionScreen' => 'Résolution de l\'écran',
 			'subtitlingStyling.renderResolutionVideo' => 'Résolution de la vidéo',
-			'mpvConfig.title' => 'Configuration mpv',
-			'mpvConfig.description' => 'Paramètres avancés du lecteur vidéo',
-			'mpvConfig.presets' => 'Préréglages',
-			'mpvConfig.noPresets' => 'Aucun préréglage enregistré',
-			'mpvConfig.saveAsPreset' => 'Enregistrer comme préréglage...',
-			'mpvConfig.presetName' => 'Nom du préréglage',
-			'mpvConfig.presetNameHint' => 'Entrez un nom pour ce préréglage',
-			'mpvConfig.loadPreset' => 'Charger',
-			'mpvConfig.deletePreset' => 'Supprimer',
-			'mpvConfig.presetSaved' => 'Préréglage enregistré',
-			'mpvConfig.presetLoaded' => 'Préréglage chargé',
-			'mpvConfig.presetDeleted' => 'Préréglage supprimé',
-			'mpvConfig.confirmDeletePreset' => 'Êtes-vous sûr de vouloir supprimer ce préréglage ?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Ajouter une ligne',
-			'mpvConfig.removeLine' => 'Supprimer la ligne',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context et gpu-api sont ignorés sous Linux : la vidéo intégrée est toujours rendue via vo=libmpv sur le plan vidéo, et gpu-next (dont les shaders de calcul comme ArtCNN ont besoin) ne peut pas fonctionner en mode intégré.',
 			'dialog.confirmAction' => 'Confirmer l\'action',
 			'profiles.addPlebeianProfile' => 'Ajouter un profil Plebeian',
 			'profiles.switchingProfile' => 'Changement de profil…',
@@ -3874,8 +3826,6 @@ extension on TranslationsFr {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Impossible de supprimer ${displayName}',
 			'errors.failedToRate' => 'Impossible de mettre à jour la note',
 			'errors.reasonTimedOut' => 'le délai d\'attente de la connexion a été dépassé',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'le serveur n\'a pas pu être atteint',
 			'errors.reasonRefused' => 'le serveur a refusé la requête',
 			'errors.reasonNotFound' => 'l\'élément ne se trouve plus sur le serveur',
@@ -3895,6 +3845,8 @@ extension on TranslationsFr {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Échec du vidage de la corbeille : ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyse de « ${title} »…',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse lancée pour « ${title} »',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Échec de l’analyse de la bibliothèque : ${error}',
 			'libraries.noLibrariesFound' => 'Aucune bibliothèque trouvée',
 			'libraries.allLibrariesHidden' => 'Toutes les bibliothèques sont masquées',
@@ -4388,8 +4340,6 @@ extension on TranslationsFr {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} téléchargé — cliquez pour terminer',
 			'downloads.partialDownloadClickToComplete' => 'Téléchargement partiel — cliquez pour terminer',
 			'downloads.deleting' => 'Suppression...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Suppression de ${title}... (${current} sur ${total})',
 			'downloads.queuedTooltip' => 'En attente',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'En attente : ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsFr {
 			'downloads.includeSpecials' => 'Inclure les spéciaux',
 			'downloads.howManyEpisodes' => 'Combien d\'épisodes ?',
 			'downloads.invalidEpisodeCount' => 'Saisissez un nombre d\'épisodes valide.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Garder synchronisé',
 			'downloads.downloadOnce' => 'Télécharger une fois',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Garder ${count} non vus',

@@ -100,7 +100,6 @@
     "licenses": "Licenças",
     "switchProfile": "Trocar Perfil",
     "subtitleStyling": "Estilo de Legendas",
-    "mpvConfig": "mpv.conf",
     "logs": "Logs"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Resolução de renderização",
     "renderResolutionScreen": "Resolução da tela",
     "renderResolutionVideo": "Resolução do vídeo"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Configurações avançadas do reprodutor de vídeo",
-    "presets": "Predefinições",
-    "noPresets": "Nenhuma predefinição salva",
-    "saveAsPreset": "Salvar como Predefinição...",
-    "presetName": "Nome da Predefinição",
-    "presetNameHint": "Insira um nome para esta predefinição",
-    "loadPreset": "Carregar",
-    "deletePreset": "Excluir",
-    "presetSaved": "Predefinição salva",
-    "presetLoaded": "Predefinição carregada",
-    "presetDeleted": "Predefinição excluída",
-    "confirmDeletePreset": "Tem certeza de que deseja excluir esta predefinição?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Adicionar linha",
-    "removeLine": "Remover linha",
-    "embeddedVoHint": "vo, gpu-context e gpu-api são ignorados no Linux: o vídeo incorporado é sempre renderizado via vo=libmpv no plano de vídeo, e gpu-next (necessário para shaders de computação como ArtCNN) não pode ser executado incorporado."
   },
   "dialog": {
     "confirmAction": "Confirmar Ação"

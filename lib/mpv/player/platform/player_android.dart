@@ -314,7 +314,7 @@ class PlayerAndroid extends PlayerBase {
       case 'speed':
         await setRate(double.tryParse(value) ?? 1.0);
         break;
-      // Not an mpv property. mpv read-ahead is owned by the mpv.conf editor; this tier is
+      // Not an mpv property. This tier is
       // a named ExoPlayer read-ahead depth rather than a duration because the byte cap can
       // bind first (#1816).
       case 'exo-buffer-tier':

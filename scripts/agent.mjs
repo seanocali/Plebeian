@@ -75,7 +75,6 @@ export const HELP = {
     files: "--text-file transfers UTF-8 content, --base64-file transfers explicit binary bytes as base64. --value-field is a dotted domain-object path; --value-json supplies other domain fields. Use --file for a complete JSON domain value. Host paths are never interpreted as device paths.",
     limits: { payloadBytes: MAX_PAYLOAD_BYTES, inputBytes: MAX_INPUT_BYTES, binaryBytes: MAX_BINARY_BYTES },
     shaderExample: "bun scripts/agent.mjs settings set custom_shaders --base64-file shader.glsl --value-field import.base64 --value-json '{\"import\":{\"fileName\":\"shader.glsl\",\"name\":\"Agent shader\"}}'",
-    mpvExample: "bun scripts/agent.mjs settings set mpv_config_text --text-file mpv.conf",
     start: "start is beginning or resume; positionMs overrides either policy, including explicit zero. --from-start translates to beginning and is exclusive with other position options.",
   },
   timing: "--timeout-ms N bounds the entire invocation (default 30000, maximum 600000), including input/connect/discovery/requests/wait. --poll-ms N defaults to 200. Mutations are never retried. Timeout/disconnect may occur after a mutation executed; inspect requestId/operationId/latestStatus before deciding what to do next.",

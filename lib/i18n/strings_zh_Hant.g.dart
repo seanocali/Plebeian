@@ -57,7 +57,6 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$videoControls$zh_Hant videoControls = _Translations$videoControls$zh_Hant._(_root);
 	@override late final _Translations$messages$zh_Hant messages = _Translations$messages$zh_Hant._(_root);
 	@override late final _Translations$subtitlingStyling$zh_Hant subtitlingStyling = _Translations$subtitlingStyling$zh_Hant._(_root);
-	@override late final _Translations$mpvConfig$zh_Hant mpvConfig = _Translations$mpvConfig$zh_Hant._(_root);
 	@override late final _Translations$dialog$zh_Hant dialog = _Translations$dialog$zh_Hant._(_root);
 	@override late final _Translations$profiles$zh_Hant profiles = _Translations$profiles$zh_Hant._(_root);
 	@override late final _Translations$connections$zh_Hant connections = _Translations$connections$zh_Hant._(_root);
@@ -191,7 +190,6 @@ class _Translations$screens$zh_Hant extends Translations$screens$zh {
 	@override String get licenses => '授權條款';
 	@override String get switchProfile => '切換使用者';
 	@override String get subtitleStyling => '字幕樣式';
-	@override String get mpvConfig => 'mpv.conf 設定';
 	@override String get logs => '日誌';
 }
 
@@ -1024,33 +1022,6 @@ class _Translations$subtitlingStyling$zh_Hant extends Translations$subtitlingSty
 	@override String get renderResolution => '渲染解析度';
 	@override String get renderResolutionScreen => '螢幕解析度';
 	@override String get renderResolutionVideo => '影片解析度';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$zh_Hant extends Translations$mpvConfig$zh {
-	_Translations$mpvConfig$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
-
-	final TranslationsZhHant _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv 設定';
-	@override String get description => '進階影片播放器設定';
-	@override String get presets => '預設組';
-	@override String get noPresets => '沒有儲存的預設組';
-	@override String get saveAsPreset => '儲存為預設組…';
-	@override String get presetName => '預設組名稱';
-	@override String get presetNameHint => '輸入此預設組的名稱';
-	@override String get loadPreset => '載入';
-	@override String get deletePreset => '刪除';
-	@override String get presetSaved => '預設組已儲存';
-	@override String get presetLoaded => '預設組已載入';
-	@override String get presetDeleted => '預設組已刪除';
-	@override String get confirmDeletePreset => '確定要刪除此預設組嗎？';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# 註解';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => '新增行';
-	@override String get removeLine => '移除行';
-	@override String get embeddedVoHint => '在 Linux 上會忽略 vo、gpu-context 和 gpu-api：嵌入式影片一律透過影片平面上的 vo=libmpv 轉譯，而 gpu-next（ArtCNN 等計算著色器需要它）無法以嵌入式方式執行。';
 }
 
 // Path: dialog
@@ -2928,7 +2899,6 @@ extension on TranslationsZhHant {
 			'screens.licenses' => '授權條款',
 			'screens.switchProfile' => '切換使用者',
 			'screens.subtitleStyling' => '字幕樣式',
-			'screens.mpvConfig' => 'mpv.conf 設定',
 			'screens.logs' => '日誌',
 			'update.available' => '有可用更新',
 			'update.versionAvailable' => ({required Object version}) => '版本 ${version} 已發佈',
@@ -3350,9 +3320,9 @@ extension on TranslationsZhHant {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision 等級',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision 版本',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision 圖層',
+			'fileInfo.baseLayerCompatibility' => '基礎圖層相容性',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => '基礎圖層相容性',
 			'fileInfo.avcBitstream' => 'AVC 位元串流',
 			'fileInfo.nalLengthSize' => 'NAL 長度大小',
 			'fileInfo.scalingMatrix' => '自訂縮放矩陣',
@@ -3669,24 +3639,6 @@ extension on TranslationsZhHant {
 			'subtitlingStyling.renderResolution' => '渲染解析度',
 			'subtitlingStyling.renderResolutionScreen' => '螢幕解析度',
 			'subtitlingStyling.renderResolutionVideo' => '影片解析度',
-			'mpvConfig.title' => 'mpv 設定',
-			'mpvConfig.description' => '進階影片播放器設定',
-			'mpvConfig.presets' => '預設組',
-			'mpvConfig.noPresets' => '沒有儲存的預設組',
-			'mpvConfig.saveAsPreset' => '儲存為預設組…',
-			'mpvConfig.presetName' => '預設組名稱',
-			'mpvConfig.presetNameHint' => '輸入此預設組的名稱',
-			'mpvConfig.loadPreset' => '載入',
-			'mpvConfig.deletePreset' => '刪除',
-			'mpvConfig.presetSaved' => '預設組已儲存',
-			'mpvConfig.presetLoaded' => '預設組已載入',
-			'mpvConfig.presetDeleted' => '預設組已刪除',
-			'mpvConfig.confirmDeletePreset' => '確定要刪除此預設組嗎？',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# 註解',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => '新增行',
-			'mpvConfig.removeLine' => '移除行',
-			'mpvConfig.embeddedVoHint' => '在 Linux 上會忽略 vo、gpu-context 和 gpu-api：嵌入式影片一律透過影片平面上的 vo=libmpv 轉譯，而 gpu-next（ArtCNN 等計算著色器需要它）無法以嵌入式方式執行。',
 			'dialog.confirmAction' => '確認操作',
 			'profiles.addPlebeianProfile' => '新增 Plebeian 使用者設定檔',
 			'profiles.switchingProfile' => '正在切換使用者設定檔…',
@@ -3864,8 +3816,6 @@ extension on TranslationsZhHant {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '無法刪除 ${displayName}',
 			'errors.failedToRate' => '無法更新評分',
 			'errors.reasonTimedOut' => '連線逾時',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => '無法連線至媒體伺服器',
 			'errors.reasonRefused' => '媒體伺服器拒絕了此要求',
 			'errors.reasonNotFound' => '該項目已不在媒體伺服器上',
@@ -3885,6 +3835,8 @@ extension on TranslationsZhHant {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => '無法清空垃圾桶：${error}',
 			'libraries.analyzing' => ({required Object title}) => '正在分析「${title}」…',
 			'libraries.analysisStarted' => ({required Object title}) => '已開始分析「${title}」',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => '無法分析媒體庫：${error}',
 			'libraries.noLibrariesFound' => '找不到媒體庫',
 			'libraries.allLibrariesHidden' => '所有媒體庫都已隱藏',
@@ -4378,8 +4330,6 @@ extension on TranslationsZhHant {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '已下載 ${file} — 點選以完成',
 			'downloads.partialDownloadClickToComplete' => '已部分下載 — 點選以完成',
 			'downloads.deleting' => '正在刪除…',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '正在刪除 ${title}…（${current}/${total}）',
 			'downloads.queuedTooltip' => '已排隊',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => '已排隊：${files}',
@@ -4399,6 +4349,8 @@ extension on TranslationsZhHant {
 			'downloads.includeSpecials' => '包含特別篇',
 			'downloads.howManyEpisodes' => '要下載多少集？',
 			'downloads.invalidEpisodeCount' => '請輸入有效的集數。',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => '保持同步',
 			'downloads.downloadOnce' => '下載一次',
 			'downloads.keepNUnwatched' => ({required Object count}) => '保留 ${count} 個未觀看項目',

@@ -56,7 +56,6 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$ja videoControls = _Translations$videoControls$ja._(_root);
 	@override late final _Translations$messages$ja messages = _Translations$messages$ja._(_root);
 	@override late final _Translations$subtitlingStyling$ja subtitlingStyling = _Translations$subtitlingStyling$ja._(_root);
-	@override late final _Translations$mpvConfig$ja mpvConfig = _Translations$mpvConfig$ja._(_root);
 	@override late final _Translations$dialog$ja dialog = _Translations$dialog$ja._(_root);
 	@override late final _Translations$profiles$ja profiles = _Translations$profiles$ja._(_root);
 	@override late final _Translations$connections$ja connections = _Translations$connections$ja._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$ja extends Translations$screens$en {
 	@override String get licenses => 'ライセンス';
 	@override String get switchProfile => 'プロフィール切替';
 	@override String get subtitleStyling => '字幕スタイル';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'ログ';
 }
 
@@ -1023,33 +1021,6 @@ class _Translations$subtitlingStyling$ja extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'レンダリング解像度';
 	@override String get renderResolutionScreen => '画面解像度';
 	@override String get renderResolutionVideo => '動画解像度';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$ja extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$ja._(TranslationsJa root) : this._root = root, super.internal(root);
-
-	final TranslationsJa _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => '高度な動画プレーヤー設定';
-	@override String get presets => 'プリセット';
-	@override String get noPresets => '保存済みプリセットがありません';
-	@override String get saveAsPreset => 'プリセットとして保存…';
-	@override String get presetName => 'プリセット名';
-	@override String get presetNameHint => 'プリセットの名前を入力';
-	@override String get loadPreset => '読み込み';
-	@override String get deletePreset => '削除';
-	@override String get presetSaved => 'プリセットを保存しました';
-	@override String get presetLoaded => 'プリセットを読み込みました';
-	@override String get presetDeleted => 'プリセットを削除しました';
-	@override String get confirmDeletePreset => 'このプリセットを削除してもよろしいですか？';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => '行を追加';
-	@override String get removeLine => '行を削除';
-	@override String get embeddedVoHint => 'Linux では vo、gpu-context、gpu-api は無視されます。埋め込み動画は常にビデオプレーン上で vo=libmpv を通してレンダリングされ、gpu-next（ArtCNN のようなコンピュートシェーダーに必要）は埋め込みでは実行できません。';
 }
 
 // Path: dialog
@@ -2927,7 +2898,6 @@ extension on TranslationsJa {
 			'screens.licenses' => 'ライセンス',
 			'screens.switchProfile' => 'プロフィール切替',
 			'screens.subtitleStyling' => '字幕スタイル',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'ログ',
 			'update.available' => 'アップデート利用可能',
 			'update.versionAvailable' => ({required Object version}) => 'バージョン ${version} が利用可能です',
@@ -3349,9 +3319,9 @@ extension on TranslationsJa {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision レベル',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision バージョン',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision レイヤー',
+			'fileInfo.baseLayerCompatibility' => 'ベースレイヤー互換性',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'ベースレイヤー互換性',
 			'fileInfo.avcBitstream' => 'AVC ビットストリーム',
 			'fileInfo.nalLengthSize' => 'NAL 長さサイズ',
 			'fileInfo.scalingMatrix' => 'カスタムスケーリングマトリックス',
@@ -3668,24 +3638,6 @@ extension on TranslationsJa {
 			'subtitlingStyling.renderResolution' => 'レンダリング解像度',
 			'subtitlingStyling.renderResolutionScreen' => '画面解像度',
 			'subtitlingStyling.renderResolutionVideo' => '動画解像度',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => '高度な動画プレーヤー設定',
-			'mpvConfig.presets' => 'プリセット',
-			'mpvConfig.noPresets' => '保存済みプリセットがありません',
-			'mpvConfig.saveAsPreset' => 'プリセットとして保存…',
-			'mpvConfig.presetName' => 'プリセット名',
-			'mpvConfig.presetNameHint' => 'プリセットの名前を入力',
-			'mpvConfig.loadPreset' => '読み込み',
-			'mpvConfig.deletePreset' => '削除',
-			'mpvConfig.presetSaved' => 'プリセットを保存しました',
-			'mpvConfig.presetLoaded' => 'プリセットを読み込みました',
-			'mpvConfig.presetDeleted' => 'プリセットを削除しました',
-			'mpvConfig.confirmDeletePreset' => 'このプリセットを削除してもよろしいですか？',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => '行を追加',
-			'mpvConfig.removeLine' => '行を削除',
-			'mpvConfig.embeddedVoHint' => 'Linux では vo、gpu-context、gpu-api は無視されます。埋め込み動画は常にビデオプレーン上で vo=libmpv を通してレンダリングされ、gpu-next（ArtCNN のようなコンピュートシェーダーに必要）は埋め込みでは実行できません。',
 			'dialog.confirmAction' => '操作の確認',
 			'profiles.addPlebeianProfile' => 'Plebeianプロフィールを追加',
 			'profiles.switchingProfile' => 'プロフィールを切り替え中…',
@@ -3863,8 +3815,6 @@ extension on TranslationsJa {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName}の削除に失敗しました',
 			'errors.failedToRate' => '評価を更新できませんでした',
 			'errors.reasonTimedOut' => '接続がタイムアウトしました',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'メディアサーバーに接続できませんでした',
 			'errors.reasonRefused' => 'メディアサーバーがリクエストを拒否しました',
 			'errors.reasonNotFound' => 'この項目はメディアサーバー上に存在しません',
@@ -3884,6 +3834,8 @@ extension on TranslationsJa {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'ゴミ箱を空にできませんでした: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '「${title}」を解析中…',
 			'libraries.analysisStarted' => ({required Object title}) => '「${title}」の解析を開始しました',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'ライブラリの解析に失敗しました: ${error}',
 			'libraries.noLibrariesFound' => 'ライブラリが見つかりません',
 			'libraries.allLibrariesHidden' => 'すべてのライブラリが非表示です',
@@ -4377,8 +4329,6 @@ extension on TranslationsJa {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file}をダウンロード済み — クリックして完了',
 			'downloads.partialDownloadClickToComplete' => '一部ダウンロード済み — クリックして完了',
 			'downloads.deleting' => '削除中…',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title}を削除中…（${current}/${total}）',
 			'downloads.queuedTooltip' => 'キュー',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'キュー：${files}',
@@ -4398,6 +4348,8 @@ extension on TranslationsJa {
 			'downloads.includeSpecials' => 'スペシャルを含める',
 			'downloads.howManyEpisodes' => 'エピソード数',
 			'downloads.invalidEpisodeCount' => '有効なエピソード数を入力してください。',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => '同期を維持',
 			'downloads.downloadOnce' => '一度だけダウンロード',
 			'downloads.keepNUnwatched' => ({required Object count}) => '未視聴を${count}件保持',

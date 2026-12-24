@@ -56,7 +56,6 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$ko videoControls = _Translations$videoControls$ko._(_root);
 	@override late final _Translations$messages$ko messages = _Translations$messages$ko._(_root);
 	@override late final _Translations$subtitlingStyling$ko subtitlingStyling = _Translations$subtitlingStyling$ko._(_root);
-	@override late final _Translations$mpvConfig$ko mpvConfig = _Translations$mpvConfig$ko._(_root);
 	@override late final _Translations$dialog$ko dialog = _Translations$dialog$ko._(_root);
 	@override late final _Translations$profiles$ko profiles = _Translations$profiles$ko._(_root);
 	@override late final _Translations$connections$ko connections = _Translations$connections$ko._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$ko extends Translations$screens$en {
 	@override String get licenses => '라이선스';
 	@override String get switchProfile => '프로필 전환';
 	@override String get subtitleStyling => '자막 스타일 설정';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => '로그';
 }
 
@@ -1023,33 +1021,6 @@ class _Translations$subtitlingStyling$ko extends Translations$subtitlingStyling$
 	@override String get renderResolution => '렌더링 해상도';
 	@override String get renderResolutionScreen => '화면 해상도';
 	@override String get renderResolutionVideo => '영상 해상도';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$ko extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$ko._(TranslationsKo root) : this._root = root, super.internal(root);
-
-	final TranslationsKo _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => '고급 비디오 플레이어 설정';
-	@override String get presets => '프리셋';
-	@override String get noPresets => '저장된 프리셋이 없습니다';
-	@override String get saveAsPreset => '프리셋으로 저장...';
-	@override String get presetName => '프리셋 이름';
-	@override String get presetNameHint => '이 프리셋의 이름을 입력하세요';
-	@override String get loadPreset => '불러오기';
-	@override String get deletePreset => '삭제';
-	@override String get presetSaved => '프리셋이 저장되었습니다';
-	@override String get presetLoaded => '프리셋을 불러왔습니다';
-	@override String get presetDeleted => '프리셋이 삭제되었습니다';
-	@override String get confirmDeletePreset => '이 프리셋을 삭제하시겠습니까?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => '줄 추가';
-	@override String get removeLine => '줄 제거';
-	@override String get embeddedVoHint => 'Linux에서는 vo, gpu-context, gpu-api가 무시됩니다. 내장 동영상은 항상 비디오 평면에서 vo=libmpv로 렌더링되며, gpu-next(ArtCNN 같은 컴퓨트 셰이더에 필요)는 내장 방식으로 실행할 수 없습니다.';
 }
 
 // Path: dialog
@@ -2927,7 +2898,6 @@ extension on TranslationsKo {
 			'screens.licenses' => '라이선스',
 			'screens.switchProfile' => '프로필 전환',
 			'screens.subtitleStyling' => '자막 스타일 설정',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => '로그',
 			'update.available' => '업데이트 있음',
 			'update.versionAvailable' => ({required Object version}) => '${version} 버전을 사용할 수 있습니다',
@@ -3349,9 +3319,9 @@ extension on TranslationsKo {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision 레벨',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision 버전',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision 레이어',
+			'fileInfo.baseLayerCompatibility' => '베이스 레이어 호환성',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => '베이스 레이어 호환성',
 			'fileInfo.avcBitstream' => 'AVC 비트스트림',
 			'fileInfo.nalLengthSize' => 'NAL 길이 크기',
 			'fileInfo.scalingMatrix' => '사용자 지정 스케일링 매트릭스',
@@ -3668,24 +3638,6 @@ extension on TranslationsKo {
 			'subtitlingStyling.renderResolution' => '렌더링 해상도',
 			'subtitlingStyling.renderResolutionScreen' => '화면 해상도',
 			'subtitlingStyling.renderResolutionVideo' => '영상 해상도',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => '고급 비디오 플레이어 설정',
-			'mpvConfig.presets' => '프리셋',
-			'mpvConfig.noPresets' => '저장된 프리셋이 없습니다',
-			'mpvConfig.saveAsPreset' => '프리셋으로 저장...',
-			'mpvConfig.presetName' => '프리셋 이름',
-			'mpvConfig.presetNameHint' => '이 프리셋의 이름을 입력하세요',
-			'mpvConfig.loadPreset' => '불러오기',
-			'mpvConfig.deletePreset' => '삭제',
-			'mpvConfig.presetSaved' => '프리셋이 저장되었습니다',
-			'mpvConfig.presetLoaded' => '프리셋을 불러왔습니다',
-			'mpvConfig.presetDeleted' => '프리셋이 삭제되었습니다',
-			'mpvConfig.confirmDeletePreset' => '이 프리셋을 삭제하시겠습니까?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => '줄 추가',
-			'mpvConfig.removeLine' => '줄 제거',
-			'mpvConfig.embeddedVoHint' => 'Linux에서는 vo, gpu-context, gpu-api가 무시됩니다. 내장 동영상은 항상 비디오 평면에서 vo=libmpv로 렌더링되며, gpu-next(ArtCNN 같은 컴퓨트 셰이더에 필요)는 내장 방식으로 실행할 수 없습니다.',
 			'dialog.confirmAction' => '작업 확인',
 			'profiles.addPlebeianProfile' => 'Plebeian 프로필 추가',
 			'profiles.switchingProfile' => '프로필 전환 중…',
@@ -3863,8 +3815,6 @@ extension on TranslationsKo {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName}을(를) 삭제할 수 없습니다',
 			'errors.failedToRate' => '평점을 업데이트하지 못했습니다',
 			'errors.reasonTimedOut' => '연결 시간이 초과되었습니다',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => '서버에 연결할 수 없습니다',
 			'errors.reasonRefused' => '서버가 요청을 거부했습니다',
 			'errors.reasonNotFound' => '항목이 더 이상 서버에 없습니다',
@@ -3884,6 +3834,8 @@ extension on TranslationsKo {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => '휴지통 비우기 실패: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" 분석 중...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" 분석 시작됨',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => '미디어 라이브러리 분석 실패: ${error}',
 			'libraries.noLibrariesFound' => '미디어 라이브러리 없음',
 			'libraries.allLibrariesHidden' => '모든 라이브러리가 숨겨졌습니다',
@@ -4377,8 +4329,6 @@ extension on TranslationsKo {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => '${file} 다운로드됨 — 클릭하여 완료',
 			'downloads.partialDownloadClickToComplete' => '부분 다운로드됨 — 클릭하여 완료',
 			'downloads.deleting' => '삭제 중...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} 삭제 중... (${current}/${total})',
 			'downloads.queuedTooltip' => '대기 중',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => '대기 중: ${files}',
@@ -4398,6 +4348,8 @@ extension on TranslationsKo {
 			'downloads.includeSpecials' => '스페셜 포함',
 			'downloads.howManyEpisodes' => '몇 개의 에피소드?',
 			'downloads.invalidEpisodeCount' => '올바른 에피소드 수를 입력하세요.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => '동기화 유지',
 			'downloads.downloadOnce' => '한 번만 다운로드',
 			'downloads.keepNUnwatched' => ({required Object count}) => '미시청 ${count}개 유지',

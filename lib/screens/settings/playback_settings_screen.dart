@@ -19,7 +19,6 @@ import '../../widgets/settings_builder.dart';
 import '../../widgets/settings_page.dart';
 import '../../widgets/settings_section.dart';
 import 'external_player_screen.dart';
-import 'mpv_config_screen.dart';
 import 'settings_utils.dart';
 import 'subtitle_styling_screen.dart';
 
@@ -36,7 +35,6 @@ class PlaybackSettingsScreen extends StatelessWidget {
     return SettingsBuilder(
       prefs: const [
         SettingsService.playerEngine,
-        SettingsService.useExoPlayer,
         SettingsService.matchRefreshRate,
         SettingsService.matchDynamicRange,
         SettingsService.matchContentFrameRate,
@@ -46,8 +44,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
       ],
       builder: (context) {
         final svc = SettingsService.instance;
-        final mpvEngine = PlatformDetector.isAppleTV() || svc.read(SettingsService.playerEngine) == PlayerEngine.mpv;
-        final exoActive = Platform.isAndroid && mpvEngine && svc.read(SettingsService.useExoPlayer);
+        final exoActive = svc.read(SettingsService.playerEngine) == PlayerEngine.exoPlayer;
         // ExoPlayer only has the stereo fold, so a 5.1 limit set on mpv plays
         // (and shows) as Original there.
         final storedChannelLimit = svc.read(SettingsService.audioChannelLimit);
@@ -73,9 +70,7 @@ class PlaybackSettingsScreen extends StatelessWidget {
               title: t.settings.player,
               children: [
                 if (!PlatformDetector.isAppleTV()) _playerEngineSelector(),
-                if (Platform.isAndroid && mpvEngine) _playerBackendSelector(),
                 if (PlatformDetector.supportsExternalPlayers()) _externalPlayerTile(),
-                if (!exoActive) _mpvConfigTile(),
                 _hardwareDecodingTile(),
                 if (exoActive) _playbackBufferTile(),
                 if (exoActive) _tunneledPlaybackTile(),
@@ -418,20 +413,11 @@ class PlaybackSettingsScreen extends StatelessWidget {
   Widget _playerEngineSelector() => SettingSegmentedTile<PlayerEngine>(
     pref: SettingsService.playerEngine,
     icon: Icons.movie_filter,
-    title: t.settings.playerEngine,
+    title: t.settings.playerBackend,
     segments: [
       ButtonSegment(value: PlayerEngine.fvp, label: Text(t.settings.fvp)),
       ButtonSegment(value: PlayerEngine.mpv, label: Text(t.settings.mpv)),
-    ],
-  );
-
-  Widget _playerBackendSelector() => SettingSegmentedTile<bool>(
-    pref: SettingsService.useExoPlayer,
-    icon: Icons.play_circle,
-    title: t.settings.playerBackend,
-    segments: [
-      ButtonSegment(value: true, label: Text(t.settings.exoPlayer)),
-      ButtonSegment(value: false, label: Text(t.settings.mpv)),
+      if (Platform.isAndroid) ButtonSegment(value: PlayerEngine.exoPlayer, label: Text(t.settings.exoPlayer)),
     ],
   );
 
@@ -738,11 +724,4 @@ class PlaybackSettingsScreen extends StatelessWidget {
 
   String _musicQualityLabel(AudioQualityPreset preset) =>
       preset.isOriginal ? t.videoControls.qualityOriginal : '${preset.bitrateKbps} kbps';
-
-  Widget _mpvConfigTile() => SettingNavigationTile(
-    icon: Icons.tune,
-    title: t.mpvConfig.title,
-    subtitle: t.mpvConfig.description,
-    destinationBuilder: (_) => const MpvConfigScreen(),
-  );
 }

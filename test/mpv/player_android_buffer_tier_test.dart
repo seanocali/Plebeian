@@ -8,8 +8,7 @@ import '../test_helpers/prefs.dart';
 
 /// Drives the Playback Buffer contract between Dart and `ExoPlayerPlugin` (#1816).
 ///
-/// `exo-buffer-tier` is a synthetic property, not an mpv one: mpv's read-ahead belongs to
-/// the mpv.conf editor, so the tier is cached in Dart and only ever crosses the channel as
+/// `exo-buffer-tier` is a synthetic property, not an mpv one, so the tier is cached in Dart and only ever crosses the channel as
 /// the `bufferTier` argument of `initialize`, where `ExoPlayerCore` resolves it into
 /// `LoadControlPolicy.bufferDurations`. It is init-only — losing it is silent, because the
 /// native side then keeps the Auto tier and simply never applies the user's choice.

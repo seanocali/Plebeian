@@ -100,7 +100,6 @@
     "licenses": "Lisanslar",
     "switchProfile": "Profil Değiştir",
     "subtitleStyling": "Altyazı Biçimlendirmesi",
-    "mpvConfig": "mpv.conf",
     "logs": "Günlükler"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "İşleme Çözünürlüğü",
     "renderResolutionScreen": "Ekran çözünürlüğü",
     "renderResolutionVideo": "Video çözünürlüğü"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Gelişmiş video oynatıcı ayarları",
-    "presets": "Önayarlar",
-    "noPresets": "Kayıtlı önayar yok",
-    "saveAsPreset": "Önayar Olarak Kaydet...",
-    "presetName": "Önayar Adı",
-    "presetNameHint": "Bu önayar için bir isim girin",
-    "loadPreset": "Yükle",
-    "deletePreset": "Sil",
-    "presetSaved": "Önayar kaydedildi",
-    "presetLoaded": "Önayar yüklendi",
-    "presetDeleted": "Önayar silindi",
-    "confirmDeletePreset": "Bu önayarı silmek istediğinizden emin misiniz?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# yorum",
-    "lineHint": "option=value",
-    "addLine": "Satır Ekle",
-    "removeLine": "Satırı Kaldır",
-    "embeddedVoHint": "vo, gpu-context ve gpu-api Linux'ta yok sayılır: gömülü video her zaman video düzleminde vo=libmpv üzerinden işlenir ve gpu-next (ArtCNN gibi compute shader'ların ihtiyaç duyduğu) gömülü olarak çalışamaz."
   },
   "dialog": {
     "confirmAction": "Eylemi Onayla"

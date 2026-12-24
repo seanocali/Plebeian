@@ -56,7 +56,6 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$az videoControls = _Translations$videoControls$az._(_root);
 	@override late final _Translations$messages$az messages = _Translations$messages$az._(_root);
 	@override late final _Translations$subtitlingStyling$az subtitlingStyling = _Translations$subtitlingStyling$az._(_root);
-	@override late final _Translations$mpvConfig$az mpvConfig = _Translations$mpvConfig$az._(_root);
 	@override late final _Translations$dialog$az dialog = _Translations$dialog$az._(_root);
 	@override late final _Translations$profiles$az profiles = _Translations$profiles$az._(_root);
 	@override late final _Translations$connections$az connections = _Translations$connections$az._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$az extends Translations$screens$en {
 	@override String get licenses => 'Lisenziyalar';
 	@override String get switchProfile => 'Profili dəyiş';
 	@override String get subtitleStyling => 'Altyazı tənzimləmələri';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Jurnallar';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$az extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Emal imkanı (Resolution)';
 	@override String get renderResolutionScreen => 'Ekran imkanı';
 	@override String get renderResolutionVideo => 'Video imkanı';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$az extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$az._(TranslationsAz root) : this._root = root, super.internal(root);
-
-	final TranslationsAz _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Təkmilləşdirilmiş video oynatıcı tənzimləmələri';
-	@override String get presets => 'Ön ayarlar';
-	@override String get noPresets => 'Yadda saxlanılmış ön ayar yoxdur';
-	@override String get saveAsPreset => 'Ön ayar kimi yadda saxla...';
-	@override String get presetName => 'Ön ayar adı';
-	@override String get presetNameHint => 'Bu ön ayar üçün ad daxil edin';
-	@override String get loadPreset => 'Yüklə';
-	@override String get deletePreset => 'Sil';
-	@override String get presetSaved => 'Ön ayar yadda saxlanıldı';
-	@override String get presetLoaded => 'Ön ayar yükləndi';
-	@override String get presetDeleted => 'Ön ayar silindi';
-	@override String get confirmDeletePreset => 'Bu ön ayarı silmək istədiyinizə əminsiniz?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# şərh';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Sətir əlavə et';
-	@override String get removeLine => 'Sətiri sil';
-	@override String get embeddedVoHint => 'vo, gpu-context və gpu-api Linux-da nəzərə alınmır: daxili video həmişə video müstəvisində vo=libmpv vasitəsilə göstərilir və gpu-next (ArtCNN kimi hesablama şeyderlərinə lazımdır) daxili işləyə bilməz.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsAz {
 			'screens.licenses' => 'Lisenziyalar',
 			'screens.switchProfile' => 'Profili dəyiş',
 			'screens.subtitleStyling' => 'Altyazı tənzimləmələri',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Jurnallar',
 			'update.available' => 'Yenilənmə var',
 			'update.versionAvailable' => ({required Object version}) => '${version} versiyası əlçatandır',
@@ -3360,9 +3330,9 @@ extension on TranslationsAz {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision səviyyəsi',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision versiyası',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision təbəqələri',
+			'fileInfo.baseLayerCompatibility' => 'Baza təbəqə uyğunluğu',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Baza təbəqə uyğunluğu',
 			'fileInfo.avcBitstream' => 'AVC bit axını',
 			'fileInfo.nalLengthSize' => 'NAL uzunluq ölçüsü',
 			'fileInfo.scalingMatrix' => 'Xüsusi miqyaslama matrisi',
@@ -3679,24 +3649,6 @@ extension on TranslationsAz {
 			'subtitlingStyling.renderResolution' => 'Emal imkanı (Resolution)',
 			'subtitlingStyling.renderResolutionScreen' => 'Ekran imkanı',
 			'subtitlingStyling.renderResolutionVideo' => 'Video imkanı',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Təkmilləşdirilmiş video oynatıcı tənzimləmələri',
-			'mpvConfig.presets' => 'Ön ayarlar',
-			'mpvConfig.noPresets' => 'Yadda saxlanılmış ön ayar yoxdur',
-			'mpvConfig.saveAsPreset' => 'Ön ayar kimi yadda saxla...',
-			'mpvConfig.presetName' => 'Ön ayar adı',
-			'mpvConfig.presetNameHint' => 'Bu ön ayar üçün ad daxil edin',
-			'mpvConfig.loadPreset' => 'Yüklə',
-			'mpvConfig.deletePreset' => 'Sil',
-			'mpvConfig.presetSaved' => 'Ön ayar yadda saxlanıldı',
-			'mpvConfig.presetLoaded' => 'Ön ayar yükləndi',
-			'mpvConfig.presetDeleted' => 'Ön ayar silindi',
-			'mpvConfig.confirmDeletePreset' => 'Bu ön ayarı silmək istədiyinizə əminsiniz?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# şərh',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Sətir əlavə et',
-			'mpvConfig.removeLine' => 'Sətiri sil',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context və gpu-api Linux-da nəzərə alınmır: daxili video həmişə video müstəvisində vo=libmpv vasitəsilə göstərilir və gpu-next (ArtCNN kimi hesablama şeyderlərinə lazımdır) daxili işləyə bilməz.',
 			'dialog.confirmAction' => 'Əməliyyatı təsdiqlə',
 			'profiles.addPlebeianProfile' => 'Plebeian profili əlavə et',
 			'profiles.switchingProfile' => 'Profil dəyişdirilir…',
@@ -3874,8 +3826,6 @@ extension on TranslationsAz {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profili silinə bilmədi',
 			'errors.failedToRate' => 'Reytinq yenilənə bilmədi',
 			'errors.reasonTimedOut' => 'bağlantının vaxtı bitdi',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'serverə çatmaq mümkün olmadı',
 			'errors.reasonRefused' => 'server sorğunu rədd etdi',
 			'errors.reasonNotFound' => 'element artıq serverdə yoxdur',
@@ -3895,6 +3845,8 @@ extension on TranslationsAz {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Zibil qutusu təmizlənə bilmədi: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" analiz edilir...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" üçün analiz başladı',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kitabxana analiz edilə bilmədi: ${error}',
 			'libraries.noLibrariesFound' => 'Kitabxana tapılmadı',
 			'libraries.allLibrariesHidden' => 'Bütün kitabxanalar gizlədilib',
@@ -4388,8 +4340,6 @@ extension on TranslationsAz {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Yükləndi ${file} - Tamamlamaq üçün toxunun',
 			'downloads.partialDownloadClickToComplete' => 'Hissəvi yükləndi - Tamamlamaq üçün toxunun',
 			'downloads.deleting' => 'Silinir...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} silinir... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Növbədədir',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Növbəyə alınan fayllar: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsAz {
 			'downloads.includeSpecials' => 'Xüsusi seriyaları daxil et',
 			'downloads.howManyEpisodes' => 'Neçə seriya?',
 			'downloads.invalidEpisodeCount' => 'Düzgün seriya sayı daxil edin.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Eyniləşdirilmiş saxla',
 			'downloads.downloadOnce' => 'Bir dəfə yüklə',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} baxılmayan seriyanı saxla',

@@ -56,7 +56,6 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$tr videoControls = _Translations$videoControls$tr._(_root);
 	@override late final _Translations$messages$tr messages = _Translations$messages$tr._(_root);
 	@override late final _Translations$subtitlingStyling$tr subtitlingStyling = _Translations$subtitlingStyling$tr._(_root);
-	@override late final _Translations$mpvConfig$tr mpvConfig = _Translations$mpvConfig$tr._(_root);
 	@override late final _Translations$dialog$tr dialog = _Translations$dialog$tr._(_root);
 	@override late final _Translations$profiles$tr profiles = _Translations$profiles$tr._(_root);
 	@override late final _Translations$connections$tr connections = _Translations$connections$tr._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$tr extends Translations$screens$en {
 	@override String get licenses => 'Lisanslar';
 	@override String get switchProfile => 'Profil Değiştir';
 	@override String get subtitleStyling => 'Altyazı Biçimlendirmesi';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Günlükler';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$tr extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'İşleme Çözünürlüğü';
 	@override String get renderResolutionScreen => 'Ekran çözünürlüğü';
 	@override String get renderResolutionVideo => 'Video çözünürlüğü';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$tr extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$tr._(TranslationsTr root) : this._root = root, super.internal(root);
-
-	final TranslationsTr _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Gelişmiş video oynatıcı ayarları';
-	@override String get presets => 'Önayarlar';
-	@override String get noPresets => 'Kayıtlı önayar yok';
-	@override String get saveAsPreset => 'Önayar Olarak Kaydet...';
-	@override String get presetName => 'Önayar Adı';
-	@override String get presetNameHint => 'Bu önayar için bir isim girin';
-	@override String get loadPreset => 'Yükle';
-	@override String get deletePreset => 'Sil';
-	@override String get presetSaved => 'Önayar kaydedildi';
-	@override String get presetLoaded => 'Önayar yüklendi';
-	@override String get presetDeleted => 'Önayar silindi';
-	@override String get confirmDeletePreset => 'Bu önayarı silmek istediğinizden emin misiniz?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# yorum';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Satır Ekle';
-	@override String get removeLine => 'Satırı Kaldır';
-	@override String get embeddedVoHint => 'vo, gpu-context ve gpu-api Linux\'ta yok sayılır: gömülü video her zaman video düzleminde vo=libmpv üzerinden işlenir ve gpu-next (ArtCNN gibi compute shader\'ların ihtiyaç duyduğu) gömülü olarak çalışamaz.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsTr {
 			'screens.licenses' => 'Lisanslar',
 			'screens.switchProfile' => 'Profil Değiştir',
 			'screens.subtitleStyling' => 'Altyazı Biçimlendirmesi',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Günlükler',
 			'update.available' => 'Güncelleme Mevcut',
 			'update.versionAvailable' => ({required Object version}) => 'Sürüm ${version} kullanılabilir',
@@ -3360,9 +3330,9 @@ extension on TranslationsTr {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision Seviyesi',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision Sürümü',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision Katmanları',
+			'fileInfo.baseLayerCompatibility' => 'Temel Katman Uyumluluğu',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Temel Katman Uyumluluğu',
 			'fileInfo.avcBitstream' => 'AVC Bit Akışı',
 			'fileInfo.nalLengthSize' => 'NAL Uzunluk Boyutu',
 			'fileInfo.scalingMatrix' => 'Özel Ölçekleme Matrisi',
@@ -3679,24 +3649,6 @@ extension on TranslationsTr {
 			'subtitlingStyling.renderResolution' => 'İşleme Çözünürlüğü',
 			'subtitlingStyling.renderResolutionScreen' => 'Ekran çözünürlüğü',
 			'subtitlingStyling.renderResolutionVideo' => 'Video çözünürlüğü',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Gelişmiş video oynatıcı ayarları',
-			'mpvConfig.presets' => 'Önayarlar',
-			'mpvConfig.noPresets' => 'Kayıtlı önayar yok',
-			'mpvConfig.saveAsPreset' => 'Önayar Olarak Kaydet...',
-			'mpvConfig.presetName' => 'Önayar Adı',
-			'mpvConfig.presetNameHint' => 'Bu önayar için bir isim girin',
-			'mpvConfig.loadPreset' => 'Yükle',
-			'mpvConfig.deletePreset' => 'Sil',
-			'mpvConfig.presetSaved' => 'Önayar kaydedildi',
-			'mpvConfig.presetLoaded' => 'Önayar yüklendi',
-			'mpvConfig.presetDeleted' => 'Önayar silindi',
-			'mpvConfig.confirmDeletePreset' => 'Bu önayarı silmek istediğinizden emin misiniz?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# yorum',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Satır Ekle',
-			'mpvConfig.removeLine' => 'Satırı Kaldır',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context ve gpu-api Linux\'ta yok sayılır: gömülü video her zaman video düzleminde vo=libmpv üzerinden işlenir ve gpu-next (ArtCNN gibi compute shader\'ların ihtiyaç duyduğu) gömülü olarak çalışamaz.',
 			'dialog.confirmAction' => 'Eylemi Onayla',
 			'profiles.addPlebeianProfile' => 'Plebeian profili ekle',
 			'profiles.switchingProfile' => 'Profil değiştiriliyor…',
@@ -3874,8 +3826,6 @@ extension on TranslationsTr {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => '${displayName} profili silinemedi',
 			'errors.failedToRate' => 'Puan güncellenemedi',
 			'errors.reasonTimedOut' => 'bağlantı zaman aşımına uğradı',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'sunucuya ulaşılamadı',
 			'errors.reasonRefused' => 'sunucu isteği reddetti',
 			'errors.reasonNotFound' => 'öğe artık sunucuda değil',
@@ -3895,6 +3845,8 @@ extension on TranslationsTr {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Çöp boşaltılamadı: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" analiz ediliyor...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" için analiz başladı',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kitaplık analiz edilemedi: ${error}',
 			'libraries.noLibrariesFound' => 'Kitaplık bulunamadı',
 			'libraries.allLibrariesHidden' => 'Tüm kitaplıklar gizli',
@@ -4388,8 +4340,6 @@ extension on TranslationsTr {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'İndirildi ${file} - Tamamlamak için tıklayın',
 			'downloads.partialDownloadClickToComplete' => 'Kısmen indirildi - Tamamlamak için tıklayın',
 			'downloads.deleting' => 'Siliniyor...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} siliniyor... (${current} / ${total})',
 			'downloads.queuedTooltip' => 'Kuyrukta',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Kuyruğa alınan dosyalar: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsTr {
 			'downloads.includeSpecials' => 'Özel Bölümleri Dahil Et',
 			'downloads.howManyEpisodes' => 'Kaç bölüm?',
 			'downloads.invalidEpisodeCount' => 'Geçerli bir bölüm sayısı girin.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Eşitlenmiş tut',
 			'downloads.downloadOnce' => 'Bir kez indir',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} izlenmeyen bölümü tut',

@@ -100,7 +100,6 @@
     "licenses": "Lisenziyalar",
     "switchProfile": "Profili dəyiş",
     "subtitleStyling": "Altyazı tənzimləmələri",
-    "mpvConfig": "mpv.conf",
     "logs": "Jurnallar"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Emal imkanı (Resolution)",
     "renderResolutionScreen": "Ekran imkanı",
     "renderResolutionVideo": "Video imkanı"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Təkmilləşdirilmiş video oynatıcı tənzimləmələri",
-    "presets": "Ön ayarlar",
-    "noPresets": "Yadda saxlanılmış ön ayar yoxdur",
-    "saveAsPreset": "Ön ayar kimi yadda saxla...",
-    "presetName": "Ön ayar adı",
-    "presetNameHint": "Bu ön ayar üçün ad daxil edin",
-    "loadPreset": "Yüklə",
-    "deletePreset": "Sil",
-    "presetSaved": "Ön ayar yadda saxlanıldı",
-    "presetLoaded": "Ön ayar yükləndi",
-    "presetDeleted": "Ön ayar silindi",
-    "confirmDeletePreset": "Bu ön ayarı silmək istədiyinizə əminsiniz?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# şərh",
-    "lineHint": "option=value",
-    "addLine": "Sətir əlavə et",
-    "removeLine": "Sətiri sil",
-    "embeddedVoHint": "vo, gpu-context və gpu-api Linux-da nəzərə alınmır: daxili video həmişə video müstəvisində vo=libmpv vasitəsilə göstərilir və gpu-next (ArtCNN kimi hesablama şeyderlərinə lazımdır) daxili işləyə bilməz."
   },
   "dialog": {
     "confirmAction": "Əməliyyatı təsdiqlə"

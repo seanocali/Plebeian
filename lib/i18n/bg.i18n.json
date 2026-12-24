@@ -100,7 +100,6 @@
     "licenses": "Лицензи",
     "switchProfile": "Смяна на профил",
     "subtitleStyling": "Стил на субтитрите",
-    "mpvConfig": "mpv.conf",
     "logs": "Логове"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Резолюция на изобразяване",
     "renderResolutionScreen": "Резолюция на екрана",
     "renderResolutionVideo": "Резолюция на видеото"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Разширени настройки на видео плейъра",
-    "presets": "Пресети",
-    "noPresets": "Няма запазени пресети",
-    "saveAsPreset": "Запази като пресет...",
-    "presetName": "Име на пресет",
-    "presetNameHint": "Въведете име за този пресет",
-    "loadPreset": "Зареди",
-    "deletePreset": "Изтрий",
-    "presetSaved": "Пресетът е запазен",
-    "presetLoaded": "Пресетът е зареден",
-    "presetDeleted": "Пресетът е изтрит",
-    "confirmDeletePreset": "Сигурни ли сте, че искате да изтриете този пресет?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Добави ред",
-    "removeLine": "Премахни ред",
-    "embeddedVoHint": "vo, gpu-context и gpu-api се игнорират на Linux: вграденото видео винаги се рендерира през vo=libmpv върху видео равнината, а gpu-next (който е нужен за compute шейдъри като ArtCNN) не може да работи вградено."
   },
   "dialog": {
     "confirmAction": "Потвърждение на действие"

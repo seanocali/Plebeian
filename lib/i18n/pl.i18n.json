@@ -100,7 +100,6 @@
     "licenses": "Licencje",
     "switchProfile": "Zmień profil",
     "subtitleStyling": "Styl napisów",
-    "mpvConfig": "mpv.conf",
     "logs": "Logi"
   },
   "update": {
@@ -894,26 +893,6 @@
     "renderResolution": "Rozdzielczość renderowania",
     "renderResolutionScreen": "Rozdzielczość ekranu",
     "renderResolutionVideo": "Rozdzielczość wideo"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Zaawansowane ustawienia odtwarzacza wideo",
-    "presets": "Ustawienia wstępne",
-    "noPresets": "Brak zapisanych ustawień wstępnych",
-    "saveAsPreset": "Zapisz jako ustawienie wstępne...",
-    "presetName": "Nazwa ustawienia wstępnego",
-    "presetNameHint": "Wprowadź nazwę tego ustawienia wstępnego",
-    "loadPreset": "Wczytaj",
-    "deletePreset": "Usuń",
-    "presetSaved": "Zapisano ustawienie wstępne",
-    "presetLoaded": "Wczytano ustawienie wstępne",
-    "presetDeleted": "Usunięto ustawienie wstępne",
-    "confirmDeletePreset": "Czy na pewno chcesz usunąć to ustawienie wstępne?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Dodaj wiersz",
-    "removeLine": "Usuń wiersz",
-    "embeddedVoHint": "vo, gpu-context i gpu-api są ignorowane w systemie Linux: wbudowane wideo jest zawsze renderowane przez vo=libmpv na płaszczyźnie wideo, a gpu-next (wymagany przez shadery obliczeniowe takie jak ArtCNN) nie może działać w trybie wbudowanym."
   },
   "dialog": {
     "confirmAction": "Potwierdź działanie"

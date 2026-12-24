@@ -57,7 +57,6 @@ class TranslationsPtPt extends TranslationsPt with BaseTranslations<AppLocale, T
 	@override late final _Translations$videoControls$pt_PT videoControls = _Translations$videoControls$pt_PT._(_root);
 	@override late final _Translations$messages$pt_PT messages = _Translations$messages$pt_PT._(_root);
 	@override late final _Translations$subtitlingStyling$pt_PT subtitlingStyling = _Translations$subtitlingStyling$pt_PT._(_root);
-	@override late final _Translations$mpvConfig$pt_PT mpvConfig = _Translations$mpvConfig$pt_PT._(_root);
 	@override late final _Translations$dialog$pt_PT dialog = _Translations$dialog$pt_PT._(_root);
 	@override late final _Translations$profiles$pt_PT profiles = _Translations$profiles$pt_PT._(_root);
 	@override late final _Translations$connections$pt_PT connections = _Translations$connections$pt_PT._(_root);
@@ -192,7 +191,6 @@ class _Translations$screens$pt_PT extends Translations$screens$pt {
 	@override String get licenses => 'Licenças';
 	@override String get switchProfile => 'Mudar de perfil';
 	@override String get subtitleStyling => 'Estilo das legendas';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Registos';
 }
 
@@ -1032,33 +1030,6 @@ class _Translations$subtitlingStyling$pt_PT extends Translations$subtitlingStyli
 	@override String get renderResolution => 'Resolução de renderização';
 	@override String get renderResolutionScreen => 'Resolução do ecrã';
 	@override String get renderResolutionVideo => 'Resolução do vídeo';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$pt_PT extends Translations$mpvConfig$pt {
-	_Translations$mpvConfig$pt_PT._(TranslationsPtPt root) : this._root = root, super.internal(root);
-
-	final TranslationsPtPt _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Definições avançadas do reprodutor de vídeo';
-	@override String get presets => 'Predefinições';
-	@override String get noPresets => 'Nenhuma predefinição guardada';
-	@override String get saveAsPreset => 'Guardar como predefinição...';
-	@override String get presetName => 'Nome da predefinição';
-	@override String get presetNameHint => 'Introduza um nome para esta predefinição';
-	@override String get loadPreset => 'Carregar';
-	@override String get deletePreset => 'Eliminar';
-	@override String get presetSaved => 'Predefinição guardada';
-	@override String get presetLoaded => 'Predefinição carregada';
-	@override String get presetDeleted => 'Predefinição eliminada';
-	@override String get confirmDeletePreset => 'Tem a certeza de que pretende eliminar esta predefinição?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Adicionar linha';
-	@override String get removeLine => 'Remover linha';
-	@override String get embeddedVoHint => 'vo, gpu-context e gpu-api são ignorados no Linux: o vídeo incorporado é sempre renderizado via vo=libmpv no plano de vídeo, e gpu-next (necessário para shaders de computação como ArtCNN) não pode ser executado incorporado.';
 }
 
 // Path: dialog
@@ -2975,7 +2946,6 @@ extension on TranslationsPtPt {
 			'screens.licenses' => 'Licenças',
 			'screens.switchProfile' => 'Mudar de perfil',
 			'screens.subtitleStyling' => 'Estilo das legendas',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Registos',
 			'update.available' => 'Atualização disponível',
 			'update.versionAvailable' => ({required Object version}) => 'A versão ${version} está disponível',
@@ -3397,9 +3367,9 @@ extension on TranslationsPtPt {
 			'fileInfo.dolbyVisionLevel' => 'Nível Dolby Vision',
 			'fileInfo.dolbyVisionVersion' => 'Versão Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Camadas Dolby Vision',
+			'fileInfo.baseLayerCompatibility' => 'Compatibilidade da camada base',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Compatibilidade da camada base',
 			'fileInfo.avcBitstream' => 'Bitstream AVC',
 			'fileInfo.nalLengthSize' => 'Tamanho do comprimento NAL',
 			'fileInfo.scalingMatrix' => 'Matriz de dimensionamento personalizada',
@@ -3719,24 +3689,6 @@ extension on TranslationsPtPt {
 			'subtitlingStyling.renderResolution' => 'Resolução de renderização',
 			'subtitlingStyling.renderResolutionScreen' => 'Resolução do ecrã',
 			'subtitlingStyling.renderResolutionVideo' => 'Resolução do vídeo',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Definições avançadas do reprodutor de vídeo',
-			'mpvConfig.presets' => 'Predefinições',
-			'mpvConfig.noPresets' => 'Nenhuma predefinição guardada',
-			'mpvConfig.saveAsPreset' => 'Guardar como predefinição...',
-			'mpvConfig.presetName' => 'Nome da predefinição',
-			'mpvConfig.presetNameHint' => 'Introduza um nome para esta predefinição',
-			'mpvConfig.loadPreset' => 'Carregar',
-			'mpvConfig.deletePreset' => 'Eliminar',
-			'mpvConfig.presetSaved' => 'Predefinição guardada',
-			'mpvConfig.presetLoaded' => 'Predefinição carregada',
-			'mpvConfig.presetDeleted' => 'Predefinição eliminada',
-			'mpvConfig.confirmDeletePreset' => 'Tem a certeza de que pretende eliminar esta predefinição?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Adicionar linha',
-			'mpvConfig.removeLine' => 'Remover linha',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context e gpu-api são ignorados no Linux: o vídeo incorporado é sempre renderizado via vo=libmpv no plano de vídeo, e gpu-next (necessário para shaders de computação como ArtCNN) não pode ser executado incorporado.',
 			'dialog.confirmAction' => 'Confirmar ação',
 			'profiles.addPlebeianProfile' => 'Adicionar perfil Plebeian',
 			'profiles.switchingProfile' => 'A mudar de perfil…',
@@ -3911,8 +3863,6 @@ extension on TranslationsPtPt {
 			'errors.pleaseEnterToken' => 'Introduza um token',
 			'errors.invalidToken' => 'Token inválido',
 			'errors.failedToVerifyToken' => ({required Object error}) => 'Falha ao verificar o token: ${error}',
-			_ => null,
-		} ?? switch (path) {
 			'errors.failedToSwitchProfile' => ({required Object displayName}) => 'Falha ao mudar para ${displayName}',
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Falha ao eliminar ${displayName}',
 			'errors.failedToRate' => 'Não foi possível atualizar a classificação',
@@ -3932,6 +3882,8 @@ extension on TranslationsPtPt {
 			'libraries.refreshMetadata' => 'Atualizar metadados',
 			'libraries.emptyTrash' => 'Esvaziar lixo',
 			'libraries.emptyingTrash' => ({required Object title}) => 'A esvaziar o lixo de "${title}"...',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.trashEmptied' => ({required Object title}) => 'Lixo de "${title}" esvaziado',
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Falha ao esvaziar o lixo: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'A analisar "${title}"...',
@@ -4425,8 +4377,6 @@ extension on TranslationsPtPt {
 			'downloads.deleteCollectionDownloadsConfirm' => ({required Object title}) => 'Eliminar todas as transferências de "${title}" deste dispositivo?',
 			'downloads.collectionDownloadsDeleted' => 'Transferências eliminadas',
 			'downloads.cancelledDownloadTitle' => 'Transferência cancelada',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.cancelledDownloadMessage' => 'Esta transferência foi cancelada. O que pretende fazer?',
 			'downloads.allEpisodesAlreadyDownloaded' => 'Todos os episódios já foram transferidos',
 			'downloads.resumeDownload' => 'Retomar transferência',
@@ -4446,6 +4396,8 @@ extension on TranslationsPtPt {
 			'downloads.retryAll' => 'Tentar todas novamente',
 			'downloads.retryFailed' => 'Tentar novamente as transferências com falha',
 			'downloads.deleteAll' => 'Eliminar todas',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.selectVersion' => 'Selecionar versão',
 			'downloads.allEpisodes' => 'Todos os episódios',
 			'downloads.unwatchedOnly' => 'Apenas não vistos',

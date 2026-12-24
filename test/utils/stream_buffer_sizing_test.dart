@@ -87,28 +87,13 @@ void main() {
 
   group('demuxerHysteresisSecs', () {
     test('gives an uncached local file half a second of hysteresis', () {
-      expect(demuxerHysteresisSecs(uncachedLocalFile: true, customMpvConfig: const {}), '0.5');
+      expect(demuxerHysteresisSecs(uncachedLocalFile: true), '0.5');
     });
 
     test('leaves mpv\'s default for anything mpv caches', () {
       // The value is absolute: a stream's read-ahead is its cache, and half a
       // second would let that drain before every refill.
-      expect(demuxerHysteresisSecs(uncachedLocalFile: false, customMpvConfig: const {}), '0');
-    });
-
-    test('leaves mpv\'s default for a local file a cache=yes line puts behind the cache', () {
-      expect(demuxerHysteresisSecs(uncachedLocalFile: true, customMpvConfig: const {'cache': 'yes'}), '0');
-      expect(demuxerHysteresisSecs(uncachedLocalFile: true, customMpvConfig: const {'cache': 'no'}), '0.5');
-    });
-
-    test('leaves the option to a custom mpv config line that names it', () {
-      const config = {'demuxer-hysteresis-secs': '0', 'sub-font': 'Netflix Sans'};
-      expect(demuxerHysteresisSecs(uncachedLocalFile: true, customMpvConfig: config), isNull);
-      expect(demuxerHysteresisSecs(uncachedLocalFile: false, customMpvConfig: config), isNull);
-      expect(
-        demuxerHysteresisSecs(uncachedLocalFile: true, customMpvConfig: const {'sub-font': 'Netflix Sans'}),
-        '0.5',
-      );
+      expect(demuxerHysteresisSecs(uncachedLocalFile: false), '0');
     });
   });
 

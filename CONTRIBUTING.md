@@ -101,7 +101,6 @@ bun scripts/agent.mjs app status --wait
 bun scripts/agent.mjs settings list
 bun scripts/agent.mjs settings set theme_mode '"dark"'
 bun scripts/agent.mjs settings set enable_hardware_decoding false
-bun scripts/agent.mjs settings set mpv_config_text --text-file mpv.conf
 bun scripts/agent.mjs settings apply --file agent-settings.json
 bun scripts/agent.mjs settings reset enable_hardware_decoding
 

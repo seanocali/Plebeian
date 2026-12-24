@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:provider/provider.dart';
 
@@ -193,10 +192,7 @@ class AgentScopedSettingsCommands {
         type: 'string',
         defaultValue: SettingsService.globalShaderPreset.defaultValue,
         choices: shaderProvider.allPresets.map((p) => p.id).toList(),
-        isSupported: () =>
-            !(Platform.isAndroid &&
-                settings.read(SettingsService.playerEngine) == PlayerEngine.mpv &&
-                settings.read(SettingsService.useExoPlayer)),
+        isSupported: () => settings.read(SettingsService.playerEngine) != PlayerEngine.exoPlayer,
         decode: (v) {
           if (v is! String || shaderProvider.findPresetById(v) == null) _invalid('Select an available shader preset.');
           return v;

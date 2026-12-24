@@ -56,7 +56,6 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$videoControls$hu videoControls = _Translations$videoControls$hu._(_root);
 	@override late final _Translations$messages$hu messages = _Translations$messages$hu._(_root);
 	@override late final _Translations$subtitlingStyling$hu subtitlingStyling = _Translations$subtitlingStyling$hu._(_root);
-	@override late final _Translations$mpvConfig$hu mpvConfig = _Translations$mpvConfig$hu._(_root);
 	@override late final _Translations$dialog$hu dialog = _Translations$dialog$hu._(_root);
 	@override late final _Translations$profiles$hu profiles = _Translations$profiles$hu._(_root);
 	@override late final _Translations$connections$hu connections = _Translations$connections$hu._(_root);
@@ -190,7 +189,6 @@ class _Translations$screens$hu extends Translations$screens$en {
 	@override String get licenses => 'Licencek';
 	@override String get switchProfile => 'Profilváltás';
 	@override String get subtitleStyling => 'Feliratok stílusa';
-	@override String get mpvConfig => 'mpv.conf';
 	@override String get logs => 'Naplók';
 }
 
@@ -1027,33 +1025,6 @@ class _Translations$subtitlingStyling$hu extends Translations$subtitlingStyling$
 	@override String get renderResolution => 'Renderelési felbontás';
 	@override String get renderResolutionScreen => 'Képernyőfelbontás';
 	@override String get renderResolutionVideo => 'Videófelbontás';
-}
-
-// Path: mpvConfig
-class _Translations$mpvConfig$hu extends Translations$mpvConfig$en {
-	_Translations$mpvConfig$hu._(TranslationsHu root) : this._root = root, super.internal(root);
-
-	final TranslationsHu _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'mpv.conf';
-	@override String get description => 'Haladó videólejátszó beállítások';
-	@override String get presets => 'Előbeállítások';
-	@override String get noPresets => 'Nincsenek mentett előbeállítások';
-	@override String get saveAsPreset => 'Mentés előbeállításként...';
-	@override String get presetName => 'Előbeállítás neve';
-	@override String get presetNameHint => 'Add meg az előbeállítás nevét';
-	@override String get loadPreset => 'Betöltés';
-	@override String get deletePreset => 'Törlés';
-	@override String get presetSaved => 'Előbeállítás mentve';
-	@override String get presetLoaded => 'Előbeállítás betöltve';
-	@override String get presetDeleted => 'Előbeállítás törölve';
-	@override String get confirmDeletePreset => 'Biztosan törölni szeretnéd ezt az előbeállítást?';
-	@override String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# megjegyzés';
-	@override String get lineHint => 'option=value';
-	@override String get addLine => 'Sor hozzáadása';
-	@override String get removeLine => 'Sor eltávolítása';
-	@override String get embeddedVoHint => 'A vo, gpu-context és gpu-api beállítások Linuxon figyelmen kívül maradnak: a beágyazott videó mindig a vo=libmpv-n keresztül jelenik meg a videósíkon, a gpu-next (amelyre az ArtCNN-hez hasonló compute shadereknek szükségük van) pedig nem futhat beágyazva.';
 }
 
 // Path: dialog
@@ -2938,7 +2909,6 @@ extension on TranslationsHu {
 			'screens.licenses' => 'Licencek',
 			'screens.switchProfile' => 'Profilváltás',
 			'screens.subtitleStyling' => 'Feliratok stílusa',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Naplók',
 			'update.available' => 'Frissítés érhető el',
 			'update.versionAvailable' => ({required Object version}) => 'A(z) ${version} verzió elérhető',
@@ -3360,9 +3330,9 @@ extension on TranslationsHu {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision szint',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision verzió',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision rétegek',
+			'fileInfo.baseLayerCompatibility' => 'Alapréteg-kompatibilitás',
 			_ => null,
 		} ?? switch (path) {
-			'fileInfo.baseLayerCompatibility' => 'Alapréteg-kompatibilitás',
 			'fileInfo.avcBitstream' => 'AVC bitfolyam',
 			'fileInfo.nalLengthSize' => 'NAL hosszméret',
 			'fileInfo.scalingMatrix' => 'Egyéni méretezési mátrix',
@@ -3679,24 +3649,6 @@ extension on TranslationsHu {
 			'subtitlingStyling.renderResolution' => 'Renderelési felbontás',
 			'subtitlingStyling.renderResolutionScreen' => 'Képernyőfelbontás',
 			'subtitlingStyling.renderResolutionVideo' => 'Videófelbontás',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Haladó videólejátszó beállítások',
-			'mpvConfig.presets' => 'Előbeállítások',
-			'mpvConfig.noPresets' => 'Nincsenek mentett előbeállítások',
-			'mpvConfig.saveAsPreset' => 'Mentés előbeállításként...',
-			'mpvConfig.presetName' => 'Előbeállítás neve',
-			'mpvConfig.presetNameHint' => 'Add meg az előbeállítás nevét',
-			'mpvConfig.loadPreset' => 'Betöltés',
-			'mpvConfig.deletePreset' => 'Törlés',
-			'mpvConfig.presetSaved' => 'Előbeállítás mentve',
-			'mpvConfig.presetLoaded' => 'Előbeállítás betöltve',
-			'mpvConfig.presetDeleted' => 'Előbeállítás törölve',
-			'mpvConfig.confirmDeletePreset' => 'Biztosan törölni szeretnéd ezt az előbeállítást?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# megjegyzés',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Sor hozzáadása',
-			'mpvConfig.removeLine' => 'Sor eltávolítása',
-			'mpvConfig.embeddedVoHint' => 'A vo, gpu-context és gpu-api beállítások Linuxon figyelmen kívül maradnak: a beágyazott videó mindig a vo=libmpv-n keresztül jelenik meg a videósíkon, a gpu-next (amelyre az ArtCNN-hez hasonló compute shadereknek szükségük van) pedig nem futhat beágyazva.',
 			'dialog.confirmAction' => 'Művelet megerősítése',
 			'profiles.addPlebeianProfile' => 'Plebeian profil hozzáadása',
 			'profiles.switchingProfile' => 'Profilváltás…',
@@ -3874,8 +3826,6 @@ extension on TranslationsHu {
 			'errors.failedToDeleteProfile' => ({required Object displayName}) => 'Nem sikerült törölni a következőt: ${displayName}',
 			'errors.failedToRate' => 'Nem sikerült frissíteni az értékelést',
 			'errors.reasonTimedOut' => 'időtúllépés történt a kapcsolatban',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonUnreachable' => 'a médiaszerver nem érhető el',
 			'errors.reasonRefused' => 'a médiaszerver elutasította a kérést',
 			'errors.reasonNotFound' => 'az elem már nem található a médiaszerveren',
@@ -3895,6 +3845,8 @@ extension on TranslationsHu {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Nem sikerült a lomtár ürítése: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" elemzése...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Elemzés elindítva a következőhöz: "${title}"',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Nem sikerült a könyvtár elemzése: ${error}',
 			'libraries.noLibrariesFound' => 'Nem találhatók könyvtárak',
 			'libraries.allLibrariesHidden' => 'Minden könyvtár el van rejtve',
@@ -4388,8 +4340,6 @@ extension on TranslationsHu {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Letöltve: ${file} - Kattints a befejezéshez',
 			'downloads.partialDownloadClickToComplete' => 'Részben letöltve - Kattints a befejezéshez',
 			'downloads.deleting' => 'Törlés...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => '${title} törlése... (${current}/${total})',
 			'downloads.queuedTooltip' => 'Sorban áll',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Sorba állítva: ${files}',
@@ -4409,6 +4359,8 @@ extension on TranslationsHu {
 			'downloads.includeSpecials' => 'Különkiadások is',
 			'downloads.howManyEpisodes' => 'Hány epizód?',
 			'downloads.invalidEpisodeCount' => 'Adj meg egy érvényes epizódszámot.',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.keepSynced' => 'Szinkronban tartás',
 			'downloads.downloadOnce' => 'Egyszeri letöltés',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} nem látott epizód megtartása',

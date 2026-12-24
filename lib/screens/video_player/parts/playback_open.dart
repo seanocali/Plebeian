@@ -761,8 +761,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
   /// [networkStreamRingBytes]), and the demuxer's read-ahead hysteresis for
   /// a downloaded file mpv reads uncached ([demuxerHysteresisSecs]). Every
   /// property is always written, set or reset, so a reused player never
-  /// carries one item's tuning into the next open; the hysteresis alone
-  /// yields to a line of the custom mpv config this player was set up with.
+  /// carries one item's tuning into the next open.
   /// On Android with ExoPlayer active they are stashed natively and replayed
   /// on the exo→mpv fallback, so keep them unconditional.
   Future<void> _applyNetworkStreamTuning({
@@ -775,9 +774,8 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
   }) async {
     final hysteresis = demuxerHysteresisSecs(
       uncachedLocalFile: isLocalMedia && readsUncachedLocalFile(videoUrl, platform: defaultTargetPlatform),
-      customMpvConfig: _appliedCustomMpvConfig,
     );
-    if (hysteresis != null) await player.setProperty('demuxer-hysteresis-secs', hysteresis);
+    await player.setProperty('demuxer-hysteresis-secs', hysteresis);
 
     if (isNetworkVod) {
       // Covers network drops up to 10 min; applies to transcode streams too.

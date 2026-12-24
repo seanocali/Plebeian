@@ -100,7 +100,6 @@
     "licenses": "Licenze",
     "switchProfile": "Cambia profilo",
     "subtitleStyling": "Stile sottotitoli",
-    "mpvConfig": "mpv.conf",
     "logs": "Log"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Risoluzione di rendering",
     "renderResolutionScreen": "Risoluzione dello schermo",
     "renderResolutionVideo": "Risoluzione del video"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Impostazioni avanzate del lettore video",
-    "presets": "Preset",
-    "noPresets": "Nessun preset salvato",
-    "saveAsPreset": "Salva come preset...",
-    "presetName": "Nome preset",
-    "presetNameHint": "Inserisci un nome per questo preset",
-    "loadPreset": "Carica",
-    "deletePreset": "Elimina",
-    "presetSaved": "Preset salvato",
-    "presetLoaded": "Preset caricato",
-    "presetDeleted": "Preset eliminato",
-    "confirmDeletePreset": "Sei sicuro di voler eliminare questo preset?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Aggiungi riga",
-    "removeLine": "Rimuovi riga",
-    "embeddedVoHint": "vo, gpu-context e gpu-api vengono ignorati su Linux: il video incorporato viene sempre renderizzato tramite vo=libmpv sul piano video e gpu-next (che gli shader di calcolo come ArtCNN richiedono) non può essere eseguito in modalità incorporata."
   },
   "dialog": {
     "confirmAction": "Conferma azione"

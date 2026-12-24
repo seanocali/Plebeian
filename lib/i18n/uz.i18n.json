@@ -100,7 +100,6 @@
     "licenses": "Litsenziyalar",
     "switchProfile": "Profilni almashtirish",
     "subtitleStyling": "Subtitr sozlamalari",
-    "mpvConfig": "mpv.conf",
     "logs": "Jurnallar"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Renderlash oʻlchamlari",
     "renderResolutionScreen": "Ekran oʻlchamlari",
     "renderResolutionVideo": "Video oʻlchamlari"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Kengaytirilgan video pleyer sozlamalari",
-    "presets": "Tayyor sozlamalar",
-    "noPresets": "Saqlangan sozlamalar yoʻq",
-    "saveAsPreset": "Sozlama sifatida saqlash...",
-    "presetName": "Sozlama nomi",
-    "presetNameHint": "Ushbu sozlama uchun nom kiriting",
-    "loadPreset": "Yuklash",
-    "deletePreset": "Oʻchirish",
-    "presetSaved": "Sozlama saqlandi",
-    "presetLoaded": "Sozlama yuklandi",
-    "presetDeleted": "Sozlama oʻchirildi",
-    "confirmDeletePreset": "Ushbu sozlamani oʻchirishga ishonchingiz komilmi?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# izoh",
-    "lineHint": "option=value",
-    "addLine": "Qator qoʻshish",
-    "removeLine": "Qatorni oʻchirish",
-    "embeddedVoHint": "Linux-da vo, gpu-context va gpu-api e'tiborga olinmaydi: ichki video har doim video tekisligida vo=libmpv orqali ko'rsatiladi va gpu-next (ArtCNN kabi compute shaderlar uchun zarur) ichki rejimda ishlay olmaydi."
   },
   "dialog": {
     "confirmAction": "Harakatni tasdiqlash"

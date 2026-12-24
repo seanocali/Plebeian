@@ -100,7 +100,6 @@
     "licenses": "Licenser",
     "switchProfile": "Skift profil",
     "subtitleStyling": "Undertekststil",
-    "mpvConfig": "mpv.conf",
     "logs": "Logfiler"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Gengivelsesopløsning",
     "renderResolutionScreen": "Skærmopløsning",
     "renderResolutionVideo": "Videoopløsning"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Avancerede videoafspillerindstillinger",
-    "presets": "Forudindstillinger",
-    "noPresets": "Ingen gemte forudindstillinger",
-    "saveAsPreset": "Gem som forudindstilling...",
-    "presetName": "Forudindstillingsnavn",
-    "presetNameHint": "Indtast et navn for denne forudindstilling",
-    "loadPreset": "Indlæs",
-    "deletePreset": "Slet",
-    "presetSaved": "Forudindstilling gemt",
-    "presetLoaded": "Forudindstilling indlæst",
-    "presetDeleted": "Forudindstilling slettet",
-    "confirmDeletePreset": "Er du sikker på, at du vil slette denne forudindstilling?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "Tilføj linje",
-    "removeLine": "Fjern linje",
-    "embeddedVoHint": "vo, gpu-context og gpu-api ignoreres på Linux: indlejret video renderes altid via vo=libmpv på videoplanen, og gpu-next (som compute-shaders som ArtCNN kræver) kan ikke køre indlejret."
   },
   "dialog": {
     "confirmAction": "Bekræft handling"

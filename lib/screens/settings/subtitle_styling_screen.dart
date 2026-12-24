@@ -43,10 +43,7 @@ class SubtitleStylingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Each backend exposes its own text-subtitle placement preference.
-    final exoActive =
-        Platform.isAndroid &&
-        SettingsService.instance.read(SettingsService.playerEngine) == PlayerEngine.mpv &&
-        SettingsService.instance.read(SettingsService.useExoPlayer);
+    final exoActive = SettingsService.instance.read(SettingsService.playerEngine) == PlayerEngine.exoPlayer;
     return SettingsPage(
       title: Text(t.screens.subtitleStyling),
       children: [

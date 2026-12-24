@@ -100,7 +100,6 @@
     "licenses": "Лицензиялар",
     "switchProfile": "Профильді ауыстыру",
     "subtitleStyling": "Субтитр баптаулары",
-    "mpvConfig": "mpv.conf",
     "logs": "Журналдар"
   },
   "update": {
@@ -886,26 +885,6 @@
     "renderResolution": "Рендеринг ажыратымдылығы",
     "renderResolutionScreen": "Экран ажыратымдылығы",
     "renderResolutionVideo": "Видео ажыратымдылығы"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "Кеңейтілген видео ойнатқыш баптаулары",
-    "presets": "Дайын баптаулар",
-    "noPresets": "Сақталған баптаулар жоқ",
-    "saveAsPreset": "Баптау ретінде сақтау...",
-    "presetName": "Баптау атауы",
-    "presetNameHint": "Осы баптау үшін атау енгізіңіз",
-    "loadPreset": "Жүктеу",
-    "deletePreset": "Өшіру",
-    "presetSaved": "Баптау сақталды",
-    "presetLoaded": "Баптау жүктелді",
-    "presetDeleted": "Баптау өшірілді",
-    "confirmDeletePreset": "Осы баптауды өшіргіңіз келетініне сенімдісіз бе?",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# түсініктеме",
-    "lineHint": "option=value",
-    "addLine": "Жол қосу",
-    "removeLine": "Жолды өшіру",
-    "embeddedVoHint": "vo, gpu-context және gpu-api Linux-те еленбейді: ендірілген бейне әрқашан бейне жазықтығында vo=libmpv арқылы көрсетіледі, ал gpu-next (ArtCNN сияқты compute шейдерлеріне қажет) ендірілген режимде жұмыс істей алмайды."
   },
   "dialog": {
     "confirmAction": "Әрекетті растау"

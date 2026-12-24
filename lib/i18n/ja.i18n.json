@@ -100,7 +100,6 @@
     "licenses": "ライセンス",
     "switchProfile": "プロフィール切替",
     "subtitleStyling": "字幕スタイル",
-    "mpvConfig": "mpv.conf",
     "logs": "ログ"
   },
   "update": {
@@ -882,26 +881,6 @@
     "renderResolution": "レンダリング解像度",
     "renderResolutionScreen": "画面解像度",
     "renderResolutionVideo": "動画解像度"
-  },
-  "mpvConfig": {
-    "title": "mpv.conf",
-    "description": "高度な動画プレーヤー設定",
-    "presets": "プリセット",
-    "noPresets": "保存済みプリセットがありません",
-    "saveAsPreset": "プリセットとして保存…",
-    "presetName": "プリセット名",
-    "presetNameHint": "プリセットの名前を入力",
-    "loadPreset": "読み込み",
-    "deletePreset": "削除",
-    "presetSaved": "プリセットを保存しました",
-    "presetLoaded": "プリセットを読み込みました",
-    "presetDeleted": "プリセットを削除しました",
-    "confirmDeletePreset": "このプリセットを削除してもよろしいですか？",
-    "configPlaceholder": "gpu-api=vulkan\nhwdec=auto\n# comment",
-    "lineHint": "option=value",
-    "addLine": "行を追加",
-    "removeLine": "行を削除",
-    "embeddedVoHint": "Linux では vo、gpu-context、gpu-api は無視されます。埋め込み動画は常にビデオプレーン上で vo=libmpv を通してレンダリングされ、gpu-next（ArtCNN のようなコンピュートシェーダーに必要）は埋め込みでは実行できません。"
   },
   "dialog": {
     "confirmAction": "操作の確認"

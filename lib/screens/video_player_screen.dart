@@ -151,58 +151,6 @@ part 'video_player/parts/transport.dart';
 
 final WakelockController _wakelockController = WakelockController();
 
-/// Property names the free-form mpv config is not allowed to write.
-///
-/// Neither is an mpv property. The Linux plugin intercepts both by name and
-/// moves its own persistent HDR state instead (linux/runner/mpv/mpv_plugin.cc),
-/// and the custom config is applied *after* startup has pushed the stored
-/// preferences, so a `hdr-enabled=yes` or `hdr-tone-mapping=player` line would
-/// change the live plane without anything writing it back to [SettingsService].
-/// The settings sheet renders its HDR switch and tone-mapping row straight off
-/// those preferences with no native readback, so the UI would report one state
-/// while the plane held another - for the whole session, and again after a
-/// restart, since the next startup replays the same order rather than
-/// reconciling.
-///
-/// Filtered rather than reordered: reordering would still leave the config as a
-/// second writer of state the app owns, silently discarded on every startup
-/// instead of silently winning. Nothing legitimate is lost - both names are
-/// settings the player's own HDR controls already expose, and mean nothing to
-/// mpv itself, so no platform is losing a real mpv property here.
-const _appInterceptedMpvProperties = {'hdr-enabled', 'hdr-tone-mapping'};
-
-/// The above, plus the four real mpv properties the Linux video plane owns.
-///
-/// It writes all four as one unit and caches what it last applied so it can skip
-/// a transaction that would change nothing. A config line writing one of them
-/// moves mpv without moving that cache, and the next transaction then compares
-/// against a value mpv no longer holds and skips the write it needed to make -
-/// leaving mpv encoding one colour space while the surface is described as
-/// another, the single state the two-phase apply exists to prevent.
-///
-/// Scoped to the plane deliberately. These are ordinary mpv properties
-/// everywhere else, nothing caches them there, and no other platform exposes a
-/// UI control for them - so withholding them off Linux would remove the user's
-/// only way to set them and point the log at a control they do not have.
-/// The windowed-VO family. Embedded video is pinned to vo=libmpv (the render
-/// API the plane and every other embedded surface are created against); a
-/// config line switching `vo` — or the `gpu-context`/`gpu-api` it rides on —
-/// makes mpv re-create its output as a separate, uncontrollable window and
-/// orphans the embedded render context. vo=gpu-next is windowed by
-/// construction and compute shaders (ArtCNN) need it, so no embedded vo is
-/// worth accepting; the skip log for these names says that instead of pointing
-/// at the HDR settings.
-const _appEmbeddedOwnedMpvProperties = {'vo', 'gpu-context', 'gpu-api'};
-
-const _appOwnedMpvProperties = {
-  ..._appInterceptedMpvProperties,
-  ..._appEmbeddedOwnedMpvProperties,
-  'target-trc',
-  'target-prim',
-  'target-peak',
-  'tone-mapping',
-};
-
 /// Whether an in-place source reload may start the replacement media.
 ///
 /// Reloading a paused player must not manufacture a new play intent, and an
@@ -794,10 +742,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   // `player.open()` so the semantics are unchanged — we just eat the cost
   // during otherwise-idle setup time.
   Future<void>? _audioFocusFuture;
-  // The custom mpv config as parsed when the current player was set up: what
-  // the player actually received. Per-open tunings that yield to a config line
-  // read this rather than the setting, which can change while the player lives.
-  Map<String, String> _appliedCustomMpvConfig = const {};
   late final String _playbackSessionIdentifier;
   late String _playbackTranscodeSessionId;
 
@@ -1727,9 +1671,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       final playerEngine = PlatformDetector.isAppleTV()
           ? PlayerEngine.mpv
           : settingsService.read(SettingsService.playerEngine);
-      // ExoPlayer is one of the mpv engine's Android backends; under fvp it
-      // is not in play, so every ExoPlayer branch below stays off.
-      final useExoPlayer = playerEngine == PlayerEngine.mpv && settingsService.read(SettingsService.useExoPlayer);
+      final useExoPlayer = playerEngine == PlayerEngine.exoPlayer;
 
       // Kick off getPlaybackData() before the Windows display-mode sync, the
       // music-session teardown in claimVideo(), player construction, and the
@@ -1834,11 +1776,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       if (!mounted || generation != _playerInitializationGeneration) return;
 
       initPhase = 'creating player';
-      final currentPlayer = Player(
-        engine: playerEngine,
-        useExoPlayer: useExoPlayer,
-        hardwareDecoding: enableHardwareDecoding,
-      );
+      final currentPlayer = Player(engine: playerEngine, hardwareDecoding: enableHardwareDecoding);
       attemptPlayer = currentPlayer;
       if (!mounted || generation != _playerInitializationGeneration) return;
       if (Platform.isAndroid) {
@@ -1976,7 +1914,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
       }
 
       // Placement policy is MPV-only and independent of ASS styling. Keep the
-      // last accepted/default value on refusal; custom mpv.conf still wins below.
+      // last accepted/default value on refusal.
       if (!(Platform.isAndroid && useExoPlayer)) {
         try {
           await currentPlayer.setProperty(
@@ -2118,46 +2056,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         await currentPlayer.setProperty('screenshot-directory', '~/Pictures');
       }
 
-      // Before custom mpv.conf, so an `audio-device` line there still wins.
       if (!(Platform.isAndroid && useExoPlayer)) {
         await applyPreferredAudioDevice(currentPlayer, settingsService.read(SettingsService.audioOutputDevice));
-      }
-
-      final customMpvConfig = SettingsService.parseMpvConfigText(settingsService.read(SettingsService.mpvConfigText));
-      _appliedCustomMpvConfig = customMpvConfig;
-      // Only the Linux video plane owns the four real mpv properties, so only
-      // there are they withheld. Elsewhere nothing caches them and a config line
-      // is the user's single way to reach them - dropping it would take away
-      // something that worked, and point at a control that platform does not
-      // show. The two intercepted names are not mpv properties anywhere, so
-      // those stay withheld everywhere.
-      final ownedHere = PlayerNative.usesLinuxVideoPlane ? _appOwnedMpvProperties : _appInterceptedMpvProperties;
-      for (final entry in customMpvConfig.entries) {
-        // Not silently dropped: the user typed this line, so say which one went
-        // unapplied and where to set it instead, at the same level as the other
-        // skipped or failed startup writes below.
-        if (ownedHere.contains(entry.key)) {
-          if (_appEmbeddedOwnedMpvProperties.contains(entry.key)) {
-            appLogger.w(
-              'Skipped custom MPV property ${entry.key}=${entry.value}: the app owns the video '
-              'output on this platform (embedded rendering is vo=libmpv); a windowed VO such as '
-              'gpu-next cannot be used inside the app, so compute shaders like ArtCNN cannot run '
-              'embedded either',
-            );
-          } else {
-            appLogger.w(
-              'Skipped custom MPV property ${entry.key}=${entry.value}: the app owns it, '
-              'set it in the player HDR settings instead',
-            );
-          }
-          continue;
-        }
-        try {
-          await currentPlayer.setProperty(entry.key, entry.value);
-          appLogger.d('Applied custom MPV property: ${entry.key}=${entry.value}');
-        } catch (e) {
-          appLogger.w('Failed to set MPV property ${entry.key}', error: e);
-        }
       }
 
       final maxVolume = settingsService.read(SettingsService.maxVolume);

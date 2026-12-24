@@ -57,7 +57,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$videoControls$en videoControls = Translations$videoControls$en.internal(_root);
 	late final Translations$messages$en messages = Translations$messages$en.internal(_root);
 	late final Translations$subtitlingStyling$en subtitlingStyling = Translations$subtitlingStyling$en.internal(_root);
-	late final Translations$mpvConfig$en mpvConfig = Translations$mpvConfig$en.internal(_root);
 	late final Translations$dialog$en dialog = Translations$dialog$en.internal(_root);
 	late final Translations$profiles$en profiles = Translations$profiles$en.internal(_root);
 	late final Translations$connections$en connections = Translations$connections$en.internal(_root);
@@ -324,9 +323,6 @@ class Translations$screens$en {
 
 	/// en: 'Subtitle Styling'
 	String get subtitleStyling => 'Subtitle Styling';
-
-	/// en: 'mpv.conf'
-	String get mpvConfig => 'mpv.conf';
 
 	/// en: 'Logs'
 	String get logs => 'Logs';
@@ -597,9 +593,6 @@ class Translations$settings$en {
 
 	/// en: 'Blur thumbnails and descriptions for unwatched episodes'
 	String get hideSpoilersDescription => 'Blur thumbnails and descriptions for unwatched episodes';
-
-	/// en: 'Player Engine'
-	String get playerEngine => 'Player Engine';
 
 	/// en: 'fvp'
 	String get fvp => 'fvp';
@@ -2611,69 +2604,6 @@ class Translations$subtitlingStyling$en {
 
 	/// en: 'Video resolution'
 	String get renderResolutionVideo => 'Video resolution';
-}
-
-// Path: mpvConfig
-class Translations$mpvConfig$en {
-	Translations$mpvConfig$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'mpv.conf'
-	String get title => 'mpv.conf';
-
-	/// en: 'Advanced video player settings'
-	String get description => 'Advanced video player settings';
-
-	/// en: 'Presets'
-	String get presets => 'Presets';
-
-	/// en: 'No saved presets'
-	String get noPresets => 'No saved presets';
-
-	/// en: 'Save as Preset...'
-	String get saveAsPreset => 'Save as Preset...';
-
-	/// en: 'Preset Name'
-	String get presetName => 'Preset Name';
-
-	/// en: 'Enter a name for this preset'
-	String get presetNameHint => 'Enter a name for this preset';
-
-	/// en: 'Load'
-	String get loadPreset => 'Load';
-
-	/// en: 'Delete'
-	String get deletePreset => 'Delete';
-
-	/// en: 'Preset saved'
-	String get presetSaved => 'Preset saved';
-
-	/// en: 'Preset loaded'
-	String get presetLoaded => 'Preset loaded';
-
-	/// en: 'Preset deleted'
-	String get presetDeleted => 'Preset deleted';
-
-	/// en: 'Are you sure you want to delete this preset?'
-	String get confirmDeletePreset => 'Are you sure you want to delete this preset?';
-
-	/// en: 'gpu-api=vulkan hwdec=auto # comment'
-	String get configPlaceholder => 'gpu-api=vulkan\nhwdec=auto\n# comment';
-
-	/// en: 'option=value'
-	String get lineHint => 'option=value';
-
-	/// en: 'Add line'
-	String get addLine => 'Add line';
-
-	/// en: 'Remove line'
-	String get removeLine => 'Remove line';
-
-	/// en: 'vo, gpu-context and gpu-api are ignored on Linux: embedded video always renders through vo=libmpv on the video plane, and gpu-next (which compute shaders like ArtCNN need) cannot run embedded.'
-	String get embeddedVoHint => 'vo, gpu-context and gpu-api are ignored on Linux: embedded video always renders through vo=libmpv on the video plane, and gpu-next (which compute shaders like ArtCNN need) cannot run embedded.';
 }
 
 // Path: dialog
@@ -6975,7 +6905,6 @@ extension on Translations {
 			'screens.licenses' => 'Licenses',
 			'screens.switchProfile' => 'Switch Profile',
 			'screens.subtitleStyling' => 'Subtitle Styling',
-			'screens.mpvConfig' => 'mpv.conf',
 			'screens.logs' => 'Logs',
 			'update.available' => 'Update Available',
 			'update.versionAvailable' => ({required Object version}) => 'Version ${version} is available',
@@ -7060,7 +6989,6 @@ extension on Translations {
 			'settings.visualEffectsReducedDescription' => 'Fewer animations and lower-resolution artwork',
 			'settings.hideSpoilers' => 'Hide Spoilers for Unwatched Episodes',
 			'settings.hideSpoilersDescription' => 'Blur thumbnails and descriptions for unwatched episodes',
-			'settings.playerEngine' => 'Player Engine',
 			'settings.fvp' => 'fvp',
 			'settings.playerBackend' => 'Player Backend',
 			'settings.exoPlayer' => 'ExoPlayer',
@@ -7397,10 +7325,10 @@ extension on Translations {
 			'fileInfo.chromaSubsampling' => 'Chroma Subsampling',
 			'fileInfo.chromaLocation' => 'Chroma Location',
 			'fileInfo.scanType' => 'Scan Type',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.interlaced' => 'Interlaced',
 			'fileInfo.anamorphic' => 'Anamorphic',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.referenceFrames' => 'Reference Frames',
 			'fileInfo.dynamicRange' => 'Dynamic Range',
 			'fileInfo.dolbyVision' => 'Dolby Vision',
@@ -7728,24 +7656,6 @@ extension on Translations {
 			'subtitlingStyling.renderResolution' => 'Render Resolution',
 			'subtitlingStyling.renderResolutionScreen' => 'Screen resolution',
 			'subtitlingStyling.renderResolutionVideo' => 'Video resolution',
-			'mpvConfig.title' => 'mpv.conf',
-			'mpvConfig.description' => 'Advanced video player settings',
-			'mpvConfig.presets' => 'Presets',
-			'mpvConfig.noPresets' => 'No saved presets',
-			'mpvConfig.saveAsPreset' => 'Save as Preset...',
-			'mpvConfig.presetName' => 'Preset Name',
-			'mpvConfig.presetNameHint' => 'Enter a name for this preset',
-			'mpvConfig.loadPreset' => 'Load',
-			'mpvConfig.deletePreset' => 'Delete',
-			'mpvConfig.presetSaved' => 'Preset saved',
-			'mpvConfig.presetLoaded' => 'Preset loaded',
-			'mpvConfig.presetDeleted' => 'Preset deleted',
-			'mpvConfig.confirmDeletePreset' => 'Are you sure you want to delete this preset?',
-			'mpvConfig.configPlaceholder' => 'gpu-api=vulkan\nhwdec=auto\n# comment',
-			'mpvConfig.lineHint' => 'option=value',
-			'mpvConfig.addLine' => 'Add line',
-			'mpvConfig.removeLine' => 'Remove line',
-			'mpvConfig.embeddedVoHint' => 'vo, gpu-context and gpu-api are ignored on Linux: embedded video always renders through vo=libmpv on the video plane, and gpu-next (which compute shaders like ArtCNN need) cannot run embedded.',
 			'dialog.confirmAction' => 'Confirm Action',
 			'profiles.addPlebeianProfile' => 'Add Plebeian profile',
 			'profiles.switchingProfile' => 'Switching profile…',
@@ -7911,8 +7821,6 @@ extension on Translations {
 			'discover.titleCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} title', other: '${n} titles', ), 
 			'discover.person.born' => 'Born',
 			'discover.person.died' => 'Died',
-			_ => null,
-		} ?? switch (path) {
 			'discover.person.birthplace' => 'Birthplace',
 			'discover.person.dateWithAge' => ({required Object date, required Object age}) => '${date} (age ${age})',
 			'discover.person.dateWithAgeAtDeath' => ({required Object date, required Object age}) => '${date} (aged ${age})',
@@ -7933,6 +7841,8 @@ extension on Translations {
 			'errors.reasonRefused' => 'the server refused the request',
 			'errors.reasonNotFound' => 'the item is no longer on the server',
 			'errors.reasonServerError' => 'the server reported an error',
+			_ => null,
+		} ?? switch (path) {
 			'errors.reasonCancelled' => 'the request was cancelled',
 			'errors.reasonUnexpected' => 'an unexpected error occurred',
 			'libraries.title' => 'Libraries',
@@ -8425,8 +8335,6 @@ extension on Translations {
 			'downloads.downloadNow' => 'Download',
 			'downloads.deleteDownload' => 'Delete download',
 			'downloads.retryDownload' => 'Retry download',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.downloadQueued' => 'Download queued',
 			'downloads.downloadResumed' => 'Download resumed',
 			'downloads.serverErrorBitrate' => 'Server error: file may exceed the remote bitrate limit',
@@ -8447,6 +8355,8 @@ extension on Translations {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Downloaded ${file} - Click to complete',
 			'downloads.partialDownloadClickToComplete' => 'Partially downloaded - Click to complete',
 			'downloads.deleting' => 'Deleting...',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Deleting ${title}... (${current} of ${total})',
 			'downloads.queuedTooltip' => 'Queued',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Queued ${files}',
