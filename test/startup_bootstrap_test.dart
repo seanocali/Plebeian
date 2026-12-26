@@ -82,11 +82,8 @@ void main() {
     await tester.pump();
   });
 
-  // The window behind Flutter already holds the launch colour: on Android
-  // `PlebeianActivity` restores the persisted one and the television resource
-  // qualifier pins the default to black. Anything the loading frame paints
-  // over it lasts the whole gate, so #1833 saw a near-white #F7F7F8 sheet in
-  // place of a black TV splash.
+  // Android supplies its own launch colour until the first image decodes.
+  // A light desktop theme must also keep the dark artwork visible.
   const windowKey = Key('window');
   const launchScreen = Color(0xFF123456);
 
@@ -98,7 +95,7 @@ void main() {
       bytes = (await image.toByteData())!;
       image.dispose();
     });
-    // Top-left corner in rawRgba: outside the centred progress indicator.
+    // Sample the top-left pixel outside the controls.
     return Color.fromARGB(bytes.getUint8(3), bytes.getUint8(0), bytes.getUint8(1), bytes.getUint8(2)).toARGB32();
   }
 
@@ -109,7 +106,7 @@ void main() {
 
   ThemeData bootstrapTheme(WidgetTester tester) => Theme.of(tester.element(find.byKey(startupBootstrapProgressKey)));
 
-  testWidgets('the loading frame leaves the platform launch screen visible', (tester) async {
+  testWidgets('the loading frame keeps the native backdrop during decode and rotates the artwork', (tester) async {
     final completion = Completer<int>();
 
     await tester.pumpWidget(
@@ -124,13 +121,18 @@ void main() {
     );
 
     expect(find.byKey(startupBootstrapProgressKey), findsOneWidget);
-    expect(await windowPixel(tester), launchScreen.toARGB32());
+    expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor, Colors.transparent);
+    expect(find.image(const AssetImage('assets/splash/plebeian-landscape.png')), findsOneWidget);
+    tester.view.physicalSize = const Size(390, 844);
+    addTearDown(tester.view.resetPhysicalSize);
+    await tester.pump();
+    expect(find.image(const AssetImage('assets/splash/plebeian-portrait.png')), findsOneWidget);
 
     completion.complete(1);
     await tester.pump();
   });
 
-  testWidgets('the loading frame paints a background where nothing is behind Flutter', (tester) async {
+  testWidgets('the loading frame covers the platform background on desktop', (tester) async {
     final completion = Completer<int>();
 
     await tester.pumpWidget(
@@ -143,7 +145,8 @@ void main() {
       ),
     );
 
-    expect(await windowPixel(tester), designTheme(Brightness.dark).scaffoldBackgroundColor.toARGB32());
+    expect(tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor, isNull);
+    expect(await windowPixel(tester), isNot(launchScreen.toARGB32()));
 
     completion.complete(1);
     await tester.pump();
@@ -405,7 +408,7 @@ void main() {
     expect(find.byKey(startupFailureRestartKey), findsOneWidget);
   });
 
-  testWidgets('the restart state survives and still allows uploading the diagnostic', (tester) async {
+  testWidgets('the restart state survives and still allows reporting the problem', (tester) async {
     await tester.pumpWidget(
       StartupBootstrap<int>(
         initialize: () async => throw CorruptPreferenceStoreException(const FormatException('bad'), StackTrace.current),
@@ -418,10 +421,10 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    // Copy and Upload stay live — the whole point of the failure screen is
+    // Copy and Report stay live — the whole point of the failure screen is
     // that a stuck user can still get the diagnostic out.
     expect(find.byKey(startupFailureCopyKey), findsOneWidget);
-    expect(find.byKey(startupFailureUploadKey), findsOneWidget);
+    expect(find.byKey(startupFailureReportKey), findsOneWidget);
   });
 
   testWidgets('repair receives a context below the bootstrap MaterialApp that can show its dialogs', (tester) async {

@@ -10,6 +10,7 @@ import '../../media/ids.dart';
 import '../../media/media_item.dart';
 import '../../mixins/context_menu_tap_mixin.dart';
 import '../../services/music/music_playback_service.dart';
+import '../../theme/media_colors.dart';
 import '../../theme/mono_motion.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/media_image_helper.dart';
@@ -285,6 +286,7 @@ class _MiniPlayerCardState extends State<_MiniPlayerCard> with ContextMenuTapMix
     final isPlaying = context.select<MusicPlaybackService, bool>((s) => s.isPlaying);
     final client = context.tryGetMediaClientWithFallback(serverIdOrNull(widget.track.serverId));
     final artist = widget.track.trackArtistTitle;
+    final accent = MediaColors.focus(context);
 
     Widget card = Material(
       color: tk.surface,
@@ -372,7 +374,7 @@ class _MiniPlayerCardState extends State<_MiniPlayerCard> with ContextMenuTapMix
                           ),
                         FocusableAction(
                           icon: isPlaying ? Icons.pause : Icons.play_arrow,
-                          iconColor: tk.text,
+                          iconColor: accent,
                           tooltip: isPlaying ? t.common.pause : t.common.play,
                           onPressed: () => unawaited(service.togglePlayPause()),
                         ),
@@ -422,18 +424,14 @@ class _MiniPlayerCardState extends State<_MiniPlayerCard> with ContextMenuTapMix
   }
 }
 
-/// Isolated progress leaf — positionStream ticks rebuild only this
-/// background layer, never the card content above it. The played fraction
-/// renders as a subtle full-height tint that fills the card left-to-right —
-/// deliberately the card's only progress display; precise seeking lives on
-/// the now-playing screen's seek bar.
+/// Only the progress strip rebuilds as the playback clock ticks.
 class _MiniPlayerProgress extends StatelessWidget {
   const _MiniPlayerProgress({super.key});
 
   @override
   Widget build(BuildContext context) {
     final service = context.read<MusicPlaybackService>();
-    final tk = tokens(context);
+    final accent = MediaColors.focus(context);
     return StreamBuilder<Duration>(
       stream: service.positionStream,
       builder: (context, snapshot) {
@@ -441,11 +439,16 @@ class _MiniPlayerProgress extends StatelessWidget {
         final durationMs = service.duration?.inMilliseconds ?? 0;
         final fraction = durationMs <= 0 ? 0.0 : (position.inMilliseconds / durationMs).clamp(0.0, 1.0);
         return Align(
-          alignment: .centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           child: FractionallySizedBox(
             widthFactor: fraction,
             heightFactor: 1,
-            child: ColoredBox(color: tk.text.withValues(alpha: 0.08)),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: accent.withValues(alpha: 0.06),
+                border: Border(bottom: BorderSide(color: accent, width: 3)),
+              ),
+            ),
           ),
         );
       },

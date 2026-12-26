@@ -80,7 +80,7 @@ void main() {
         same(userStore),
         reason: 'a parent-domain match must stop at a label boundary',
       );
-      for (final fixed in ['plex.tv', 'app.plex.tv', 'PLEX.TV', 'ice.example.com', 'api.github.com']) {
+      for (final fixed in ['plex.tv', 'app.plex.tv', 'PLEX.TV', 'api.github.com']) {
         expect(CertificateTrust.contextFor(fixed), isNull, reason: fixed);
       }
     });

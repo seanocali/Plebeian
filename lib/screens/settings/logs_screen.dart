@@ -1,24 +1,21 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart' show SelectedContent;
-import 'package:plebeian/utils/media_server_http_client.dart';
 import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
 import '../../focus/focusable_action_bar.dart';
-import '../../widgets/dialog_action_button.dart';
+import '../../widgets/problem_report_dialog.dart';
 import '../../widgets/app_icon.dart';
 import '../../focus/key_event_utils.dart';
 import '../../navigation/page_refresh_shortcut.dart';
 import '../../i18n/strings.g.dart';
 import '../../mixins/mounted_set_state_mixin.dart';
-import '../../utils/dialogs.dart';
 import '../../main.dart' show gitCommit;
 import '../../services/background_work_diagnostics_service.dart';
 import '../../services/device_performance.dart';
-import '../../services/log_upload_service.dart';
+import '../../services/diagnostic_text.dart';
 import '../../services/startup_diagnostics.dart';
 import '../../services/video_decode_capabilities.dart';
 import '../../utils/app_logger.dart';
@@ -96,9 +93,8 @@ class _LogRecordState extends State<_LogRecord> {
 }
 
 class LogsScreen extends StatefulWidget {
-  const LogsScreen({super.key, this.httpClient, this.deviceInfoPlugin});
+  const LogsScreen({super.key, this.deviceInfoPlugin});
 
-  final MediaServerHttpClient? httpClient;
   final DeviceInfoPlugin? deviceInfoPlugin;
 
   @override
@@ -113,8 +109,6 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
   // D-pad/Tab stop between the action bar and the scrollable body.
   final FocusNode _selectionFocusNode = FocusNode(skipTraversal: true, debugLabel: 'logs-selection');
   final _RecordSelectionDelegate _recordSelection = _RecordSelectionDelegate();
-
-  MediaServerHttpClient get _httpClient => widget.httpClient ?? httpClient;
 
   @override
   void initState() {
@@ -142,7 +136,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
         buffer.writeln('TV mode: yes$suffix');
       }
       // Renderer + effects tier turn "did the reduced tier engage on this
-      // device" into something answerable from any uploaded log (#1349).
+      // device" into something answerable from any exported log (#1349).
       String renderer;
       try {
         renderer = await const MethodChannel('com.plebeian/theme').invokeMethod<String>('getRenderer') ?? 'unknown';
@@ -151,7 +145,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
       }
       buffer.writeln('Renderer: $renderer');
       // "Are downloads allowed to run in the background" is the single most
-      // asked support question; answering it from the uploaded log turns a
+      // asked support question; answering it from the exported log turns a
       // four-message thread into one reply.
       final backgroundWork = BackgroundWorkDiagnosticsService.instance;
       await backgroundWork.refresh();
@@ -198,7 +192,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
     return '$hour:$minute:$second.$millisecond';
   }
 
-  /// Whether there is anything worth copying, uploading or clearing.
+  /// Whether there is anything worth copying or clearing.
   ///
   /// A launch that failed the startup gate leaves an empty in-memory buffer —
   /// that process is gone — but does leave a persisted record. Gating the
@@ -208,7 +202,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
 
   Future<void> _clearLogs() async {
     // The startup record is part of the same diagnostic payload, so clearing
-    // logs drops it too, or it would silently reappear in the next upload.
+    // logs drops it too, or it would silently reappear in the next export.
     // Awaited before rebuilding so the banner cannot survive the clear.
     await StartupDiagnosticsStore.clear();
     if (!mounted) return;
@@ -219,7 +213,7 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
     showSuccessSnackBar(context, t.messages.logsCleared);
   }
 
-  String _formatAllLogs({int? maxBytes}) {
+  String _formatAllLogs() {
     final sections = <String>[
       if (_deviceInfo.isNotEmpty) _deviceInfo,
       // A launch that failed the startup gate leaves no in-memory log at all —
@@ -244,77 +238,18 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
         logs.write('\nStack trace:\n${log.stackTrace}');
       }
     }
-    final logText = logs.toString();
-    return maxBytes == null
-        ? '$header$logText'
-        : constrainLogUploadPayload(header: header, logs: logText, maxBytes: maxBytes);
+    return constrainDiagnosticText(header: header, logs: logs.toString(), maxBytes: _maxClipboardBytes);
   }
 
   /// Android binder transactions are capped around 1 MiB and
   /// `Clipboard.setData` crosses one; an oversized payload aborts with
   /// TransactionTooLargeException. UTF-16 parceling can double the UTF-8
-  /// size, so stay well below the limit. Trimming keeps the newest lines,
-  /// matching the upload path.
+  /// size, so stay well below the limit. Trimming keeps the newest lines.
   static const int _maxClipboardBytes = 256 * 1024;
 
   void _copyAllLogs() {
-    Clipboard.setData(ClipboardData(text: _formatAllLogs(maxBytes: _maxClipboardBytes)));
+    Clipboard.setData(ClipboardData(text: _formatAllLogs()));
     showSuccessSnackBar(context, t.messages.logsCopied);
-  }
-
-  Future<void> _uploadLogs() async {
-    final logText = _formatAllLogs(maxBytes: maxLogUploadBytes);
-
-    showLoadingDialog(context);
-
-    try {
-      final id = await uploadDiagnosticText(logText, client: _httpClient);
-
-      if (!mounted) return;
-      Navigator.of(context).pop(); // dismiss loading
-
-      unawaited(
-        showScopedDialog<void>(
-          context: context,
-          builder: (ctx) => AlertDialog(
-            title: Text(t.messages.logsUploaded),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('${t.messages.logId}:'),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: SelectableText(
-                        id,
-                        style: const TextStyle(fontWeight: .bold, fontFamily: 'monospace', fontSize: 18),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    IconButton(
-                      icon: const AppIcon(Icons.content_copy, size: 20),
-                      onPressed: () {
-                        Clipboard.setData(ClipboardData(text: id));
-                        showSuccessSnackBar(context, t.messages.logsCopied);
-                      },
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            actions: [
-              DialogActionButton(autofocus: true, onPressed: () => Navigator.of(ctx).pop(), label: t.common.close),
-            ],
-          ),
-        ),
-      );
-    } catch (_) {
-      if (!mounted) return;
-      Navigator.of(context).pop(); // dismiss loading
-      showErrorSnackBar(context, t.messages.logsUploadFailed);
-    }
   }
 
   Color _getLevelColor(Level level) {
@@ -479,15 +414,12 @@ class _LogsScreenState extends State<LogsScreen> with MountedSetStateMixin {
                         actions: [
                           FocusableActionBar(
                             actions: [
+                              FocusableAction(icon: Icons.refresh, tooltip: t.common.refresh, onPressed: _loadLogs),
                               FocusableAction(
-                                icon: Icons.refresh,
-                                tooltip: t.common.refresh,
-                                onPressed: _loadLogs,
-                              ),
-                              FocusableAction(
-                                icon: Icons.upload,
-                                tooltip: t.logs.uploadLogs,
-                                onPressed: _hasDiagnostics ? _uploadLogs : null,
+                                icon: Icons.bug_report,
+                                tooltip: t.logs.reportProblem,
+                                onPressed: () =>
+                                    showProblemReport(context, _formatAllLogs()),
                               ),
                               FocusableAction(
                                 icon: Icons.content_copy,

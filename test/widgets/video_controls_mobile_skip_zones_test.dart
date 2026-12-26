@@ -259,7 +259,7 @@ void main() {
     // #2425: five seconds from the end, a 10s skip travels five. The readout
     // says so, and a second pair at the end adds nothing to it — and dispatches
     // nothing: a seek to the position already occupied would re-poke the
-    // end-of-item trigger and announce itself to a Watch Together room.
+    // end-of-item trigger again.
     player.setPosition(const Duration(minutes: 44, seconds: 55));
     await pumpControls(tester);
 

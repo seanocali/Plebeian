@@ -12,6 +12,7 @@ import 'package:plebeian/services/settings_service.dart';
 import 'package:plebeian/theme/design_theme.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/media_card.dart';
+import 'package:plebeian/widgets/optimized_media_image.dart';
 import 'package:plebeian/widgets/hub_section.dart';
 import 'package:plebeian/utils/layout_constants.dart';
 import 'package:plebeian/widgets/media_grid_delegate.dart';
@@ -241,13 +242,55 @@ void main() {
     expect(mediaCard.width, 240);
   });
 
-  testWidgets('Recently Added episodes show posters while other rows keep thumbnails', (tester) async {
+  test('wide rows fall back to series art when an episode still is missing', () {
+    final episode = testMediaItem(
+      kind: MediaKind.episode,
+      grandparentArtPath: '/series-wide.jpg',
+      grandparentThumbPath: '/series.jpg',
+    );
+    expect(episode.posterThumb(mode: EpisodePosterMode.episodeThumbnail, mixedHubContext: true), '/series-wide.jpg');
+    expect(episode.posterThumb(mode: EpisodePosterMode.seriesPoster), '/series.jpg');
+  });
+
+  testWidgets('movie rows switch artwork and dimensions independently of episode style', (tester) async {
+    await SettingsService.instance.write(SettingsService.episodePosterMode, EpisodePosterMode.episodeThumbnail);
+    final movie = testMediaItem(title: 'Film', thumbPath: '/poster.jpg', artPath: '/backdrop.jpg');
+    final hub = MediaHub(id: 'continue_watching', title: 'Continue Watching', type: 'movie', items: [movie], size: 1);
+    await tester.pumpWidget(
+      _TestApp(
+        child: HubSection(hub: hub, focusMemory: HubFocusMemory()),
+      ),
+    );
+
+    String? imagePath() => tester
+        .widget<OptimizedMediaImage>(
+          find.descendant(of: find.byType(MediaCard), matching: find.byType(OptimizedMediaImage)).first,
+        )
+        .imagePath;
+    final artwork = find.descendant(of: find.byType(MediaCard), matching: find.byType(ClipRRect)).first;
+    expect(tester.getSize(artwork).aspectRatio, closeTo(2 / 3, 0.001));
+    expect(imagePath(), '/poster.jpg');
+
+    await SettingsService.instance.write(SettingsService.episodePosterMode, EpisodePosterMode.seriesPoster);
+    await SettingsService.instance.write(SettingsService.movieThumbnails, true);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(artwork).aspectRatio, closeTo(16 / 9, 0.001));
+    expect(imagePath(), '/backdrop.jpg');
+    expect(movie.posterThumbFallback(movieThumbnails: true), '/poster.jpg');
+    await SettingsService.instance.write(SettingsService.movieThumbnails, false);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(artwork).aspectRatio, closeTo(2 / 3, 0.001));
+    expect(imagePath(), '/poster.jpg');
+  });
+
+  testWidgets('Continue Watching and On Deck follow the episode style live', (tester) async {
     final episode = testMediaItem(
       id: 'episode',
       backend: MediaBackend.plex,
       kind: MediaKind.episode,
       title: 'Episode',
       thumbPath: '/still.jpg',
+      parentThumbPath: '/season.jpg',
       grandparentThumbPath: '/poster.jpg',
     );
     Future<MediaCard> cardIn(String hubId) async {
@@ -263,7 +306,19 @@ void main() {
       return tester.widget<MediaCard>(find.byType(MediaCard));
     }
 
-    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
+    final resume = await cardIn('continue_watching');
+    expect(resume.episodePosterModeOverride, EpisodePosterMode.seriesPoster);
+    expect(resume.mixedHubContext, isFalse);
+    await SettingsService.instance.write(SettingsService.episodePosterMode, EpisodePosterMode.seasonPoster);
+    await tester.pumpAndSettle();
+    final seasonCard = tester.widget<MediaCard>(find.byType(MediaCard));
+    expect(episode.posterThumb(mode: seasonCard.episodePosterModeOverride!), '/season.jpg');
+    await SettingsService.instance.write(SettingsService.episodePosterMode, EpisodePosterMode.episodeThumbnail);
+    await tester.pumpAndSettle();
+    final wideCard = tester.widget<MediaCard>(find.byType(MediaCard));
+    expect(wideCard.episodePosterModeOverride, EpisodePosterMode.episodeThumbnail);
+    expect(wideCard.width, greaterThan(resume.width!));
+    expect(episode.posterThumb(mode: wideCard.episodePosterModeOverride!), '/still.jpg');
     final recent = await cardIn('home.television.recent');
     expect(recent.episodePosterModeOverride, EpisodePosterMode.seriesPoster);
     final other = await cardIn('tv.ondeck.1');

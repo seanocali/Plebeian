@@ -1,9 +1,6 @@
 import 'dart:async';
 
-/// Error types that can occur in peer services.
-///
-/// This is a superset covering both Watch Together relay errors and
-/// Companion Remote direct-connection errors.
+/// Connection errors for the companion remote.
 enum PeerErrorType {
   connectionFailed,
   peerDisconnected,

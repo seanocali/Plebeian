@@ -216,13 +216,13 @@ class _Translations$settings$uz extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Sozlamalar';
-	@override String get supportDeveloper => 'Plebeian-ni qoʻllab-quvvatlash';
-	@override String get supportDeveloperDescription => 'Dasturchini Liberapay orqali qoʻllab-quvvatlang';
 	@override String get language => 'Til';
 	@override String get appearance => 'Tashqi koʻrinish';
 	@override String get videoPlayback => 'Video ijrosi';
 	@override String get videoPlaybackDescription => 'Ijro parametrlarini sozlang';
 	@override String get advanced => 'Kengaytirilgan';
+	@override String get moviePosterMode => 'Film poster stili';
+	@override String get moviePoster => 'Poster';
 	@override String get episodePosterMode => 'Qism poster stili';
 	@override String get seriesPoster => 'Serial posteri';
 	@override String get seasonPoster => 'Mavsum posteri';
@@ -263,8 +263,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Yon menyu ochiq holatda qoladi, kontent maydoni unga moslashadi';
 	@override String get showUnwatchedCount => 'Koʻrilmaganlar sonini koʻrsatish';
 	@override String get showUnwatchedCountDescription => 'Seriallar va mavsumlarda koʻrilmagan qismlar sonini koʻrsatish';
-	@override String get theme => 'Mavzu';
-	@override String get themeDefault => 'Standart';
 	@override String get trendyRoundCorners => 'Zamonaviy yumaloq burchaklar';
 	@override String get trendyRoundCornersDescription => 'Posterlar, miniatyuralar va yon menyuning burchaklarini yumaloqlash';
 	@override String get showWatchedIndicators => 'Koʻrilgan belgilarni koʻrsatish';
@@ -338,7 +336,6 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get debugLogging => 'Nosozliklarni aniqlash jurnali';
 	@override String get debugLoggingDescription => 'Muammolarni hal qilish uchun batafsil jurnal yuritishni yoqing';
 	@override String get viewLogs => 'Jurnallarni koʻrish';
-	@override String get viewLogsDescription => 'Ilova jurnallarini koʻrish';
 	@override String get clearImageCache => 'Rasm keshini tozalash';
 	@override String get clearImageCacheDescription => 'Keshlangan rasm va eskizlarni tozalaydi. Qayta yuklab olinmaguncha rasmlar sekinroq ochilishi mumkin.';
 	@override String get clearImageCacheSuccess => 'Rasm keshi muvaffaqiyatli tozalandi';
@@ -498,7 +495,7 @@ class _Translations$settings$uz extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Navigatsiya belgilarining ostida matnni koʻrsatish';
 	@override String get startupSection => 'Boshlangʻich boʻlim';
 	@override String get showExploreTab => 'Kashf qilish varagʻini koʻrsatish';
-	@override String get showExploreTabDescription => 'Plex Discover va ulangan kuzatuvchilardagi kontent bilan Kashf qilish varagʻini koʻrsatish';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Jonli TV-da tanlangan kanallarni standart qilish';
 	@override String get liveTvDefaultFavoritesDescription => 'Jonli TV ochilganda faqat tanlangan kanallarni koʻrsatish';
 	@override String get general => 'Umumiy';
@@ -980,9 +977,6 @@ class _Translations$messages$uz extends Translations$messages$en {
 	@override String get serverBusyBody => 'Server bu faylni uzatishni qayta-qayta rad etdi (HTTP 503). U qayta ishga tushayotgan yoki band boʻlishi, yoxud fayl saqlanadigan xotira oflayn boʻlishi mumkin. Birozdan keyin qaytadan urinib koʻring. Muammo davom etsa, server egasidan server va fayl xotirasini tekshirishni soʻrang.';
 	@override String get playbackNotAllowedTitle => 'Ijro etishga ruxsat berilmagan';
 	@override String get playbackNotAllowedBody => 'Server bu elementni uzatishni rad etdi (HTTP 403). Hisobingizda uni ijro etishga ruxsat boʻlmasligi yoki server ijroga faqat oʻzining mahalliy tarmogʻida ruxsat berishi mumkin.';
-	@override String get logsUploaded => 'Jurnallar yuklandi';
-	@override String get logsUploadFailed => 'Jurnallarni yuklab boʻlmadi';
-	@override String get logId => 'Jurnal ID-si';
 	@override String get burnedSubtitlesUseMenu => 'Subtitrlar bu oqim tasviriga singdirilgan. Ularni subtitr menyusidan oʻzgartiring.';
 	@override String get noVideoUrl => 'Video URL mavjud emas';
 	@override String get playbackNoMediaSources => 'Server ijro etiladigan media manbalarini qaytarmadi';
@@ -1343,7 +1337,11 @@ class _Translations$logs$uz extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Jurnallarni tozalash';
 	@override String get copyLogs => 'Jurnallarni nusxalash';
-	@override String get uploadLogs => 'Jurnallarni yuklash';
+	@override String get reportProblem => 'Muammo haqida xabar berish';
+	@override String get saveLogs => 'Jurnallarni saqlash';
+	@override String get openIssue => 'GitHub’ni ochish';
+	@override String get saved => 'Jurnallar saqlandi';
+	@override String get reviewReport => 'GitHub hisobotlari hammaga ochiq. Fayl biriktirish yoki matn joylashdan oldin shaxsiy ma’lumotlarni tekshiring. Faqat ilova versiyasi avtomatik kiritiladi.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$uz extends Translations$startup$en {
 	@override String get hideDetails => 'Tafsilotlarni yashirish';
 	@override String get copyDetails => 'Tafsilotlarni nusxalash';
 	@override String get detailsCopied => 'Tafsilotlar buferga nusxalandi';
-	@override String get uploadDetails => 'Tafsilotlarni yuklash';
 	@override String get repairStorage => 'Saqlashni tiklash';
 	@override String get repairTitle => 'Saqlangan maʼlumotlar tikilsinmi?';
 	@override String get repairBodyCommon => 'Plebeianning sozlamalar fayli shikastlangan va uni oʻqib boʻlmaydi. Tiklash barcha sozlamalarni standart holatiga qaytaradi.';
@@ -2918,13 +2915,13 @@ extension on TranslationsUz {
 			'update.latestVersion' => 'Sizda eng soʻnggi versiya oʻrnatilgan',
 			'update.checkFailed' => 'Yangilanishlarni tekshirish imkoni boʻlmadi',
 			'settings.title' => 'Sozlamalar',
-			'settings.supportDeveloper' => 'Plebeian-ni qoʻllab-quvvatlash',
-			'settings.supportDeveloperDescription' => 'Dasturchini Liberapay orqali qoʻllab-quvvatlang',
 			'settings.language' => 'Til',
 			'settings.appearance' => 'Tashqi koʻrinish',
 			'settings.videoPlayback' => 'Video ijrosi',
 			'settings.videoPlaybackDescription' => 'Ijro parametrlarini sozlang',
 			'settings.advanced' => 'Kengaytirilgan',
+			'settings.moviePosterMode' => 'Film poster stili',
+			'settings.moviePoster' => 'Poster',
 			'settings.episodePosterMode' => 'Qism poster stili',
 			'settings.seriesPoster' => 'Serial posteri',
 			'settings.seasonPoster' => 'Mavsum posteri',
@@ -2965,8 +2962,6 @@ extension on TranslationsUz {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Yon menyu ochiq holatda qoladi, kontent maydoni unga moslashadi',
 			'settings.showUnwatchedCount' => 'Koʻrilmaganlar sonini koʻrsatish',
 			'settings.showUnwatchedCountDescription' => 'Seriallar va mavsumlarda koʻrilmagan qismlar sonini koʻrsatish',
-			'settings.theme' => 'Mavzu',
-			'settings.themeDefault' => 'Standart',
 			'settings.trendyRoundCorners' => 'Zamonaviy yumaloq burchaklar',
 			'settings.trendyRoundCornersDescription' => 'Posterlar, miniatyuralar va yon menyuning burchaklarini yumaloqlash',
 			'settings.showWatchedIndicators' => 'Koʻrilgan belgilarni koʻrsatish',
@@ -3040,7 +3035,6 @@ extension on TranslationsUz {
 			'settings.debugLogging' => 'Nosozliklarni aniqlash jurnali',
 			'settings.debugLoggingDescription' => 'Muammolarni hal qilish uchun batafsil jurnal yuritishni yoqing',
 			'settings.viewLogs' => 'Jurnallarni koʻrish',
-			'settings.viewLogsDescription' => 'Ilova jurnallarini koʻrish',
 			'settings.clearImageCache' => 'Rasm keshini tozalash',
 			'settings.clearImageCacheDescription' => 'Keshlangan rasm va eskizlarni tozalaydi. Qayta yuklab olinmaguncha rasmlar sekinroq ochilishi mumkin.',
 			'settings.clearImageCacheSuccess' => 'Rasm keshi muvaffaqiyatli tozalandi',
@@ -3200,7 +3194,7 @@ extension on TranslationsUz {
 			'settings.showNavBarLabelsDescription' => 'Navigatsiya belgilarining ostida matnni koʻrsatish',
 			'settings.startupSection' => 'Boshlangʻich boʻlim',
 			'settings.showExploreTab' => 'Kashf qilish varagʻini koʻrsatish',
-			'settings.showExploreTabDescription' => 'Plex Discover va ulangan kuzatuvchilardagi kontent bilan Kashf qilish varagʻini koʻrsatish',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Jonli TV-da tanlangan kanallarni standart qilish',
 			'settings.liveTvDefaultFavoritesDescription' => 'Jonli TV ochilganda faqat tanlangan kanallarni koʻrsatish',
 			'settings.general' => 'Umumiy',
@@ -3331,11 +3325,11 @@ extension on TranslationsUz {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision versiyasi',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision qatlamlari',
 			'fileInfo.baseLayerCompatibility' => 'Asosiy qatlam mosligi',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC bit oqimi',
 			'fileInfo.nalLengthSize' => 'NAL uzunlik oʻlchami',
 			'fileInfo.scalingMatrix' => 'Maxsus masshtablash matritsasi',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Oqim identifikatori',
 			'fileInfo.streamIndex' => 'Oqim indeksi',
 			'fileInfo.streamId' => 'Oqim ID-si',
@@ -3613,9 +3607,6 @@ extension on TranslationsUz {
 			'messages.serverBusyBody' => 'Server bu faylni uzatishni qayta-qayta rad etdi (HTTP 503). U qayta ishga tushayotgan yoki band boʻlishi, yoxud fayl saqlanadigan xotira oflayn boʻlishi mumkin. Birozdan keyin qaytadan urinib koʻring. Muammo davom etsa, server egasidan server va fayl xotirasini tekshirishni soʻrang.',
 			'messages.playbackNotAllowedTitle' => 'Ijro etishga ruxsat berilmagan',
 			'messages.playbackNotAllowedBody' => 'Server bu elementni uzatishni rad etdi (HTTP 403). Hisobingizda uni ijro etishga ruxsat boʻlmasligi yoki server ijroga faqat oʻzining mahalliy tarmogʻida ruxsat berishi mumkin.',
-			'messages.logsUploaded' => 'Jurnallar yuklandi',
-			'messages.logsUploadFailed' => 'Jurnallarni yuklab boʻlmadi',
-			'messages.logId' => 'Jurnal ID-si',
 			'messages.burnedSubtitlesUseMenu' => 'Subtitrlar bu oqim tasviriga singdirilgan. Ularni subtitr menyusidan oʻzgartiring.',
 			'messages.noVideoUrl' => 'Video URL mavjud emas',
 			'messages.playbackNoMediaSources' => 'Server ijro etiladigan media manbalarini qaytarmadi',
@@ -3845,14 +3836,14 @@ extension on TranslationsUz {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Savatni tozalab boʻlmadi: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" tahlil qilinmoqda...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" uchun tahlil boshlandi',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Tahlil qilib boʻlmadi: ${error}',
 			'libraries.noLibrariesFound' => 'Kutubxonalar topilmadi',
 			'libraries.allLibrariesHidden' => 'Barcha kutubxonalar yashirilgan',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Yashirin kutubxonalar (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Ushbu kutubxona boʻsh',
 			'libraries.noItemsMatchFilters' => 'Filtrlarga mos keladigan elementlar topilmadi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Filtrlarni qayta oʻrnatish',
 			'libraries.all' => 'Barchasi',
 			'libraries.clearAll' => 'Barchasini tozalash',
@@ -3960,7 +3951,11 @@ extension on TranslationsUz {
 			'hubDetail.noItemsFound' => 'Elementlar topilmadi',
 			'logs.clearLogs' => 'Jurnallarni tozalash',
 			'logs.copyLogs' => 'Jurnallarni nusxalash',
-			'logs.uploadLogs' => 'Jurnallarni yuklash',
+			'logs.reportProblem' => 'Muammo haqida xabar berish',
+			'logs.saveLogs' => 'Jurnallarni saqlash',
+			'logs.openIssue' => 'GitHub’ni ochish',
+			'logs.saved' => 'Jurnallar saqlandi',
+			'logs.reviewReport' => 'GitHub hisobotlari hammaga ochiq. Fayl biriktirish yoki matn joylashdan oldin shaxsiy ma’lumotlarni tekshiring. Faqat ilova versiyasi avtomatik kiritiladi.',
 			'startup.failedTitle' => 'Plebeian ishga tusha olmadi',
 			'startup.failedBody' => 'Ishga tushirish paytida nimadir xato ketdi. Quyidagi tafsilotlar aynan nima muvaffaqiyatsiz boʻlganini koʻrsatadi.',
 			'startup.failedBodyRepairable' => 'Plebeianning saqlangan sozlamalar fayli shikastlangan va Plebeian ishga tushishidan oldin uni qayta tiklash kerak. Qayta urinish yordam bermaydi — Saqlashni tiklashni tanlang.',
@@ -3969,7 +3964,6 @@ extension on TranslationsUz {
 			'startup.hideDetails' => 'Tafsilotlarni yashirish',
 			'startup.copyDetails' => 'Tafsilotlarni nusxalash',
 			'startup.detailsCopied' => 'Tafsilotlar buferga nusxalandi',
-			'startup.uploadDetails' => 'Tafsilotlarni yuklash',
 			'startup.repairStorage' => 'Saqlashni tiklash',
 			'startup.repairTitle' => 'Saqlangan maʼlumotlar tikilsinmi?',
 			'startup.repairBodyCommon' => 'Plebeianning sozlamalar fayli shikastlangan va uni oʻqib boʻlmaydi. Tiklash barcha sozlamalarni standart holatiga qaytaradi.',
@@ -4359,11 +4353,11 @@ extension on TranslationsUz {
 			'downloads.includeSpecials' => 'Maxsus qismlarni qoʻshish',
 			'downloads.howManyEpisodes' => 'Nechta qism?',
 			'downloads.invalidEpisodeCount' => 'Toʻgʻri qismlar sonini kiriting.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Sinxronlangan holatda ushlash',
 			'downloads.downloadOnce' => 'Bir marta yuklab olish',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} koʻrilmagan qismni saqlash',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Sinxronlash qoidasini tahrirlash',
 			'downloads.removeSyncRule' => 'Sinxronlash qoidasini oʻchirish',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => '"${title}" sinxronlashi toʻxtatilsinmi? Yuklab olingan qismlar saqlanadi.',

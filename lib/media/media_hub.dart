@@ -1,5 +1,6 @@
 import '../services/settings_service.dart' show EpisodePosterMode;
 import 'media_item.dart';
+import 'media_kind.dart';
 
 /// A named, ordered list of items grouped on the home screen (Plex `Hub`,
 /// or a synthesized Jellyfin "Latest"/"Resume"/"NextUp" row).
@@ -57,13 +58,29 @@ class MediaHub {
   /// True for "Recently Added" rows, whichever backend and library they cover.
   bool get isRecentlyAddedHub => _anySemanticKey(_isRecentlyAddedKey);
 
-  /// Episode artwork for this row, given the user's [setting]. Continue
-  /// Watching always shows series posters; Recently Added shows them in place
-  /// of episode thumbnails.
+  /// Recently Added uses series posters in place of episode thumbnails.
   EpisodePosterMode episodePosterMode(EpisodePosterMode setting) {
-    if (isContinueWatchingHub) return EpisodePosterMode.seriesPoster;
     if (isRecentlyAddedHub && setting == EpisodePosterMode.episodeThumbnail) return EpisodePosterMode.seriesPoster;
     return setting;
+  }
+
+  /// Pick the same artwork and row geometry on home, TV and the expanded grid.
+  ({bool useWideLayout, bool isMixedHub}) cardLayout(
+    EpisodePosterMode mode, {
+    List<MediaItem>? visibleItems,
+    bool movieThumbnails = false,
+  }) {
+    final cards = visibleItems ?? items;
+    final episodeThumbnails = mode == EpisodePosterMode.episodeThumbnail;
+    if (cards.isEmpty) {
+      final wide = (type == 'episode' && episodeThumbnails) || (type == 'movie' && movieThumbnails);
+      return (useWideLayout: wide, isMixedHub: false);
+    }
+    bool isWide(MediaItem item) => item.usesWideAspectRatio(mode, movieThumbnails: movieThumbnails);
+    final hasWide = cards.any(isWide);
+    final mixed = hasWide && !cards.every(isWide);
+    final wideMovies = movieThumbnails && cards.any((item) => item.kind == MediaKind.movie);
+    return (useWideLayout: hasWide && (!mixed || episodeThumbnails || wideMovies), isMixedHub: mixed);
   }
 
   bool _anySemanticKey(bool Function(String key) matches) {

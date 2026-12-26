@@ -748,7 +748,7 @@ void main() {
     expect(find.text('Jellyfin 10.9.0'), findsOneWidget);
   });
 
-  testWidgets('D-pad can navigate through discovered Jellyfin servers', (tester) async {
+  testWidgets('discovery precedes manual entry and keyboard traversal follows the visible order', (tester) async {
     await tester.pumpWidget(
       InputModeTracker(
         child: _testApp(
@@ -782,25 +782,17 @@ void main() {
 
     expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:Url');
 
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:Discovered:srv-1');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:Discovered:srv-2');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-    await tester.pump();
-
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:FindServer');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
-    await tester.pump();
-
-    expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:Discovered:srv-2');
+    expect(tester.getTopLeft(find.text('Office')).dy, lessThan(tester.getTopLeft(find.byType(TextField).first).dy));
+    for (final target in ['Discovered:srv-2', 'Discovered:srv-1']) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:$target');
+    }
+    for (final target in ['Discovered:srv-2', 'Url', 'FindServer']) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pump();
+      expect(FocusManager.instance.primaryFocus?.debugLabel, 'AddJellyfin:$target');
+    }
   });
 
   testWidgets('password sign-in saves the account and binds once', (tester) async {

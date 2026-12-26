@@ -16,6 +16,7 @@ import 'package:plebeian/media/library_filter_result.dart';
 import 'package:plebeian/media/library_change_event.dart';
 import 'package:plebeian/media/library_query.dart';
 import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_filter.dart';
 import 'package:plebeian/media/media_item.dart';
 import 'package:plebeian/media/media_kind.dart';
 import 'package:plebeian/media/media_library.dart';
@@ -26,6 +27,7 @@ import 'package:plebeian/models/plex/plex_config.dart';
 import 'package:plebeian/providers/multi_server_provider.dart';
 import 'package:plebeian/screens/libraries/alpha_jump_bar.dart';
 import 'package:plebeian/screens/libraries/alpha_scroll_handle.dart';
+import 'package:plebeian/screens/libraries/filters/filter_summary.dart';
 import 'package:plebeian/screens/libraries/sort_bottom_sheet.dart';
 import 'package:plebeian/screens/libraries/state_messages.dart';
 import 'package:plebeian/screens/libraries/tabs/library_browse_tab.dart';
@@ -157,6 +159,9 @@ void main() {
     await _pumpHarness(tester, harness);
     await _pumpUntil(tester, () => harness.clientA.pageRequestCount >= 1);
 
+    await tester.pumpAndSettle();
+    expect(tester.widget<FocusableFilterChip>(find.byType(FocusableFilterChip).first).count, 1);
+    expect(tester.widget<FocusableFilterChip>(find.byType(FocusableFilterChip).last).active, isFalse);
     // Grouping + sort chips are visible (no filters on this client); the sort
     // chip is the last one.
     await tester.tap(find.byType(FocusableFilterChip).last);
@@ -173,6 +178,10 @@ void main() {
     await _pumpUntil(tester, () => harness.clientA.pageRequestCount > requestsBefore);
     final sort = harness.clientA.pageQueries.last.sort;
     expect(sort?.field, 'year');
+    final chip = tester.widget<FocusableFilterChip>(find.byType(FocusableFilterChip).last);
+    expect(chip.active, isTrue);
+    expect(chip.icon, sort?.direction == LibrarySortDirection.descending ? Icons.arrow_downward : Icons.arrow_upward);
+    expect(chip.label, 'Year');
 
     debugDefaultTargetPlatformOverride = null;
   });
@@ -365,6 +374,50 @@ void main() {
     expect(handleRight, size.width - trailingInset);
     expect(cardRights, isNotEmpty);
     expect(cardRights, everyElement(lessThanOrEqualTo(size.width - trailingInset)));
+  });
+
+  test('restored genre ids are never mistaken for calendar years', () {
+    final summary = filterFieldSummary(
+      filter: MediaFilter(
+        filter: MediaFilterField.genre,
+        filterType: MediaFilterType.tag,
+        key: '/genres',
+        title: 'Genre',
+        type: 'filter',
+      ),
+      clauses: [
+        LibraryFilter(field: MediaFilterField.genre, values: ['1999']),
+      ],
+      serverId: 'summary-test',
+      libraryKey: 'summary-test:movies',
+    );
+    expect(summary, isNotNull);
+    expect(summary, isNot(contains('1999')));
+  });
+
+  testWidgets('restored year filter names its value on the Browse chip', (tester) async {
+    TvDetectionService.debugSetAppleTVOverride(true);
+    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    final harness = _PlexBrowseHarness();
+    addTearDown(harness.dispose);
+    final storage = await StorageService.getInstance();
+    await storage.saveLibraryFilters([
+      LibraryFilter(field: MediaFilterField.year, values: ['1999']),
+    ], sectionId: harness.library.globalKey);
+    await pumpLibraryTab(
+      tester,
+      provider: harness.provider,
+      size: const Size(1280, 720),
+      tab: LibraryBrowseTab(library: harness.library, canGroupByFolders: true, isActive: true),
+    );
+    await _pumpUntil(tester, () => harness.pageRequestCount >= 1);
+    await pumpRequestFrames(tester);
+
+    final filters = tester
+        .widgetList<FocusableFilterChip>(find.byType(FocusableFilterChip))
+        .where((chip) => chip.icon == Icons.filter_alt);
+    expect(filters.map((chip) => chip.label), ['Year · 1999']);
+    expect(filters.single.active, isTrue);
   });
 
   testWidgets('TV keeps the alpha bar off the screen edge and clear of a focused last-column card', (tester) async {

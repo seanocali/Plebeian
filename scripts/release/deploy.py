@@ -20,13 +20,13 @@ Phases (in order):
     changelog   generate per-channel release notes via the claude CLI
     bump        bump pubspec version, commit, push
     farm_start  trigger .github/workflows/build.yml for a tagged draft release
-    play        build AAB, upload symbols, publish to Google Play production
+    play        build AAB, publish to Google Play production
     amazon      build APK, upload via the App Submission API, commit the edit
     ios         flutter build ipa, upload the signed IPA to App Store Connect
     tvos        xcodebuild archive/export, upload the signed IPA to App Store Connect
     asc         App Store Connect metadata: wait for builds, set What's New,
                 attach builds to iOS + tvOS versions (submit with --submit)
-    farm_wait   wait for the build workflow, download the Microsoft Store artifact
+    farm_wait   wait for the build workflow, download MSIX if msstore is selected
     release     verify the build workflow's draft release and attach release notes
     msstore     submit the Store msixbundle via the Microsoft Store
                 Submission API (replaces the manual Partner Center upload)
@@ -526,9 +526,9 @@ def phase_preflight(ctx: Context) -> None:
             ],
             "amazon",
         )
-        if env["AMAZON_APPSTORE_PACKAGE_NAME"] != "io.github.seanocali.plebeian3":
+        if env["AMAZON_APPSTORE_PACKAGE_NAME"] != "io.github.seanocali.plebeian":
             raise DeployError(
-                "amazon: AMAZON_APPSTORE_PACKAGE_NAME must be io.github.seanocali.plebeian3; "
+                "amazon: AMAZON_APPSTORE_PACKAGE_NAME must be io.github.seanocali.plebeian; "
                 f"got {env['AMAZON_APPSTORE_PACKAGE_NAME']!r}"
             )
         if not env["AMAZON_APPSTORE_APP_ID"].startswith("amzn1.devportal.mobileapp."):
@@ -774,7 +774,7 @@ def phase_farm_start(ctx: Context) -> None:
 
 
 def phase_farm_wait(ctx: Context) -> None:
-    if dry_guard(ctx, "wait for build.yml and download the Microsoft Store package"):
+    if dry_guard(ctx, "wait for build.yml" + (" and download MSIX" if "msstore" in ctx.phases else "")):
         return
     run_id = ctx.state.data.get("farm_run_id")
     if not run_id:
@@ -795,9 +795,11 @@ def phase_farm_wait(ctx: Context) -> None:
                 )
             break
         time.sleep(30)
-    if ARTIFACTS_DIR.exists():
-        shutil.rmtree(ARTIFACTS_DIR)
+    if "msstore" not in ctx.phases:
+        return
     msix_dir = ARTIFACTS_DIR / "windows-msix"
+    if msix_dir.exists():
+        shutil.rmtree(msix_dir)
     msix_dir.mkdir(parents=True)
     run(
         [
@@ -900,7 +902,7 @@ def _play_pending_edit(ctx: Context, edits, package: str) -> str | None:
 def phase_play(ctx: Context) -> None:
     package = ctx.env["SUPPLY_PACKAGE_NAME"]
     aab = ROOT / "build/app/outputs/bundle/release/app-release.aab"
-    if dry_guard(ctx, f"build AAB, upload symbols, publish {package} to Play production"):
+    if dry_guard(ctx, f"build AAB, publish {package} to Play production"):
         return
 
     from googleapiclient.http import MediaFileUpload  # noqa: PLC0415
@@ -914,19 +916,11 @@ def phase_play(ctx: Context) -> None:
         commit = short_sha()
         run([
             "flutter", "build", "appbundle",
-            "--dart-define=ENABLE_SENTRY=true",
             f"--dart-define=GIT_COMMIT={commit}",
-            "--dart-define=SENTRY_ENVIRONMENT=play-store",
-            "--dart-define=SENTRY_DIST=play-store",
-            "--dart-define=SUPPORTER_MODE=iap",
             "--obfuscate",
             "--split-debug-info=debug-info/android-aab",
             "--extra-gen-snapshot-options=--save-obfuscation-map=debug-info/android-aab/obfuscation.map.json",
         ])
-        run(
-            [str(SCRIPTS_DIR / "upload-symbols.sh"), "android-aab"],
-            env={"SENTRY_DIST": "play-store"},
-        )
         if not aab.is_file():
             raise DeployError(f"play: AAB not found at {aab}")
 
@@ -1086,20 +1080,13 @@ def phase_amazon(ctx: Context) -> None:
     run(
         [
             "flutter", "build", "apk", "--release",
-            "--dart-define=ENABLE_SENTRY=true",
             f"--dart-define=GIT_COMMIT={commit}",
-            "--dart-define=SENTRY_ENVIRONMENT=amazon",
-            "--dart-define=SENTRY_DIST=amazon",
             "--dart-define=SUPPORTER_MODE=unlocked",
             "--obfuscate",
             "--split-debug-info=debug-info/android-apk",
             "--extra-gen-snapshot-options=--save-obfuscation-map=debug-info/android-apk/obfuscation.map.json",
         ],
         env={"AMAZON": "1"},
-    )
-    run(
-        [str(SCRIPTS_DIR / "upload-symbols.sh"), "android-apk"],
-        env={"SENTRY_DIST": "amazon"},
     )
     if not apk.is_file():
         raise DeployError(f"amazon: APK not found at {apk}")
@@ -1229,7 +1216,7 @@ def _upload_ipa(ctx: Context, ipa: Path, platform: str) -> None:
 
 
 def phase_ios(ctx: Context) -> None:
-    if dry_guard(ctx, "flutter build ipa, upload symbols, upload IPA to ASC"):
+    if dry_guard(ctx, "flutter build ipa, upload IPA to ASC"):
         return
     if _asc_has_uploaded_build(ctx, "IOS"):
         log(f"ios: App Store Connect already has build {ctx.build_number}; skipping upload")
@@ -1237,17 +1224,9 @@ def phase_ios(ctx: Context) -> None:
     commit = short_sha()
     run([
         "flutter", "build", "ipa",
-        "--dart-define=ENABLE_SENTRY=true",
         f"--dart-define=GIT_COMMIT={commit}",
-        "--dart-define=SENTRY_ENVIRONMENT=app-store",
-        "--dart-define=SENTRY_DIST=app-store",
-        "--dart-define=SUPPORTER_MODE=iap",
         "--split-debug-info=debug-info/ios",
-    ])
-    run(
-        [str(SCRIPTS_DIR / "upload-symbols.sh"), "ios"],
-        env={"SENTRY_DIST": "app-store", "BUGS_APPLE_ARCHIVE": "build/ios/archive/Plebeian.xcarchive"},
-    )
+    ], env={"APPLE_TEAM_ID": ctx.env["APPLE_TEAM_ID"]})
     _upload_ipa(ctx, ROOT / "build/ios/ipa/Plebeian.ipa", "ios")
 
 
@@ -1272,6 +1251,7 @@ def phase_tvos(ctx: Context) -> None:
         "-destination", "generic/platform=tvOS",
         "-archivePath", str(archive),
         "archive",
+        f"DEVELOPMENT_TEAM={ctx.env['APPLE_TEAM_ID']}",
         *_asc_auth_args(ctx.env),
     ])
     ipa = _export_archive(ctx, archive, "tvos")
@@ -1687,7 +1667,7 @@ def phase_publish(ctx: Context) -> None:
         return
     if not ctx.confirm(
         f"Publish GitHub release {ctx.tag}? "
-        "The release event will update WinGet and the appcast branch."
+        "The release event updates the appcast branch and any configured WinGet package."
     ):
         log("publish: skipped; rerun with --only publish when ready")
         raise PhaseDeferred

@@ -23,6 +23,16 @@ void main() {
     TvDetectionService.debugSetAutomotiveOverride(null);
   });
 
+  test('episode poster style survives a restart and resets to series posters', () async {
+    final settings = await SettingsService.getInstance();
+    await settings.write(SettingsService.episodePosterMode, EpisodePosterMode.episodeThumbnail);
+    SettingsService.resetForTesting();
+    final reloaded = await SettingsService.getInstance();
+    expect(reloaded.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
+    await reloaded.resetAllSettings();
+    expect(reloaded.read(SettingsService.episodePosterMode), EpisodePosterMode.seriesPoster);
+  });
+
   group('SettingsService episode action', () {
     test('defaults to play and resets to play', () async {
       final settings = await SettingsService.getInstance();

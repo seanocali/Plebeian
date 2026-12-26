@@ -42,7 +42,10 @@ class LicensesScreen extends StatelessWidget {
       );
     }).toList();
 
+    // Keep the app's own notice within reach on TV remotes.
     mergedLicenses.sort((a, b) => a.packageName.compareTo(b.packageName));
+    final appIndex = mergedLicenses.indexWhere((entry) => entry.packageName == 'Plebeian');
+    if (appIndex > 0) mergedLicenses.insert(0, mergedLicenses.removeAt(appIndex));
     return mergedLicenses;
   }
 

@@ -24,6 +24,7 @@ void main() {
 
   setUp(() async {
     resetSharedPreferencesForTest();
+    useMockMpvPlayer();
     SettingsService.resetForTesting();
     await SettingsService.getInstance();
   });

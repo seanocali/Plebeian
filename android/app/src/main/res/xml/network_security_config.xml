@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Fallback for user-entered hosts only: a self-hosted Plex/Jellyfin/Seerr
-         server, or a self-hosted Open Watch Party relay on the LAN, may be
-         plain HTTP or fronted by a private CA the device owner installed.
-         Their hostnames are not knowable at build time, so they can only be
-         covered here.
+    <!-- User-configured media servers may use plain HTTP or a private CA
+         installed by the device owner. Their hostnames are unknown at build time.
 
          Only the platform HTTP stack (background_downloader, ExoPlayer's Cronet
          data source) reads this file. The app's own requests run on dart:io,
@@ -30,10 +27,6 @@
              lib/services/plex_client/parts/live_tv.dart:3).
              Does NOT match *.plex.direct — user PMS keeps base-config. -->
         <domain includeSubdomains="true">plex.tv</domain>
-        <!-- ice.example.com: /auth OAuth proxy + /logs + /posters
-             (lib/services/plebeian_server.dart:4);
-             bugs.example.com: Sentry DSN (lib/main.dart:111). -->
-        <domain includeSubdomains="true">example.com</domain>
         <!-- cdn.jsdelivr.net: appcast (lib/services/update_service.dart:19). -->
         <domain includeSubdomains="true">jsdelivr.net</domain>
         <!-- api.github.com: release check (lib/services/update_service.dart:183). -->

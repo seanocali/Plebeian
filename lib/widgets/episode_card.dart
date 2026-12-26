@@ -23,6 +23,7 @@ import '../utils/formatters.dart';
 import '../utils/media_quality_labels.dart';
 import '../widgets/media_context_menu.dart';
 import '../widgets/placeholder_container.dart';
+import '../theme/media_colors.dart';
 import '../theme/mono_tokens.dart';
 import '../media/media_server_client.dart';
 
@@ -140,6 +141,7 @@ class _EpisodeCardState extends State<EpisodeCard> with ContextMenuTapMixin<Epis
           onSelect: widget.onTap,
           onLongPress: showContextMenuFromTap,
           disableScale: true,
+          focusColor: MediaColors.focus(context),
           child: MediaContextMenu(
             key: contextMenuKey,
             item: episode,
@@ -184,29 +186,17 @@ class _EpisodeCardState extends State<EpisodeCard> with ContextMenuTapMixin<Epis
                             ),
                           ),
 
-                          Positioned.fill(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [Colors.transparent, Colors.black.withValues(alpha: 0.2)],
-                                ),
-                              ),
-                              child: Center(
-                                child: Container(
-                                  padding: const EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    color: Colors.black.withValues(alpha: 0.6),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const AppIcon(Icons.play_arrow, fill: 1, color: Colors.white, size: 20),
-                                ),
+                          const PositionedDirectional(
+                            start: 6,
+                            bottom: 8,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(color: MediaColors.track, shape: BoxShape.circle),
+                              child: Padding(
+                                padding: EdgeInsets.all(3),
+                                child: AppIcon(Icons.play_arrow, fill: 1, color: MediaColors.gold, size: 16),
                               ),
                             ),
                           ),
-
                           Positioned.fill(
                             child: WatchedIndicator(item: episode, size: WatchedIndicatorSize.compact),
                           ),

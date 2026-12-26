@@ -302,10 +302,7 @@ class PlatformDetector {
     return exePath.toLowerCase().contains('\\windowsapps\\');
   }
 
-  /// True inside a packaged (MSIX/Microsoft Store) install. The Store owns
-  /// updates and the package directory is read-only, and Store policy treats an
-  /// external donation link as a commerce mechanism, so both of those
-  /// affordances are suppressed there.
+  /// Microsoft Store installations use Store updates and a read-only app folder.
   static bool isPackagedInstall() {
     try {
       if (!Platform.isWindows) return false;

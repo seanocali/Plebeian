@@ -39,6 +39,7 @@ class CardFocusBorder extends StatelessWidget {
     super.key,
     this.borderRadius = FocusTheme.defaultBorderRadius,
     this.borderRadii,
+    this.color,
     this.strokeAlign = BorderSide.strokeAlignOutside,
     required this.child,
   });
@@ -48,6 +49,7 @@ class CardFocusBorder extends StatelessWidget {
   /// Per-corner radii; overrides [borderRadius] when set (M3E grouped cards).
   final BorderRadius? borderRadii;
 
+  final Color? color;
   final double strokeAlign;
   final Widget child;
 
@@ -62,6 +64,7 @@ class CardFocusBorder extends StatelessWidget {
       foregroundDecoration: FocusTheme.focusDecoration(
         context,
         isFocused: showFocus,
+        color: color,
         borderRadius: borderRadius,
         radii: borderRadii,
         borderStrokeAlign: strokeAlign,

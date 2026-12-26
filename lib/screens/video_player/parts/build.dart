@@ -246,11 +246,8 @@ extension _VideoPlayerBuildMethods on VideoPlayerScreenState {
                       });
                     }
 
-                    // The screen answers next/previous once for every entry
-                    // point; the buttons add only the in-flight and room
-                    // authority gates so a control cannot look live while it
-                    // does nothing. Live TV is never room-bound, and its zap
-                    // debounces itself through the transition gate.
+                    // Live TV debounces channel changes through the transition
+                    // gate. Other items follow the screen's navigation policy.
                     final canNavigateItems = widget.isLive || authority.canNavigateMediaItems;
                     final onNext = _hasNextItem && !_episode.isLoadingNext && canNavigateItems
                         ? _navigateToNextItem

@@ -218,13 +218,13 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 
 	// Translations
 	@override String get title => 'Definições';
-	@override String get supportDeveloper => 'Apoie o Plebeian';
-	@override String get supportDeveloperDescription => 'Faça um donativo via Liberapay para financiar o desenvolvimento';
 	@override String get language => 'Idioma';
 	@override String get appearance => 'Aparência';
 	@override String get videoPlayback => 'Reprodução de vídeo';
 	@override String get videoPlaybackDescription => 'Configurar o comportamento da reprodução';
 	@override String get advanced => 'Avançado';
+	@override String get moviePosterMode => 'Estilo do póster do filme';
+	@override String get moviePoster => 'Póster';
 	@override String get episodePosterMode => 'Estilo do póster do episódio';
 	@override String get seriesPoster => 'Póster da série';
 	@override String get seasonPoster => 'Póster da temporada';
@@ -265,8 +265,6 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get alwaysKeepSidebarOpenDescription => 'A barra lateral fica expandida e a área de conteúdo ajusta-se';
 	@override String get showUnwatchedCount => 'Mostrar contagem de não vistos';
 	@override String get showUnwatchedCountDescription => 'Mostrar o número de episódios não vistos em séries e temporadas';
-	@override String get theme => 'Tema';
-	@override String get themeDefault => 'Predefinido';
 	@override String get trendyRoundCorners => 'Cantos arredondados da moda';
 	@override String get trendyRoundCornersDescription => 'Arredonda os cantos dos pósteres, das miniaturas e da barra lateral';
 	@override String get showWatchedIndicators => 'Mostrar indicadores de vistos';
@@ -340,7 +338,6 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get debugLogging => 'Registo de depuração';
 	@override String get debugLoggingDescription => 'Ativar registo detalhado para resolução de problemas';
 	@override String get viewLogs => 'Ver registos';
-	@override String get viewLogsDescription => 'Ver os registos da aplicação';
 	@override String get clearImageCache => 'Limpar cache de imagens';
 	@override String get clearImageCacheDescription => 'Limpar imagens e miniaturas em cache. As imagens podem carregar mais devagar até serem transferidas novamente.';
 	@override String get clearImageCacheSuccess => 'Cache de imagens limpa com sucesso';
@@ -500,7 +497,7 @@ class _Translations$settings$pt_PT extends Translations$settings$pt {
 	@override String get showNavBarLabelsDescription => 'Mostrar etiquetas de texto por baixo dos ícones da barra de navegação';
 	@override String get startupSection => 'Secção inicial';
 	@override String get showExploreTab => 'Mostrar separador Explorar';
-	@override String get showExploreTabDescription => 'Mostrar o separador Explorar com conteúdo do Plex Discover e dos rastreadores ligados';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Canais favoritos por predefinição';
 	@override String get liveTvDefaultFavoritesDescription => 'Mostrar apenas os canais favoritos ao abrir a TV em direto';
 	@override String get general => 'Geral';
@@ -985,9 +982,6 @@ class _Translations$messages$pt_PT extends Translations$messages$pt {
 	@override String get serverBusyBody => 'O servidor continuou a recusar-se a transmitir este ficheiro (HTTP 503). Pode estar a reiniciar ou ocupado, ou o armazenamento do ficheiro pode estar offline. Tente novamente daqui a pouco — se continuar a acontecer, peça ao proprietário do servidor para verificar o servidor e o armazenamento do ficheiro.';
 	@override String get playbackNotAllowedTitle => 'Reprodução não permitida';
 	@override String get playbackNotAllowedBody => 'O servidor recusou-se a transmitir este item (HTTP 403). A sua conta pode não ter permissão para o reproduzir, ou o servidor pode permitir a reprodução apenas na própria rede local.';
-	@override String get logsUploaded => 'Registos enviados';
-	@override String get logsUploadFailed => 'Falha ao enviar os registos';
-	@override String get logId => 'ID do registo';
 	@override String get burnedSubtitlesUseMenu => 'As legendas estão incorporadas nesta transmissão. Altere-as no menu de legendas.';
 	@override String get noVideoUrl => 'Nenhum URL de vídeo disponível';
 	@override String get playbackNoMediaSources => 'O servidor não devolveu nenhuma origem multimédia reproduzível';
@@ -1351,7 +1345,11 @@ class _Translations$logs$pt_PT extends Translations$logs$pt {
 	// Translations
 	@override String get clearLogs => 'Limpar registos';
 	@override String get copyLogs => 'Copiar registos';
-	@override String get uploadLogs => 'Enviar registos';
+	@override String get reportProblem => 'Comunicar um problema';
+	@override String get saveLogs => 'Guardar registos';
+	@override String get openIssue => 'Abrir GitHub';
+	@override String get saved => 'Registos guardados';
+	@override String get reviewReport => 'Os relatos no GitHub são públicos. Verifique se há dados pessoais antes de anexar um ficheiro ou colar texto. Apenas a versão da aplicação é preenchida automaticamente.';
 }
 
 // Path: startup
@@ -1369,7 +1367,6 @@ class _Translations$startup$pt_PT extends Translations$startup$pt {
 	@override String get hideDetails => 'Ocultar detalhes';
 	@override String get copyDetails => 'Copiar detalhes';
 	@override String get detailsCopied => 'Detalhes copiados para a área de transferência';
-	@override String get uploadDetails => 'Enviar detalhes';
 	@override String get repairStorage => 'Reparar armazenamento';
 	@override String get repairTitle => 'Reparar dados armazenados?';
 	@override String get repairBodyCommon => 'O ficheiro de definições do Plebeian está danificado e não pode ser lido. Reparar repõe todas as definições predefinidas.';
@@ -2955,13 +2952,13 @@ extension on TranslationsPtPt {
 			'update.latestVersion' => 'Tem a versão mais recente',
 			'update.checkFailed' => 'Falha ao verificar atualizações',
 			'settings.title' => 'Definições',
-			'settings.supportDeveloper' => 'Apoie o Plebeian',
-			'settings.supportDeveloperDescription' => 'Faça um donativo via Liberapay para financiar o desenvolvimento',
 			'settings.language' => 'Idioma',
 			'settings.appearance' => 'Aparência',
 			'settings.videoPlayback' => 'Reprodução de vídeo',
 			'settings.videoPlaybackDescription' => 'Configurar o comportamento da reprodução',
 			'settings.advanced' => 'Avançado',
+			'settings.moviePosterMode' => 'Estilo do póster do filme',
+			'settings.moviePoster' => 'Póster',
 			'settings.episodePosterMode' => 'Estilo do póster do episódio',
 			'settings.seriesPoster' => 'Póster da série',
 			'settings.seasonPoster' => 'Póster da temporada',
@@ -3002,8 +2999,6 @@ extension on TranslationsPtPt {
 			'settings.alwaysKeepSidebarOpenDescription' => 'A barra lateral fica expandida e a área de conteúdo ajusta-se',
 			'settings.showUnwatchedCount' => 'Mostrar contagem de não vistos',
 			'settings.showUnwatchedCountDescription' => 'Mostrar o número de episódios não vistos em séries e temporadas',
-			'settings.theme' => 'Tema',
-			'settings.themeDefault' => 'Predefinido',
 			'settings.trendyRoundCorners' => 'Cantos arredondados da moda',
 			'settings.trendyRoundCornersDescription' => 'Arredonda os cantos dos pósteres, das miniaturas e da barra lateral',
 			'settings.showWatchedIndicators' => 'Mostrar indicadores de vistos',
@@ -3077,7 +3072,6 @@ extension on TranslationsPtPt {
 			'settings.debugLogging' => 'Registo de depuração',
 			'settings.debugLoggingDescription' => 'Ativar registo detalhado para resolução de problemas',
 			'settings.viewLogs' => 'Ver registos',
-			'settings.viewLogsDescription' => 'Ver os registos da aplicação',
 			'settings.clearImageCache' => 'Limpar cache de imagens',
 			'settings.clearImageCacheDescription' => 'Limpar imagens e miniaturas em cache. As imagens podem carregar mais devagar até serem transferidas novamente.',
 			'settings.clearImageCacheSuccess' => 'Cache de imagens limpa com sucesso',
@@ -3237,7 +3231,7 @@ extension on TranslationsPtPt {
 			'settings.showNavBarLabelsDescription' => 'Mostrar etiquetas de texto por baixo dos ícones da barra de navegação',
 			'settings.startupSection' => 'Secção inicial',
 			'settings.showExploreTab' => 'Mostrar separador Explorar',
-			'settings.showExploreTabDescription' => 'Mostrar o separador Explorar com conteúdo do Plex Discover e dos rastreadores ligados',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Canais favoritos por predefinição',
 			'settings.liveTvDefaultFavoritesDescription' => 'Mostrar apenas os canais favoritos ao abrir a TV em direto',
 			'settings.general' => 'Geral',
@@ -3368,11 +3362,11 @@ extension on TranslationsPtPt {
 			'fileInfo.dolbyVisionVersion' => 'Versão Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Camadas Dolby Vision',
 			'fileInfo.baseLayerCompatibility' => 'Compatibilidade da camada base',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'Bitstream AVC',
 			'fileInfo.nalLengthSize' => 'Tamanho do comprimento NAL',
 			'fileInfo.scalingMatrix' => 'Matriz de dimensionamento personalizada',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Identificador do fluxo',
 			'fileInfo.streamIndex' => 'Índice do fluxo',
 			'fileInfo.streamId' => 'ID do fluxo',
@@ -3653,9 +3647,6 @@ extension on TranslationsPtPt {
 			'messages.serverBusyBody' => 'O servidor continuou a recusar-se a transmitir este ficheiro (HTTP 503). Pode estar a reiniciar ou ocupado, ou o armazenamento do ficheiro pode estar offline. Tente novamente daqui a pouco — se continuar a acontecer, peça ao proprietário do servidor para verificar o servidor e o armazenamento do ficheiro.',
 			'messages.playbackNotAllowedTitle' => 'Reprodução não permitida',
 			'messages.playbackNotAllowedBody' => 'O servidor recusou-se a transmitir este item (HTTP 403). A sua conta pode não ter permissão para o reproduzir, ou o servidor pode permitir a reprodução apenas na própria rede local.',
-			'messages.logsUploaded' => 'Registos enviados',
-			'messages.logsUploadFailed' => 'Falha ao enviar os registos',
-			'messages.logId' => 'ID do registo',
 			'messages.burnedSubtitlesUseMenu' => 'As legendas estão incorporadas nesta transmissão. Altere-as no menu de legendas.',
 			'messages.noVideoUrl' => 'Nenhum URL de vídeo disponível',
 			'messages.playbackNoMediaSources' => 'O servidor não devolveu nenhuma origem multimédia reproduzível',
@@ -3882,14 +3873,14 @@ extension on TranslationsPtPt {
 			'libraries.refreshMetadata' => 'Atualizar metadados',
 			'libraries.emptyTrash' => 'Esvaziar lixo',
 			'libraries.emptyingTrash' => ({required Object title}) => 'A esvaziar o lixo de "${title}"...',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.trashEmptied' => ({required Object title}) => 'Lixo de "${title}" esvaziado',
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Falha ao esvaziar o lixo: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'A analisar "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Análise iniciada para "${title}"',
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Falha ao analisar a biblioteca: ${error}',
 			'libraries.noLibrariesFound' => 'Nenhuma biblioteca encontrada',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.allLibrariesHidden' => 'Todas as bibliotecas estão ocultas',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Bibliotecas ocultas (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Esta biblioteca está vazia',
@@ -4004,7 +3995,11 @@ extension on TranslationsPtPt {
 			'hubDetail.noItemsFound' => 'Nenhum item encontrado',
 			'logs.clearLogs' => 'Limpar registos',
 			'logs.copyLogs' => 'Copiar registos',
-			'logs.uploadLogs' => 'Enviar registos',
+			'logs.reportProblem' => 'Comunicar um problema',
+			'logs.saveLogs' => 'Guardar registos',
+			'logs.openIssue' => 'Abrir GitHub',
+			'logs.saved' => 'Registos guardados',
+			'logs.reviewReport' => 'Os relatos no GitHub são públicos. Verifique se há dados pessoais antes de anexar um ficheiro ou colar texto. Apenas a versão da aplicação é preenchida automaticamente.',
 			'startup.failedTitle' => 'O Plebeian não conseguiu iniciar',
 			'startup.failedBody' => 'Algo correu mal durante o arranque. Os detalhes abaixo identificam o que falhou.',
 			'startup.failedBodyRepairable' => 'O ficheiro de definições guardado do Plebeian está danificado e tem de ser reconstruído antes de o Plebeian poder iniciar. Tentar novamente não vai ajudar — escolha Reparar armazenamento.',
@@ -4013,7 +4008,6 @@ extension on TranslationsPtPt {
 			'startup.hideDetails' => 'Ocultar detalhes',
 			'startup.copyDetails' => 'Copiar detalhes',
 			'startup.detailsCopied' => 'Detalhes copiados para a área de transferência',
-			'startup.uploadDetails' => 'Enviar detalhes',
 			'startup.repairStorage' => 'Reparar armazenamento',
 			'startup.repairTitle' => 'Reparar dados armazenados?',
 			'startup.repairBodyCommon' => 'O ficheiro de definições do Plebeian está danificado e não pode ser lido. Reparar repõe todas as definições predefinidas.',
@@ -4396,11 +4390,11 @@ extension on TranslationsPtPt {
 			'downloads.retryAll' => 'Tentar todas novamente',
 			'downloads.retryFailed' => 'Tentar novamente as transferências com falha',
 			'downloads.deleteAll' => 'Eliminar todas',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.selectVersion' => 'Selecionar versão',
 			'downloads.allEpisodes' => 'Todos os episódios',
 			'downloads.unwatchedOnly' => 'Apenas não vistos',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.nextNUnwatched' => ({required Object count}) => 'Próximos ${count} episódios não vistos',
 			'downloads.customAmount' => 'Quantidade personalizada...',
 			'downloads.includeSpecials' => 'Incluir especiais',

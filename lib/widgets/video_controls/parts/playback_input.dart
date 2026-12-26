@@ -9,9 +9,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     if (_suppressRateToastUntil != null && DateTime.now().isBefore(_suppressRateToastUntil!)) {
       return;
     }
-    // A Watch Together drift nudge moves the rate a few percent for a few
-    // seconds; that is the sync layer's business, not a speed change to
-    // announce. Keep the last reported rate so the nudge's exit is silent too.
+    // Suppress duplicate rate notifications.
     final prev = _lastReportedRate;
     if (prev != null && (prev - newRate).abs() < 0.005) return;
     _lastReportedRate = newRate;
@@ -161,15 +159,12 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     unawaited(_applyChapterSeek(resolved, forward: forward));
   }
 
-  Future<void> _seekToPosition(Duration position, {bool notifyCompletion = true}) async {
+  Future<void> _seekToPosition(Duration position) {
     final clamped = clampSeekPosition(widget.player, position);
-    await (widget.onSeekRequested ?? widget.player.seek)(clamped);
-    if (notifyCompletion && mounted) {
-      widget.onSeekCompleted?.call(clamped);
-    }
+    return (widget.onSeekRequested ?? widget.player.seek)(clamped);
   }
 
-  Future<void> _seekByOffset(Duration delta, {bool notifyCompletion = true}) async {
+  Future<void> _seekByOffset(Duration delta) async {
     // Route relative live-TV skips through the parent accumulator, which
     // coalesces a rapid burst into a single transcode re-open and computes the
     // target from a stable base rather than the laggy live epoch (#1253).
@@ -177,20 +172,13 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
       widget.onLiveSeekBy!(delta.inSeconds);
       return;
     }
-    final target = widget.player.state.position + delta;
-    final clamped = clampSeekPosition(widget.player, target);
-    await (widget.onSeekRequested ?? widget.player.seek)(clamped);
-    if (notifyCompletion && mounted) {
-      widget.onSeekCompleted?.call(clamped);
-    }
+    await _seekToPosition(widget.player.state.position + delta);
   }
 
   Future<void> _seekToTimelinePosition(Duration position) {
     final clamped = clampSeekPosition(widget.player, position);
-    final seekFuture = _seekToPosition(clamped, notifyCompletion: false);
     _lastDispatchedTimelineSeek = clamped;
-    _lastDispatchedTimelineSeekFuture = seekFuture;
-    return seekFuture;
+    return (widget.onSeekRequested ?? widget.player.seek)(clamped);
   }
 
   Future<void> _playOrPause({TransportCommand command = TransportCommand.toggle}) async {
@@ -235,25 +223,10 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
     // deciding, or a later gesture (e.g. a coalesced key-seek flush) landing
     // on the same position would be silently dropped.
     final lastDispatched = _lastDispatchedTimelineSeek;
-    final seekFuture = _lastDispatchedTimelineSeekFuture;
     _lastDispatchedTimelineSeek = null;
-    _lastDispatchedTimelineSeekFuture = null;
+    if (shouldSkipDuplicateTimelineSeek(lastDispatchedSeek: lastDispatched, finalSeek: clamped)) return;
 
-    if (shouldSkipDuplicateTimelineSeek(lastDispatchedSeek: lastDispatched, finalSeek: clamped)) {
-      if (seekFuture == null) {
-        widget.onSeekCompleted?.call(clamped);
-        return;
-      }
-      unawaited(
-        seekFuture.then<void>((_) {
-          if (!mounted) return;
-          widget.onSeekCompleted?.call(clamped);
-        }),
-      );
-      return;
-    }
-
-    unawaited(_seekToPosition(clamped));
+    unawaited((widget.onSeekRequested ?? widget.player.seek)(clamped));
   }
 
   void _holdTimelineScrub() {
@@ -771,8 +744,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
   /// the end and a forward tap there travels nothing rather than clamping
   /// backwards under a forward chevron. A tap that travels nothing dispatches
   /// nothing — a seek to the position the playhead already occupies is not
-  /// worth a round trip, and on the screen's seek path it would also announce
-  /// a seek to a Watch Together room and re-poke the end-of-item trigger.
+  /// worth a round trip or another end-of-item check.
   void _handleDoubleTapSkip({required bool isForward}) {
     if (!widget.canControl) return;
 
@@ -889,7 +861,7 @@ extension _PlexVideoControlsPlaybackInputMethods on _PlexVideoControlsState {
   }
 
   /// Apply a user-requested playback rate through the owning screen when it
-  /// supplies a handler (Watch Together declares it to the room), else
+  /// supplies a handler, otherwise
   /// directly on the player.
   Future<void> _requestRate(double rate) => (widget.onRateRequested ?? widget.player.setRate)(rate);
 

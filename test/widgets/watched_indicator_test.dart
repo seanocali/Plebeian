@@ -52,5 +52,9 @@ void main() {
 
     await pump(tester, WatchedIndicator(item: inProgressMovie));
     expect(find.byType(MediaProgressBar), findsOneWidget, reason: 'progress bars are not indicators');
+    final progress = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
+    expect(progress.value, 0.5);
+    expect(progress.minHeight, 3);
+    expect(progress.valueColor?.value, const Color(0xFFEDBB63));
   });
 }

@@ -503,6 +503,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
         SettingsService.hideSpoilers,
         SettingsService.libraryDensity,
         SettingsService.episodePosterMode,
+        SettingsService.movieThumbnails,
         SettingsService.showHeroSection,
         // The TV hero takes the height its rail leaves over.
         SettingsService.tvFullCardLayout,
@@ -791,6 +792,7 @@ class _DiscoverScreenState extends State<DiscoverScreen>
       hubs: browseHubs,
       density: svc.read(SettingsService.libraryDensity),
       episodePosterMode: svc.read(SettingsService.episodePosterMode),
+      movieThumbnails: svc.read(SettingsService.movieThumbnails),
       fullCardLayout: svc.read(SettingsService.tvFullCardLayout),
       gridSpacing: svc.read(SettingsService.gridSpacing),
       tallPosterScale: TvBrowseRailLayout.compactTallPosterScale,

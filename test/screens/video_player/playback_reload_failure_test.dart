@@ -44,9 +44,9 @@ import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/prefs.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/pump.dart';
-import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/video_player_fakes.dart';
 
-/// Exercises source reloads through the screen while the room remains live.
+/// Exercises source reloads through the active player screen.
 /// Music-session arbitration holds native creation so a deterministic player
 /// can own subsequent opens, failures, and EOF seeks without a platform decoder.
 void main() {

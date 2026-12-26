@@ -78,6 +78,11 @@ require(
 )
 
 resolved_output = "${{ needs.resolve-release.outputs.tag }}"
+require(
+    "if: vars.WINGET_IDENTIFIER != ''" in winget
+    and "identifier: ${{ vars.WINGET_IDENTIFIER }}" in winget,
+    "WinGet must use an explicitly configured package identifier",
+)
 require(f"release-tag: {resolved_output}" in winget, "WinGet must use the resolved tag")
 require(f"RELEASE_TAG: {resolved_output}" in appcast, "appcast must use the resolved tag")
 require(

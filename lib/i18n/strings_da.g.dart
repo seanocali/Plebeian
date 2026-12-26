@@ -216,13 +216,13 @@ class _Translations$settings$da extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Indstillinger';
-	@override String get supportDeveloper => 'Støt Plebeian';
-	@override String get supportDeveloperDescription => 'Doner via Liberapay for at finansiere udviklingen';
 	@override String get language => 'Sprog';
 	@override String get appearance => 'Udseende';
 	@override String get videoPlayback => 'Videoafspilning';
 	@override String get videoPlaybackDescription => 'Konfigurer afspilningsadfærd';
 	@override String get advanced => 'Avanceret';
+	@override String get moviePosterMode => 'Filmplakatstil';
+	@override String get moviePoster => 'Plakat';
 	@override String get episodePosterMode => 'Episodeplakatstil';
 	@override String get seriesPoster => 'Serieplakat';
 	@override String get seasonPoster => 'Sæsonplakat';
@@ -263,8 +263,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Sidepanelet forbliver udvidet, og indholdsområdet tilpasser sig';
 	@override String get showUnwatchedCount => 'Vis antal usete';
 	@override String get showUnwatchedCountDescription => 'Vis antal usete episoder på serier og sæsoner';
-	@override String get theme => 'Tema';
-	@override String get themeDefault => 'Standard';
 	@override String get trendyRoundCorners => 'Trendy runde hjørner';
 	@override String get trendyRoundCornersDescription => 'Afrund hjørnerne på plakater, miniaturer og sidepanelet';
 	@override String get showWatchedIndicators => 'Vis set-markeringer';
@@ -338,7 +336,6 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get debugLogging => 'Fejlfindingslogning';
 	@override String get debugLoggingDescription => 'Aktiver detaljeret logning til fejlfinding';
 	@override String get viewLogs => 'Vis logfiler';
-	@override String get viewLogsDescription => 'Vis programmets logfiler';
 	@override String get clearImageCache => 'Ryd billedcache';
 	@override String get clearImageCacheDescription => 'Ryd cachelagrede covers og thumbnails. Billeder kan indlæse langsommere, indtil de downloades igen.';
 	@override String get clearImageCacheSuccess => 'Billedcachen er ryddet';
@@ -498,7 +495,7 @@ class _Translations$settings$da extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Vis tekst under ikonerne på navigationslinjen';
 	@override String get startupSection => 'Startsektion';
 	@override String get showExploreTab => 'Vis fanen Opdag';
-	@override String get showExploreTabDescription => 'Vis fanen Opdag med indhold fra Plex Discover og tilknyttede trackere';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Vis favoritkanaler som standard';
 	@override String get liveTvDefaultFavoritesDescription => 'Vis kun favoritkanaler ved åbning af Live TV';
 	@override String get general => 'Generelt';
@@ -980,9 +977,6 @@ class _Translations$messages$da extends Translations$messages$en {
 	@override String get serverBusyBody => 'Serveren blev ved med at afvise at streame denne fil (HTTP 503). Den er muligvis ved at genstarte eller optaget, eller filens lager er muligvis offline. Prøv igen om et øjeblik – hvis det bliver ved med at ske, skal du bede serverejeren om at kontrollere serveren og filens lager.';
 	@override String get playbackNotAllowedTitle => 'Afspilning er ikke tilladt';
 	@override String get playbackNotAllowedBody => 'Serveren afviste at streame dette emne (HTTP 403). Din konto har muligvis ikke tilladelse til at afspille det, eller serveren tillader muligvis kun afspilning på sit lokale netværk.';
-	@override String get logsUploaded => 'Logfilerne blev uploadet';
-	@override String get logsUploadFailed => 'Logfilerne kunne ikke uploades';
-	@override String get logId => 'Log-ID';
 	@override String get burnedSubtitlesUseMenu => 'Underteksterne er indbrændt i denne stream. Skift dem i undertekstmenuen.';
 	@override String get noVideoUrl => 'Ingen video-URL er tilgængelig';
 	@override String get playbackNoMediaSources => 'Serveren returnerede ingen mediekilder, der kan afspilles';
@@ -1343,7 +1337,11 @@ class _Translations$logs$da extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Ryd logfiler';
 	@override String get copyLogs => 'Kopiér logfiler';
-	@override String get uploadLogs => 'Upload logfiler';
+	@override String get reportProblem => 'Rapportér et problem';
+	@override String get saveLogs => 'Gem logfiler';
+	@override String get openIssue => 'Åbn GitHub';
+	@override String get saved => 'Logfiler gemt';
+	@override String get reviewReport => 'Fejlrapporter på GitHub er offentlige. Tjek for personlige oplysninger, før du vedhæfter en fil eller indsætter tekst. Kun appversionen udfyldes automatisk.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$da extends Translations$startup$en {
 	@override String get hideDetails => 'Skjul detaljer';
 	@override String get copyDetails => 'Kopiér detaljer';
 	@override String get detailsCopied => 'Detaljer kopieret til udklipsholder';
-	@override String get uploadDetails => 'Upload detaljer';
 	@override String get repairStorage => 'Reparer lager';
 	@override String get repairTitle => 'Reparer gemte data?';
 	@override String get repairBodyCommon => 'Plebeian\'s indstillingsfil er beskadiget og kan ikke læses. Reparation nulstiller alle indstillinger til deres standardværdier.';
@@ -2918,13 +2915,13 @@ extension on TranslationsDa {
 			'update.latestVersion' => 'Du har den nyeste version',
 			'update.checkFailed' => 'Kunne ikke søge efter opdateringer',
 			'settings.title' => 'Indstillinger',
-			'settings.supportDeveloper' => 'Støt Plebeian',
-			'settings.supportDeveloperDescription' => 'Doner via Liberapay for at finansiere udviklingen',
 			'settings.language' => 'Sprog',
 			'settings.appearance' => 'Udseende',
 			'settings.videoPlayback' => 'Videoafspilning',
 			'settings.videoPlaybackDescription' => 'Konfigurer afspilningsadfærd',
 			'settings.advanced' => 'Avanceret',
+			'settings.moviePosterMode' => 'Filmplakatstil',
+			'settings.moviePoster' => 'Plakat',
 			'settings.episodePosterMode' => 'Episodeplakatstil',
 			'settings.seriesPoster' => 'Serieplakat',
 			'settings.seasonPoster' => 'Sæsonplakat',
@@ -2965,8 +2962,6 @@ extension on TranslationsDa {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidepanelet forbliver udvidet, og indholdsområdet tilpasser sig',
 			'settings.showUnwatchedCount' => 'Vis antal usete',
 			'settings.showUnwatchedCountDescription' => 'Vis antal usete episoder på serier og sæsoner',
-			'settings.theme' => 'Tema',
-			'settings.themeDefault' => 'Standard',
 			'settings.trendyRoundCorners' => 'Trendy runde hjørner',
 			'settings.trendyRoundCornersDescription' => 'Afrund hjørnerne på plakater, miniaturer og sidepanelet',
 			'settings.showWatchedIndicators' => 'Vis set-markeringer',
@@ -3040,7 +3035,6 @@ extension on TranslationsDa {
 			'settings.debugLogging' => 'Fejlfindingslogning',
 			'settings.debugLoggingDescription' => 'Aktiver detaljeret logning til fejlfinding',
 			'settings.viewLogs' => 'Vis logfiler',
-			'settings.viewLogsDescription' => 'Vis programmets logfiler',
 			'settings.clearImageCache' => 'Ryd billedcache',
 			'settings.clearImageCacheDescription' => 'Ryd cachelagrede covers og thumbnails. Billeder kan indlæse langsommere, indtil de downloades igen.',
 			'settings.clearImageCacheSuccess' => 'Billedcachen er ryddet',
@@ -3200,7 +3194,7 @@ extension on TranslationsDa {
 			'settings.showNavBarLabelsDescription' => 'Vis tekst under ikonerne på navigationslinjen',
 			'settings.startupSection' => 'Startsektion',
 			'settings.showExploreTab' => 'Vis fanen Opdag',
-			'settings.showExploreTabDescription' => 'Vis fanen Opdag med indhold fra Plex Discover og tilknyttede trackere',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Vis favoritkanaler som standard',
 			'settings.liveTvDefaultFavoritesDescription' => 'Vis kun favoritkanaler ved åbning af Live TV',
 			'settings.general' => 'Generelt',
@@ -3331,11 +3325,11 @@ extension on TranslationsDa {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-version',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lag',
 			'fileInfo.baseLayerCompatibility' => 'Basislagskompatibilitet',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC-bitstrøm',
 			'fileInfo.nalLengthSize' => 'NAL-længdestørrelse',
 			'fileInfo.scalingMatrix' => 'Brugerdefineret skaleringsmatrix',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Strømidentifikator',
 			'fileInfo.streamIndex' => 'Strømindex',
 			'fileInfo.streamId' => 'Strøm-ID',
@@ -3613,9 +3607,6 @@ extension on TranslationsDa {
 			'messages.serverBusyBody' => 'Serveren blev ved med at afvise at streame denne fil (HTTP 503). Den er muligvis ved at genstarte eller optaget, eller filens lager er muligvis offline. Prøv igen om et øjeblik – hvis det bliver ved med at ske, skal du bede serverejeren om at kontrollere serveren og filens lager.',
 			'messages.playbackNotAllowedTitle' => 'Afspilning er ikke tilladt',
 			'messages.playbackNotAllowedBody' => 'Serveren afviste at streame dette emne (HTTP 403). Din konto har muligvis ikke tilladelse til at afspille det, eller serveren tillader muligvis kun afspilning på sit lokale netværk.',
-			'messages.logsUploaded' => 'Logfilerne blev uploadet',
-			'messages.logsUploadFailed' => 'Logfilerne kunne ikke uploades',
-			'messages.logId' => 'Log-ID',
 			'messages.burnedSubtitlesUseMenu' => 'Underteksterne er indbrændt i denne stream. Skift dem i undertekstmenuen.',
 			'messages.noVideoUrl' => 'Ingen video-URL er tilgængelig',
 			'messages.playbackNoMediaSources' => 'Serveren returnerede ingen mediekilder, der kan afspilles',
@@ -3845,14 +3836,14 @@ extension on TranslationsDa {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Kunne ikke tømme papirkurv: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyserer "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse startet for "${title}"',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kunne ikke analysere bibliotek: ${error}',
 			'libraries.noLibrariesFound' => 'Ingen biblioteker fundet',
 			'libraries.allLibrariesHidden' => 'Alle biblioteker er skjult',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Skjulte biblioteker (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Dette bibliotek er tomt',
 			'libraries.noItemsMatchFilters' => 'Ingen elementer matcher de aktive filtre',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Nulstil filtre',
 			'libraries.all' => 'Alle',
 			'libraries.clearAll' => 'Ryd alle',
@@ -3960,7 +3951,11 @@ extension on TranslationsDa {
 			'hubDetail.noItemsFound' => 'Ingen elementer fundet',
 			'logs.clearLogs' => 'Ryd logfiler',
 			'logs.copyLogs' => 'Kopiér logfiler',
-			'logs.uploadLogs' => 'Upload logfiler',
+			'logs.reportProblem' => 'Rapportér et problem',
+			'logs.saveLogs' => 'Gem logfiler',
+			'logs.openIssue' => 'Åbn GitHub',
+			'logs.saved' => 'Logfiler gemt',
+			'logs.reviewReport' => 'Fejlrapporter på GitHub er offentlige. Tjek for personlige oplysninger, før du vedhæfter en fil eller indsætter tekst. Kun appversionen udfyldes automatisk.',
 			'startup.failedTitle' => 'Plebeian kunne ikke starte',
 			'startup.failedBody' => 'Der gik noget galt under opstart. Oplysningerne nedenfor viser, hvad der gik galt.',
 			'startup.failedBodyRepairable' => 'Plebeian\'s gemte indstillingsfil er beskadiget og skal genopbygges, før Plebeian kan starte. Det hjælper ikke at prøve igen — vælg Reparer lager.',
@@ -3969,7 +3964,6 @@ extension on TranslationsDa {
 			'startup.hideDetails' => 'Skjul detaljer',
 			'startup.copyDetails' => 'Kopiér detaljer',
 			'startup.detailsCopied' => 'Detaljer kopieret til udklipsholder',
-			'startup.uploadDetails' => 'Upload detaljer',
 			'startup.repairStorage' => 'Reparer lager',
 			'startup.repairTitle' => 'Reparer gemte data?',
 			'startup.repairBodyCommon' => 'Plebeian\'s indstillingsfil er beskadiget og kan ikke læses. Reparation nulstiller alle indstillinger til deres standardværdier.',
@@ -4359,11 +4353,11 @@ extension on TranslationsDa {
 			'downloads.includeSpecials' => 'Medtag specialafsnit',
 			'downloads.howManyEpisodes' => 'Hvor mange episoder?',
 			'downloads.invalidEpisodeCount' => 'Indtast et gyldigt antal episoder.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Synkroniser løbende',
 			'downloads.downloadOnce' => 'Download én gang',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Behold ${count} usete',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Rediger synkroniseringsregel',
 			'downloads.removeSyncRule' => 'Fjern synkroniseringsregel',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Stop synkronisering af "${title}"? Downloadede episoder beholdes.',

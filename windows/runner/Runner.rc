@@ -91,11 +91,11 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.edde746" "\0"
+            VALUE "CompanyName", "io.github.seanocali" "\0"
             VALUE "FileDescription", "Plebeian" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "Plebeian" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 edde746. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) Plebeian contributors" "\0"
             VALUE "OriginalFilename", "Plebeian.exe" "\0"
             VALUE "ProductName", "Plebeian" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
@@ -111,7 +111,7 @@ END
 //
 // WinSparkle EdDSA public key for update signature verification
 //
-EdDSAPub EDDSA {"q7t6eu1txRrqv1PeWDCRV95rFxnmD/D3GZWbUPMwUyU="}
+// PLEBEIAN_SPARKLE_PUBLIC_KEY
 
 #endif    // English (United States) resources
 /////////////////////////////////////////////////////////////////////////////

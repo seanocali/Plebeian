@@ -69,7 +69,7 @@ class LoadEnvFileTest(unittest.TestCase):
             (root / ".env").write_text(
                 "DELIVER_APP_IDENTIFIER=io.github.seanocali.plebeian\n"
                 "SUPPLY_PACKAGE_NAME=${DELIVER_APP_IDENTIFIER}\n"
-                "APPLE_TEAM_ID=G88U5B5783\n",
+                "APPLE_TEAM_ID=TESTTEAM01\n",
                 encoding="utf-8",
             )
             ambient = {
@@ -85,7 +85,7 @@ class LoadEnvFileTest(unittest.TestCase):
 
         self.assertEqual(loaded["DELIVER_APP_IDENTIFIER"], "io.github.seanocali.plebeian")
         self.assertEqual(loaded["SUPPLY_PACKAGE_NAME"], "io.github.seanocali.plebeian")
-        self.assertEqual(loaded["APPLE_TEAM_ID"], "G88U5B5783")
+        self.assertEqual(loaded["APPLE_TEAM_ID"], "TESTTEAM01")
 
 
 class GoogleRequestTest(unittest.TestCase):
@@ -116,7 +116,7 @@ class AppleUploadTest(unittest.TestCase):
         return deploy.Context(
             args=SimpleNamespace(dry_run=False, yes=True),
             env={
-                "APPLE_TEAM_ID": "G88U5B5783",
+                "APPLE_TEAM_ID": "TESTTEAM01",
                 "ASC_KEY_ID": "KEY1234567",
                 "ASC_ISSUER_ID": "issuer",
             },
@@ -141,7 +141,7 @@ class AppleUploadTest(unittest.TestCase):
 
         self.assertEqual(result, ipa)
         self.assertEqual(options["destination"], "export")
-        self.assertEqual(options["teamID"], "G88U5B5783")
+        self.assertEqual(options["teamID"], "TESTTEAM01")
         command = run_command.call_args.args[0]
         self.assertIn("-allowProvisioningUpdates", command)
         self.assertNotIn("-authenticationKeyPath", command)
@@ -338,6 +338,16 @@ class BuildFarmTest(unittest.TestCase):
         self.assertEqual(state.data["farm_run_id"], 11)
         self.assertNotIn("farm_dispatch", state.data)
 
+    def test_wait_skips_store_download_without_msstore_phase(self) -> None:
+        state = State(version="2.15.0", build_number=131)
+        state.data["farm_run_id"] = 11
+        response = SimpleNamespace(stdout=json.dumps({"status": "completed", "conclusion": "success"}))
+        with mock.patch.object(deploy, "run", return_value=response) as run_command:
+            deploy.phase_farm_wait(self._context(state))
+
+        run_command.assert_called_once()
+        self.assertEqual(run_command.call_args.args[0][:3], ["gh", "run", "view"])
+
     def test_wait_downloads_only_the_store_artifact(self) -> None:
         state = State(version="2.15.0", build_number=131)
         state.data["farm_run_id"] = 11
@@ -354,7 +364,9 @@ class BuildFarmTest(unittest.TestCase):
                 mock.patch.object(deploy, "ARTIFACTS_DIR", artifacts),
                 mock.patch.object(deploy, "run", side_effect=responses) as run_command,
             ):
-                deploy.phase_farm_wait(self._context(state))
+                ctx = self._context(state)
+                ctx.phases.append("msstore")
+                deploy.phase_farm_wait(ctx)
 
         download = run_command.call_args_list[1].args[0]
         self.assertEqual(download[:4], ["gh", "run", "download", "11"])

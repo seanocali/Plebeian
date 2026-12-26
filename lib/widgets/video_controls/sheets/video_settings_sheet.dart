@@ -31,7 +31,6 @@ import '../../../utils/error_message_utils.dart';
 import '../../../utils/formatters.dart';
 import '../../../utils/platform_detector.dart';
 import '../../../utils/audio_channel_limit_labels.dart';
-import '../../../utils/quality_preset_labels.dart';
 import '../../../utils/latest_async_write.dart';
 import '../../../utils/provider_extensions.dart';
 import '../../../utils/snackbar_helper.dart';
@@ -665,7 +664,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
       case _SettingsView.zoom:
         return t.videoSettings.zoom;
       case _SettingsView.versionQuality:
-        return _versionQualityTitle();
+        return _state.versionQualityTitle();
       case _SettingsView.sleep:
         return t.videoSettings.sleepTimer;
       case _SettingsView.audioDevice:
@@ -758,50 +757,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     }
   }
 
-  bool get _hasVersionQuality {
-    return (_state.availableVersions.length > 1 || _state.serverSupportsTranscoding) &&
-        (_state.onSwitchVersion != null || _state.onSwitchQualityPreset != null);
-  }
-
-  String _versionQualityTitle() {
-    return versionQualityPickerTitle(
-      showVersions: _state.availableVersions.length > 1,
-      showQuality: _state.serverSupportsTranscoding,
-    );
-  }
-
-  String _versionQualityValueText() {
-    final showVersions = _state.availableVersions.length > 1;
-    final values = <String>[];
-    if (showVersions) values.add(_selectedVersionLabel());
-    if (_state.serverSupportsTranscoding) {
-      values.add(
-        qualityPresetLabel(
-          _state.selectedQualityPreset,
-          sourceBitrateKbps: showVersions ? null : _selectedSourceBitrateKbps(),
-        ),
-      );
-    }
-    return values.join(' / ');
-  }
-
-  int? _selectedSourceBitrateKbps() {
-    final index = _state.selectedMediaIndex;
-    if (index < 0 || index >= _state.availableVersions.length) {
-      return null;
-    }
-    final bitrate = _state.availableVersions[index].bitrate;
-    return bitrate != null && bitrate > 0 ? bitrate : null;
-  }
-
-  String _selectedVersionLabel() {
-    final index = _state.selectedMediaIndex;
-    if (index >= 0 && index < _state.availableVersions.length) {
-      return _state.availableVersions[index].displayLabel;
-    }
-    return t.videoControls.versionColumnHeader;
-  }
-
   /// Client that can describe the playing item's files, or null when there is
   /// nothing to describe: live TV, a kind with no files, or no client for the
   /// server. Mirrors the library File Info entry's gate.
@@ -843,11 +798,11 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
             onTap: () => _navigateTo(_SettingsView.zoom),
           ),
 
-        if (_hasVersionQuality)
+        if (_state.hasVersionQuality)
           _SettingsMenuItem(
             icon: Icons.art_track,
-            title: _versionQualityTitle(),
-            valueText: _versionQualityValueText(),
+            title: _state.versionQualityTitle(),
+            valueText: _state.versionQualityValueText(),
             allowValueOverflow: true,
             onTap: () => _navigateTo(_SettingsView.versionQuality),
           ),
@@ -1000,7 +955,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
         ),
 
         // File Info for the playing item (#2229), the same breakdown as the
-        // library's File Info entry. Read-only, so Watch Together guests get it.
+        // library's read-only File Info entry.
         if (_fileInfoClient() case final client?)
           _SettingsMenuItem(
             icon: Icons.info,
@@ -1203,18 +1158,6 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
     final sleepTimer = SleepTimerService();
 
     return SleepTimerContent(sleepTimer: sleepTimer, onCancel: () => OverlaySheetController.of(context).close());
-  }
-
-  Widget _buildVersionQualityView() {
-    return VersionQualityPicker(
-      availableVersions: _state.availableVersions,
-      selectedMediaIndex: _state.selectedMediaIndex,
-      selectedQualityPreset: _state.selectedQualityPreset,
-      serverSupportsTranscoding: _state.serverSupportsTranscoding,
-      sourceDurationMs: _state.sourceDurationMs,
-      onVersionSelected: (index) => _state.onSwitchVersion?.call(index),
-      onQualitySelected: (preset) => _state.onSwitchQualityPreset?.call(preset),
-    );
   }
 
   /// Extract the audio backend name from a device name (e.g. "coreaudio" from "coreaudio/BuiltIn").
@@ -1524,7 +1467,7 @@ class _VideoSettingsSheetState extends State<VideoSettingsSheet> {
           case _SettingsView.zoom:
             return _buildZoomView();
           case _SettingsView.versionQuality:
-            return _buildVersionQualityView();
+            return _state.buildVersionQualityPicker();
           case _SettingsView.sleep:
             return _buildSleepView();
           case _SettingsView.audioDevice:

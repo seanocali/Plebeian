@@ -9,13 +9,12 @@ PowerShell, because root CI runs on Linux where pwsh cannot be assumed, and
 
 The invariants pinned here are the ones makeappx, the shell and Store
 certification enforce: the schema's fixed child order, identity strings that
-satisfy their pattern constraints and match the reserved product, a four-part
+satisfy their pattern constraints and use the configured product, a four-part
 version whose revision field is the 0 the Store reserves, one template shared by
 both architectures, assets that actually exist in the tree, and the resource
 index without which the unplated taskbar icons never resolve.
 """
 
-import hashlib
 from pathlib import Path
 import re
 import sys
@@ -38,11 +37,10 @@ PUBSPEC = ROOT / "pubspec.yaml"
 WORKFLOW = ROOT / ".github/workflows/build.yml"
 MSIX_STEP = "Build Store package (MSIX)"
 BUNDLE = "plebeian-windows.msixbundle"
-# Partner Center reserves these identity values and derives the package family name.
-IDENTITY_NAME = "edde746.Plebeian"
-PUBLISHER = "CN=AA9C53CB-AD3C-48DA-B3E3-D1E8986D4E25"
-PUBLISHER_DISPLAY_NAME = "edde746"
-PACKAGE_FAMILY_SUFFIX = "13q3sv6jzathm"
+# Sample Partner Center settings for exercising the manifest template in CI.
+IDENTITY_NAME = "seanocali.Plebeian"
+PUBLISHER = "CN=00000000-0000-0000-0000-000000000001"
+PUBLISHER_DISPLAY_NAME = "seanocali"
 FOUNDATION = "http://schemas.microsoft.com/appx/manifest/foundation/windows10"
 ASSET_REFERENCE = re.compile(r"assets\\([A-Za-z0-9._-]+\.png)")
 # Package child order is fixed by the foundation schema.
@@ -114,19 +112,6 @@ def substitute(manifest: str, values: dict[str, str]) -> str:
     return manifest
 
 
-def package_family_suffix(publisher: str) -> str:
-    """The 13-character hash Windows derives from a publisher distinguished name.
-
-    SHA-256 over the UTF-16LE publisher, first 8 bytes, padded to 65 bits and
-    base32-encoded with the alphabet Windows uses for this (i, l, o and u are
-    omitted).
-    """
-    digest = hashlib.sha256(publisher.encode("utf-16-le")).digest()[:8]
-    bits = f"{int.from_bytes(digest, 'big'):064b}0"
-    alphabet = "0123456789abcdefghjkmnpqrstvwxyz"
-    return "".join(alphabet[int(bits[index : index + 5], 2)] for index in range(0, 65, 5))
-
-
 def named_step(block: str, name: str) -> str:
     match = re.search(rf"(?ms)^      - name: {re.escape(name)}\n.*?(?=^      - |\Z)", block)
     require(match is not None, f"missing '{name}' step in package-windows")
@@ -161,6 +146,14 @@ for parameter in ("MsixVersion", "Architecture"):
     )
 pubspec_version, _ = parse_pubspec_version(PUBSPEC.read_text(encoding="utf-8"))
 values = {"MsixVersion": f"{pubspec_version}.0", "Architecture": "x64"}
+store_fields = {
+    "MSIX_IDENTITY_NAME": IDENTITY_NAME,
+    "MSIX_PUBLISHER": PUBLISHER,
+    "MSIX_PUBLISHER_DISPLAY_NAME": PUBLISHER_DISPLAY_NAME,
+}
+for field, setting in re.findall(r"(?m)^    \$(\w+) = \$env:(MSIX_\w+)$", prelude):
+    if setting in store_fields:
+        values[field] = store_fields[setting]
 values.update(re.findall(r'(?m)^    \$(\w+) = "([^"]*)"$', prelude))
 
 substituted = substitute(manifest_template, values)
@@ -208,9 +201,7 @@ if package is not None:
                 f"{{{FOUNDATION}}}Properties/{{{FOUNDATION}}}PublisherDisplayName"
             )
             == PUBLISHER_DISPLAY_NAME,
-            "the manifest must carry the identity reserved in Partner Center "
-            f"({IDENTITY_NAME}, {PUBLISHER}, {PUBLISHER_DISPLAY_NAME}); any drift fails "
-            "Store validation",
+            "the manifest must use the configured Partner Center identity",
         )
         require(
             identity.get("Version") == values["MsixVersion"],
@@ -270,13 +261,6 @@ if package is not None:
             f"windows/msix/assets/{asset} is referenced by the manifest but is not in the "
             "tree; packaging fails on a missing asset",
         )
-
-# Recompute the Partner Center package-family suffix to catch publisher drift.
-require(
-    package_family_suffix(PUBLISHER) == PACKAGE_FAMILY_SUFFIX,
-    f"the pinned publisher must hash to the package family name reported by Partner "
-    f"Center, {IDENTITY_NAME}_{PACKAGE_FAMILY_SUFFIX}",
-)
 
 require(
     'Version="$MsixVersion"' in manifest_template,
@@ -340,6 +324,11 @@ workflow = WORKFLOW.read_text(encoding="utf-8")
 package_windows = job_block(workflow, "package-windows")
 require(bool(package_windows), "missing package-windows job")
 msix_step = named_step(package_windows, MSIX_STEP)
+for variable in store_fields:
+    require(
+        f"{variable}: ${{{{ vars.{variable} }}}}" in msix_step,
+        f"the MSIX step must supply the Partner Center setting {variable}",
+    )
 for argument in (
     ".\\windows\\build-msix.ps1",
     '-X64BuildDir "build-x64"',

@@ -38,7 +38,7 @@ import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/prefs.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
-import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/video_player_fakes.dart';
 
 /// A movie stacked across two files (`Part 1` 50 min, `Part 2` 40 min) plays
 /// as one 90-minute item (#2586): the first file playing out opens the second

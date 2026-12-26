@@ -142,6 +142,21 @@ retried automatically. After a timeout/disconnect, inspect the returned request/
 alongside these controls to verify rendering, pointer/touch, keyboard, D-pad, and gamepad interaction.
 Run `bun scripts/agent.mjs --help` for the full command and structured-file options.
 
+### Plebeian distribution settings
+
+Use the Plebeian publisher's accounts for each distribution channel. The build workflow reads these
+settings from GitHub Actions repository variables and secrets.
+
+| Channel | Configuration |
+| --- | --- |
+| macOS and Windows native updates | Set the variable `SPARKLE_PUBLIC_KEY` to the base64 Ed25519 public key and the secret `SPARKLE_PRIVATE_KEY` to the matching base64 32-byte seed. Without a public key, desktop builds check GitHub Releases directly. |
+| Microsoft Store | Copy `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` (including `CN=`) and `MSIX_PUBLISHER_DISPLAY_NAME` from the Plebeian reservation in Partner Center into repository variables. Use the same environment variables for local manifest checks. Leave the name unset to skip MSIX and use `--skip msstore` in the release script. |
+| WinGet | Set `WINGET_IDENTIFIER` to the registered Plebeian package identifier and provide the `WINGET_TOKEN` secret. Leaving the identifier empty skips WinGet. |
+| iOS and tvOS | Set `APPLE_TEAM_ID` in the signing environment or select the development team in Xcode for local builds. The release script reads this value from the local release environment. |
+
+For desktop builds with Discord Rich Presence, pass `--dart-define=DISCORD_APPLICATION_ID=<id>` with the
+Plebeian Discord application ID. Standard builds omit Discord presence, donations, and in-app purchases.
+
 ### Production container image updates
 
 Production images in `server/Dockerfile` and `server/docker-compose.yml` use a readable version or source-revision tag
@@ -151,19 +166,13 @@ manifest.
 
 Update a production image only through a reviewed change:
 
-1. For the Bugs service, first record the running container's image ID, repository digest, platform, and OCI source
-   revision without printing its environment. Prefer that reviewed running identity; selecting anything else is a
-   service upgrade, not a routine pin refresh.
-2. Review the upstream source revision and changelog, provenance, vulnerability results, and manifest contents. Resolve
+1. Review the upstream source revision and changelog, provenance, vulnerability results, and manifest contents. Resolve
    the readable tag and digest-qualified reference independently and confirm they identify the same OCI index in two
    clean caches. The index must contain both declared platforms; provenance/attestation descriptors do not count as
    runnable platforms.
-3. Change the readable tag, full `sha256` index digest, and adjacent platform declaration together. Include the old and
+2. Change the readable tag, full `sha256` index digest, and adjacent platform declaration together. Include the old and
    new identities, manifest/platform evidence, review findings, smoke results, and rollback notes in the change.
-4. Before changing the Bugs digest, exercise it with non-production configuration and a disposable volume. Review
-   migrations, take a restorable `bugs_data` backup, then validate a cloned volume. A forward-only migration rolls back
-   with the prior digest and pre-change backup, not by changing the image reference alone.
-5. Run `python3 scripts/checks/check_container_image_pins.py`, `python3 scripts/checks/test_check_container_image_pins.py`, and
+3. Run `python3 scripts/checks/check_container_image_pins.py`, `python3 scripts/checks/test_check_container_image_pins.py`, and
    `(cd server && go test ./...)`. Inspect the rendered Compose configuration and rebuilt images locally without
    exposing configuration values. Do not publish or deploy from a review checkout, and never fall back to `latest` when
    a digest is unavailable.

@@ -216,13 +216,13 @@ class _Translations$settings$hu extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Beállítások';
-	@override String get supportDeveloper => 'Plebeian támogatása';
-	@override String get supportDeveloperDescription => 'A fejlesztés támogatása Liberapay-en keresztül';
 	@override String get language => 'Nyelv';
 	@override String get appearance => 'Megjelenés';
 	@override String get videoPlayback => 'Videólejátszás';
 	@override String get videoPlaybackDescription => 'Lejátszási viselkedés beállítása';
 	@override String get advanced => 'Haladó';
+	@override String get moviePosterMode => 'Filmborító stílusa';
+	@override String get moviePoster => 'Borító';
 	@override String get episodePosterMode => 'Epizódborító stílusa';
 	@override String get seriesPoster => 'Sorozatborító';
 	@override String get seasonPoster => 'Évadborító';
@@ -263,8 +263,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Az oldalsáv kibontva marad, a tartalom területe igazodik hozzá';
 	@override String get showUnwatchedCount => 'Nem látott elemek számának megjelenítése';
 	@override String get showUnwatchedCountDescription => 'Megjeleníti a még nem látott epizódok számát a sorozatoknál és évadoknál';
-	@override String get theme => 'Téma';
-	@override String get themeDefault => 'Alapértelmezett';
 	@override String get trendyRoundCorners => 'Divatos lekerekített sarkok';
 	@override String get trendyRoundCornersDescription => 'A poszterek, bélyegképek és az oldalsáv sarkainak lekerekítése';
 	@override String get showWatchedIndicators => 'Megtekintésjelölők megjelenítése';
@@ -338,7 +336,6 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get debugLogging => 'Hibakeresési naplózás';
 	@override String get debugLoggingDescription => 'Részletes naplózás engedélyezése a hibaelhárításhoz';
 	@override String get viewLogs => 'Naplók megtekintése';
-	@override String get viewLogsDescription => 'Alkalmazásnaplók megtekintése';
 	@override String get clearImageCache => 'Képgyorsítótár törlése';
 	@override String get clearImageCacheDescription => 'Törli a gyorsítótárazott borítókat és miniatűröket. A képek lassabban tölthetők be, amíg újra le nem töltődnek.';
 	@override String get clearImageCacheSuccess => 'A képgyorsítótár sikeresen törölve';
@@ -498,7 +495,7 @@ class _Translations$settings$hu extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Szöveges címkék megjelenítése a navigációs sáv ikonjai alatt';
 	@override String get startupSection => 'Indítási oldal';
 	@override String get showExploreTab => 'Felfedezés lap megjelenítése';
-	@override String get showExploreTabDescription => 'A Plex Discover és a csatlakoztatott követők tartalmait megjelenítő Felfedezés lap megjelenítése';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Kedvenc csatornák alapértelmezés szerint';
 	@override String get liveTvDefaultFavoritesDescription => 'Csak a kedvenc csatornák megjelenítése az Élő TV megnyitásakor';
 	@override String get general => 'Általános';
@@ -980,9 +977,6 @@ class _Translations$messages$hu extends Translations$messages$en {
 	@override String get serverBusyBody => 'A szerver ismételten megtagadta ennek a fájlnak a streamelését (HTTP 503). Lehet, hogy újraindul, túlterhelt, vagy a fájl tárhelye nem érhető el. Próbáld újra egy kis idő múlva – ha a probléma továbbra is fennáll, kérd meg a szerver tulajdonosát, hogy ellenőrizze a szervert és a fájl tárhelyét.';
 	@override String get playbackNotAllowedTitle => 'A lejátszás nem engedélyezett';
 	@override String get playbackNotAllowedBody => 'A szerver megtagadta ennek az elemnek a streamelését (HTTP 403). Lehet, hogy a fiókodnak nincs engedélye a lejátszására, vagy a szerver csak a helyi hálózatán engedélyezi a lejátszást.';
-	@override String get logsUploaded => 'Naplók feltöltve';
-	@override String get logsUploadFailed => 'Nem sikerült a naplók feltöltése';
-	@override String get logId => 'Naplóazonosító';
 	@override String get burnedSubtitlesUseMenu => 'A feliratok bele vannak égetve ebbe a streambe. A feliratmenüben módosíthatod őket.';
 	@override String get noVideoUrl => 'Nem érhető el videó-URL';
 	@override String get playbackNoMediaSources => 'A szerver nem adott vissza lejátszható médiaforrást';
@@ -1343,7 +1337,11 @@ class _Translations$logs$hu extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Naplók törlése';
 	@override String get copyLogs => 'Naplók másolása';
-	@override String get uploadLogs => 'Naplók feltöltése';
+	@override String get reportProblem => 'Hiba jelentése';
+	@override String get saveLogs => 'Naplók mentése';
+	@override String get openIssue => 'GitHub megnyitása';
+	@override String get saved => 'Naplók mentve';
+	@override String get reviewReport => 'A GitHub hibajegyei nyilvánosak. Fájl csatolása vagy szöveg beillesztése előtt ellenőrizze a személyes adatokat. Csak az alkalmazás verzióját töltjük ki automatikusan.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$hu extends Translations$startup$en {
 	@override String get hideDetails => 'Részletek elrejtése';
 	@override String get copyDetails => 'Részletek másolása';
 	@override String get detailsCopied => 'A részletek a vágólapra kerültek';
-	@override String get uploadDetails => 'Részletek feltöltése';
 	@override String get repairStorage => 'Tárhely javítása';
 	@override String get repairTitle => 'Javítsuk a tárolt adatokat?';
 	@override String get repairBodyCommon => 'A Plebeian beállításfájlja sérült, és nem olvasható. A javítás minden beállítást visszaállít az alapértelmezettre.';
@@ -2918,13 +2915,13 @@ extension on TranslationsHu {
 			'update.latestVersion' => 'A legújabb verziót használod',
 			'update.checkFailed' => 'Nem sikerült az újabb frissítések ellenőrzése',
 			'settings.title' => 'Beállítások',
-			'settings.supportDeveloper' => 'Plebeian támogatása',
-			'settings.supportDeveloperDescription' => 'A fejlesztés támogatása Liberapay-en keresztül',
 			'settings.language' => 'Nyelv',
 			'settings.appearance' => 'Megjelenés',
 			'settings.videoPlayback' => 'Videólejátszás',
 			'settings.videoPlaybackDescription' => 'Lejátszási viselkedés beállítása',
 			'settings.advanced' => 'Haladó',
+			'settings.moviePosterMode' => 'Filmborító stílusa',
+			'settings.moviePoster' => 'Borító',
 			'settings.episodePosterMode' => 'Epizódborító stílusa',
 			'settings.seriesPoster' => 'Sorozatborító',
 			'settings.seasonPoster' => 'Évadborító',
@@ -2965,8 +2962,6 @@ extension on TranslationsHu {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Az oldalsáv kibontva marad, a tartalom területe igazodik hozzá',
 			'settings.showUnwatchedCount' => 'Nem látott elemek számának megjelenítése',
 			'settings.showUnwatchedCountDescription' => 'Megjeleníti a még nem látott epizódok számát a sorozatoknál és évadoknál',
-			'settings.theme' => 'Téma',
-			'settings.themeDefault' => 'Alapértelmezett',
 			'settings.trendyRoundCorners' => 'Divatos lekerekített sarkok',
 			'settings.trendyRoundCornersDescription' => 'A poszterek, bélyegképek és az oldalsáv sarkainak lekerekítése',
 			'settings.showWatchedIndicators' => 'Megtekintésjelölők megjelenítése',
@@ -3040,7 +3035,6 @@ extension on TranslationsHu {
 			'settings.debugLogging' => 'Hibakeresési naplózás',
 			'settings.debugLoggingDescription' => 'Részletes naplózás engedélyezése a hibaelhárításhoz',
 			'settings.viewLogs' => 'Naplók megtekintése',
-			'settings.viewLogsDescription' => 'Alkalmazásnaplók megtekintése',
 			'settings.clearImageCache' => 'Képgyorsítótár törlése',
 			'settings.clearImageCacheDescription' => 'Törli a gyorsítótárazott borítókat és miniatűröket. A képek lassabban tölthetők be, amíg újra le nem töltődnek.',
 			'settings.clearImageCacheSuccess' => 'A képgyorsítótár sikeresen törölve',
@@ -3200,7 +3194,7 @@ extension on TranslationsHu {
 			'settings.showNavBarLabelsDescription' => 'Szöveges címkék megjelenítése a navigációs sáv ikonjai alatt',
 			'settings.startupSection' => 'Indítási oldal',
 			'settings.showExploreTab' => 'Felfedezés lap megjelenítése',
-			'settings.showExploreTabDescription' => 'A Plex Discover és a csatlakoztatott követők tartalmait megjelenítő Felfedezés lap megjelenítése',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Kedvenc csatornák alapértelmezés szerint',
 			'settings.liveTvDefaultFavoritesDescription' => 'Csak a kedvenc csatornák megjelenítése az Élő TV megnyitásakor',
 			'settings.general' => 'Általános',
@@ -3331,11 +3325,11 @@ extension on TranslationsHu {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision verzió',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision rétegek',
 			'fileInfo.baseLayerCompatibility' => 'Alapréteg-kompatibilitás',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC bitfolyam',
 			'fileInfo.nalLengthSize' => 'NAL hosszméret',
 			'fileInfo.scalingMatrix' => 'Egyéni méretezési mátrix',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Adatfolyam-azonosító',
 			'fileInfo.streamIndex' => 'Adatfolyam-index',
 			'fileInfo.streamId' => 'Adatfolyam azonosítója',
@@ -3613,9 +3607,6 @@ extension on TranslationsHu {
 			'messages.serverBusyBody' => 'A szerver ismételten megtagadta ennek a fájlnak a streamelését (HTTP 503). Lehet, hogy újraindul, túlterhelt, vagy a fájl tárhelye nem érhető el. Próbáld újra egy kis idő múlva – ha a probléma továbbra is fennáll, kérd meg a szerver tulajdonosát, hogy ellenőrizze a szervert és a fájl tárhelyét.',
 			'messages.playbackNotAllowedTitle' => 'A lejátszás nem engedélyezett',
 			'messages.playbackNotAllowedBody' => 'A szerver megtagadta ennek az elemnek a streamelését (HTTP 403). Lehet, hogy a fiókodnak nincs engedélye a lejátszására, vagy a szerver csak a helyi hálózatán engedélyezi a lejátszást.',
-			'messages.logsUploaded' => 'Naplók feltöltve',
-			'messages.logsUploadFailed' => 'Nem sikerült a naplók feltöltése',
-			'messages.logId' => 'Naplóazonosító',
 			'messages.burnedSubtitlesUseMenu' => 'A feliratok bele vannak égetve ebbe a streambe. A feliratmenüben módosíthatod őket.',
 			'messages.noVideoUrl' => 'Nem érhető el videó-URL',
 			'messages.playbackNoMediaSources' => 'A szerver nem adott vissza lejátszható médiaforrást',
@@ -3845,14 +3836,14 @@ extension on TranslationsHu {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Nem sikerült a lomtár ürítése: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" elemzése...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Elemzés elindítva a következőhöz: "${title}"',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Nem sikerült a könyvtár elemzése: ${error}',
 			'libraries.noLibrariesFound' => 'Nem találhatók könyvtárak',
 			'libraries.allLibrariesHidden' => 'Minden könyvtár el van rejtve',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Rejtett könyvtárak (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Ez a könyvtár üres',
 			'libraries.noItemsMatchFilters' => 'Nincs az aktív szűrőknek megfelelő elem',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Szűrők visszaállítása',
 			'libraries.all' => 'Összes',
 			'libraries.clearAll' => 'Összes törlése',
@@ -3960,7 +3951,11 @@ extension on TranslationsHu {
 			'hubDetail.noItemsFound' => 'Nem találhatók elemek',
 			'logs.clearLogs' => 'Naplók törlése',
 			'logs.copyLogs' => 'Naplók másolása',
-			'logs.uploadLogs' => 'Naplók feltöltése',
+			'logs.reportProblem' => 'Hiba jelentése',
+			'logs.saveLogs' => 'Naplók mentése',
+			'logs.openIssue' => 'GitHub megnyitása',
+			'logs.saved' => 'Naplók mentve',
+			'logs.reviewReport' => 'A GitHub hibajegyei nyilvánosak. Fájl csatolása vagy szöveg beillesztése előtt ellenőrizze a személyes adatokat. Csak az alkalmazás verzióját töltjük ki automatikusan.',
 			'startup.failedTitle' => 'A Plebeian nem tudott elindulni',
 			'startup.failedBody' => 'Valami hiba történt az indítás során. Az alábbi részletek mutatják, mi hibázott.',
 			'startup.failedBodyRepairable' => 'A Plebeian mentett beállításfájlja sérült, és újra kell építeni, mielőtt a Plebeian elindulhatna. Az újrapróbálkozás nem segít – válassza a Tárhely javítása lehetőséget.',
@@ -3969,7 +3964,6 @@ extension on TranslationsHu {
 			'startup.hideDetails' => 'Részletek elrejtése',
 			'startup.copyDetails' => 'Részletek másolása',
 			'startup.detailsCopied' => 'A részletek a vágólapra kerültek',
-			'startup.uploadDetails' => 'Részletek feltöltése',
 			'startup.repairStorage' => 'Tárhely javítása',
 			'startup.repairTitle' => 'Javítsuk a tárolt adatokat?',
 			'startup.repairBodyCommon' => 'A Plebeian beállításfájlja sérült, és nem olvasható. A javítás minden beállítást visszaállít az alapértelmezettre.',
@@ -4359,11 +4353,11 @@ extension on TranslationsHu {
 			'downloads.includeSpecials' => 'Különkiadások is',
 			'downloads.howManyEpisodes' => 'Hány epizód?',
 			'downloads.invalidEpisodeCount' => 'Adj meg egy érvényes epizódszámot.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Szinkronban tartás',
 			'downloads.downloadOnce' => 'Egyszeri letöltés',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} nem látott epizód megtartása',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Szinkronizálási szabály szerkesztése',
 			'downloads.removeSyncRule' => 'Szinkronizálási szabály eltávolítása',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Leállítod a(z) "${title}" szinkronizálását? A letöltött epizódok megmaradnak.',

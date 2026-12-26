@@ -61,10 +61,10 @@ void main() {
   late Set<String> unaccepted;
 
   File put(String relative, List<int> bytes, {String info = 'debug, symtab, unwind'}) {
-    final file = File(path.join(repository.path, relative));
+    final file = File(path.normalize(path.join(repository.path, relative)));
     file.parent.createSync(recursive: true);
     file.writeAsBytesSync(bytes);
-    features[file.path] = info;
+    features[path.normalize(file.path)] = info;
     return file;
   }
 
@@ -88,7 +88,7 @@ void main() {
         jsonEncode({
           'type': typeOf(file.path),
           'is_usable': !packaged,
-          'features': features[file.path] ?? 'none',
+          'features': features[path.normalize(file.path)] ?? 'none',
           'variants': [
             {'debug_id': id, 'code_id': null, 'arch': machine == 62 ? 'x86_64' : 'arm64'},
           ],
@@ -154,7 +154,9 @@ void main() {
 
   // Extracted debug files are registered like any other fixture file.
   String extracted(String asset, String name, {String info = 'debug, symtab, unwind'}) {
-    final file = path.join(repository.path, 'build/symbols/mpv-build', path.withoutExtension(asset), name);
+    final file = path.normalize(
+      path.join(repository.path, 'build/symbols/mpv-build', path.withoutExtension(asset), name),
+    );
     features[file] = info;
     return file;
   }
@@ -245,9 +247,11 @@ void main() {
     expect(selected.native.map((a) => path.basename(a.file.path)).toList()..sort(), ['libapp.so', 'libmpv.so']);
     expect(
       selected.native.singleWhere((a) => path.basename(a.file.path) == 'libmpv.so').file.path,
-      path.join(
-        repository.path,
-        'build/app/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/lib/arm64-v8a/libmpv.so',
+      path.normalize(
+        path.join(
+          repository.path,
+          'build/app/intermediates/merged_native_libs/release/mergeReleaseNativeLibs/out/lib/arm64-v8a/libmpv.so',
+        ),
       ),
     );
     expect(selected.dart.map((a) => a.variants.single.debugId), [fixtureDebugId(1)]);
@@ -278,7 +282,7 @@ void main() {
     put('debug-info/android-apk/obfuscation.map.json', utf8.encode('["Original","a"]'));
     final selected = await plan('android-apk');
     expect(selected.native.expand((a) => a.variants).map((v) => v.arch).toSet(), {'arm64'});
-    expect(selected.dart.single.file.parent.path, path.join(repository.path, 'debug-info/android-apk'));
+    expect(selected.dart.single.file.parent.path, path.normalize(path.join(repository.path, 'debug-info/android-apk')));
   });
 
   test('desktop release roots and Dart files isolate the requested architecture', () async {
@@ -398,13 +402,30 @@ void main() {
     }
   });
 
+  test('symbol upload requires a configured host before calling the CLI', () async {
+    final result = await runUploadSymbols(
+      ['android-aab'],
+      repositoryRoot: repository,
+      environment: {'SENTRY_AUTH_TOKEN': 'fixture'},
+      command: cli,
+      errors: warnings,
+    );
+    expect(result, isNot(0));
+    expect(warnings.toString(), contains('SENTRY_URL or BUGS_URL required'));
+    expect(operations, isEmpty);
+  });
+
   test('dry run and execution share selection; maps use temporary paired copies', () async {
     android();
     final map = File(path.join(repository.path, 'debug-info/android-aab/obfuscation.map.json'));
     final before = map.readAsBytesSync();
     final dryOutput = StringBuffer();
     final executionOutput = StringBuffer();
-    final common = {'SENTRY_RELEASE': 'plebeian@fixture', 'SENTRY_DIST': 'play-store'};
+    final common = {
+      'SENTRY_URL': 'https://symbols.invalid',
+      'SENTRY_RELEASE': 'plebeian@fixture',
+      'SENTRY_DIST': 'play-store',
+    };
     expect(
       await runUploadSymbols(
         ['android-aab'],
@@ -596,9 +617,11 @@ void main() {
     final selected = await plan('windows-x64');
     final pdbs = selected.native.where((a) => a.type == 'pdb').map((a) => a.file.path).toSet();
     expect(pdbs, {
-      path.join(repository.path, 'build/windows/x64/link-artifacts/Release/plebeian.pdb'),
-      path.join(repository.path, 'build/windows/x64/plugins/window_manager/Release/window_manager_plugin.pdb'),
-      path.join(repository.path, 'windows/flutter/ephemeral/flutter_windows.dll.pdb'),
+      path.normalize(path.join(repository.path, 'build/windows/x64/link-artifacts/Release/plebeian.pdb')),
+      path.normalize(
+        path.join(repository.path, 'build/windows/x64/plugins/window_manager/Release/window_manager_plugin.pdb'),
+      ),
+      path.normalize(path.join(repository.path, 'windows/flutter/ephemeral/flutter_windows.dll.pdb')),
       libmpv,
     });
     // Each PDB rides with, not instead of, its binary's unwind information.

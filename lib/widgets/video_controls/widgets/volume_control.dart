@@ -7,6 +7,7 @@ import '../../../focus/key_event_utils.dart';
 import '../../../services/settings_service.dart';
 import '../../../services/video_volume_controller.dart';
 import '../../../i18n/strings.g.dart';
+import '../../../theme/media_colors.dart';
 import '../../../focus/focus_theme.dart';
 import '../../../focus/focusable_wrapper.dart';
 import 'player_focus_disc.dart';
@@ -197,7 +198,7 @@ class _VolumeControlState extends State<VolumeControl> {
             ),
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
-              trackHeight: 8,
+              trackHeight: 5,
               trackGap: 0,
               padding: .zero,
               overlayShape: const RoundSliderOverlayShape(overlayRadius: 0),
@@ -216,8 +217,8 @@ class _VolumeControlState extends State<VolumeControl> {
                 label: '${volume.round()}%',
                 onChanged: widget.volumeController.preview,
                 onChangeEnd: widget.volumeController.commit,
-                activeColor: Colors.white,
-                inactiveColor: Colors.white.withValues(alpha: 0.3),
+                activeColor: MediaColors.gold,
+                inactiveColor: Colors.white24,
               ),
             ),
           ),

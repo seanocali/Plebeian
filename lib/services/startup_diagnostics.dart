@@ -84,7 +84,7 @@ class StartupPhaseException implements Exception {
 }
 
 /// A startup-gate failure, reduced to an allowlist of fields that are safe to
-/// show, copy, persist and upload.
+/// show, copy, persist and export.
 ///
 /// Redaction is defence in depth here, not the mechanism: nothing derived from
 /// preference contents, database rows or file bytes is ever placed in a
@@ -206,9 +206,9 @@ class StartupFailureRecord {
   /// One-line summary for the failure screen and the log.
   String get headline => '[$phaseId] $errorType: $message';
 
-  /// Full plain-text block for the clipboard and the diagnostics upload.
+  /// Full plain-text block for the clipboard and the diagnostic export.
   ///
-  /// Includes [repairable] because the uploaded text is usually all a
+  /// Includes [repairable] because the exported text is usually all a
   /// maintainer gets. Without it a report of "still broken" cannot be told
   /// apart from "the screen offered no way forward" and "a repair was offered
   /// and not taken" — the ambiguity that stalled #1732 for two days.
@@ -272,7 +272,7 @@ class StartupFailureRecord {
 /// GUI-launched Windows release build has no console, and the in-app log
 /// viewer sits behind the gate that just failed. Writing one small record next
 /// to the database lets the next *successful* launch surface it in
-/// Settings › Logs, where the user can upload it (#1732).
+/// Settings › Logs, where the user can export it (#1732).
 ///
 /// The record is an allowlist of already-redacted fields; raw store contents
 /// never reach it.

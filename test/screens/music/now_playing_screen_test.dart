@@ -45,7 +45,9 @@ class _FakeMusicService extends StubMusicPlaybackService {
   final List<Duration> seeks = [];
   Duration _position = Duration.zero;
 
-  _FakeMusicService({required this.track, required this.context});
+  final List<MediaItem>? playlist;
+
+  _FakeMusicService({required this.track, required this.context, this.playlist});
 
   bool _ended = false;
 
@@ -97,10 +99,10 @@ class _FakeMusicService extends StubMusicPlaybackService {
   Duration get duration => const Duration(minutes: 3);
 
   @override
-  List<MediaItem> get queue => [track];
+  List<MediaItem> get queue => playlist ?? [track];
 
   @override
-  int get currentIndex => 0;
+  int get currentIndex => queue.indexOf(track);
 
   @override
   MusicPlayContext get playContext => context;
@@ -175,18 +177,22 @@ void main() {
       final second = _track(id: 'two', title: 'Second Track', album: 'Second Album', year: 1999);
       final service = _FakeMusicService(
         track: first,
+        playlist: [first, second],
         context: const MusicPlayContext(title: 'First Album', kind: MusicPlayContextKind.album),
       );
 
       await pumpNowPlaying(tester, service, isTv: isTv);
 
       expect(find.text(t.music.playingFrom(title: 'First Album · 1973')), findsOneWidget);
+      expect(find.text('1 / 2'), findsOneWidget);
 
       service.advanceTo(second);
       await tester.pump();
 
       expect(find.text(t.music.playingFrom(title: 'First Album · 1973')), findsNothing);
       expect(find.text(t.music.playingFrom(title: 'Second Album · 1999')), findsOneWidget);
+      expect(find.text('2 / 2'), findsOneWidget);
+      expect(find.text('1 / 2'), findsNothing);
     });
   }
 

@@ -216,13 +216,13 @@ class _Translations$settings$ja extends Translations$settings$en {
 
 	// Translations
 	@override String get title => '設定';
-	@override String get supportDeveloper => 'Plebeianを支援';
-	@override String get supportDeveloperDescription => 'Liberapayで寄付して開発を支援';
 	@override String get language => '言語';
 	@override String get appearance => '外観';
 	@override String get videoPlayback => '動画再生';
 	@override String get videoPlaybackDescription => '再生動作を設定';
 	@override String get advanced => '詳細';
+	@override String get moviePosterMode => '映画のポスタースタイル';
+	@override String get moviePoster => 'ポスター';
 	@override String get episodePosterMode => 'エピソードポスタースタイル';
 	@override String get seriesPoster => 'シリーズポスター';
 	@override String get seasonPoster => 'シーズンポスター';
@@ -263,8 +263,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'サイドバーを展開したままにし、コンテンツ領域を幅に合わせて調整します';
 	@override String get showUnwatchedCount => '未視聴数を表示';
 	@override String get showUnwatchedCountDescription => '番組とシーズンに未視聴エピソード数を表示';
-	@override String get theme => 'テーマ';
-	@override String get themeDefault => 'デフォルト';
 	@override String get trendyRoundCorners => 'トレンディな角丸';
 	@override String get trendyRoundCornersDescription => 'ポスター、サムネイル、サイドバーの角を丸くします';
 	@override String get showWatchedIndicators => '視聴済みマークを表示';
@@ -338,7 +336,6 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get debugLogging => 'デバッグログ';
 	@override String get debugLoggingDescription => 'トラブルシューティング用の詳細なログを有効化';
 	@override String get viewLogs => 'ログを表示';
-	@override String get viewLogsDescription => 'アプリケーションログを表示';
 	@override String get clearImageCache => '画像キャッシュをクリア';
 	@override String get clearImageCacheDescription => 'キャッシュされたアートワークとサムネイルをクリアします。再度ダウンロードされるまで画像の読み込みが遅くなる場合があります。';
 	@override String get clearImageCacheSuccess => '画像キャッシュを正常にクリアしました';
@@ -498,7 +495,7 @@ class _Translations$settings$ja extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'ナビゲーションバーのアイコンの下にテキストラベルを表示';
 	@override String get startupSection => '起動時のセクション';
 	@override String get showExploreTab => '「探す」タブを表示';
-	@override String get showExploreTabDescription => 'Plex Discoverと接続済みのトラッカーのコンテンツを「探す」タブに表示します';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'お気に入りチャンネルをデフォルトに';
 	@override String get liveTvDefaultFavoritesDescription => 'ライブTVを開いたときにお気に入りチャンネルのみ表示';
 	@override String get general => '一般';
@@ -976,9 +973,6 @@ class _Translations$messages$ja extends Translations$messages$en {
 	@override String get serverBusyBody => 'サーバーがこのファイルのストリーミングを繰り返し拒否しました（HTTP 503）。サーバーが再起動中またはビジー状態か、ファイルのストレージがオフラインの可能性があります。しばらくしてからもう一度お試しください。問題が続く場合は、サーバーの所有者にサーバーとファイルのストレージを確認するよう依頼してください。';
 	@override String get playbackNotAllowedTitle => '再生が許可されていません';
 	@override String get playbackNotAllowedBody => 'サーバーがこのアイテムのストリーミングを拒否しました（HTTP 403）。お使いのアカウントに再生の権限がないか、サーバーがローカルネットワーク内での再生のみを許可している可能性があります。';
-	@override String get logsUploaded => 'ログをアップロードしました';
-	@override String get logsUploadFailed => 'ログのアップロードに失敗しました';
-	@override String get logId => 'ログID';
 	@override String get burnedSubtitlesUseMenu => '字幕はこのストリームに焼き付けられています。字幕メニューから変更してください。';
 	@override String get noVideoUrl => '利用可能な動画URLがありません';
 	@override String get playbackNoMediaSources => 'サーバーから再生可能なメディアソースが返されませんでした';
@@ -1338,7 +1332,11 @@ class _Translations$logs$ja extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'ログをクリア';
 	@override String get copyLogs => 'ログをコピー';
-	@override String get uploadLogs => 'ログをアップロード';
+	@override String get reportProblem => '問題を報告';
+	@override String get saveLogs => 'ログを保存';
+	@override String get openIssue => 'GitHub を開く';
+	@override String get saved => 'ログを保存しました';
+	@override String get reviewReport => 'GitHub の報告は公開されます。ファイルを添付したりテキストを貼り付けたりする前に、個人情報がないか確認してください。アプリのバージョンだけが自動入力されます。';
 }
 
 // Path: startup
@@ -1356,7 +1354,6 @@ class _Translations$startup$ja extends Translations$startup$en {
 	@override String get hideDetails => '詳細を非表示';
 	@override String get copyDetails => '詳細をコピー';
 	@override String get detailsCopied => '詳細をクリップボードにコピーしました';
-	@override String get uploadDetails => '詳細をアップロード';
 	@override String get repairStorage => 'ストレージを修復';
 	@override String get repairTitle => '保存データを修復しますか？';
 	@override String get repairBodyCommon => 'Plebeianの設定ファイルが破損しており読み取れません。修復するとすべての設定がデフォルトにリセットされます。';
@@ -2907,13 +2904,13 @@ extension on TranslationsJa {
 			'update.latestVersion' => '最新バージョンです',
 			'update.checkFailed' => 'アップデートの確認に失敗しました',
 			'settings.title' => '設定',
-			'settings.supportDeveloper' => 'Plebeianを支援',
-			'settings.supportDeveloperDescription' => 'Liberapayで寄付して開発を支援',
 			'settings.language' => '言語',
 			'settings.appearance' => '外観',
 			'settings.videoPlayback' => '動画再生',
 			'settings.videoPlaybackDescription' => '再生動作を設定',
 			'settings.advanced' => '詳細',
+			'settings.moviePosterMode' => '映画のポスタースタイル',
+			'settings.moviePoster' => 'ポスター',
 			'settings.episodePosterMode' => 'エピソードポスタースタイル',
 			'settings.seriesPoster' => 'シリーズポスター',
 			'settings.seasonPoster' => 'シーズンポスター',
@@ -2954,8 +2951,6 @@ extension on TranslationsJa {
 			'settings.alwaysKeepSidebarOpenDescription' => 'サイドバーを展開したままにし、コンテンツ領域を幅に合わせて調整します',
 			'settings.showUnwatchedCount' => '未視聴数を表示',
 			'settings.showUnwatchedCountDescription' => '番組とシーズンに未視聴エピソード数を表示',
-			'settings.theme' => 'テーマ',
-			'settings.themeDefault' => 'デフォルト',
 			'settings.trendyRoundCorners' => 'トレンディな角丸',
 			'settings.trendyRoundCornersDescription' => 'ポスター、サムネイル、サイドバーの角を丸くします',
 			'settings.showWatchedIndicators' => '視聴済みマークを表示',
@@ -3029,7 +3024,6 @@ extension on TranslationsJa {
 			'settings.debugLogging' => 'デバッグログ',
 			'settings.debugLoggingDescription' => 'トラブルシューティング用の詳細なログを有効化',
 			'settings.viewLogs' => 'ログを表示',
-			'settings.viewLogsDescription' => 'アプリケーションログを表示',
 			'settings.clearImageCache' => '画像キャッシュをクリア',
 			'settings.clearImageCacheDescription' => 'キャッシュされたアートワークとサムネイルをクリアします。再度ダウンロードされるまで画像の読み込みが遅くなる場合があります。',
 			'settings.clearImageCacheSuccess' => '画像キャッシュを正常にクリアしました',
@@ -3189,7 +3183,7 @@ extension on TranslationsJa {
 			'settings.showNavBarLabelsDescription' => 'ナビゲーションバーのアイコンの下にテキストラベルを表示',
 			'settings.startupSection' => '起動時のセクション',
 			'settings.showExploreTab' => '「探す」タブを表示',
-			'settings.showExploreTabDescription' => 'Plex Discoverと接続済みのトラッカーのコンテンツを「探す」タブに表示します',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'お気に入りチャンネルをデフォルトに',
 			'settings.liveTvDefaultFavoritesDescription' => 'ライブTVを開いたときにお気に入りチャンネルのみ表示',
 			'settings.general' => '一般',
@@ -3320,11 +3314,11 @@ extension on TranslationsJa {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision バージョン',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision レイヤー',
 			'fileInfo.baseLayerCompatibility' => 'ベースレイヤー互換性',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC ビットストリーム',
 			'fileInfo.nalLengthSize' => 'NAL 長さサイズ',
 			'fileInfo.scalingMatrix' => 'カスタムスケーリングマトリックス',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'ストリーム識別子',
 			'fileInfo.streamIndex' => 'ストリームインデックス',
 			'fileInfo.streamId' => 'ストリーム ID',
@@ -3602,9 +3596,6 @@ extension on TranslationsJa {
 			'messages.serverBusyBody' => 'サーバーがこのファイルのストリーミングを繰り返し拒否しました（HTTP 503）。サーバーが再起動中またはビジー状態か、ファイルのストレージがオフラインの可能性があります。しばらくしてからもう一度お試しください。問題が続く場合は、サーバーの所有者にサーバーとファイルのストレージを確認するよう依頼してください。',
 			'messages.playbackNotAllowedTitle' => '再生が許可されていません',
 			'messages.playbackNotAllowedBody' => 'サーバーがこのアイテムのストリーミングを拒否しました（HTTP 403）。お使いのアカウントに再生の権限がないか、サーバーがローカルネットワーク内での再生のみを許可している可能性があります。',
-			'messages.logsUploaded' => 'ログをアップロードしました',
-			'messages.logsUploadFailed' => 'ログのアップロードに失敗しました',
-			'messages.logId' => 'ログID',
 			'messages.burnedSubtitlesUseMenu' => '字幕はこのストリームに焼き付けられています。字幕メニューから変更してください。',
 			'messages.noVideoUrl' => '利用可能な動画URLがありません',
 			'messages.playbackNoMediaSources' => 'サーバーから再生可能なメディアソースが返されませんでした',
@@ -3834,14 +3825,14 @@ extension on TranslationsJa {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'ゴミ箱を空にできませんでした: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '「${title}」を解析中…',
 			'libraries.analysisStarted' => ({required Object title}) => '「${title}」の解析を開始しました',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'ライブラリの解析に失敗しました: ${error}',
 			'libraries.noLibrariesFound' => 'ライブラリが見つかりません',
 			'libraries.allLibrariesHidden' => 'すべてのライブラリが非表示です',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => '非表示のライブラリ (${count})',
 			'libraries.thisLibraryIsEmpty' => 'このライブラリは空です',
 			'libraries.noItemsMatchFilters' => '有効なフィルターに一致する項目はありません',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'フィルターをリセット',
 			'libraries.all' => 'すべて',
 			'libraries.clearAll' => 'すべてクリア',
@@ -3949,7 +3940,11 @@ extension on TranslationsJa {
 			'hubDetail.noItemsFound' => 'アイテムが見つかりません',
 			'logs.clearLogs' => 'ログをクリア',
 			'logs.copyLogs' => 'ログをコピー',
-			'logs.uploadLogs' => 'ログをアップロード',
+			'logs.reportProblem' => '問題を報告',
+			'logs.saveLogs' => 'ログを保存',
+			'logs.openIssue' => 'GitHub を開く',
+			'logs.saved' => 'ログを保存しました',
+			'logs.reviewReport' => 'GitHub の報告は公開されます。ファイルを添付したりテキストを貼り付けたりする前に、個人情報がないか確認してください。アプリのバージョンだけが自動入力されます。',
 			'startup.failedTitle' => 'Plebeianを起動できませんでした',
 			'startup.failedBody' => '起動中に問題が発生しました。以下の詳細に失敗の原因が示されています。',
 			'startup.failedBodyRepairable' => 'Plebeianの保存済み設定ファイルが破損しているため、Plebeianを起動する前に再構築する必要があります。再試行しても解決しません —「ストレージを修復」を選択してください。',
@@ -3958,7 +3953,6 @@ extension on TranslationsJa {
 			'startup.hideDetails' => '詳細を非表示',
 			'startup.copyDetails' => '詳細をコピー',
 			'startup.detailsCopied' => '詳細をクリップボードにコピーしました',
-			'startup.uploadDetails' => '詳細をアップロード',
 			'startup.repairStorage' => 'ストレージを修復',
 			'startup.repairTitle' => '保存データを修復しますか？',
 			'startup.repairBodyCommon' => 'Plebeianの設定ファイルが破損しており読み取れません。修復するとすべての設定がデフォルトにリセットされます。',
@@ -4348,11 +4342,11 @@ extension on TranslationsJa {
 			'downloads.includeSpecials' => 'スペシャルを含める',
 			'downloads.howManyEpisodes' => 'エピソード数',
 			'downloads.invalidEpisodeCount' => '有効なエピソード数を入力してください。',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => '同期を維持',
 			'downloads.downloadOnce' => '一度だけダウンロード',
 			'downloads.keepNUnwatched' => ({required Object count}) => '未視聴を${count}件保持',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => '同期ルールを編集',
 			'downloads.removeSyncRule' => '同期ルールを削除',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => '「${title}」の同期を停止しますか？ダウンロード済みのエピソードは保持されます。',

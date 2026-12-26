@@ -58,6 +58,8 @@ String? filterFieldSummary({
   return own.map((clause) => _clauseSummary(filter, clause, serverId: serverId, libraryKey: libraryKey)).join(' · ');
 }
 
+final _calendarYear = RegExp(r'^[1-9][0-9]{3}$');
+
 String _clauseSummary(
   MediaFilter filter,
   LibraryFilter clause, {
@@ -66,20 +68,20 @@ String _clauseSummary(
 }) {
   final String labels;
   if (filter.hasValueList) {
-    // Plex value ids are opaque, so a restored selection can carry values the
-    // name cache has never seen. Summarising those as a count is truthful;
-    // echoing `Not 190` at the viewer is not. Opening the field remembers the
-    // titles, after which this reads normally.
-    final resolved = clause.values
-        .map(
-          (value) => FilterValueNames.maybeLookup(
-            serverId: serverId,
-            libraryKey: libraryKey,
-            field: filter.filter,
-            value: value,
-          ),
-        )
-        .toList();
+    // Restored Plex selections may predate the name cache. Use a count
+    // until a field's titles are available to avoid exposing opaque IDs.
+    final resolved = clause.values.map((value) {
+      final title = FilterValueNames.maybeLookup(
+        serverId: serverId,
+        libraryKey: libraryKey,
+        field: filter.filter,
+        value: value,
+      );
+      // Year is enumerable on Plex, but its four-digit values are already
+      // display labels. Other fields may use numeric ids of the same length.
+      if (title == null && filter.filter == MediaFilterField.year && _calendarYear.hasMatch(value)) return value;
+      return title;
+    }).toList();
     if (resolved.any((name) => name == null)) {
       final count = clause.values.length.toString();
       return clause.op.isNegated

@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../focus/focusable_button.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/ids.dart';
+import '../../../theme/media_colors.dart';
 import '../../../media/media_item.dart';
 import '../../../media/media_item_types.dart';
 import '../../../providers/playback_state_provider.dart';
@@ -183,20 +184,18 @@ class VideoPlayerPlayNextOverlay extends StatelessWidget {
           confirmFocusNode: confirmFocusNode,
           onConfirm: onPlayNext,
           confirmChildren: [
+            Flexible(child: Text(t.videoControls.playNext, maxLines: 1, overflow: .ellipsis)),
             ValueListenableBuilder<int>(
               valueListenable: autoPlayCountdown,
-              builder: (context, countdown, child) {
-                if (countdown <= 0) return Text(t.videoControls.playNext);
-                return Row(
-                  mainAxisSize: .min,
-                  children: [
-                    Text('$countdown'),
-                    const SizedBox(width: 4),
-                    const AppIcon(Icons.play_arrow, fill: 1, size: 18),
-                  ],
-                );
-              },
+              builder: (context, countdown, child) => countdown > 0
+                  ? Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 6),
+                      child: Text('$countdown', style: const TextStyle(fontFeatures: [FontFeature.tabularFigures()])),
+                    )
+                  : const SizedBox.shrink(),
             ),
+            const SizedBox(width: 4),
+            const AppIcon(Icons.skip_next, fill: 1, size: 18),
           ],
         ),
       ],
@@ -261,7 +260,7 @@ class _PlayNextEpisodeHeader extends StatelessWidget {
                     children: [
                       Text(
                         t.videoControls.nextEpisode,
-                        style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12, fontWeight: .w500),
+                        style: const TextStyle(color: MediaColors.gold, fontSize: 12, fontWeight: .w700),
                       ),
                       if (isShuffleActive) ...[
                         const SizedBox(width: 4),
@@ -428,7 +427,8 @@ class _VideoPlayerPromptActions extends StatelessWidget {
               onPressed: onCancel,
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.white,
-                side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
+                side: const BorderSide(color: Colors.white38),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
               child: Text(cancelLabel),
@@ -444,12 +444,12 @@ class _VideoPlayerPromptActions extends StatelessWidget {
             onNavigateLeft: () => cancelFocusNode.requestFocus(),
             onNavigateUp: () {},
             onNavigateDown: () {},
-            useBackgroundFocus: true,
             child: FilledButton(
               onPressed: onConfirm,
               style: FilledButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: Colors.black,
+                backgroundColor: MediaColors.red,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
               child: Row(mainAxisAlignment: .center, children: confirmChildren),
@@ -497,8 +497,9 @@ class _VideoPlayerPromptCard extends StatelessWidget {
     final backdrop = this.backdrop;
     final content = Padding(padding: const EdgeInsets.all(16), child: child);
     final decoration = BoxDecoration(
-      color: Colors.black.withValues(alpha: 0.9),
-      borderRadius: const BorderRadius.all(Radius.circular(12)),
+      color: MediaColors.track,
+      border: Border.all(color: Colors.white24),
+      borderRadius: const BorderRadius.all(Radius.circular(16)),
     );
     if (backdrop == null) {
       return Container(width: 320, decoration: decoration, child: content);

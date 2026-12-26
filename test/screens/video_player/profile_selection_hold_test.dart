@@ -12,7 +12,7 @@ import 'package:provider/provider.dart';
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/mock_player_channels.dart';
 import '../../test_helpers/prefs.dart';
-import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/video_player_fakes.dart';
 
 /// "Ask for a profile on open" raises the picker on resume over an open
 /// player (#2195). Until the picker gets a choice, nothing may play the

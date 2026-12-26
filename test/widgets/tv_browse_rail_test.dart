@@ -35,6 +35,28 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('TvBrowseRailLayout', () {
+    test('movie artwork controls TV card geometry even in mixed rows', () {
+      final movie = testMediaItem(kind: MediaKind.movie);
+      final episode = testMediaItem(id: 'episode', kind: MediaKind.episode);
+      for (final items in [
+        [movie],
+        [movie, episode],
+      ]) {
+        final hub = MediaHub(id: 'row', title: 'Row', type: 'movie', items: items, size: items.length);
+        final metrics = TvBrowseRailLayout.metricsForHub(
+          hub: hub,
+          availableWidth: 1000,
+          density: LibraryDensity.defaultValue,
+          episodePosterMode: EpisodePosterMode.seasonPoster,
+          movieThumbnails: true,
+          scale: 1,
+        );
+        expect(metrics.useWideLayout, isTrue);
+        expect(metrics.isMixedHub, items.length > 1);
+        expect(metrics.posterWidth / metrics.posterHeight, closeTo(16 / 9, 0.001));
+      }
+    });
+
     test('every density step changes card width on the 960x540 TV canvas', () {
       // Every mainstream TV lays Plebeian out at 960x540 logical, so the rail
       // gets the 0.85 scale floor and the width left beside the collapsed
@@ -465,6 +487,7 @@ void main() {
     final initialNode = tester.getSemantics(proxy);
     expect(initialNode.label, contains('Movies'));
     expect(initialNode.label, contains('First Movie'));
+    expect(find.text('1 / 2'), findsOneWidget);
     expect(initialNode.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
     expect(tester.widget<Semantics>(proxy).properties.onTap, isNotNull);
 
@@ -473,6 +496,8 @@ void main() {
 
     final movedNode = tester.getSemantics(proxy);
     expect(movedNode.label, contains('Second Movie'));
+    expect(movedNode.value, '2 / 2');
+    expect(find.text('2 / 2'), findsOneWidget);
     expect(tester.getRect(proxy), initialRect);
     expect(tester.hasRunningAnimations, isTrue);
 
@@ -750,7 +775,7 @@ void main() {
       find.descendant(of: find.byType(CompositedTransformFollower), matching: find.byType(CustomPaint)),
       findsOneWidget,
     );
-    expect(focusScale.scale, closeTo(1.03, 0.0001));
+    expect(focusScale.scale, closeTo(1.015, 0.0001));
     expect(cardSize.width, closeTo(metrics.cardWidth, 0.001));
     expect(cardSize.height, closeTo(metrics.posterHeight, 0.001));
   });
@@ -3195,6 +3220,7 @@ void main() {
           (position) => axisDirectionToAxis(position.axisDirection) == Axis.horizontal && position.minScrollExtent < 0,
         );
 
+    expect(find.text('1 / ${hub.items.length}'), findsOneWidget);
     // At rest the row anchors on episode 1; the options card lives in the
     // negative region left of the rail and never pushes content right.
     expect(rowPosition.pixels, 0);
@@ -3209,6 +3235,7 @@ void main() {
     expect(rowPosition.pixels, closeTo(rowPosition.minScrollExtent, 0.5));
     expect(tester.getRect(optionsFinder).left, greaterThanOrEqualTo(railRect.left));
 
+    expect(find.text('1 / ${hub.items.length}'), findsNothing);
     // RIGHT returns to episode 1 and the card slides back off-screen.
     await tester.sendKeyDownEvent(LogicalKeyboardKey.arrowRight);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.arrowRight);

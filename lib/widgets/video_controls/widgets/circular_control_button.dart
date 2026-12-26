@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:plebeian/widgets/app_icon.dart';
+import '../../../theme/media_colors.dart';
 
 /// A circular semi-transparent button used in the mobile video controls.
 ///
-/// Renders an [AppIcon] inside an [IconButton] on a black circle with 50%
-/// opacity. Disabled buttons grey out the icon.
 class CircularControlButton extends StatelessWidget {
+  final bool primary;
   final String semanticLabel;
   final IconData icon;
   final double iconSize;
@@ -14,6 +14,7 @@ class CircularControlButton extends StatelessWidget {
   const CircularControlButton({
     super.key,
     required this.semanticLabel,
+    this.primary = false,
     required this.icon,
     required this.iconSize,
     this.onPressed,
@@ -23,7 +24,11 @@ class CircularControlButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isEnabled = onPressed != null;
     return Container(
-      decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.5), shape: BoxShape.circle),
+      decoration: BoxDecoration(
+        color: primary ? MediaColors.red : MediaColors.track,
+        shape: BoxShape.circle,
+        border: Border.all(color: isEnabled ? Colors.white24 : Colors.transparent),
+      ),
       child: Semantics(
         label: semanticLabel,
         button: true,

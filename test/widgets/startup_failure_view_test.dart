@@ -54,6 +54,16 @@ void main() {
   setUpAll(() => LocaleSettings.setLocaleSync(AppLocale.en));
 
   tearDown(() => PlatformDetector.debugSetIsDesktopOSOverride(null));
+  testWidgets('startup diagnostics can be reviewed before opening GitHub', (tester) async {
+    await _pumpView(tester, restartRequired: false);
+    await tester.ensureVisible(find.byKey(startupFailureReportKey));
+    await tester.tap(find.byKey(startupFailureReportKey));
+    await tester.pumpAndSettle();
+    expect(find.text(t.logs.reviewReport), findsOneWidget);
+    expect(find.text(t.logs.openIssue), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the ordinary failure offers retry and repair', (tester) async {
     await _pumpView(tester, restartRequired: false);
 
@@ -97,7 +107,7 @@ void main() {
     expect(find.byKey(startupFailureRepairKey), findsNothing);
     // The diagnostic actions stay, because a stuck user still needs them out.
     expect(find.byKey(startupFailureCopyKey), findsOneWidget);
-    expect(find.byKey(startupFailureUploadKey), findsOneWidget);
+    expect(find.byKey(startupFailureReportKey), findsOneWidget);
     expect(find.text(t.startup.restartRequiredBody), findsOneWidget);
   });
 

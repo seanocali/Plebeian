@@ -44,7 +44,25 @@ void main() {
     ]) {
       expect(find.text(group), findsOneWidget, reason: 'group $group missing');
     }
-    expect(find.byWidgetPredicate((widget) => widget is SegmentedButton), findsNWidgets(5));
+    expect(find.byWidgetPredicate((widget) => widget is SegmentedButton), findsNWidgets(6));
+    expect(find.text(t.settings.moviePosterMode), findsOneWidget);
+    expect(SettingsService.instance.read(SettingsService.movieThumbnails), isFalse);
+    await tester.tap(find.text(t.settings.episodeThumbnail).first);
+    await tester.pumpAndSettle();
+    expect(SettingsService.instance.read(SettingsService.movieThumbnails), isTrue);
+    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.seriesPoster);
+    expect(find.text(t.settings.episodePosterMode), findsOneWidget);
+    await tester.ensureVisible(find.text(t.settings.episodeThumbnail).last);
+    await tester.tap(find.text(t.settings.episodeThumbnail).last);
+    await tester.pumpAndSettle();
+    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
+    await tester.tap(find.text(t.settings.seriesPoster));
+    await tester.pumpAndSettle();
+    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.seriesPoster);
+    expect(SettingsService.instance.read(SettingsService.movieThumbnails), isTrue);
+    await tester.tap(find.text(t.settings.moviePoster));
+    await tester.pumpAndSettle();
+    expect(SettingsService.instance.read(SettingsService.movieThumbnails), isFalse);
     final scrollable = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(find.text(t.settings.liveTv), 500, scrollable: scrollable);
     expect(find.text(t.settings.liveTvDefaultFavorites), findsOneWidget);
@@ -53,7 +71,7 @@ void main() {
     expect(find.text(t.settings.autoHidePerformanceOverlay), findsNothing);
   });
 
-  testWidgets('Theme is the first setting and offers Default', (tester) async {
+  testWidgets('Design Language replaces the single-option theme selector', (tester) async {
     final theme = ThemeProvider();
     addTearDown(theme.dispose);
     await tester.pumpWidget(
@@ -64,17 +82,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Default'), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('Theme')).dy,
-      lessThan(tester.getTopLeft(find.text(t.settings.designLanguage)).dy),
-    );
-
-    await tester.tap(find.text('Theme'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey(AppTheme.standard)));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey(AppTheme.standard)), findsNothing);
+    expect(find.text('Theme'), findsNothing);
+    expect(find.text(t.settings.designLanguage), findsOneWidget);
     expect(SettingsService.instance.read(SettingsService.appTheme), AppTheme.standard);
   });
 

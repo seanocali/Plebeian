@@ -16,6 +16,8 @@ class OptionsChipDescriptor {
 
   /// Chip label.
   final String label;
+  final int? count;
+  final bool active;
 
   /// Invoked on tap or D-pad select.
   final VoidCallback onPressed;
@@ -48,6 +50,8 @@ class OptionsChipDescriptor {
   const OptionsChipDescriptor({
     required this.icon,
     required this.label,
+    this.count,
+    this.active = false,
     required this.onPressed,
     required this.focusNode,
     this.anchorKey,
@@ -95,15 +99,26 @@ class OptionsChipsBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Limit long summaries so adjacent actions stay within easy reach.
+    final maxChipWidth = (MediaQuery.sizeOf(context).width * 0.75).clamp(150.0, 360.0);
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      alignment: .centerLeft,
-      child: Row(
-        mainAxisSize: .min,
-        children: [
-          for (var i = 0; i < chips.length; i++) ...[if (i > 0) const SizedBox(width: 8), _buildChip(i)],
-        ],
+      alignment: .centerStart,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          mainAxisSize: .min,
+          children: [
+            for (var i = 0; i < chips.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxChipWidth),
+                child: _buildChip(i),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -117,6 +132,8 @@ class OptionsChipsBar extends StatelessWidget {
       focusNode: chip.focusNode,
       icon: chip.icon,
       label: chip.label,
+      count: chip.count,
+      active: chip.active,
       onPressed: chip.onPressed,
       onNavigateDown: chip.onNavigateDown ?? onNavigateDown,
       onNavigateUp: chip.onNavigateUp ?? onNavigateUp,

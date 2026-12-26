@@ -122,6 +122,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - LICENSE
     - assets/licenses/SpatialAudioBridge.txt
     - assets/plebeian.png
     - assets/brand/

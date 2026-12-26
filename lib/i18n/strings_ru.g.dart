@@ -216,13 +216,13 @@ class _Translations$settings$ru extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Настройки';
-	@override String get supportDeveloper => 'Поддержать Plebeian';
-	@override String get supportDeveloperDescription => 'Пожертвуйте через Liberapay на развитие';
 	@override String get language => 'Язык';
 	@override String get appearance => 'Внешний вид';
 	@override String get videoPlayback => 'Воспроизведение видео';
 	@override String get videoPlaybackDescription => 'Настройка поведения воспроизведения';
 	@override String get advanced => 'Дополнительно';
+	@override String get moviePosterMode => 'Стиль постера фильма';
+	@override String get moviePoster => 'Постер';
 	@override String get episodePosterMode => 'Стиль постера эпизода';
 	@override String get seriesPoster => 'Постер сериала';
 	@override String get seasonPoster => 'Постер сезона';
@@ -263,8 +263,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Боковая панель остаётся развёрнутой, область контента подстраивается';
 	@override String get showUnwatchedCount => 'Показывать количество непросмотренных';
 	@override String get showUnwatchedCountDescription => 'Отображать количество непросмотренных эпизодов для сериалов и сезонов';
-	@override String get theme => 'Тема';
-	@override String get themeDefault => 'По умолчанию';
 	@override String get trendyRoundCorners => 'Модные скруглённые углы';
 	@override String get trendyRoundCornersDescription => 'Скруглять углы постеров, миниатюр и боковой панели';
 	@override String get showWatchedIndicators => 'Показывать индикаторы просмотра';
@@ -338,7 +336,6 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get debugLogging => 'Журнал отладки';
 	@override String get debugLoggingDescription => 'Включить подробное журналирование для устранения неполадок';
 	@override String get viewLogs => 'Просмотр логов';
-	@override String get viewLogsDescription => 'Просмотр логов приложения';
 	@override String get clearImageCache => 'Очистить кэш изображений';
 	@override String get clearImageCacheDescription => 'Очистить кэшированные обложки и миниатюры. Изображения могут загружаться медленнее, пока не будут загружены снова.';
 	@override String get clearImageCacheSuccess => 'Кэш изображений успешно очищен';
@@ -498,7 +495,7 @@ class _Translations$settings$ru extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Отображать текстовые подписи под иконками панели навигации';
 	@override String get startupSection => 'Начальный раздел';
 	@override String get showExploreTab => 'Показывать вкладку «Обзор»';
-	@override String get showExploreTabDescription => 'Показывать вкладку «Обзор» с контентом из Plex Discover и подключённых трекеров';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Избранные каналы по умолчанию';
 	@override String get liveTvDefaultFavoritesDescription => 'Показывать только избранные каналы при открытии ТВ';
 	@override String get general => 'Основные';
@@ -988,9 +985,6 @@ class _Translations$messages$ru extends Translations$messages$en {
 	@override String get serverBusyBody => 'Сервер продолжает отклонять запросы на потоковую передачу этого файла (HTTP 503). Возможно, он перезапускается, перегружен или хранилище с файлом недоступно. Повторите попытку через некоторое время. Если это продолжает происходить, попросите владельца сервера проверить сервер и хранилище с файлом.';
 	@override String get playbackNotAllowedTitle => 'Воспроизведение запрещено';
 	@override String get playbackNotAllowedBody => 'Сервер отказал в потоковой передаче этого элемента (HTTP 403). Возможно, у вашей учётной записи нет разрешения на его воспроизведение или сервер разрешает воспроизведение только в своей локальной сети.';
-	@override String get logsUploaded => 'Логи загружены';
-	@override String get logsUploadFailed => 'Не удалось загрузить логи';
-	@override String get logId => 'ID лога';
 	@override String get burnedSubtitlesUseMenu => 'Субтитры встроены в этот поток. Изменить их можно в меню субтитров.';
 	@override String get noVideoUrl => 'URL видео недоступен';
 	@override String get playbackNoMediaSources => 'Сервер не вернул пригодных для воспроизведения медиаисточников';
@@ -1353,7 +1347,11 @@ class _Translations$logs$ru extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Очистить логи';
 	@override String get copyLogs => 'Скопировать логи';
-	@override String get uploadLogs => 'Загрузить логи';
+	@override String get reportProblem => 'Сообщить о проблеме';
+	@override String get saveLogs => 'Сохранить журналы';
+	@override String get openIssue => 'Открыть GitHub';
+	@override String get saved => 'Журналы сохранены';
+	@override String get reviewReport => 'Обращения на GitHub видны всем. Перед добавлением файла или вставкой текста проверьте, нет ли в них личных данных. Автоматически заполняется только версия приложения.';
 }
 
 // Path: startup
@@ -1371,7 +1369,6 @@ class _Translations$startup$ru extends Translations$startup$en {
 	@override String get hideDetails => 'Скрыть сведения';
 	@override String get copyDetails => 'Копировать сведения';
 	@override String get detailsCopied => 'Сведения скопированы в буфер обмена';
-	@override String get uploadDetails => 'Отправить сведения';
 	@override String get repairStorage => 'Восстановить хранилище';
 	@override String get repairTitle => 'Восстановить сохранённые данные?';
 	@override String get repairBodyCommon => 'Файл настроек Plebeian повреждён и не может быть прочитан. Восстановление сбросит все настройки к значениям по умолчанию.';
@@ -2940,13 +2937,13 @@ extension on TranslationsRu {
 			'update.latestVersion' => 'У вас последняя версия',
 			'update.checkFailed' => 'Не удалось проверить обновления',
 			'settings.title' => 'Настройки',
-			'settings.supportDeveloper' => 'Поддержать Plebeian',
-			'settings.supportDeveloperDescription' => 'Пожертвуйте через Liberapay на развитие',
 			'settings.language' => 'Язык',
 			'settings.appearance' => 'Внешний вид',
 			'settings.videoPlayback' => 'Воспроизведение видео',
 			'settings.videoPlaybackDescription' => 'Настройка поведения воспроизведения',
 			'settings.advanced' => 'Дополнительно',
+			'settings.moviePosterMode' => 'Стиль постера фильма',
+			'settings.moviePoster' => 'Постер',
 			'settings.episodePosterMode' => 'Стиль постера эпизода',
 			'settings.seriesPoster' => 'Постер сериала',
 			'settings.seasonPoster' => 'Постер сезона',
@@ -2987,8 +2984,6 @@ extension on TranslationsRu {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Боковая панель остаётся развёрнутой, область контента подстраивается',
 			'settings.showUnwatchedCount' => 'Показывать количество непросмотренных',
 			'settings.showUnwatchedCountDescription' => 'Отображать количество непросмотренных эпизодов для сериалов и сезонов',
-			'settings.theme' => 'Тема',
-			'settings.themeDefault' => 'По умолчанию',
 			'settings.trendyRoundCorners' => 'Модные скруглённые углы',
 			'settings.trendyRoundCornersDescription' => 'Скруглять углы постеров, миниатюр и боковой панели',
 			'settings.showWatchedIndicators' => 'Показывать индикаторы просмотра',
@@ -3062,7 +3057,6 @@ extension on TranslationsRu {
 			'settings.debugLogging' => 'Журнал отладки',
 			'settings.debugLoggingDescription' => 'Включить подробное журналирование для устранения неполадок',
 			'settings.viewLogs' => 'Просмотр логов',
-			'settings.viewLogsDescription' => 'Просмотр логов приложения',
 			'settings.clearImageCache' => 'Очистить кэш изображений',
 			'settings.clearImageCacheDescription' => 'Очистить кэшированные обложки и миниатюры. Изображения могут загружаться медленнее, пока не будут загружены снова.',
 			'settings.clearImageCacheSuccess' => 'Кэш изображений успешно очищен',
@@ -3222,7 +3216,7 @@ extension on TranslationsRu {
 			'settings.showNavBarLabelsDescription' => 'Отображать текстовые подписи под иконками панели навигации',
 			'settings.startupSection' => 'Начальный раздел',
 			'settings.showExploreTab' => 'Показывать вкладку «Обзор»',
-			'settings.showExploreTabDescription' => 'Показывать вкладку «Обзор» с контентом из Plex Discover и подключённых трекеров',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Избранные каналы по умолчанию',
 			'settings.liveTvDefaultFavoritesDescription' => 'Показывать только избранные каналы при открытии ТВ',
 			'settings.general' => 'Основные',
@@ -3353,11 +3347,11 @@ extension on TranslationsRu {
 			'fileInfo.dolbyVisionVersion' => 'Версия Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Слои Dolby Vision',
 			'fileInfo.baseLayerCompatibility' => 'Совместимость базового слоя',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'Битовый поток AVC',
 			'fileInfo.nalLengthSize' => 'Размер длины NAL',
 			'fileInfo.scalingMatrix' => 'Пользовательская матрица масштабирования',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Идентификатор потока',
 			'fileInfo.streamIndex' => 'Индекс потока',
 			'fileInfo.streamId' => 'ID потока',
@@ -3635,9 +3629,6 @@ extension on TranslationsRu {
 			'messages.serverBusyBody' => 'Сервер продолжает отклонять запросы на потоковую передачу этого файла (HTTP 503). Возможно, он перезапускается, перегружен или хранилище с файлом недоступно. Повторите попытку через некоторое время. Если это продолжает происходить, попросите владельца сервера проверить сервер и хранилище с файлом.',
 			'messages.playbackNotAllowedTitle' => 'Воспроизведение запрещено',
 			'messages.playbackNotAllowedBody' => 'Сервер отказал в потоковой передаче этого элемента (HTTP 403). Возможно, у вашей учётной записи нет разрешения на его воспроизведение или сервер разрешает воспроизведение только в своей локальной сети.',
-			'messages.logsUploaded' => 'Логи загружены',
-			'messages.logsUploadFailed' => 'Не удалось загрузить логи',
-			'messages.logId' => 'ID лога',
 			'messages.burnedSubtitlesUseMenu' => 'Субтитры встроены в этот поток. Изменить их можно в меню субтитров.',
 			'messages.noVideoUrl' => 'URL видео недоступен',
 			'messages.playbackNoMediaSources' => 'Сервер не вернул пригодных для воспроизведения медиаисточников',
@@ -3867,14 +3858,14 @@ extension on TranslationsRu {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Не удалось очистить корзину: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Анализ "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Анализ начат для "${title}"',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Не удалось проанализировать библиотеку: ${error}',
 			'libraries.noLibrariesFound' => 'Библиотеки не найдены',
 			'libraries.allLibrariesHidden' => 'Все библиотеки скрыты',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Скрытые библиотеки (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Эта библиотека пуста',
 			'libraries.noItemsMatchFilters' => 'Нет элементов, соответствующих активным фильтрам',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Сбросить фильтры',
 			'libraries.all' => 'Все',
 			'libraries.clearAll' => 'Очистить все',
@@ -3982,7 +3973,11 @@ extension on TranslationsRu {
 			'hubDetail.noItemsFound' => 'Элементы не найдены',
 			'logs.clearLogs' => 'Очистить логи',
 			'logs.copyLogs' => 'Скопировать логи',
-			'logs.uploadLogs' => 'Загрузить логи',
+			'logs.reportProblem' => 'Сообщить о проблеме',
+			'logs.saveLogs' => 'Сохранить журналы',
+			'logs.openIssue' => 'Открыть GitHub',
+			'logs.saved' => 'Журналы сохранены',
+			'logs.reviewReport' => 'Обращения на GitHub видны всем. Перед добавлением файла или вставкой текста проверьте, нет ли в них личных данных. Автоматически заполняется только версия приложения.',
 			'startup.failedTitle' => 'Plebeian не удалось запустить',
 			'startup.failedBody' => 'Во время запуска что-то пошло не так. Сведения ниже показывают, что именно не удалось.',
 			'startup.failedBodyRepairable' => 'Сохранённый файл настроек Plebeian повреждён, и его необходимо пересоздать, прежде чем Plebeian сможет запуститься. Повторные попытки не помогут — выберите «Восстановить хранилище».',
@@ -3991,7 +3986,6 @@ extension on TranslationsRu {
 			'startup.hideDetails' => 'Скрыть сведения',
 			'startup.copyDetails' => 'Копировать сведения',
 			'startup.detailsCopied' => 'Сведения скопированы в буфер обмена',
-			'startup.uploadDetails' => 'Отправить сведения',
 			'startup.repairStorage' => 'Восстановить хранилище',
 			'startup.repairTitle' => 'Восстановить сохранённые данные?',
 			'startup.repairBodyCommon' => 'Файл настроек Plebeian повреждён и не может быть прочитан. Восстановление сбросит все настройки к значениям по умолчанию.',
@@ -4381,11 +4375,11 @@ extension on TranslationsRu {
 			'downloads.includeSpecials' => 'Включить спецвыпуски',
 			'downloads.howManyEpisodes' => 'Сколько эпизодов?',
 			'downloads.invalidEpisodeCount' => 'Введите допустимое количество эпизодов.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Синхронизировать',
 			'downloads.downloadOnce' => 'Скачать один раз',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Хранить ${count} непросмотренных',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Редактировать правило синхронизации',
 			'downloads.removeSyncRule' => 'Удалить правило синхронизации',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Прекратить синхронизацию «${title}»? Скачанные эпизоды будут сохранены.',

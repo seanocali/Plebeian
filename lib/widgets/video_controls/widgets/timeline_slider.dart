@@ -11,6 +11,7 @@ import '../helpers/eager_horizontal_drag_recognizer.dart';
 import '../helpers/render_geometry.dart';
 import '../painters/buffer_range_painter.dart';
 import 'player_focus_disc.dart';
+import '../../../theme/media_colors.dart';
 import '../../../theme/mono_tokens.dart';
 
 /// Timeline slider with chapter markers for video playback
@@ -247,14 +248,11 @@ class _TimelineSliderState extends State<TimelineSlider> {
 
     final timeLabel = Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.6),
-        borderRadius: const BorderRadius.all(Radius.circular(4)),
-      ),
+      decoration: BoxDecoration(color: MediaColors.track, borderRadius: const BorderRadius.all(Radius.circular(8))),
       child: Text(
         formatDurationTimestamp(time),
         style: const TextStyle(
-          color: Colors.white,
+          color: MediaColors.gold,
           fontSize: 12,
           height: 1.0,
           fontFeatures: [FontFeature.tabularFigures()],
@@ -304,6 +302,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
             (widget.showKeyRepeatThumbnail && widget.thumbnailDataBuilder != null));
     final isKeyboardMode = InputModeTracker.isKeyboardMode(context);
     final showFocus = _isFocused && isKeyboardMode;
+    final trackHeight = showFocus || _dragValue != null || _mousePosition != null ? 7.0 : 5.0;
 
     // The element tree below is structurally identical on every build: an
     // in-flight drag must never be disposed mid-gesture by a tree flip, and
@@ -334,7 +333,7 @@ class _TimelineSliderState extends State<TimelineSlider> {
           clipBehavior: Clip.none,
           alignment: .center,
           children: [
-            // Buffer range + segmented background track (with chapter gaps)
+            // Keep chapter divisions visible behind the playhead.
             Positioned.fill(
               child: IgnorePointer(
                 child: Padding(
@@ -342,6 +341,8 @@ class _TimelineSliderState extends State<TimelineSlider> {
                   child: CustomPaint(
                     painter: BufferRangePainter(
                       ranges: widget.bufferRanges,
+                      playedFraction: max > 0 ? displayValue / max : 0,
+                      trackHeight: trackHeight,
                       duration: widget.duration,
                       chapters: widget.chaptersLoaded && widget.showChapterMarkersOnTimeline
                           ? widget.chapters
@@ -368,17 +369,17 @@ class _TimelineSliderState extends State<TimelineSlider> {
                 child: IgnorePointer(
                   child: SliderTheme(
                     data: SliderTheme.of(context).copyWith(
-                      trackHeight: 8,
+                      trackHeight: trackHeight,
                       trackGap: 0,
                       padding: .zero,
                       overlayShape: const RoundSliderOverlayShape(overlayRadius: 0),
                       tickMarkShape: SliderTickMarkShape.noTickMark,
-                      // D-pad focus swaps the 4x20 handle for a shadowed knob
+                      // D-pad focus swaps the 4x16 handle for a shadowed knob
                       // (#2383); in pointer mode the handle always shows, and
                       // an unfocused timeline in D-pad mode shows none.
                       thumbShape: showFocus ? const _FocusKnobThumbShape() : null,
                       thumbSize: WidgetStatePropertyAll(
-                        (!isKeyboardMode || _isFocused) ? const Size(4, 20) : Size.zero,
+                        (!isKeyboardMode || _isFocused) ? const Size(4, 16) : Size.zero,
                       ),
                     ),
                     child: Slider(
@@ -386,7 +387,9 @@ class _TimelineSliderState extends State<TimelineSlider> {
                       min: 0.0,
                       max: max,
                       onChanged: _noopSliderChanged,
-                      activeColor: Colors.white,
+                      // The segmented painter owns the rail. Keep the native thumb.
+                      thumbColor: MediaColors.gold,
+                      activeColor: Colors.transparent,
                       inactiveColor: Colors.transparent,
                     ),
                   ),

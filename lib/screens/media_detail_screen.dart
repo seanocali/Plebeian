@@ -43,6 +43,7 @@ import '../widgets/media_card.dart';
 import '../widgets/media_rating_badge.dart';
 import '../widgets/fitted_metadata_line.dart';
 import '../i18n/strings.g.dart';
+import '../theme/media_colors.dart';
 import '../theme/mono_tokens.dart';
 import '../widgets/cycling_media_backdrop.dart';
 import '../widgets/optimized_media_image.dart';
@@ -273,7 +274,7 @@ abstract final class _HeroChips {
   static const double shortActionGap = 6;
 
   static const EdgeInsets padding = EdgeInsets.symmetric(horizontal: paddingH, vertical: paddingV);
-  static const BorderRadius radius = BorderRadius.all(Radius.circular(100));
+  static const BorderRadius radius = BorderRadius.all(Radius.circular(8));
 
   /// Constrains chip content to one shared height, centred.
   static Widget content(Widget child) => SizedBox(
@@ -1206,7 +1207,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     final isTv = PlatformDetector.isTV();
     final textWidget = Text(
       text,
-      style: TextStyle(color: colorScheme.onSecondaryContainer, fontSize: isTv ? 16 : 13, fontWeight: .w600),
+      style: TextStyle(color: colorScheme.onSurface, fontSize: isTv ? 16 : 13, fontWeight: .w600),
     );
 
     final hasLeading = leading != null || icon != null;
@@ -1218,7 +1219,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
               if (leading != null)
                 leading
               else
-                AppIcon(icon!, fill: 1, color: colorScheme.onSecondaryContainer, size: isTv ? 20 : 16),
+                AppIcon(icon!, fill: 1, color: colorScheme.onSurface, size: isTv ? 20 : 16),
               SizedBox(width: isTv ? 6 : 4),
               textWidget,
             ],
@@ -1228,7 +1229,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     return Container(
       padding: isTv ? const EdgeInsets.symmetric(horizontal: 14, vertical: 8) : _HeroChips.padding,
       decoration: BoxDecoration(
-        color: colorScheme.secondaryContainer.withValues(alpha: 0.8),
+        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.9),
         borderRadius: _HeroChips.radius,
       ),
       child: isTv ? content : _HeroChips.content(content),
@@ -1265,7 +1266,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     // Text merges its style over the ambient default, so measuring with the
     // bare chip style would drop the theme's font metrics.
     final ambientStyle = DefaultTextStyle.of(context).style;
-    final chipTextStyle = TextStyle(color: colorScheme.onSecondaryContainer, fontSize: 13, fontWeight: .w600);
+    final chipTextStyle = TextStyle(color: colorScheme.onSurface, fontSize: 13, fontWeight: .w600);
     const chipPadding = _HeroChips.paddingH * 2; // _buildMetadataChip: horizontal padding each side
     const chipSpacing = _HeroChips.spacing; // the strip Wrap's spacing
     const iconSize = 16.0;
@@ -1329,14 +1330,14 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         build: (kept) => Container(
           padding: _HeroChips.padding,
           decoration: BoxDecoration(
-            color: colorScheme.secondaryContainer.withValues(alpha: 0.8),
+            color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.9),
             borderRadius: _HeroChips.radius,
           ),
           child: _HeroChips.content(
             InlineRatingBadges(
               ratings: kept == ratings.length ? ratings : ratings.sublist(0, kept),
               textStyle: chipTextStyle,
-              foregroundColor: colorScheme.onSecondaryContainer,
+              foregroundColor: colorScheme.onSurface,
               iconSize: iconSize,
               spacing: iconGap,
               entrySpacing: badgeEntryGap,
@@ -1424,13 +1425,15 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
         final colorScheme = Theme.of(context).colorScheme;
         final isKeyboardMode = InputModeTracker.isKeyboardMode(context);
         final showFocus = _ratingChipFocusNode.hasFocus && isKeyboardMode;
-        final bgColor = showFocus ? colorScheme.inverseSurface : colorScheme.secondaryContainer.withValues(alpha: 0.8);
-        final fgColor = showFocus ? colorScheme.onInverseSurface : colorScheme.onSecondaryContainer;
+        final bgColor = showFocus
+            ? colorScheme.inverseSurface
+            : colorScheme.surfaceContainerHighest.withValues(alpha: 0.9);
+        final fgColor = showFocus ? colorScheme.onInverseSurface : colorScheme.onSurface;
 
         return FocusableWrapper(
           focusNode: _ratingChipFocusNode,
           onSelect: activate,
-          borderRadius: 100,
+          borderRadius: 8,
           disableScale: true,
           useBackgroundFocus: true,
           onKeyEvent: (_, event) {
@@ -2563,6 +2566,26 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     scrollContextToCenter(_seasonTabFocusNodes[index].context);
   }
 
+  Widget _buildEpisodeHeader(TextStyle? style) {
+    final title = Text(key: _seasonsSectionKey, t.libraries.groupings.episodes, style: style);
+    final tabs = _buildSeasonTabs();
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final scaledTitle = MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 20);
+        if (constraints.maxWidth < 36 * scaledTitle) {
+          return Column(crossAxisAlignment: .start, children: [title, const SizedBox(height: 8), tabs]);
+        }
+        return Row(
+          children: [
+            Flexible(child: title),
+            const SizedBox(width: 16),
+            Expanded(flex: 3, child: tabs),
+          ],
+        );
+      },
+    );
+  }
+
   /// Build the inline season tab bar with LEFT/RIGHT/DOWN focus navigation
   Widget _buildSeasonTabs() {
     return SettingValueBuilder<bool>(
@@ -2571,60 +2594,24 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
     );
   }
 
-  /// The poster above a season tab's label, or null when the season has none.
-  Widget? _buildSeasonTabPoster(MediaItem season) {
-    final posterPath = season.thumbPath;
-    if (posterPath == null || posterPath.isEmpty) return null;
-    const posterWidth = 72.0;
-    const posterHeight = 108.0;
-    final localArtwork = _buildOfflineArtworkIfAvailable(
+  Widget? _buildDetailPoster(BuildContext context, MediaItem item, {required double height}) {
+    final path = item.thumbPath;
+    if (path == null || path.isEmpty) return null;
+    final width = height * 2 / 3;
+    final local = _buildOfflineArtworkIfAvailable(
       context,
-      artworkPaths: [posterPath],
+      artworkPaths: [path],
       fit: BoxFit.cover,
       imageType: ImageType.poster,
-      placeholder: (context, url) => const PlaceholderContainer(),
-      errorWidget: (context, url, error) => const PlaceholderContainer(),
+      width: width,
+      height: height,
     );
-    return SizedBox(
-      width: posterWidth,
-      height: posterHeight,
-      child:
-          localArtwork ??
-          (widget.isOffline
-              ? const PlaceholderContainer()
-              : Builder(
-                  builder: (context) {
-                    final pixelRatio = MediaImageHelper.artworkPixelRatio(context);
-                    final client = _getMediaClientForMetadata(context);
-                    final imageUrl = MediaImageHelper.getOptimizedImageUrl(
-                      client: client,
-                      thumbPath: posterPath,
-                      maxWidth: posterWidth,
-                      maxHeight: posterHeight,
-                      pixelRatio: pixelRatio,
-                      imageType: ImageType.poster,
-                    );
-                    final (memWidth, memHeight) = MediaImageHelper.getMemCacheDimensions(
-                      displayWidth: (posterWidth * pixelRatio).round(),
-                      displayHeight: (posterHeight * pixelRatio).round(),
-                      imageType: ImageType.poster,
-                    );
-                    return Image(
-                      image: MediaImageHelper.serverArtworkProvider(
-                        imageUrl: imageUrl,
-                        memWidth: memWidth,
-                        memHeight: memHeight,
-                      ),
-                      fit: BoxFit.cover,
-                      filterQuality: MediaImageHelper.artworkFilterQuality(context, ImageType.poster),
-                      errorBuilder: (context, error, stackTrace) => const PlaceholderContainer(),
-                      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-                        if (wasSynchronouslyLoaded || frame != null) return child;
-                        return const PlaceholderContainer();
-                      },
-                    );
-                  },
-                )),
+    if (widget.isOffline) return local;
+    return OptimizedMediaImage.poster(
+      client: _getMediaClientForMetadata(context),
+      imagePath: path,
+      width: width,
+      height: height,
     );
   }
 
@@ -2656,7 +2643,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
           for (final (index, season) in _seasons.indexed)
             FocusableTabItem(
               label: season.title!,
-              topImage: showSeasonPosters ? _buildSeasonTabPoster(season) : null,
+              topImage: showSeasonPosters ? _buildDetailPoster(context, season, height: 108) : null,
               focusNode: _seasonTabFocusNodes.length > index ? _seasonTabFocusNodes[index] : null,
               onSelect: () {
                 if (index == _selectedSeasonIndex) return;
@@ -3553,14 +3540,8 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                                 else if (_seasons.isEmpty)
                                   _sectionEmpty(context, t.messages.noSeasonsFound)
                                 else ...[
-                                  Text(
-                                    key: _seasonsSectionKey,
-                                    t.libraries.groupings.episodes,
-                                    style: sectionTitleStyle,
-                                  ),
+                                  _buildEpisodeHeader(sectionTitleStyle),
                                   const SizedBox(height: 12),
-                                  _buildSeasonTabs(),
-                                  const SizedBox(height: 16),
                                   if (_isLoadingSeasonEpisodes)
                                     _sectionLoading
                                   else if (_seasonEpisodesFirstPageError && _episodes.isEmpty)
@@ -4272,6 +4253,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       hubs: hubs,
       density: svc.read(SettingsService.libraryDensity),
       episodePosterMode: svc.read(SettingsService.episodePosterMode),
+      movieThumbnails: svc.read(SettingsService.movieThumbnails),
       episodePosterModeForHub: _tvDetailEpisodePosterModeForHub,
       widePosterScaleForHub: _tvDetailWidePosterScaleForHub,
       fullCardLayout: svc.read(SettingsService.tvFullCardLayout),
@@ -4302,6 +4284,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
       availableWidth: availableWidth,
       density: svc.read(SettingsService.libraryDensity),
       episodePosterMode: svc.read(SettingsService.episodePosterMode),
+      movieThumbnails: svc.read(SettingsService.movieThumbnails),
       fullCardLayout: svc.read(SettingsService.tvFullCardLayout),
       gridSpacing: svc.read(SettingsService.gridSpacing),
       scale: scale,
@@ -4696,7 +4679,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                 Builder(
                   builder: (context) {
                     final bgColor = Theme.of(context).scaffoldBackgroundColor;
-                    // Full-height eased scrim. The light global dim (alpha 0.2 at
+                    // Full-height eased scrim. The light global dim (alpha 0.12 at
                     // the very top) lowers the contrast the ramp has to bridge on
                     // bright artwork — without it, any fade to solid compresses
                     // into a visible band above the content stack. The body samples
@@ -4710,7 +4693,7 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
                     // The ramp spans the art box, not the hero, so on wide windows
                     // it keeps fading past the hero edge and the bottom of the frame
                     // dissolves behind the overview instead of being cut off.
-                    const scrimAlphas = [0.20, 0.234, 0.325, 0.453, 0.60, 0.747, 0.875, 0.985, 0.998, 1.0];
+                    const scrimAlphas = [0.12, 0.153, 0.249, 0.392, 0.56, 0.728, 0.871, 0.984, 0.998, 1.0];
                     const scrimXs = [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 0.9375, 1.0];
                     const solidStop = 0.94;
                     return RasterizedGradient(
@@ -4750,8 +4733,37 @@ class _MediaDetailScreenState extends State<MediaDetailScreen>
           _heroSideInset,
           _heroBottomInset,
         ),
-        child: _buildHeroHeaderContent(context, metadata),
+        child: _buildHeroSummary(context, metadata),
       ),
+    );
+  }
+
+  Widget _buildHeroSummary(BuildContext context, MediaItem metadata) {
+    final content = _buildHeroHeaderContent(context, metadata);
+    if (!metadata.isMovie && !metadata.isShow && !metadata.isSeason) return content;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Leave room for the full action row and the wide metadata layout.
+        if (constraints.maxWidth < 960 || constraints.maxHeight < 216) return content;
+        final poster = _buildDetailPoster(context, metadata, height: math.min(300.0, constraints.maxHeight));
+        if (poster == null) return content;
+        final radius = BorderRadius.circular(trendyRadius(context, 12));
+        return Row(
+          crossAxisAlignment: .end,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                boxShadow: const [BoxShadow(color: Colors.black38, offset: Offset(0, 6), blurRadius: 16)],
+              ),
+              child: ClipRRect(borderRadius: radius, child: poster),
+            ),
+            const SizedBox(width: 24),
+            Expanded(child: content),
+          ],
+        );
+      },
     );
   }
 

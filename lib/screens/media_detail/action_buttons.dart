@@ -41,12 +41,12 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
     // quality picking deliberately stays in the ⋮ menu: a chevron on every
     // item would stop signaling "multiple versions exist".
     final itemServerId = serverIdOrNull(metadata.serverId);
-    final showVersionSplit =
+    final online =
         !widget.isOffline &&
-        (metadata.isMovie || metadata.isEpisode) &&
-        (metadata.mediaVersions?.length ?? 0) > 1 &&
         itemServerId != null &&
         context.read<MultiServerProvider>().serverManager.isClientOnline(itemServerId);
+    final showVersionSplit =
+        online && (metadata.isMovie || metadata.isEpisode) && (metadata.mediaVersions?.length ?? 0) > 1;
     // M3E split-button geometry: stadium outer corners, small joined inner
     // corners, a hairline gap between the two segments, and a trailing
     // segment narrower than a full action so it reads as Play's appendix.
@@ -120,11 +120,11 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
     // In keyboard/d-pad mode, focused buttons get a prominent style.
     // overlayColor is set to transparent to prevent the Material focus
     // overlay from dimming the background color we set.
-    final focusBg = colorScheme.inverseSurface;
-    final focusFg = colorScheme.onInverseSurface;
-    final tonalBg = colorScheme.secondaryContainer;
+    const focusBg = MediaColors.gold;
+    const focusFg = Colors.black;
+    final tonalBg = colorScheme.surfaceContainerHighest;
     final idleBg = isTv ? tonalBg.withValues(alpha: 0.38) : tonalBg;
-    final tonalFg = colorScheme.onSecondaryContainer;
+    final tonalFg = colorScheme.onSurface;
     final noOverlay = WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.focused)) return Colors.transparent;
       return null; // default for other states
@@ -138,7 +138,12 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
     }) {
       if (!isKeyboardMode && !isTv) {
         if (padding != null) {
-          return FilledButton.styleFrom(padding: padding, shape: shape);
+          return FilledButton.styleFrom(
+            backgroundColor: MediaColors.red,
+            foregroundColor: Colors.white,
+            padding: padding,
+            shape: shape,
+          );
         }
         return IconButton.styleFrom(
           minimumSize: const Size(48, 48),
@@ -147,6 +152,9 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         );
       }
 
+      final isPlaySegment = padding != null;
+      final background = isPlaySegment ? MediaColors.red : idleBg;
+      final foreground = isPlaySegment ? Colors.white : foregroundColor ?? tonalFg;
       return ButtonStyle(
         padding: padding != null ? WidgetStatePropertyAll(padding) : null,
         minimumSize: WidgetStatePropertyAll(padding == null ? Size.square(actionSize) : Size(0, actionSize)),
@@ -155,8 +163,8 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         visualDensity: VisualDensity.compact,
         overlayColor: noOverlay,
-        backgroundColor: WidgetStatePropertyAll(showFocus ? focusBg : idleBg),
-        foregroundColor: WidgetStatePropertyAll(showFocus ? focusFg : foregroundColor ?? tonalFg),
+        backgroundColor: WidgetStatePropertyAll(showFocus ? focusBg : background),
+        foregroundColor: WidgetStatePropertyAll(showFocus ? focusFg : foreground),
         shape: shape != null ? WidgetStatePropertyAll(shape) : null,
       );
     }
@@ -168,7 +176,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
         : () =>
               unawaited(navigateToVideoPlayer(context, metadata: primaryTrailer, isLaunchCurrent: () => _canUseDetail));
 
-    final gap = isTv ? 8.0 * tvScale : 12.0;
+    final gap = isTv ? 8.0 * tvScale : 6.0;
 
     Widget playButton(FocusableActionBuildState state) {
       return Semantics(
@@ -357,6 +365,25 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
             ),
           );
 
+    void showFileInfo() {
+      if (_canUseDetail) unawaited(_contextMenuKey.currentState?.showFileInfo(context));
+    }
+
+    // The TV action row has a fixed D-pad budget. File info is always
+    // available through More when the shortcut does not fit.
+    final fileInfoAction = !isTv && online && metadata.kind.hasFileInfo
+        ? FocusableAction(
+            debugLabel: 'detail_file_info',
+            onPressed: showFileInfo,
+            builder: (context, state) => iconActionButton(
+              state,
+              icon: const AppIcon(Icons.info, fill: 1),
+              onPressed: showFileInfo,
+              tooltip: t.mediaMenu.fileInfo,
+            ),
+          )
+        : null;
+
     final allActions = <FocusableAction>[
       playAction,
       ?versionAction,
@@ -365,6 +392,7 @@ extension _MediaDetailActionButtons on _MediaDetailScreenState {
       ?downloadAction,
       watchedAction,
       ?watchlistAction,
+      ?fileInfoAction,
       ?moreActionsAction,
     ];
 

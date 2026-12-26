@@ -479,9 +479,8 @@ final class MpvPlayerContractTests: XCTestCase {
     wait(for: [completion], timeout: 2)
   }
 
-  // ao_avfoundation queues seconds of audio filtered at the old speed. A Watch
-  // Together room pauses, changes its rate and plays; playback must run at the
-  // new rate from the paused position, not drift off while that queue drains.
+  // ao_avfoundation queues seconds of audio filtered at the old speed. After
+  // a speed change during pause, resume at the selected rate immediately.
   //
   // Unflushed, mpv's audio clock drops by that queue the moment the write
   // lands, about 3 s on the iOS 26.5 simulator, and playback stays about 4 s

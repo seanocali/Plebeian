@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:plebeian/focus/input_mode_tracker.dart';
+import 'package:plebeian/theme/media_colors.dart';
+import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/video_controls/video_control_button.dart';
 import 'package:plebeian/widgets/video_controls/widgets/player_focus_disc.dart';
 
@@ -42,6 +44,22 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
     await tester.pump();
   }
+
+  testWidgets('TV has a larger remote target and a gold focus disc', (tester) async {
+    TvDetectionService.debugSetAppleTVOverride(true);
+    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    await tester.pumpWidget(shell());
+    await enterKeyboardMode(tester);
+    node.requestFocus();
+    await tester.pumpAndSettle();
+    final target = tester.getSize(find.byType(IconButton));
+    expect(target.shortestSide, greaterThanOrEqualTo(52));
+    final disc = tester.widget<AnimatedContainer>(
+      find.descendant(of: find.byType(PlayerFocusDisc), matching: find.byType(AnimatedContainer)),
+    );
+    expect((disc.decoration! as BoxDecoration).color, MediaColors.gold);
+    expect(iconColor(tester), Colors.black);
+  });
 
   testWidgets('D-pad focus inverts the icon and blur restores it', (tester) async {
     await tester.pumpWidget(shell());

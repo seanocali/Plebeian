@@ -7,7 +7,8 @@ class FocusTheme {
   FocusTheme._();
 
   static const double focusScale = 1.02;
-  static const double fullCardFocusScale = 1.03;
+  static const double mediaCardFocusScale = 1.01;
+  static const double fullCardFocusScale = 1.015;
 
   /// Round 40px player controls: the card scale is imperceptible on a
   /// control that small, so the focused disc grows enough to be seen move.

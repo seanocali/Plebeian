@@ -546,7 +546,7 @@ void main() {
       expect(versions[0].displayLabel, contains('1080'));
     });
 
-    test("gives each version its source's own length, so a Watch Together room can share it", () {
+    test("gives each version its source's own length", () {
       final versions = jellyfinSourcesToVersions([
         {'Id': 'theatrical', 'Name': 'Theatrical Cut', 'Container': 'mkv', 'RunTimeTicks': _ticks(7020000)},
         {'Id': 'directors', 'Name': "Director's Cut", 'Container': 'mkv', 'RunTimeTicks': _ticks(8160000)},

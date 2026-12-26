@@ -52,7 +52,6 @@ extension _PlexVideoControlsNavigationMethods on _PlexVideoControlsState {
         onQueueItemSelected: playbackState.isQueueActive && widget.canNavigateMediaItems ? _onQueueItemSelected : null,
         onCancelAutoHide: widget.chromeController.cancelAutoHide,
         onStartAutoHide: _startHideTimer,
-        onSeekCompleted: widget.onSeekCompleted,
         onContentStripVisibilityChanged: (visible) {
           widget.chromeController.setContentStripVisible(visible);
         },

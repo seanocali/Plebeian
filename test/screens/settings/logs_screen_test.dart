@@ -6,18 +6,19 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:logger/logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:plebeian/focus/focusable_action_bar.dart';
 import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/screens/settings/logs_screen.dart';
-import 'package:plebeian/services/log_upload_service.dart';
+import 'package:plebeian/services/diagnostic_text.dart';
+import 'package:plebeian/services/file_picker_service.dart';
 import 'package:plebeian/services/startup_diagnostics.dart';
 import 'package:plebeian/utils/app_logger.dart';
-import 'package:plebeian/utils/media_server_http_client.dart';
+import 'package:plebeian/utils/app_version.dart';
+import 'package:plebeian/utils/log_redaction_manager.dart';
+import 'package:plebeian/widgets/problem_report_dialog.dart';
 import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/widgets/app_bar_back_button.dart';
 
@@ -33,11 +34,11 @@ void main() {
   tearDown(() {
     MemoryLogOutput.clearLogs();
   });
-  test('log upload payload preserves the header and newest complete lines', () {
+  test('diagnostic text preserves the header and newest complete lines', () {
     const header = 'Plebeian test device\n---\n';
     const logs = 'oldest line that should be removed\nmiddle line that should be removed\nnewest 🚀 line';
 
-    final payload = constrainLogUploadPayload(header: header, logs: logs, maxBytes: 52);
+    final payload = constrainDiagnosticText(header: header, logs: logs, maxBytes: 52);
 
     expect(utf8.encode(payload).length, lessThanOrEqualTo(52));
     expect(payload, startsWith(header));
@@ -45,17 +46,14 @@ void main() {
     expect(payload, isNot(contains('oldest line')));
   });
 
-  test('log upload payload remains unchanged below the server limit', () {
+  test('diagnostic text remains unchanged below the size limit', () {
     const header = 'device\n---\n';
     const logs = 'one\ntwo';
 
-    expect(constrainLogUploadPayload(header: header, logs: logs, maxBytes: 128), '$header$logs');
+    expect(constrainDiagnosticText(header: header, logs: logs, maxBytes: 128), '$header$logs');
   });
 
-  testWidgets('long upload capability displays and copies at narrow width', (tester) async {
-    const capability = 'abcdefghijklmnopqrstuvwxy';
-    String? uploadedBody;
-    http.Request? uploadedRequest;
+  testWidgets('report previews and copies redacted logs at narrow width', (tester) async {
     String? clipboardText;
 
     PackageInfo.setMockInitialValues(
@@ -105,19 +103,10 @@ void main() {
       messenger.setMockMethodCallHandler(SystemChannels.platform, null);
     });
 
-    final client = MediaServerHttpClient(
-      client: MockClient((request) async {
-        uploadedRequest = request;
-        uploadedBody = request.body;
-        return http.Response(
-          jsonEncode(<String, String>{'id': capability}),
-          200,
-          headers: {'content-type': 'application/json'},
-        );
-      }),
-    );
-    addTearDown(client.close);
-    appLogger.i('widget upload seed');
+    appLogger.i('widget seed secret-1234');
+    // Registered after logging to exercise redaction at export time.
+    LogRedactionManager.registerToken('secret-1234');
+    addTearDown(LogRedactionManager.clearTrackedValues);
 
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
@@ -126,43 +115,35 @@ void main() {
     await tester.pumpWidget(
       TranslationProvider(
         child: InputModeTracker(
-          child: MaterialApp(
-            home: LogsScreen(httpClient: client, deviceInfoPlugin: deviceInfo),
-          ),
+          child: MaterialApp(home: LogsScreen(deviceInfoPlugin: deviceInfo)),
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip(t.logs.uploadLogs));
+    await tester.tap(find.byTooltip(t.logs.reportProblem));
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    expect(find.text(capability, findRichText: true), findsOneWidget);
-    expect(utf8.encode(uploadedBody!).length, lessThanOrEqualTo(maxLogUploadBytes));
-    expect(uploadedRequest!.method, 'POST');
-    expect(uploadedRequest!.url, Uri.parse('https://ice.example.com/logs'));
-    final contentType = uploadedRequest!.headers.entries
-        .singleWhere((entry) => entry.key.toLowerCase() == 'content-type')
-        .value;
-    expect(contentType, startsWith('text/plain'));
-    expect(uploadedBody, contains('widget upload seed'));
+    expect(find.text(t.logs.reviewReport), findsOneWidget);
+    expect(find.text(t.logs.saveLogs), findsOneWidget);
+    expect(clipboardText, isNull);
+    final issue = problemReportUri(await AppVersion.current());
+    expect(issue.host, 'github.com');
+    expect(issue.path, endsWith('/Plebeian/issues/new'));
+    expect(issue.queryParameters, {'template': 'bug_report.yml', 'plebeian-version': '1.2.3+45'});
 
-    final dialog = find.byType(AlertDialog);
-    final copyButton = find.descendant(of: dialog, matching: find.byType(IconButton));
-    expect(copyButton, findsOneWidget);
-    await tester.tap(copyButton);
-    await tester.pump();
-    expect(clipboardText, capability);
-
-    clipboardText = null;
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
-    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
-    await tester.pump();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await tester.pump();
-    expect(clipboardText, capability);
+    final picker = _ReportPicker();
+    FilePickerService.setDelegateForTesting(picker);
+    addTearDown(() => FilePickerService.setDelegateForTesting(null));
+    await tester.tap(find.text(t.logs.saveLogs));
+    await tester.pumpAndSettle();
+    expect(picker.saved, contains('widget seed [REDACTED_TOKEN]'));
+    expect(clipboardText, isNull);
+    await tester.tap(find.text(t.logs.copyLogs));
+    await tester.pumpAndSettle();
+    expect(clipboardText, picker.saved);
+    expect(clipboardText, isNot(contains('secret-1234')));
     expect(tester.takeException(), isNull);
   });
 
@@ -216,7 +197,7 @@ void main() {
       expect(find.textContaining('Phase: database'), findsOneWidget);
     });
 
-    testWidgets('enables upload and copy with a record but an empty log buffer', (tester) async {
+    testWidgets('enables reporting and copying with a record but an empty log buffer', (tester) async {
       MemoryLogOutput.clearLogs();
       StartupDiagnosticsStore.setPendingForTesting(record);
 
@@ -225,7 +206,7 @@ void main() {
       // Gating these on the log buffer alone would show the record and then
       // refuse to let the user do anything with it.
       final bar = tester.widget<FocusableActionBar>(find.byType(FocusableActionBar));
-      for (final tooltip in [t.logs.uploadLogs, t.logs.copyLogs, t.logs.clearLogs]) {
+      for (final tooltip in [t.logs.reportProblem, t.logs.copyLogs, t.logs.clearLogs]) {
         final action = bar.actions.singleWhere((candidate) => candidate.tooltip == tooltip);
         expect(action.onPressed, isNotNull, reason: tooltip);
       }
@@ -586,4 +567,25 @@ void main() {
       expect(backNode.hasPrimaryFocus, isTrue);
     });
   });
+}
+
+class _ReportPicker implements FilePickerDelegate {
+  String? saved;
+
+  @override
+  Future<String?> saveFile({
+    String? dialogTitle,
+    required String fileName,
+    required Uint8List bytes,
+    String mimeType = 'application/octet-stream',
+    List<String>? allowedExtensions,
+  }) async {
+    expect(mimeType, 'text/plain');
+    expect(fileName, endsWith('.txt'));
+    saved = utf8.decode(bytes);
+    return fileName;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

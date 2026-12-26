@@ -27,7 +27,6 @@ import 'package:plebeian/providers/theme_provider.dart';
 import 'package:plebeian/screens/settings/settings_screen.dart';
 import 'package:plebeian/screens/companion_remote/mobile_remote_screen.dart';
 import 'package:plebeian/services/background_work_diagnostics_service.dart';
-import 'package:plebeian/services/donation_service.dart';
 import 'package:plebeian/services/download_storage_service.dart';
 import 'package:plebeian/services/download_manager_service.dart';
 import 'package:plebeian/services/file_picker_service.dart';
@@ -151,16 +150,14 @@ void main() {
     final harness = await _pumpSettingsScreen(tester);
     addTearDown(() => harness.dispose(tester));
 
+    expect(find.textContaining('Liberapay'), findsNothing);
+    expect(find.text(t.settings.crashReporting), SettingsService.crashReportingAvailable ? findsOneWidget : findsNothing);
+    expect(find.text(t.logs.reportProblem), findsOneWidget);
     final rows = <_MigratedRow>[
-      _MigratedRow(
-        title: t.settings.supportDeveloper,
-        focusLabel: 'settings_donate',
-        isVisible: DonationService.isEnabled,
-      ),
       _MigratedRow(title: t.settings.clearImageCache, focusLabel: 'settings_clear_image_cache'),
       _MigratedRow(title: t.settings.resetSettings, focusLabel: 'settings_reset_settings'),
-      const _MigratedRow(title: 'Test Sentry', isVisible: kDebugMode),
-      const _MigratedRow(title: 'Test ANR', isVisible: kDebugMode),
+      const _MigratedRow(title: 'Test Sentry', isVisible: kDebugMode && SettingsService.crashReportingAvailable),
+      const _MigratedRow(title: 'Test ANR', isVisible: kDebugMode && SettingsService.crashReportingAvailable),
       _MigratedRow(title: t.settings.exportSettings, focusLabel: 'settings_export_settings'),
       _MigratedRow(title: t.settings.importSettings, focusLabel: 'settings_import_settings'),
       _MigratedRow(

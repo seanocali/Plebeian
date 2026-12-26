@@ -23,6 +23,7 @@ import '../services/settings_service.dart';
 import '../utils/app_logger.dart';
 import '../utils/platform_detector.dart';
 import '../utils/snackbar_helper.dart';
+import '../utils/formatters.dart';
 import '../utils/media_server_http_client.dart';
 import '../utils/search_relevance.dart';
 import '../widgets/desktop_app_bar.dart';
@@ -64,7 +65,7 @@ class _SearchScreenState extends State<SearchScreen>
   _SearchFilter _selectedFilter = const _AllResults();
   List<MediaItem> _searchCandidates = const [];
   List<MediaPerson> _searchPeople = const [];
-  List<MediaKind> _candidateKinds = const [];
+  Map<MediaKind, int> _kindCounts = const {};
   List<SearchHit>? _filteredResults;
   late final FocusNode _allChipFocusNode = FocusNode(debugLabel: 'SearchKindChipAll');
   late final FocusNode _peopleChipFocusNode = FocusNode(debugLabel: 'SearchPeopleChip');
@@ -205,7 +206,13 @@ class _SearchScreenState extends State<SearchScreen>
           for (final hit in results)
             if (hit case PersonSearchHit(:final person)) person,
         ];
-    _candidateKinds = _kindsIn(_searchCandidates);
+    // Each chip describes the matches available before the ranked list is
+    // trimmed. Count once per completed query, never on a focus change.
+    final counts = <MediaKind, int>{};
+    for (final item in _searchCandidates) {
+      counts.update(item.kind, (count) => count + 1, ifAbsent: () => 1);
+    }
+    _kindCounts = counts;
     if (!_hasCandidatesFor(_selectedFilter)) _selectedFilter = const _AllResults();
     _filteredResults = _rankFilteredResults(_selectedFilter, query);
 
@@ -341,15 +348,6 @@ class _SearchScreenState extends State<SearchScreen>
     MediaKind.playlist,
   ];
 
-  static List<MediaKind> _kindsIn(List<MediaItem> candidates) {
-    if (candidates.isEmpty) return const [];
-    final present = {for (final item in candidates) item.kind};
-    return [
-      for (final kind in _kindFilterOrder)
-        if (present.contains(kind)) kind,
-    ];
-  }
-
   static bool _replaceByGlobalKey(List<MediaItem> items, String globalKey, MediaItem replacement) {
     final index = items.indexWhere((item) => item.globalKey == globalKey);
     if (index == -1) return false;
@@ -371,17 +369,25 @@ class _SearchScreenState extends State<SearchScreen>
   /// Chip order: All, the media kinds present, then People.
   List<_SearchFilter> get _filterOptions => [
     const _AllResults(),
-    for (final kind in _candidateKinds) _KindResults(kind),
+    for (final kind in _kindFilterOrder)
+      if (_kindCounts.containsKey(kind)) _KindResults(kind),
     if (_searchPeople.isNotEmpty) const _PeopleResults(),
   ];
 
   /// "All" plus a single other option (one kind, or only people) has nothing
   /// to filter.
-  bool get _showFilterChips => _candidateKinds.length + (_searchPeople.isEmpty ? 0 : 1) > 1;
+  bool get _showFilterChips =>
+      _kindFilterOrder.where(_kindCounts.containsKey).length + (_searchPeople.isEmpty ? 0 : 1) > 1;
+
+  int _filterCount(_SearchFilter filter) => switch (filter) {
+    _AllResults() => _searchCandidates.length + _searchPeople.length,
+    _KindResults(:final kind) => _kindCounts[kind] ?? 0,
+    _PeopleResults() => _searchPeople.length,
+  };
 
   bool _hasCandidatesFor(_SearchFilter filter) => switch (filter) {
     _AllResults() => true,
-    _KindResults(:final kind) => _candidateKinds.contains(kind),
+    _KindResults(:final kind) => _kindCounts.containsKey(kind),
     _PeopleResults() => _searchPeople.isNotEmpty,
   };
 
@@ -420,7 +426,7 @@ class _SearchScreenState extends State<SearchScreen>
     _selectedFilter = const _AllResults();
     _searchCandidates = const [];
     _searchPeople = const [];
-    _candidateKinds = const [];
+    _kindCounts = const {};
     _filteredResults = null;
   }
 
@@ -478,6 +484,7 @@ class _SearchScreenState extends State<SearchScreen>
                 if (index > 0) const SizedBox(width: 8),
                 FocusableFilterChip(
                   label: _filterLabel(filter),
+                  count: _filterCount(filter),
                   selected: _selectedFilter == filter,
                   focusNode: _chipFocusNode(filter),
                   onPressed: () => _selectFilter(filter),
@@ -499,45 +506,62 @@ class _SearchScreenState extends State<SearchScreen>
     );
   }
 
+  /// A single category needs no filter stops between the input and the
+  /// first hit. Show its name and the actual number of rows on screen.
+  Widget _buildResultSummary(BuildContext context) {
+    final count = _visibleResults.length;
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Text(
+          toBulletedString([
+            if (_filterOptions case [_, final only]) _filterLabel(only),
+            count == 1 ? t.playlists.oneItem : t.playlists.itemCount(count: count),
+          ]),
+          maxLines: 1,
+          overflow: .ellipsis,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(fontWeight: .w700),
+        ),
+      ),
+    );
+  }
+
   Widget _buildResultsList(BuildContext context) {
     final multiServer = context.watch<MultiServerProvider>();
     final libraries = context.watch<LibrariesProvider>();
     final showServerName = multiServer.totalServerCount > 1;
-    final showChips = _showFilterChips;
     final visible = _visibleResults;
-    return buildResultsSliver(
-      childCount: visible.length,
-      // Half the default top padding when the chip strip sits directly above:
-      // the strip already separates results from the search field.
-      padding: showChips ? const EdgeInsets.fromLTRB(16, 8, 16, 16) : const EdgeInsets.all(16),
-      (context, index) {
-        final isFirst = index == 0;
-        final onNavigateUp = isFirst ? (showChips ? _focusFilterChips : focusSearchInput) : null;
-        return switch (visible[index]) {
-          MediaSearchHit(:final item) => FocusableMediaCard(
-            key: Key(item.globalKey),
-            item: item,
-            viewModeOverride: ViewMode.list,
-            disableScale: true,
-            focusNode: isFirst ? firstResultFocusNode : null,
-            onRefresh: updateItem,
-            onListRefresh: refresh,
-            onNavigateLeft: _navigateToSidebar,
-            onNavigateUp: onNavigateUp,
-            showServerName: showServerName,
-            libraryName: libraries.libraryLabelFor(item),
-          ),
-          PersonSearchHit(:final person) => PersonSearchRow(
-            key: Key(person.globalKey),
-            person: person,
-            focusNode: isFirst ? firstResultFocusNode : null,
-            showServerName: showServerName,
-            onNavigateLeft: _navigateToSidebar,
-            onNavigateUp: onNavigateUp,
-          ),
-        };
-      },
-    );
+    final showChips = _showFilterChips;
+    return buildResultsSliver(childCount: visible.length, padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), (
+      context,
+      index,
+    ) {
+      final isFirst = index == 0;
+      final onNavigateUp = isFirst ? (showChips ? _focusFilterChips : focusSearchInput) : null;
+      return switch (visible[index]) {
+        MediaSearchHit(:final item) => FocusableMediaCard(
+          key: Key(item.globalKey),
+          item: item,
+          viewModeOverride: ViewMode.list,
+          disableScale: true,
+          focusNode: isFirst ? firstResultFocusNode : null,
+          onRefresh: updateItem,
+          onListRefresh: refresh,
+          onNavigateLeft: _navigateToSidebar,
+          onNavigateUp: onNavigateUp,
+          showServerName: showServerName,
+          libraryName: libraries.libraryLabelFor(item),
+        ),
+        PersonSearchHit(:final person) => PersonSearchRow(
+          key: Key(person.globalKey),
+          person: person,
+          focusNode: isFirst ? firstResultFocusNode : null,
+          showServerName: showServerName,
+          onNavigateLeft: _navigateToSidebar,
+          onNavigateUp: onNavigateUp,
+        ),
+      };
+    });
   }
 
   @override
@@ -594,7 +618,7 @@ class _SearchScreenState extends State<SearchScreen>
                 ),
               )
             else ...[
-              if (_showFilterChips) _buildFilterChips(),
+              if (_showFilterChips) _buildFilterChips() else _buildResultSummary(context),
               _buildResultsList(context),
             ],
           ],

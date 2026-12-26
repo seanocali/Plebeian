@@ -725,7 +725,7 @@ void main() {
   });
 
   // Credits that run to the end of the file end the item instead of seeking.
-  // A Watch Together guest gets no Play Next prompt to take the remote, so
+  // When Play Next is unavailable there is no prompt to take focus, so
   // the vanished button must hand it back to the surface (#1890, #3147).
   group('credits that run to the end on a television', () {
     final creditsMarker = MediaMarker(id: 1, type: 'credits', startTimeOffset: 2640000, endTimeOffset: 2700000);
@@ -770,7 +770,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(SkipMarkerButton), findsOneWidget, reason: 'precondition: the prompt is up');
 
-        // A Watch Together room reached its end.
+        // The item has already ended.
         await tester.pumpWidget(shell(controls(markers: [creditsMarker])));
         await tester.pumpAndSettle();
         expect(find.byType(SkipMarkerButton), findsNothing);

@@ -118,8 +118,7 @@ class BackgroundWorkStatus {
     );
   }
 
-  /// Compact form for the log upload header — the whole point of Phase 2 is
-  /// that a support thread can be answered from one uploaded log.
+  /// Compact summary for the diagnostics header.
   String describe() {
     if (!probed) return 'unknown';
     final parts = <String>[
@@ -326,7 +325,7 @@ class BackgroundWorkDiagnosticsService extends ChangeNotifier
 
   BackgroundWorkStatus get status => _status;
 
-  /// One-line summary for the log upload header.
+  /// One-line summary for the diagnostics header.
   String describeSync() => isSupported ? _status.describe() : 'n/a';
 
   /// Lets the download layer publish aggregate progress without this service

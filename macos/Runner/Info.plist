@@ -54,7 +54,6 @@
 	<false/>
 	<key>SUFeedURL</key>
 	<string>https://cdn.jsdelivr.net/gh/seanocali/Plebeian@appcast/appcast.xml</string>
-	<key>SUPublicEDKey</key>
-	<string>q7t6eu1txRrqv1PeWDCRV95rFxnmD/D3GZWbUPMwUyU=</string>
+	<!-- PLEBEIAN_SPARKLE_PUBLIC_KEY -->
 </dict>
 </plist>

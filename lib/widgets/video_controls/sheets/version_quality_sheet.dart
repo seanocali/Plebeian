@@ -7,6 +7,7 @@ import '../../../models/transcode_quality_preset.dart';
 import '../../../utils/quality_preset_labels.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
+import '../models/track_controls_state.dart';
 import 'sheet_selection_column.dart';
 import 'sheet_split_columns.dart';
 
@@ -14,6 +15,66 @@ String versionQualityPickerTitle({required bool showVersions, required bool show
   return showQuality
       ? (showVersions ? t.videoControls.versionQualityButton : t.videoControls.qualityColumnHeader)
       : t.videoControls.versionColumnHeader;
+}
+
+/// Both the track panel and advanced settings must present the same
+/// available renditions and apply changes through the same player callbacks.
+extension VersionQualityControls on TrackControlsState {
+  bool get hasVersionQuality {
+    return (availableVersions.length > 1 || serverSupportsTranscoding) &&
+        (onSwitchVersion != null || onSwitchQualityPreset != null);
+  }
+
+  String versionQualityTitle() {
+    return versionQualityPickerTitle(
+      showVersions: availableVersions.length > 1,
+      showQuality: serverSupportsTranscoding,
+    );
+  }
+
+  String versionQualityValueText() {
+    final showVersions = availableVersions.length > 1;
+    final values = <String>[];
+    if (showVersions) values.add(_selectedVersionLabel());
+    if (serverSupportsTranscoding) {
+      values.add(
+        qualityPresetLabel(
+          selectedQualityPreset,
+          sourceBitrateKbps: showVersions ? null : _selectedSourceBitrateKbps(),
+        ),
+      );
+    }
+    return values.join(' / ');
+  }
+
+  int? _selectedSourceBitrateKbps() {
+    final index = selectedMediaIndex;
+    if (index < 0 || index >= availableVersions.length) {
+      return null;
+    }
+    final bitrate = availableVersions[index].bitrate;
+    return bitrate != null && bitrate > 0 ? bitrate : null;
+  }
+
+  String _selectedVersionLabel() {
+    final index = selectedMediaIndex;
+    if (index >= 0 && index < availableVersions.length) {
+      return availableVersions[index].displayLabel;
+    }
+    return t.videoControls.versionColumnHeader;
+  }
+
+  Widget buildVersionQualityPicker() {
+    return VersionQualityPicker(
+      availableVersions: availableVersions,
+      selectedMediaIndex: selectedMediaIndex,
+      selectedQualityPreset: selectedQualityPreset,
+      serverSupportsTranscoding: serverSupportsTranscoding,
+      sourceDurationMs: sourceDurationMs,
+      onVersionSelected: (index) => onSwitchVersion?.call(index),
+      onQualitySelected: (preset) => onSwitchQualityPreset?.call(preset),
+    );
+  }
 }
 
 /// Combined picker for selecting the media [version] (left) and transcode

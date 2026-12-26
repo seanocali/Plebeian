@@ -216,13 +216,13 @@ class _Translations$settings$tr extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Ayarlar';
-	@override String get supportDeveloper => 'Plebeian\'yi Destekleyin';
-	@override String get supportDeveloperDescription => 'Geliştirmeyi fonlamak için Liberapay üzerinden bağış yapın';
 	@override String get language => 'Dil';
 	@override String get appearance => 'Görünüm';
 	@override String get videoPlayback => 'Video Oynatma';
 	@override String get videoPlaybackDescription => 'Oynatma davranışını yapılandırın';
 	@override String get advanced => 'Gelişmiş';
+	@override String get moviePosterMode => 'Film Afiş Stili';
+	@override String get moviePoster => 'Afiş';
 	@override String get episodePosterMode => 'Bölüm Afiş Stili';
 	@override String get seriesPoster => 'Dizi Afişi';
 	@override String get seasonPoster => 'Sezon Afişi';
@@ -263,8 +263,6 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Yan menü genişletilmiş kalır ve içerik alanı buna göre ayarlanır';
 	@override String get showUnwatchedCount => 'İzlenmemiş Sayısını Göster';
 	@override String get showUnwatchedCountDescription => 'Dizilerde ve sezonlarda izlenmemiş bölüm sayısını göster';
-	@override String get theme => 'Tema';
-	@override String get themeDefault => 'Varsayılan';
 	@override String get trendyRoundCorners => 'Modaya Uygun Yuvarlak Köşeler';
 	@override String get trendyRoundCornersDescription => 'Posterlerin, küçük resimlerin ve yan menünün köşelerini yuvarlat';
 	@override String get showWatchedIndicators => 'İzlendi İşaretlerini Göster';
@@ -338,7 +336,6 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get debugLogging => 'Hata Ayıklama Günlüğü';
 	@override String get debugLoggingDescription => 'Sorun giderme için ayrıntılı günlük kaydını etkinleştir';
 	@override String get viewLogs => 'Günlükleri Görüntüle';
-	@override String get viewLogsDescription => 'Uygulama günlüklerini görüntüle';
 	@override String get clearImageCache => 'Görsel Önbelleğini Temizle';
 	@override String get clearImageCacheDescription => 'Önbelleğe alınan görselleri ve küçük resimleri temizler. Tekrar indirilene kadar görseller daha yavaş yüklenebilir.';
 	@override String get clearImageCacheSuccess => 'Görsel önbelleği başarıyla temizlendi';
@@ -498,7 +495,7 @@ class _Translations$settings$tr extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Gezinme çubuğu simgelerinin altında metin etiketlerini göster';
 	@override String get startupSection => 'Başlangıç Bölümü';
 	@override String get showExploreTab => 'Keşfet sekmesini göster';
-	@override String get showExploreTabDescription => 'Plex Keşfet ve bağlı takip hizmetlerinden gelen içeriklerle Keşfet sekmesini göster';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Canlı TV\'de Favorileri Varsayılan Yap';
 	@override String get liveTvDefaultFavoritesDescription => 'Canlı TV açıldığında yalnızca favori kanalları göster';
 	@override String get general => 'Genel';
@@ -980,9 +977,6 @@ class _Translations$messages$tr extends Translations$messages$en {
 	@override String get serverBusyBody => 'Sunucu bu dosyayı yayınlamayı sürekli reddetti (HTTP 503). Sunucu yeniden başlatılıyor veya meşgul olabilir ya da dosyanın bulunduğu depolama birimi çevrim dışı olabilir. Kısa süre sonra tekrar deneyin — sorun devam ederse sunucu sahibinden sunucuyu ve dosyanın bulunduğu depolama birimini kontrol etmesini isteyin.';
 	@override String get playbackNotAllowedTitle => 'Oynatmaya izin verilmiyor';
 	@override String get playbackNotAllowedBody => 'Sunucu bu ögeyi yayınlamayı reddetti (HTTP 403). Hesabınızın bunu oynatma izni olmayabilir veya sunucu oynatmaya yalnızca kendi yerel ağında izin veriyor olabilir.';
-	@override String get logsUploaded => 'Günlükler yüklendi';
-	@override String get logsUploadFailed => 'Günlükler yüklenemedi';
-	@override String get logId => 'Günlük Kimliği (ID)';
 	@override String get burnedSubtitlesUseMenu => 'Altyazılar bu akışın görüntüsüne gömülü. Bunları altyazı menüsünden değiştirin.';
 	@override String get noVideoUrl => 'Kullanılabilir video URL\'si yok';
 	@override String get playbackNoMediaSources => 'Sunucu oynatılabilir medya kaynağı döndürmedi';
@@ -1343,7 +1337,11 @@ class _Translations$logs$tr extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Günlükleri Temizle';
 	@override String get copyLogs => 'Günlükleri Kopyala';
-	@override String get uploadLogs => 'Günlükleri Yükle';
+	@override String get reportProblem => 'Sorun bildir';
+	@override String get saveLogs => 'Günlükleri kaydet';
+	@override String get openIssue => 'GitHub’ı aç';
+	@override String get saved => 'Günlükler kaydedildi';
+	@override String get reviewReport => 'GitHub bildirimleri herkese açıktır. Dosya eklemeden veya metin yapıştırmadan önce kişisel bilgileri kontrol edin. Yalnızca uygulama sürümü otomatik olarak doldurulur.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$tr extends Translations$startup$en {
 	@override String get hideDetails => 'Ayrıntıları gizle';
 	@override String get copyDetails => 'Ayrıntıları kopyala';
 	@override String get detailsCopied => 'Ayrıntılar panoya kopyalandı';
-	@override String get uploadDetails => 'Ayrıntıları yükle';
 	@override String get repairStorage => 'Depolama Alanını Onar';
 	@override String get repairTitle => 'Kayıtlı veriler onarılsın mı?';
 	@override String get repairBodyCommon => 'Plebeian\'nin ayar dosyası hasarlı ve okunamıyor. Onarım, her ayarı varsayılanına sıfırlar.';
@@ -2918,13 +2915,13 @@ extension on TranslationsTr {
 			'update.latestVersion' => 'En son sürümü kullanıyorsunuz',
 			'update.checkFailed' => 'Güncellemeler kontrol edilemedi',
 			'settings.title' => 'Ayarlar',
-			'settings.supportDeveloper' => 'Plebeian\'yi Destekleyin',
-			'settings.supportDeveloperDescription' => 'Geliştirmeyi fonlamak için Liberapay üzerinden bağış yapın',
 			'settings.language' => 'Dil',
 			'settings.appearance' => 'Görünüm',
 			'settings.videoPlayback' => 'Video Oynatma',
 			'settings.videoPlaybackDescription' => 'Oynatma davranışını yapılandırın',
 			'settings.advanced' => 'Gelişmiş',
+			'settings.moviePosterMode' => 'Film Afiş Stili',
+			'settings.moviePoster' => 'Afiş',
 			'settings.episodePosterMode' => 'Bölüm Afiş Stili',
 			'settings.seriesPoster' => 'Dizi Afişi',
 			'settings.seasonPoster' => 'Sezon Afişi',
@@ -2965,8 +2962,6 @@ extension on TranslationsTr {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Yan menü genişletilmiş kalır ve içerik alanı buna göre ayarlanır',
 			'settings.showUnwatchedCount' => 'İzlenmemiş Sayısını Göster',
 			'settings.showUnwatchedCountDescription' => 'Dizilerde ve sezonlarda izlenmemiş bölüm sayısını göster',
-			'settings.theme' => 'Tema',
-			'settings.themeDefault' => 'Varsayılan',
 			'settings.trendyRoundCorners' => 'Modaya Uygun Yuvarlak Köşeler',
 			'settings.trendyRoundCornersDescription' => 'Posterlerin, küçük resimlerin ve yan menünün köşelerini yuvarlat',
 			'settings.showWatchedIndicators' => 'İzlendi İşaretlerini Göster',
@@ -3040,7 +3035,6 @@ extension on TranslationsTr {
 			'settings.debugLogging' => 'Hata Ayıklama Günlüğü',
 			'settings.debugLoggingDescription' => 'Sorun giderme için ayrıntılı günlük kaydını etkinleştir',
 			'settings.viewLogs' => 'Günlükleri Görüntüle',
-			'settings.viewLogsDescription' => 'Uygulama günlüklerini görüntüle',
 			'settings.clearImageCache' => 'Görsel Önbelleğini Temizle',
 			'settings.clearImageCacheDescription' => 'Önbelleğe alınan görselleri ve küçük resimleri temizler. Tekrar indirilene kadar görseller daha yavaş yüklenebilir.',
 			'settings.clearImageCacheSuccess' => 'Görsel önbelleği başarıyla temizlendi',
@@ -3200,7 +3194,7 @@ extension on TranslationsTr {
 			'settings.showNavBarLabelsDescription' => 'Gezinme çubuğu simgelerinin altında metin etiketlerini göster',
 			'settings.startupSection' => 'Başlangıç Bölümü',
 			'settings.showExploreTab' => 'Keşfet sekmesini göster',
-			'settings.showExploreTabDescription' => 'Plex Keşfet ve bağlı takip hizmetlerinden gelen içeriklerle Keşfet sekmesini göster',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Canlı TV\'de Favorileri Varsayılan Yap',
 			'settings.liveTvDefaultFavoritesDescription' => 'Canlı TV açıldığında yalnızca favori kanalları göster',
 			'settings.general' => 'Genel',
@@ -3331,11 +3325,11 @@ extension on TranslationsTr {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision Sürümü',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision Katmanları',
 			'fileInfo.baseLayerCompatibility' => 'Temel Katman Uyumluluğu',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC Bit Akışı',
 			'fileInfo.nalLengthSize' => 'NAL Uzunluk Boyutu',
 			'fileInfo.scalingMatrix' => 'Özel Ölçekleme Matrisi',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Akış Tanımlayıcısı',
 			'fileInfo.streamIndex' => 'Akış Dizini',
 			'fileInfo.streamId' => 'Akış Kimliği',
@@ -3613,9 +3607,6 @@ extension on TranslationsTr {
 			'messages.serverBusyBody' => 'Sunucu bu dosyayı yayınlamayı sürekli reddetti (HTTP 503). Sunucu yeniden başlatılıyor veya meşgul olabilir ya da dosyanın bulunduğu depolama birimi çevrim dışı olabilir. Kısa süre sonra tekrar deneyin — sorun devam ederse sunucu sahibinden sunucuyu ve dosyanın bulunduğu depolama birimini kontrol etmesini isteyin.',
 			'messages.playbackNotAllowedTitle' => 'Oynatmaya izin verilmiyor',
 			'messages.playbackNotAllowedBody' => 'Sunucu bu ögeyi yayınlamayı reddetti (HTTP 403). Hesabınızın bunu oynatma izni olmayabilir veya sunucu oynatmaya yalnızca kendi yerel ağında izin veriyor olabilir.',
-			'messages.logsUploaded' => 'Günlükler yüklendi',
-			'messages.logsUploadFailed' => 'Günlükler yüklenemedi',
-			'messages.logId' => 'Günlük Kimliği (ID)',
 			'messages.burnedSubtitlesUseMenu' => 'Altyazılar bu akışın görüntüsüne gömülü. Bunları altyazı menüsünden değiştirin.',
 			'messages.noVideoUrl' => 'Kullanılabilir video URL\'si yok',
 			'messages.playbackNoMediaSources' => 'Sunucu oynatılabilir medya kaynağı döndürmedi',
@@ -3845,14 +3836,14 @@ extension on TranslationsTr {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Çöp boşaltılamadı: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" analiz ediliyor...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" için analiz başladı',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kitaplık analiz edilemedi: ${error}',
 			'libraries.noLibrariesFound' => 'Kitaplık bulunamadı',
 			'libraries.allLibrariesHidden' => 'Tüm kitaplıklar gizli',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Gizli kitaplıklar (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Bu kitaplık boş',
 			'libraries.noItemsMatchFilters' => 'Etkin filtrelerle eşleşen öge yok',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Filtreleri sıfırla',
 			'libraries.all' => 'Tümü',
 			'libraries.clearAll' => 'Tümünü Temizle',
@@ -3960,7 +3951,11 @@ extension on TranslationsTr {
 			'hubDetail.noItemsFound' => 'Öge bulunamadı',
 			'logs.clearLogs' => 'Günlükleri Temizle',
 			'logs.copyLogs' => 'Günlükleri Kopyala',
-			'logs.uploadLogs' => 'Günlükleri Yükle',
+			'logs.reportProblem' => 'Sorun bildir',
+			'logs.saveLogs' => 'Günlükleri kaydet',
+			'logs.openIssue' => 'GitHub’ı aç',
+			'logs.saved' => 'Günlükler kaydedildi',
+			'logs.reviewReport' => 'GitHub bildirimleri herkese açıktır. Dosya eklemeden veya metin yapıştırmadan önce kişisel bilgileri kontrol edin. Yalnızca uygulama sürümü otomatik olarak doldurulur.',
 			'startup.failedTitle' => 'Plebeian başlatılamadı',
 			'startup.failedBody' => 'Başlatma sırasında bir şeyler ters gitti. Aşağıdaki ayrıntılar neyin başarısız olduğunu gösteriyor.',
 			'startup.failedBodyRepairable' => 'Plebeian\'nin kayıtlı ayar dosyası hasarlı ve Plebeian başlamadan önce yeniden oluşturulması gerekiyor. Tekrar denemek işe yaramaz — Depolama Alanını Onar\'ı seçin.',
@@ -3969,7 +3964,6 @@ extension on TranslationsTr {
 			'startup.hideDetails' => 'Ayrıntıları gizle',
 			'startup.copyDetails' => 'Ayrıntıları kopyala',
 			'startup.detailsCopied' => 'Ayrıntılar panoya kopyalandı',
-			'startup.uploadDetails' => 'Ayrıntıları yükle',
 			'startup.repairStorage' => 'Depolama Alanını Onar',
 			'startup.repairTitle' => 'Kayıtlı veriler onarılsın mı?',
 			'startup.repairBodyCommon' => 'Plebeian\'nin ayar dosyası hasarlı ve okunamıyor. Onarım, her ayarı varsayılanına sıfırlar.',
@@ -4359,11 +4353,11 @@ extension on TranslationsTr {
 			'downloads.includeSpecials' => 'Özel Bölümleri Dahil Et',
 			'downloads.howManyEpisodes' => 'Kaç bölüm?',
 			'downloads.invalidEpisodeCount' => 'Geçerli bir bölüm sayısı girin.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Eşitlenmiş tut',
 			'downloads.downloadOnce' => 'Bir kez indir',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} izlenmeyen bölümü tut',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Eşitleme kuralını düzenle',
 			'downloads.removeSyncRule' => 'Eşitleme kuralını kaldır',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => '"${title}" eşitlemesi durdurulsun mu? İndirilen bölümler saklanacaktır.',

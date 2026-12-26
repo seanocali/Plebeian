@@ -20,6 +20,7 @@ import '../navigation/main_screen_scope.dart';
 import '../screens/hub_detail_screen.dart';
 import '../services/device_performance.dart';
 import '../services/settings_service.dart';
+import '../theme/media_colors.dart';
 import '../theme/mono_tokens.dart';
 import '../utils/layout_constants.dart';
 import '../utils/media_image_helper.dart';
@@ -27,6 +28,7 @@ import '../utils/media_navigation_helper.dart';
 import '../utils/provider_extensions.dart';
 import 'animated_dim_scrim.dart';
 import 'app_icon.dart';
+import 'media_position_label.dart';
 import 'card_inflation_budget.dart';
 import 'clickable_cursor.dart';
 import 'focus_builders.dart';
@@ -163,6 +165,7 @@ class TvBrowseRailLayout {
     required double availableWidth,
     required int density,
     required EpisodePosterMode episodePosterMode,
+    bool movieThumbnails = false,
     required double scale,
     bool fullCardLayout = false,
     GridSpacing gridSpacing = GridSpacing.tight,
@@ -177,14 +180,9 @@ class TvBrowseRailLayout {
     // with the rest of the rail metrics (#2226).
     final itemGap = fullCardLayout ? fullCardItemGapForScale(scale) : gridSpacing.gridGap * scale;
     final isPersonHub = TvBrowseRailLayout.isPersonHub(hub);
-    final emptyEpisodeThumbnailHub =
-        hub.items.isEmpty && hub.type == 'episode' && episodePosterMode == EpisodePosterMode.episodeThumbnail;
-    final hasWide =
-        !isPersonHub &&
-        (emptyEpisodeThumbnailHub || hub.items.any((item) => item.usesWideAspectRatio(episodePosterMode)));
-    final hasTall = !isPersonHub && hub.items.any((item) => !item.usesWideAspectRatio(episodePosterMode));
-    final isMixedHub = hasWide && hasTall;
-    final useWideLayout = hasWide && (!hasTall || episodePosterMode == EpisodePosterMode.episodeThumbnail);
+    final (:isMixedHub, :useWideLayout) = isPersonHub
+        ? (isMixedHub: false, useWideLayout: false)
+        : hub.cardLayout(episodePosterMode, movieThumbnails: movieThumbnails);
     // Music hubs render square album/artist artwork (person hubs are already square).
     final isSquareHub =
         !isPersonHub &&
@@ -228,6 +226,7 @@ class TvBrowseRailLayout {
     required double availableWidth,
     required int density,
     required EpisodePosterMode episodePosterMode,
+    bool movieThumbnails = false,
     EpisodePosterMode Function(MediaHub hub)? episodePosterModeForHub,
     double Function(MediaHub hub)? widePosterScaleForHub,
     required double scale,
@@ -243,6 +242,7 @@ class TvBrowseRailLayout {
         availableWidth: availableWidth,
         density: density,
         episodePosterMode: episodePosterModeForHub?.call(hub) ?? hub.episodePosterMode(episodePosterMode),
+        movieThumbnails: movieThumbnails,
         scale: scale,
         fullCardLayout: fullCardLayout,
         gridSpacing: gridSpacing,
@@ -305,6 +305,7 @@ class TvBrowseRailLayout {
     required List<MediaHub> hubs,
     required int density,
     required EpisodePosterMode episodePosterMode,
+    bool movieThumbnails = false,
     EpisodePosterMode Function(MediaHub hub)? episodePosterModeForHub,
     double Function(MediaHub hub)? widePosterScaleForHub,
     bool fullCardLayout = false,
@@ -323,6 +324,7 @@ class TvBrowseRailLayout {
       availableWidth: availableWidth,
       density: density,
       episodePosterMode: episodePosterMode,
+      movieThumbnails: movieThumbnails,
       episodePosterModeForHub: episodePosterModeForHub,
       widePosterScaleForHub: widePosterScaleForHub,
       scale: scale,
@@ -1239,6 +1241,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
       prefs: const [
         SettingsService.libraryDensity,
         SettingsService.episodePosterMode,
+        SettingsService.movieThumbnails,
         SettingsService.tvFullCardLayout,
         SettingsService.gridSpacing,
       ],
@@ -1256,6 +1259,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
           final railViewportWidth = (availableWidth + interactionExpansion).clamp(1.0, double.infinity).toDouble();
           final density = svc.read(SettingsService.libraryDensity);
           final episodePosterMode = svc.read(SettingsService.episodePosterMode);
+          final movieThumbnails = svc.read(SettingsService.movieThumbnails);
           final fullCardLayout = svc.read(SettingsService.tvFullCardLayout);
           final gridSpacing = svc.read(SettingsService.gridSpacing);
           final modes = [
@@ -1272,6 +1276,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
                 availableWidth: availableWidth,
                 density: density,
                 episodePosterMode: modes[i],
+                movieThumbnails: movieThumbnails,
                 scale: scale,
                 fullCardLayout: fullCardLayout,
                 gridSpacing: gridSpacing,
@@ -1511,6 +1516,9 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
           focusable: true,
           button: actionable,
           label: _semanticSelectionLabel(hub, itemIndex, trailing),
+          value: item != null && hub.items.length > 1
+              ? MediaPositionLabel.format(itemIndex - _leadingCountFor(hub), hub.items.length)
+              : null,
           onTap: actionable ? () => unawaited(_activateCurrentItem()) : null,
           onLongPress: (item != null || isLeading) && !_isPersonHub(hub) ? _showContextMenuForCurrentItem : null,
           onScrollLeft: itemIndex > 0 ? () => _moveItem(-1) : null,
@@ -1555,9 +1563,10 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
   }) {
     final colorScheme = Theme.of(context).colorScheme;
     final titleColor = isActive ? colorScheme.onSurface : colorScheme.onSurface.withValues(alpha: 0.54);
-    final iconColor = isActive ? colorScheme.onSurface : colorScheme.onSurface.withValues(alpha: 0.42);
+    final accent = MediaColors.focus(context);
+    final iconColor = isActive ? accent : colorScheme.onSurface.withValues(alpha: 0.48);
     final showServerName = widget.showServerName && hub.serverName != null;
-    final serverColor = colorScheme.primary.withValues(alpha: isActive ? 0.7 : 0.4);
+    final serverColor = colorScheme.onSurface.withValues(alpha: isActive ? 0.78 : 0.55);
     final serverStyle = Theme.of(
       context,
     ).textTheme.titleMedium?.copyWith(color: serverColor, fontSize: 15 * scale, height: 1, fontWeight: FontWeight.w700);
@@ -1569,6 +1578,15 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
           alignment: .centerLeft,
           child: Row(
             children: [
+              Container(
+                width: 4 * scale,
+                height: 17 * scale,
+                decoration: BoxDecoration(
+                  color: isActive ? accent : Colors.transparent,
+                  borderRadius: BorderRadius.circular(2 * scale),
+                ),
+              ),
+              SizedBox(width: 9 * scale),
               if (widget.iconForHub case final iconForHub?) ...[
                 AppIcon(iconForHub(hub, hubIndex), fill: 1, size: 20 * scale, color: iconColor),
                 SizedBox(width: 8 * scale),
@@ -1600,6 +1618,23 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
                   ],
                 ),
               ),
+              // A horizontal move updates this leaf without rebuilding the
+              // hub title or rail. Options and View All aren't media slots.
+              if (isActive && hub.items.length > 1)
+                ListenableSelector<int>(
+                  listenable: _focusModel,
+                  selector: () => _focusModel.position.$2,
+                  builder: (context, slot, _) => Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10 * scale),
+                    child: ExcludeSemantics(
+                      child: MediaPositionLabel(
+                        index: slot - _leadingCountFor(hub),
+                        count: hub.items.length,
+                        scale: scale,
+                      ),
+                    ),
+                  ),
+                ),
               if (_trailingFor(hub) == TvRailTrailing.viewAll) ...[
                 SizedBox(width: 8 * scale),
                 AppIcon(Icons.chevron_right, fill: 1, size: 20 * scale, color: iconColor),
@@ -1828,7 +1863,7 @@ class TvBrowseRailState extends State<TvBrowseRail> with TickerProviderStateMixi
         context: context,
         isFocused: focus.$1,
         borderRadius: trendyRadius(context, tokens(context).radiusSm),
-        focusScale: fullCardLayout ? TvBrowseRailLayout.fullCardFocusScale : FocusTheme.focusScale,
+        focusScale: fullCardLayout ? TvBrowseRailLayout.fullCardFocusScale : FocusTheme.mediaCardFocusScale,
         useFocusGlow: fullCardLayout,
         showGlow: focus.$2,
         // The card draws the border itself (poster rect for

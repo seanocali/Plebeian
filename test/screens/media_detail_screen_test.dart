@@ -13,6 +13,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/library_query.dart';
 import 'package:plebeian/media/library_change_event.dart';
 import 'package:plebeian/media/media_backend.dart';
+import 'package:plebeian/media/media_file_info.dart';
 import 'package:plebeian/media/media_hub.dart';
 import 'package:plebeian/media/media_item.dart';
 import 'package:plebeian/media/media_kind.dart';
@@ -52,6 +53,7 @@ import 'package:plebeian/widgets/cycling_media_backdrop.dart';
 import 'package:plebeian/widgets/episode_card.dart';
 import 'package:plebeian/widgets/fitted_metadata_line.dart';
 import 'package:plebeian/widgets/fitting_title_text.dart';
+import 'package:plebeian/widgets/file_info_bottom_sheet.dart';
 import 'package:plebeian/widgets/focusable_tab_bar.dart';
 import 'package:plebeian/widgets/tv_browse_rail.dart';
 import 'package:plebeian/widgets/media_card.dart';
@@ -2089,6 +2091,25 @@ void main() {
       expect(find.text('Jane Director'), findsOneWidget);
     });
 
+    testWidgets('wide movie details place the poster beside the title and expose file info', (tester) async {
+      final movie = testMediaItem(title: 'Wide movie', thumbPath: '/movie-poster.jpg', serverId: 'server_1');
+      final client = _FakeMediaServerClient(show: movie, childrenByParent: const {});
+      await pumpPhoneDetail(tester, client, movie);
+
+      expect(client.thumbnailPaths, contains('/movie-poster.jpg'));
+      expect(tester.getTopLeft(find.byType(FittingTitleText).first).dx, greaterThan(200));
+      expect(find.byTooltip(t.mediaMenu.fileInfo), findsOneWidget);
+
+      tester.view.physicalSize = const Size(390, 844);
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.byType(FittingTitleText).first).dx, lessThan(200));
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byTooltip(t.mediaMenu.fileInfo));
+      await tester.pumpAndSettle();
+      expect(find.byType(FileInfoBottomSheet), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('omits the director row for an empty list', (tester) async {
       final movie = testMediaItem(
         id: 'no_directors',
@@ -3520,6 +3541,11 @@ class _FakeMediaServerClient implements MediaServerClient {
 
   @override
   Future<List<MediaHub>> fetchRelatedHubs(String id, {int count = 10}) async => const [];
+
+  @override
+  Future<MediaFileInfo?> getFileInfo(MediaItem item) async {
+    return const MediaFileInfo(versions: [MediaFileVersion(container: 'mkv')]);
+  }
 
   @override
   String thumbnailUrl(String? path, {int? width, int? height, bool cover = true}) {

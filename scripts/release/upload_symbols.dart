@@ -185,7 +185,7 @@ class SymbolPlan {
 }
 
 List<File> _files(String root) {
-  final directory = Directory(root);
+  final directory = Directory(path.normalize(root));
   if (!directory.existsSync()) return [];
   return directory.listSync(recursive: true, followLinks: false).whereType<File>().toList()
     ..sort((a, b) => a.path.compareTo(b.path));
@@ -797,7 +797,10 @@ Future<int> runUploadSymbols(
         : path.normalize(path.isAbsolute(arguments[1]) ? arguments[1] : path.join(root, arguments[1]));
     final env = Map<String, String>.of(environment ?? Platform.environment);
     final dryRun = (env['BUGS_UPLOAD_DRY_RUN'] ?? '').isNotEmpty;
-    env['SENTRY_URL'] = _first([env['SENTRY_URL'], env['BUGS_URL'], 'https://bugs.example.com']);
+    env['SENTRY_URL'] = _first([env['SENTRY_URL'], env['BUGS_URL']]);
+    if (!dryRun && env['SENTRY_URL']!.isEmpty) {
+      throw SymbolFailure('SENTRY_URL or BUGS_URL required');
+    }
     env['SENTRY_ORG'] = _first([env['SENTRY_ORG'], 'plebeian']);
     env['SENTRY_PROJECT'] = _first([env['SENTRY_PROJECT'], 'plebeian']);
     env['SENTRY_AUTH_TOKEN'] = _first([env['SENTRY_AUTH_TOKEN'], env['BUGS_ADMIN_TOKEN'], '']);

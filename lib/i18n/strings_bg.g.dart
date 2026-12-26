@@ -216,13 +216,13 @@ class _Translations$settings$bg extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Настройки';
-	@override String get supportDeveloper => 'Подкрепи Plebeian';
-	@override String get supportDeveloperDescription => 'Дарение чрез Liberapay за финансиране на разработката';
 	@override String get language => 'Език';
 	@override String get appearance => 'Изглед';
 	@override String get videoPlayback => 'Възпроизвеждане на видео';
 	@override String get videoPlaybackDescription => 'Настройване на поведението при възпроизвеждане';
 	@override String get advanced => 'Разширени';
+	@override String get moviePosterMode => 'Стил на филмовия постер';
+	@override String get moviePoster => 'Постер';
 	@override String get episodePosterMode => 'Стил на постера за епизод';
 	@override String get seriesPoster => 'Постер на сериала';
 	@override String get seasonPoster => 'Постер на сезона';
@@ -263,8 +263,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Страничната лента остава разгъната и зоната със съдържание се наглася да пасне';
 	@override String get showUnwatchedCount => 'Показвай броя негледани';
 	@override String get showUnwatchedCountDescription => 'Показвай броя негледани епизоди при сериали и сезони';
-	@override String get theme => 'Тема';
-	@override String get themeDefault => 'По подразбиране';
 	@override String get trendyRoundCorners => 'Модерни заоблени ъгли';
 	@override String get trendyRoundCornersDescription => 'Заобляне на ъглите на постерите, миниатюрите и страничната лента';
 	@override String get showWatchedIndicators => 'Показвай индикатори за гледано';
@@ -338,7 +336,6 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get debugLogging => 'Логове за отстраняване на грешки';
 	@override String get debugLoggingDescription => 'Включи подробни логове за диагностика';
 	@override String get viewLogs => 'Виж логовете';
-	@override String get viewLogsDescription => 'Преглед на логовете на приложението';
 	@override String get clearImageCache => 'Изчисти кеша на изображенията';
 	@override String get clearImageCacheDescription => 'Изчиства кешираните обложки и миниатюри. Изображенията може да се зареждат по-бавно, докато не бъдат изтеглени отново.';
 	@override String get clearImageCacheSuccess => 'Кешът на изображенията е изчистен успешно';
@@ -498,7 +495,7 @@ class _Translations$settings$bg extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Показвай текстови етикети под иконите в навигационната лента';
 	@override String get startupSection => 'Начален раздел';
 	@override String get showExploreTab => 'Показване на раздела „Открий“';
-	@override String get showExploreTabDescription => 'Показва раздела „Открий“ със съдържание от Plex Discover и свързаните тракери';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'По подразбиране към любими канали';
 	@override String get liveTvDefaultFavoritesDescription => 'Показвай само любими канали при отваряне на телевизия на живо';
 	@override String get general => 'Общи';
@@ -980,9 +977,6 @@ class _Translations$messages$bg extends Translations$messages$en {
 	@override String get serverBusyBody => 'Сървърът многократно отказа да предава този файл поточно (HTTP 503). Възможно е да се рестартира, да е зает или хранилището на файла да е офлайн. Опитайте отново след малко — ако проблемът продължи, помолете собственика на сървъра да провери сървъра и хранилището на файла.';
 	@override String get playbackNotAllowedTitle => 'Възпроизвеждането не е разрешено';
 	@override String get playbackNotAllowedBody => 'Сървърът отказа да предава този елемент поточно (HTTP 403). Възможно е профилът ви да няма разрешение да го възпроизвежда или сървърът да позволява възпроизвеждане само в локалната си мрежа.';
-	@override String get logsUploaded => 'Логовете са качени';
-	@override String get logsUploadFailed => 'Неуспешно качване на логовете';
-	@override String get logId => 'ID на лога';
 	@override String get burnedSubtitlesUseMenu => 'Субтитрите са вградени в този поток. Променете ги от менюто за субтитри.';
 	@override String get noVideoUrl => 'Няма наличен URL за видеото';
 	@override String get playbackNoMediaSources => 'Сървърът не върна медийни източници, годни за възпроизвеждане';
@@ -1343,7 +1337,11 @@ class _Translations$logs$bg extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Изчисти логовете';
 	@override String get copyLogs => 'Копирай логовете';
-	@override String get uploadLogs => 'Качи логовете';
+	@override String get reportProblem => 'Докладване на проблем';
+	@override String get saveLogs => 'Запази дневниците';
+	@override String get openIssue => 'Отвори GitHub';
+	@override String get saved => 'Дневниците са запазени';
+	@override String get reviewReport => 'Сигналите в GitHub са публични. Проверете за лични данни, преди да прикачите файл или да поставите текст. Само версията на приложението се попълва автоматично.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$bg extends Translations$startup$en {
 	@override String get hideDetails => 'Скрий детайлите';
 	@override String get copyDetails => 'Копирай детайлите';
 	@override String get detailsCopied => 'Детайлите са копирани в клипборда';
-	@override String get uploadDetails => 'Качи детайлите';
 	@override String get repairStorage => 'Ремонт на хранилището';
 	@override String get repairTitle => 'Да ремонтирам ли съхранените данни?';
 	@override String get repairBodyCommon => 'Файлът с настройки на Plebeian е повреден и не може да бъде прочетен. Ремонтът връща всяка настройка към стойността ѝ по подразбиране.';
@@ -2918,13 +2915,13 @@ extension on TranslationsBg {
 			'update.latestVersion' => 'Използвате най-новата версия',
 			'update.checkFailed' => 'Неуспешна проверка за актуализации',
 			'settings.title' => 'Настройки',
-			'settings.supportDeveloper' => 'Подкрепи Plebeian',
-			'settings.supportDeveloperDescription' => 'Дарение чрез Liberapay за финансиране на разработката',
 			'settings.language' => 'Език',
 			'settings.appearance' => 'Изглед',
 			'settings.videoPlayback' => 'Възпроизвеждане на видео',
 			'settings.videoPlaybackDescription' => 'Настройване на поведението при възпроизвеждане',
 			'settings.advanced' => 'Разширени',
+			'settings.moviePosterMode' => 'Стил на филмовия постер',
+			'settings.moviePoster' => 'Постер',
 			'settings.episodePosterMode' => 'Стил на постера за епизод',
 			'settings.seriesPoster' => 'Постер на сериала',
 			'settings.seasonPoster' => 'Постер на сезона',
@@ -2965,8 +2962,6 @@ extension on TranslationsBg {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Страничната лента остава разгъната и зоната със съдържание се наглася да пасне',
 			'settings.showUnwatchedCount' => 'Показвай броя негледани',
 			'settings.showUnwatchedCountDescription' => 'Показвай броя негледани епизоди при сериали и сезони',
-			'settings.theme' => 'Тема',
-			'settings.themeDefault' => 'По подразбиране',
 			'settings.trendyRoundCorners' => 'Модерни заоблени ъгли',
 			'settings.trendyRoundCornersDescription' => 'Заобляне на ъглите на постерите, миниатюрите и страничната лента',
 			'settings.showWatchedIndicators' => 'Показвай индикатори за гледано',
@@ -3040,7 +3035,6 @@ extension on TranslationsBg {
 			'settings.debugLogging' => 'Логове за отстраняване на грешки',
 			'settings.debugLoggingDescription' => 'Включи подробни логове за диагностика',
 			'settings.viewLogs' => 'Виж логовете',
-			'settings.viewLogsDescription' => 'Преглед на логовете на приложението',
 			'settings.clearImageCache' => 'Изчисти кеша на изображенията',
 			'settings.clearImageCacheDescription' => 'Изчиства кешираните обложки и миниатюри. Изображенията може да се зареждат по-бавно, докато не бъдат изтеглени отново.',
 			'settings.clearImageCacheSuccess' => 'Кешът на изображенията е изчистен успешно',
@@ -3200,7 +3194,7 @@ extension on TranslationsBg {
 			'settings.showNavBarLabelsDescription' => 'Показвай текстови етикети под иконите в навигационната лента',
 			'settings.startupSection' => 'Начален раздел',
 			'settings.showExploreTab' => 'Показване на раздела „Открий“',
-			'settings.showExploreTabDescription' => 'Показва раздела „Открий“ със съдържание от Plex Discover и свързаните тракери',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'По подразбиране към любими канали',
 			'settings.liveTvDefaultFavoritesDescription' => 'Показвай само любими канали при отваряне на телевизия на живо',
 			'settings.general' => 'Общи',
@@ -3331,11 +3325,11 @@ extension on TranslationsBg {
 			'fileInfo.dolbyVisionVersion' => 'Версия на Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Слоеве на Dolby Vision',
 			'fileInfo.baseLayerCompatibility' => 'Съвместимост на базовия слой',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC битов поток',
 			'fileInfo.nalLengthSize' => 'Размер на дължината на NAL',
 			'fileInfo.scalingMatrix' => 'Персонализирана матрица за мащабиране',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Идентификатор на потока',
 			'fileInfo.streamIndex' => 'Индекс на потока',
 			'fileInfo.streamId' => 'ID на потока',
@@ -3613,9 +3607,6 @@ extension on TranslationsBg {
 			'messages.serverBusyBody' => 'Сървърът многократно отказа да предава този файл поточно (HTTP 503). Възможно е да се рестартира, да е зает или хранилището на файла да е офлайн. Опитайте отново след малко — ако проблемът продължи, помолете собственика на сървъра да провери сървъра и хранилището на файла.',
 			'messages.playbackNotAllowedTitle' => 'Възпроизвеждането не е разрешено',
 			'messages.playbackNotAllowedBody' => 'Сървърът отказа да предава този елемент поточно (HTTP 403). Възможно е профилът ви да няма разрешение да го възпроизвежда или сървърът да позволява възпроизвеждане само в локалната си мрежа.',
-			'messages.logsUploaded' => 'Логовете са качени',
-			'messages.logsUploadFailed' => 'Неуспешно качване на логовете',
-			'messages.logId' => 'ID на лога',
 			'messages.burnedSubtitlesUseMenu' => 'Субтитрите са вградени в този поток. Променете ги от менюто за субтитри.',
 			'messages.noVideoUrl' => 'Няма наличен URL за видеото',
 			'messages.playbackNoMediaSources' => 'Сървърът не върна медийни източници, годни за възпроизвеждане',
@@ -3845,14 +3836,14 @@ extension on TranslationsBg {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Неуспешно изпразване на кошчето: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Анализиране на "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Анализът е стартиран за "${title}"',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Неуспешен анализ на библиотеката: ${error}',
 			'libraries.noLibrariesFound' => 'Не са намерени библиотеки',
 			'libraries.allLibrariesHidden' => 'Всички библиотеки са скрити',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Скрити библиотеки (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Тази библиотека е празна',
 			'libraries.noItemsMatchFilters' => 'Няма елементи, съответстващи на активните филтри',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Нулирай филтрите',
 			'libraries.all' => 'Всички',
 			'libraries.clearAll' => 'Изчисти всички',
@@ -3960,7 +3951,11 @@ extension on TranslationsBg {
 			'hubDetail.noItemsFound' => 'Няма намерени елементи',
 			'logs.clearLogs' => 'Изчисти логовете',
 			'logs.copyLogs' => 'Копирай логовете',
-			'logs.uploadLogs' => 'Качи логовете',
+			'logs.reportProblem' => 'Докладване на проблем',
+			'logs.saveLogs' => 'Запази дневниците',
+			'logs.openIssue' => 'Отвори GitHub',
+			'logs.saved' => 'Дневниците са запазени',
+			'logs.reviewReport' => 'Сигналите в GitHub са публични. Проверете за лични данни, преди да прикачите файл или да поставите текст. Само версията на приложението се попълва автоматично.',
 			'startup.failedTitle' => 'Plebeian не можа да стартира',
 			'startup.failedBody' => 'Нещо се обърка по време на стартирането. Детайлите по-долу показват какво е причинило грешката.',
 			'startup.failedBodyRepairable' => 'Запазеният файл с настройки на Plebeian е повреден и трябва да бъде възстановен, преди Plebeian да стартира. Повторните опити няма да помогнат — изберете „Ремонт на хранилището“.',
@@ -3969,7 +3964,6 @@ extension on TranslationsBg {
 			'startup.hideDetails' => 'Скрий детайлите',
 			'startup.copyDetails' => 'Копирай детайлите',
 			'startup.detailsCopied' => 'Детайлите са копирани в клипборда',
-			'startup.uploadDetails' => 'Качи детайлите',
 			'startup.repairStorage' => 'Ремонт на хранилището',
 			'startup.repairTitle' => 'Да ремонтирам ли съхранените данни?',
 			'startup.repairBodyCommon' => 'Файлът с настройки на Plebeian е повреден и не може да бъде прочетен. Ремонтът връща всяка настройка към стойността ѝ по подразбиране.',
@@ -4359,11 +4353,11 @@ extension on TranslationsBg {
 			'downloads.includeSpecials' => 'Включи специалните',
 			'downloads.howManyEpisodes' => 'Колко епизода?',
 			'downloads.invalidEpisodeCount' => 'Въведете валиден брой епизоди.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Поддържай синхронизирано',
 			'downloads.downloadOnce' => 'Изтегли еднократно',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Пази ${count} негледани',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Редактирай правило за синхронизация',
 			'downloads.removeSyncRule' => 'Премахни правило за синхронизация',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Да се спре ли синхронизацията за "${title}"? Изтеглените епизоди ще останат.',

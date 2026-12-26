@@ -1,46 +1,53 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/plebeian-logo.svg">
+    <img src="assets/brand/plebeian-logo-dark.svg" width="380" alt="Plebeian">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="#download">Download</a> ·
+  <a href="#plebeian-links">Deep links</a> ·
+  <a href="#building-from-source">Build from source</a> ·
+  <a href="PRIVACY.md">Privacy</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
 # Plebeian
 
-Plebeian is a client for Plex, Jellyfin, and Emby on desktop, mobile, and TV. Built with Flutter for native performance and a clean interface.
+Bring your Plex, Jellyfin, and Emby libraries together on your phone, computer, or TV.
+Search across servers, pick up an episode where you left off, or take a playlist offline.
 
-Plebeian is a modified version of [Plezy](https://github.com/edde746/plezy) by edde746, used under the GPL-3.0.
+## Using Plebeian
 
-<p>
-  <a href="#download">Downloads</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="LICENSE">License</a>
-</p>
+1. Choose **Plex**, **Jellyfin**, or **Emby** on the sign-in screen. For Plex, follow the sign-in link or scan the QR code. For Jellyfin and Emby, choose a nearby server or enter its address.
+2. Open **Libraries** to browse your collection. Search looks across the servers connected to your profile. If you have several copies of a title, you can choose which one to play.
+3. Use **Continue Watching** to resume playback. On a shared TV, switch profiles to see another viewer’s libraries and progress.
+
+## Report a problem
+
+Open **Settings → Advanced → View Logs**, then choose **Report a problem**.
+The startup error screen offers the same action. Review the diagnostics for
+personal details. You can copy the text or save a file, then choose
+**Open GitHub** to start a report with your app version filled in. Paste or
+attach only what you want to share publicly. You can also open the
+[bug report form](https://github.com/seanocali/Plebeian/issues/new?template=bug_report.yml) on another device.
 
 ## Download
 
-The downloads below are for the upstream Plebeian app.
-
-<a href='https://apps.apple.com/app/apple-store/id6754315964?pt=128238902&ct=GitHub&mt=8'><img height='60' alt='Download on the App Store' src='./assets/app-store-badge.png'/></a>
-<a href='https://play.google.com/store/apps/details?id=io.github.seanocali.plebeian&referrer=utm_source%3Dgithub%26utm_campaign%3Dreadme_badge'><img height='60' alt='Get it on Google Play' src='./assets/play-store-badge.png'/></a>
-<a href='https://www.amazon.com/gp/product/B0GK65CVS1'><img height='60' alt='Available at the Amazon App Store' src='./assets/amazon-badge.png'/></a>
-<a href='https://get.microsoft.com/installer/download/9n5r1s1t68h7?referrer=appbadge&cid=github'><img height='60' alt='Get it from Microsoft' src='./assets/microsoft-badge.png'/></a>
+Find Plebeian builds on the [GitHub releases page](https://github.com/seanocali/Plebeian/releases).
 
 | Platform | Download |
 | --- | --- |
+| Android | [arm64](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-android-arm64-v8a.tar.gz) · [armv7](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-android-armeabi-v7a.tar.gz) · [x86_64](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-android-x86_64.tar.gz) |
+| iOS | [Unsigned IPA](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-ios.ipa) |
+| Windows | [Installer (x64, arm64)](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-windows-installer.exe) |
 | macOS | [DMG (x64, arm64)](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-macos.dmg) |
 | Linux x64 | [.deb](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.deb) · [.rpm](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.rpm) · [.pkg.tar.zst](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.pkg.tar.zst) · [.flatpak](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.flatpak) · [.AppImage](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.AppImage) · [portable tar.gz](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-x64.tar.gz) |
 | Linux arm64 | [.deb](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.deb) · [.rpm](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.rpm) · [.pkg.tar.zst](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.pkg.tar.zst) · [.flatpak](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.flatpak) · [.AppImage](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.AppImage) · [portable tar.gz](https://github.com/seanocali/Plebeian/releases/latest/download/plebeian-linux-arm64.tar.gz) |
 
 <details>
 <summary>Install with a package manager</summary>
-
-### macOS — Homebrew
-
-```bash
-brew install --cask plebeian
-```
-
-Installed from the old `seanocali/Plebeian` tap? After `brew update` moves Plebeian to the official cask, run `brew untap seanocali/Plebeian`.
-
-### Windows — WinGet
-
-```bash
-winget install edde746.Plebeian
-```
 
 ### Linux — Flatpak
 
@@ -76,35 +83,17 @@ chmod +x plebeian-linux-x64.AppImage
 
 [Gear Lever](https://flathub.org/apps/it.mijorus.gearlever) and AppImageUpdate update it from the latest release. Without FUSE, add `--appimage-extract-and-run`.
 
-### Arch Linux — Pacman
-
-[Distribution package](https://archlinux.org/packages/extra/x86_64/plebeian/).
-
-```bash
-sudo pacman -S plebeian
-```
-
-### Fedora / Red Hat — DNF
-
-[Installation instructions](https://github.com/aldobarr/plebeian-rpm) · Community repository by [@aldobarr](https://github.com/aldobarr).
-
-### Nix
-
-[Community package](https://search.nixos.org/packages?channel=unstable&query=plebeian) maintained by [@mio-19](https://github.com/mio-19) and [@MiniHarinn](https://github.com/MiniHarinn).
-
-### aerynOS — Moss
-
-[Distribution package](https://github.com/aerynOS/recipes/tree/main/p/plebeian).
-
-```bash
-sudo moss pad plebeian
-```
-
 </details>
 
 ## Features
 
-### <img src="assets/readme_icons/browse.svg" height="20" alt="" align="center" /> Browse & Discover
+### Make the interface your own
+
+Open **Settings → Appearance → Design Language** to choose Material, Cupertino, or Fluent.
+With **Auto**, Plebeian uses Cupertino on Apple devices, Fluent on Windows, and Material on Android and Linux.
+You can also adjust the number of posters per row and enable **Force TV mode** for a desktop connected to a TV.
+
+### Browse & Discover
 - Libraries, collections, and playlists — video and audio
 - Shuffle a whole movie or TV library
 - Discover hub — Continue Watching, Next Up, trending, and recommendations
@@ -116,13 +105,13 @@ sudo moss pad plebeian
 - Favorites and unwatched library filters[^mb]
 - Extras — trailers, deleted scenes, behind-the-scenes
 
-### <img src="assets/readme_icons/explore.svg" height="20" alt="" align="center" /> Explore
+### Explore
 - Explore tab — watchlist, trending, popular, and recommendation rows from Plex Discover[^plex]
 - Search any connected catalog source
 - Catalog titles matched back to your own libraries by external ID
 - Watchlist sync — add and remove titles on your Plex watchlist from anywhere in the app
 
-### <img src="assets/readme_icons/playback.svg" height="20" alt="" align="center" /> Playback
+### Playback
 - Wide codec support (HEVC, AV1, VP9, and more)
 - HDR and Dolby Vision[^hdr]
 - Direct play, or transcode presets from 240p/320 kbps to 1080p/20 Mbps
@@ -142,7 +131,7 @@ sudo moss pad plebeian
 - Refresh-rate matching[^rrm]
 - External player launch (VLC, MX Player, etc.) with progress sync back[^android]
 
-### <img src="assets/readme_icons/music.svg" height="20" alt="" align="center" /> Music
+### Music
 - Music libraries — artist, album, and track browsing with square artwork
 - Album and artist screens with play, shuffle, and Instant Mix
 - Gapless playback with a full play queue — reorder, remove, play next, add to queue
@@ -151,31 +140,25 @@ sudo moss pad plebeian
 - Offline playback of downloaded albums and tracks
 - Streaming quality presets — Original, 320, 192, or 128 kbps
 
-### <img src="assets/readme_icons/live-tv.svg" height="20" alt="" align="center" /> Live TV & DVR
+### Live TV & DVR
 - Live TV channel browsing, tuning, and favorites
 - EPG guide with What's On and per-show schedules
 - DVR recording rules, scheduled recordings, and a rememberable recording target library[^plex]
 - Multi-server Live TV support where available
 
-### <img src="assets/readme_icons/downloads.svg" height="20" alt="" align="center" /> Downloads & Offline
+### Downloads & Offline
 - Download movies, shows, and music for offline playback[^dl]
 - Background queue with pause / resume
 - Sync rules for automatic downloads, with per-show "Include Specials"
 - Offline browsing with watch state sync-back on reconnect
 
-### <img src="assets/readme_icons/watch-together.svg" height="20" alt="" align="center" /> Watch Together
-- Rooms on [Open Watch Party](https://openwatch.party) — share a six-character code; friends join from Plebeian or another Open Watch Party app
-- Everyone plays their own copy from their own server — Plex, Jellyfin, or Emby — matched by catalogue IDs, with a picker when several copies fit
-- Synchronized play / pause / seek, host or shared control, room lock, and host handoff
-- Public relays by default, or point Plebeian at your own self-hosted relay
-
-### <img src="assets/readme_icons/integrations.svg" height="20" alt="" align="center" /> Integrations
-- Discord Rich Presence[^desktop]
+### Integrations
+- Discord Rich Presence in desktop builds configured with a Discord application ID
 - Plebeian Remote — control desktop and TV from mobile
 - Watch Next row and tvOS Top Shelf[^shelf]
 - [`plebeian://` links](#plebeian-links) to open a profile, play a title, or tune a channel from Home Assistant, launchers, or an NFC tag; any movie, show, or episode menu shows its link[^links]
 
-### <img src="assets/readme_icons/customization.svg" height="20" alt="" align="center" /> Platform & Customization
+### Profiles and controls
 - Desktop, mobile, and TV — full D-pad, keyboard, and gamepad support
 - Multiple servers at once — Plex, Jellyfin, and Emby side by side
 - Profiles with per-profile downloads, watch state, and settings; Plex Home switching with PIN
@@ -202,7 +185,7 @@ sudo moss pad plebeian
 [^shelf]: Android TV / Fire TV and tvOS.
 [^links]: Android, iOS, macOS, and tvOS.
 
-## plebeian:// links
+## Plebeian links
 
 Links start Plebeian from outside the app. Any link may add `profile=<profile>`: a profile id, a Plex Home user UUID, or a display name (ignoring case; it must match one profile). Plebeian switches to that profile first, and a protected profile still asks for its PIN. A link replaces whatever is playing.
 
@@ -238,7 +221,7 @@ On iOS, use the Open URLs action in Shortcuts.
 
 ```bash
 git clone https://github.com/seanocali/Plebeian.git
-cd plebeian
+cd Plebeian
 flutter pub get
 scripts/codegen.sh
 flutter run
@@ -317,12 +300,14 @@ python3 scripts/maestro/run_maestro.py basic
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for development workflow, formatting, tests, and translation guidelines.
 
-## License
+## License and attribution
 
-Plebeian is licensed under [GPL-3.0](LICENSE).
+Plebeian is a modified version of [Plezy](https://github.com/edde746/plezy) by edde746.
+Both projects use the [GNU General Public License v3.0](LICENSE). You can also read the
+license in **Settings → About → Open Source Licenses → Plebeian**.
 
 ## Acknowledgments
 
 - Built with [Flutter](https://flutter.dev)
 - Supports [Plex Media Server](https://www.plex.tv), [Jellyfin](https://jellyfin.org), and [Emby](https://emby.media)
-- Playback powered by [mpv](https://mpv.io) via our [mpv-build](https://github.com/edde746/mpv-build) pipeline (started as a fork of [MPVKit](https://github.com/mpvkit/MPVKit); on Android through its mpv-android library, whose Kotlin/JNI glue descends from [libmpv-android](https://github.com/jarnedemeulemeester/libmpv-android)), Android [ExoPlayer](https://developer.android.com/media/media3/exoplayer), and [libass-android](https://github.com/peerless2012/libass-android)
+- Playback powered by [mpv](https://mpv.io) via the [mpv-build](https://github.com/edde746/mpv-build) pipeline (started as a fork of [MPVKit](https://github.com/mpvkit/MPVKit); on Android through its mpv-android library, whose Kotlin/JNI glue descends from [libmpv-android](https://github.com/jarnedemeulemeester/libmpv-android)), Android [ExoPlayer](https://developer.android.com/media/media3/exoplayer), and [libass-android](https://github.com/peerless2012/libass-android)

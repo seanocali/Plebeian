@@ -14,13 +14,14 @@ import '../../test_helpers/media_items.dart';
 import '../../test_helpers/mock_player_channels.dart';
 import '../../test_helpers/prefs.dart';
 import '../../test_helpers/pump.dart';
-import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/video_player_fakes.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUp(() async {
     resetSharedPreferencesForTest();
+    useMockMpvPlayer();
     SettingsService.resetForTesting();
     await SettingsService.getInstance();
   });

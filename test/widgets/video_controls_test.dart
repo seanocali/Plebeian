@@ -12,6 +12,7 @@ import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/media_source_info.dart';
 import 'package:plebeian/media/media_version.dart';
 import 'package:plebeian/models/shader_preset.dart';
+import 'package:plebeian/theme/media_colors.dart';
 import 'package:plebeian/mpv/mpv.dart';
 import 'package:plebeian/services/playback_subtitle_resolver.dart';
 import 'package:plebeian/providers/playback_state_provider.dart';
@@ -33,7 +34,7 @@ import 'package:plebeian/widgets/app_bar_back_button.dart';
 import 'package:plebeian/widgets/system_clock.dart';
 import 'package:plebeian/widgets/video_controls/widgets/video_timeline_bar.dart';
 
-import '../test_helpers/watch_together_fakes.dart';
+import '../test_helpers/video_player_fakes.dart';
 import '../test_helpers/media_items.dart';
 import '../test_helpers/prefs.dart';
 import '../test_helpers/theme.dart';
@@ -1070,6 +1071,9 @@ void main() {
       );
 
       expect(find.text('${t.videoControls.skipIntro} (3)'), findsOneWidget);
+      final rail = tester.widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator));
+      expect(rail.value, 0.4);
+      expect(rail.color, MediaColors.gold);
 
       await tester.tap(find.byType(InkWell));
       await tester.pump();
@@ -1495,6 +1499,29 @@ void main() {
       node.owner!.performAction(node.id, ui.SemanticsAction.decrease);
       expect(seekEnds, const [Duration(minutes: 1, seconds: 10), Duration(seconds: 50)]);
       semantics.dispose();
+    });
+
+    test('played and buffered ranges both break at the chapter divider', () {
+      final canvas = TestRecordingCanvas();
+      final painter = BufferRangePainter(
+        ranges: const [BufferRange(start: Duration(seconds: 2), end: Duration(seconds: 9))],
+        duration: const Duration(seconds: 10),
+        chapters: [MediaChapter(id: 1, startTimeOffset: 5000)],
+        playedFraction: 0.7,
+      );
+      painter.paint(canvas, const Size(100, 40));
+
+      final played = <Rect>[];
+      for (final command in canvas.invocations) {
+        final args = command.invocation.positionalArguments;
+        final bar = (args.first as RRect).outerRect;
+        expect(bar.contains(const Offset(50, 20)), isFalse);
+        if ((args.last as Paint).color.toARGB32() == MediaColors.gold.toARGB32()) played.add(bar);
+      }
+      expect(played, hasLength(2));
+      expect(played.first.left, 0);
+      expect(played.last.right, 70);
+      expect(played.last.height, 5);
     });
 
     testWidgets('does not pass chapters to painter when timeline markers are hidden', (tester) async {

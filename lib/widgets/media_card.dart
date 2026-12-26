@@ -7,7 +7,6 @@ import 'package:intl/intl.dart';
 import 'package:plebeian/widgets/app_icon.dart';
 import 'package:provider/provider.dart';
 import '../focus/card_focus_scope.dart';
-import '../focus/focus_theme.dart';
 import '../focus/input_mode_tracker.dart';
 import '../i18n/app_locale_utils.dart';
 import '../media/catalog_item_ref.dart';
@@ -33,6 +32,7 @@ import '../utils/provider_extensions.dart';
 import '../utils/formatters.dart';
 import '../utils/media_navigation_helper.dart';
 import '../utils/snackbar_helper.dart';
+import '../theme/media_colors.dart';
 import '../theme/mono_tokens.dart';
 import '../i18n/strings.g.dart';
 import 'media_context_menu.dart';
@@ -224,7 +224,7 @@ class MediaCard extends StatefulWidget {
   final bool usesContinueWatchingAction;
   final String? collectionId; // The collection ID if displaying within a collection
   final bool isOffline; // True for downloaded content without server access
-  final bool mixedHubContext; // True when in a hub with mixed content (movies + episodes)
+  final bool mixedHubContext; // Use backdrop artwork alongside episode stills.
   final bool showServerName; // Show server name in list view (multi-server)
 
   /// Library name to attribute the item with in list view, resolved by the
@@ -276,7 +276,7 @@ class MediaCard extends StatefulWidget {
   /// Inset between a captioned grid card's cell and its artwork.
   static const EdgeInsets gridCardPadding = EdgeInsets.fromLTRB(3, 3, 3, 1);
 
-  static const TextStyle _gridTitleStyle = TextStyle(fontWeight: .w600, fontSize: 13, height: 1.1);
+  static const TextStyle _gridTitleStyle = TextStyle(fontWeight: .w700, fontSize: 13, height: 1.1, letterSpacing: 0.1);
 
   /// Height a captioned grid card spends outside its artwork: the vertical
   /// [gridCardPadding], the poster→title gap, and one title plus one caption
@@ -321,7 +321,6 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
   }
 
   CatalogItem? _cachedCatalogItem;
-  Color? _catalogAccent;
   String? _cachedSemanticLabel;
   AppLocale? _cachedSemanticLocale;
   bool? _cachedSemanticIsWatched;
@@ -347,7 +346,6 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
 
   void _cacheCatalogItem(Object item) {
     _cachedCatalogItem = item is MediaItem ? item.catalogItem : null;
-    _catalogAccent = _parseCatalogAccent(_cachedCatalogItem?.accentColor);
   }
 
   String _semanticLabel(Object item) {
@@ -465,6 +463,7 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
         SettingsService.viewMode,
         SettingsService.libraryDensity,
         SettingsService.episodePosterMode,
+        SettingsService.movieThumbnails,
         SettingsService.showEpisodeNumberOnCards,
         SettingsService.hideSpoilers,
         SettingsService.showUnwatchedCount,
@@ -649,8 +648,8 @@ class MediaCardState extends State<MediaCard> with ContextMenuTapMixin<MediaCard
       if (badgeLabels.isNotEmpty) _CatalogBadges(labels: badgeLabels),
     ];
     return ExcludeSemantics(
-      child: _CatalogFocusBorder(
-        accentColor: _catalogAccent,
+      child: CardFocusBorder(
+        color: MediaColors.focus(context),
         borderRadius: _posterFocusRadius(context, item),
         child: fullBleed
             ? _clipPosterImage(context, item, Stack(fit: StackFit.expand, children: [image, ...overlays]))
@@ -785,7 +784,10 @@ class _MediaCardList extends StatelessWidget {
     if (item is! MediaItem) return CardShape.poster;
     final EpisodePosterMode mode =
         episodePosterModeOverride ?? SettingsService.instance.read(SettingsService.episodePosterMode);
-    return (item as MediaItem).cardShape(mode);
+    final media = item as MediaItem;
+    final movieThumbnails =
+        !isOffline && media.isMovie && SettingsService.instance.read(SettingsService.movieThumbnails);
+    return media.cardShape(mode, movieThumbnails: movieThumbnails);
   }
 
   double _posterWidth() => MediaCardListLayout.posterWidth(density: density, shape: _cardShape());
@@ -883,6 +885,7 @@ class _MediaCardList extends StatelessWidget {
     // List rows keep the whole-row border; inside stroke so adjacent rows
     // don't overlap.
     return CardFocusBorder(
+      color: MediaColors.focus(context),
       borderRadius: tokens(context).radiusSm,
       strokeAlign: BorderSide.strokeAlignInside,
       child: _CardTapRegion(
@@ -1129,14 +1132,29 @@ Widget _buildPosterImage(
         ? null
         : context.tryGetMediaClientWithFallback(serverIdOrNull(item.serverId));
     final fallbackIcon = _mediaPosterFallbackIcon(item);
+    final movieThumbnails =
+        !isOffline && item.isMovie && SettingsService.instance.read(SettingsService.movieThumbnails);
     final imageType = switch (cardShapeOverride) {
       CardShape.square => ImageType.square,
       CardShape.wide => ImageType.thumb,
       CardShape.poster => ImageType.poster,
-      null => MediaImageHelper.cardImageType(item, episodePosterMode, mixedHubContext: mixedHubContext),
+      null => MediaImageHelper.cardImageType(
+        item,
+        episodePosterMode,
+        mixedHubContext: mixedHubContext,
+        movieThumbnails: movieThumbnails,
+      ),
     };
-    final defaultPosterUrl = item.posterThumb(mode: episodePosterMode, mixedHubContext: mixedHubContext);
-    final defaultFallbackUrl = item.posterThumbFallback(mode: episodePosterMode, mixedHubContext: mixedHubContext);
+    final defaultPosterUrl = item.posterThumb(
+      mode: episodePosterMode,
+      mixedHubContext: mixedHubContext,
+      movieThumbnails: movieThumbnails,
+    );
+    final defaultFallbackUrl = item.posterThumbFallback(
+      mode: episodePosterMode,
+      mixedHubContext: mixedHubContext,
+      movieThumbnails: movieThumbnails,
+    );
     final targetPx = knownWidth != null && knownWidth.isFinite && knownWidth > 0
         ? MediaImageHelper.artworkTargetPx(context, knownWidth, imageType: imageType)
         : null;
@@ -1161,7 +1179,11 @@ Widget _buildPosterImage(
       imagePath: path,
       width: knownWidth ?? double.infinity,
       height: knownHeight ?? double.infinity,
-      fit: BoxFit.cover,
+      fit:
+          (mixedHubContext && imageType == ImageType.poster) ||
+              (movieThumbnails && (path == item.thumbPath || knownHeight == null))
+          ? BoxFit.contain
+          : BoxFit.cover,
       placeholder: _buildPosterLoadingPlaceholder,
       fallbackIcon: fallbackIcon,
       errorWidget: errorWidget,
@@ -1183,13 +1205,7 @@ Widget _buildPosterImage(
       };
     }
 
-    // 16:9 thumbs have never retried with the fallback URL; only poster and
-    // square artwork do.
-    final image = buildImage(
-      posterUrl,
-      localFilePath: localPosterPath,
-      errorWidget: imageType == ImageType.thumb ? null : retryWithFallback(),
-    );
+    final image = buildImage(posterUrl, localFilePath: localPosterPath, errorWidget: retryWithFallback());
 
     if (shouldBlur) {
       return ClipRect(
@@ -1208,7 +1224,7 @@ class _MediaCardHelpers {
   /// The caption's metrics without its color, so grid geometry can measure it
   /// without depending on the theme's color tokens.
   static TextStyle? _captionMetricsStyle(BuildContext context) =>
-      Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11, height: 1.1);
+      Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12, height: 1.05);
 
   static TextStyle? _captionStyle(BuildContext context) =>
       _captionMetricsStyle(context)?.copyWith(color: tokens(context).textMuted);
@@ -1300,12 +1316,6 @@ class _MediaCardHelpers {
     }
     return null;
   }
-}
-
-Color? _parseCatalogAccent(String? value) {
-  if (value == null || value.length != 7 || value.codeUnitAt(0) != 0x23) return null;
-  final rgb = int.tryParse(value.substring(1), radix: 16);
-  return rgb == null ? null : Color(0xff000000 | rgb);
 }
 
 String? _catalogRankBadge(CatalogItem item) {
@@ -1447,57 +1457,25 @@ class _CatalogBadges extends StatelessWidget {
       top: 6,
       left: 6,
       right: 6,
-      child: Column(
-        crossAxisAlignment: .start,
+      child: Wrap(
+        spacing: 3,
+        runSpacing: 3,
         children: [
-          for (var index = 0; index < labels.length; index++) ...[
-            if (index > 0) const SizedBox(height: 3),
+          for (final label in labels)
             DecoratedBox(
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.76),
-                borderRadius: BorderRadius.circular(4),
-              ),
+              decoration: BoxDecoration(color: MediaColors.track, borderRadius: BorderRadius.circular(4)),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                 child: Text(
-                  labels[index],
+                  label,
                   maxLines: 1,
                   overflow: .ellipsis,
                   style: const TextStyle(color: Colors.white, fontSize: 9, fontWeight: .w700, height: 1),
                 ),
               ),
             ),
-          ],
         ],
       ),
-    );
-  }
-}
-
-class _CatalogFocusBorder extends StatelessWidget {
-  final Color? accentColor;
-  final double borderRadius;
-  final Widget child;
-
-  const _CatalogFocusBorder({required this.accentColor, required this.borderRadius, required this.child});
-
-  @override
-  Widget build(BuildContext context) {
-    final color = accentColor;
-    if (color == null) return CardFocusBorder(borderRadius: borderRadius, child: child);
-    final showFocus = CardFocusScope.maybeOf(context);
-    if (showFocus == null) return child;
-    return AnimatedContainer(
-      duration: FocusTheme.getAnimationDuration(context),
-      curve: Curves.easeOutCubic,
-      foregroundDecoration: FocusTheme.focusDecoration(
-        context,
-        isFocused: showFocus,
-        borderRadius: borderRadius,
-        borderStrokeAlign: BorderSide.strokeAlignOutside,
-        color: color,
-      ),
-      child: child,
     );
   }
 }

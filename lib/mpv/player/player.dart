@@ -1,5 +1,7 @@
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../../models/audio_channel_limit.dart';
 import '../../models/player_engine.dart';
 import '../../media/playback_rate.dart';
@@ -396,6 +398,11 @@ abstract class Player {
   /// After calling this, the player instance should not be used.
   Future<void> dispose({bool preserveDisplayMode = false});
 
+  /// Native channel tests supply the method and event handlers themselves,
+  /// without loading FVP or creating a desktop rendering surface.
+  @visibleForTesting
+  static bool debugUseMockMpvChannels = false;
+
   /// Creates a new player instance.
   ///
   /// [engine] picks the playback engine. [PlayerEngine.fvp] (the default)
@@ -413,6 +420,7 @@ abstract class Player {
   /// software ones, where DV reshaping can actually happen (see
   /// MpvPlayerCore.initialVideoOutput; #2010).
   factory Player({PlayerEngine engine = PlayerEngine.fvp, bool hardwareDecoding = true}) {
+    if (debugUseMockMpvChannels) return PlayerNative(hardwareDecoding: hardwareDecoding);
     if (engine == PlayerEngine.fvp) {
       return PlayerFvp(hardwareDecoding: hardwareDecoding);
     }

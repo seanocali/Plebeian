@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';
 import '../../../services/scrub_preview_source.dart';
+import '../../../theme/media_colors.dart';
 import '../../../utils/formatters.dart';
 import 'finish_time_builder.dart';
 import 'timeline_slider.dart';
@@ -118,7 +119,7 @@ class VideoTimelineBar extends StatelessWidget {
   ) {
     return Row(
       children: [
-        _buildTimestamp(position),
+        _buildTimestamp(position, elapsed: true),
         const SizedBox(width: 12),
         Expanded(child: _buildSlider(position, duration, bufferRanges)),
         const SizedBox(width: 12),
@@ -140,7 +141,7 @@ class VideoTimelineBar extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             mainAxisAlignment: .spaceBetween,
-            children: [_buildTimestamp(position), _buildRemainingTimestamp(remaining)],
+            children: [_buildTimestamp(position, elapsed: true), _buildRemainingTimestamp(remaining)],
           ),
         ),
       ],
@@ -153,8 +154,11 @@ class VideoTimelineBar extends StatelessWidget {
     fontFeatures: [FontFeature.tabularFigures()],
   );
 
-  Widget _buildTimestamp(Duration time) {
-    return Text(formatDurationTimestamp(time), style: _timestampStyle);
+  Widget _buildTimestamp(Duration time, {bool elapsed = false}) {
+    return Text(
+      formatDurationTimestamp(time),
+      style: elapsed ? _timestampStyle.copyWith(color: MediaColors.gold, fontWeight: .w600) : _timestampStyle,
+    );
   }
 
   Widget _buildRemainingTimestamp(Duration remaining) {

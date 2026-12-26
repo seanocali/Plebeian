@@ -90,10 +90,8 @@ class HubSection extends StatefulWidget {
   /// Use when the parent already provides edge spacing (e.g. inside Padding(16)).
   final bool inset;
 
-  final double? _leadingInset;
-
   /// Space inside the leading viewport edge before the heading and first card.
-  double get leadingInset => _leadingInset ?? 0.0;
+  final double leadingInset;
 
   /// Controls whether cards follow top-level shelf or grid geometry.
   final HubCardSizing cardSizing;
@@ -148,7 +146,7 @@ class HubSection extends StatefulWidget {
     this.episodePosterModeOverride,
     this.focusScrollAlignment = 0.3,
     this.maxPosterHeight,
-  }) : _leadingInset = leadingInset,
+  }) : leadingInset = leadingInset ?? 0.0,
        usesContinueWatchingAction = usesContinueWatchingAction ?? isInContinueWatching;
 
   @override
@@ -607,6 +605,7 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                 prefs: const [
                   SettingsService.libraryDensity,
                   SettingsService.episodePosterMode,
+                  SettingsService.movieThumbnails,
                   SettingsService.gridSpacing,
                 ],
                 builder: (context) => LayoutBuilder(
@@ -618,18 +617,10 @@ class HubSectionState extends State<HubSection> with MountedSetStateMixin, Skele
                         widget.episodePosterModeOverride ??
                         widget.hub.episodePosterMode(svc.read(SettingsService.episodePosterMode));
 
-                    final hasEpisodes = widget.hub.items.any((item) => item.usesWideAspectRatio(episodePosterMode));
-                    final hasNonEpisodes = widget.hub.items.any((item) => !item.usesWideAspectRatio(episodePosterMode));
-
-                    final isMixedHub = hasEpisodes && hasNonEpisodes;
-
-                    // 16:9 when every item is wide (episode thumbnails, clips,
-                    // home videos), or for mixed hubs in episode-thumbnail
-                    // mode. Clip-only hubs stay wide in the poster modes —
-                    // same gate as TvBrowseRail — since episodes already fold
-                    // the mode into usesWideAspectRatio (#2036).
-                    final useWideLayout =
-                        hasEpisodes && (!hasNonEpisodes || episodePosterMode == EpisodePosterMode.episodeThumbnail);
+                    final (:isMixedHub, :useWideLayout) = widget.hub.cardLayout(
+                      episodePosterMode,
+                      movieThumbnails: svc.read(SettingsService.movieThumbnails),
+                    );
 
                     // Music hubs render square album/artist artwork
                     final isSquareHub =

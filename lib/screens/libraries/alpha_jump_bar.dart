@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../../focus/key_event_utils.dart';
 import '../../i18n/strings.g.dart';
 import '../../media/library_first_character.dart';
+import '../../theme/media_colors.dart';
 import '../../widgets/clickable_cursor.dart';
 import 'alpha_jump_helper.dart';
 
@@ -192,7 +193,9 @@ class _AlphaJumpBarState extends State<AlphaJumpBar> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final accent = MediaColors.focus(context);
 
     return Focus(
       focusNode: widget.focusNode,
@@ -253,19 +256,16 @@ class _AlphaJumpBarState extends State<AlphaJumpBar> {
 
                       BoxDecoration? decoration;
                       if (isHighlighted) {
-                        decoration = BoxDecoration(color: colorScheme.primary, shape: BoxShape.circle);
+                        decoration = BoxDecoration(color: accent, shape: BoxShape.circle);
                       } else if (isCurrent) {
-                        decoration = BoxDecoration(
-                          color: colorScheme.primary.withValues(alpha: 0.3),
-                          shape: BoxShape.circle,
-                        );
+                        decoration = BoxDecoration(color: accent.withValues(alpha: 0.14), shape: BoxShape.circle);
                       }
 
                       Color letterColor;
                       if (isHighlighted) {
-                        letterColor = colorScheme.onPrimary;
+                        letterColor = theme.brightness == Brightness.dark ? Colors.black : Colors.white;
                       } else if (isCurrent) {
-                        letterColor = colorScheme.primary;
+                        letterColor = accent;
                       } else {
                         letterColor = colorScheme.onSurface;
                       }

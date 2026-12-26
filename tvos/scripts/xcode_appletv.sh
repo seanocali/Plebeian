@@ -287,7 +287,6 @@ CompileTvosKernel() {
     --packages "$FLUTTER_APPLICATION_PATH/.dart_tool/package_config.json" \
     --target=flutter \
     -DTVOS_BUILD=true \
-    -DSUPPORTER_MODE=iap \
     "$@" "$FLUTTER_APPLICATION_PATH/lib/main.dart"
 }
 

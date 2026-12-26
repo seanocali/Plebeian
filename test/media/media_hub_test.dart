@@ -59,10 +59,10 @@ void main() {
       expect(libraryNamedNextUp.usesContinueWatchingAction, isFalse);
     });
 
-    test('Continue Watching rows always use series posters', () {
+    test('Continue Watching follows the shared episode poster style', () {
       for (final id in ['continue_watching', 'home.continue', 'tv.inprogress.2']) {
         for (final setting in EpisodePosterMode.values) {
-          expect(_hub(id: id).episodePosterMode(setting), EpisodePosterMode.seriesPoster, reason: '$id $setting');
+          expect(_hub(id: id).episodePosterMode(setting), setting, reason: '$id $setting');
         }
       }
     });

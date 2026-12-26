@@ -7,6 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/media_source_info.dart';
 import 'package:plebeian/mpv/mpv.dart';
+import 'package:plebeian/models/transcode_quality_preset.dart';
+import 'package:plebeian/utils/quality_preset_labels.dart';
+import 'package:plebeian/widgets/video_controls/sheets/version_quality_sheet.dart';
 import 'package:plebeian/services/playback_subtitle_resolver.dart';
 import 'package:plebeian/services/playback_initialization_types.dart';
 import 'package:plebeian/widgets/overlay_sheet.dart';
@@ -20,6 +23,53 @@ void main() {
 
   setUp(() {
     LocaleSettings.setLocaleSync(AppLocale.en);
+  });
+
+  testWidgets('audio and subtitles expose the active quality and apply a new preset', (tester) async {
+    final player = _FakeTrackSheetPlayer(
+      tracks: const Tracks(
+        audio: [
+          AudioTrack(id: 'a1'),
+          AudioTrack(id: 'a2'),
+        ],
+        subtitle: [SubtitleTrack(id: 's1', language: 'eng')],
+      ),
+      track: const TrackSelection(
+        audio: AudioTrack(id: 'a1'),
+        subtitle: SubtitleTrack.off,
+      ),
+    );
+    TranscodeQualityPreset? applied;
+    final state = TrackControlsState(
+      serverSupportsTranscoding: true,
+      onSwitchQualityPreset: (preset) => applied = preset,
+    );
+    await _pumpTrackSheet(tester, player: player, trackControlsState: state);
+    final context = tester.element(find.byType(TrackSheet));
+    final host = OverlaySheetController.of(context);
+    unawaited(
+      host.show<void>(
+        builder: (_) => TrackSheet(player: player, trackControlsState: state),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final panel = find.byType(TrackSheet).last;
+    Finder label(String text) => find.descendant(of: panel, matching: find.text(text));
+    expect(label(t.videoControls.audioLabel), findsOneWidget);
+    expect(label(t.videoControls.subtitlesLabel), findsOneWidget);
+    expect(label(t.videoControls.qualityOriginal), findsOneWidget);
+    await tester.tap(label(t.videoControls.qualityColumnHeader));
+    await tester.pumpAndSettle();
+    expect(find.byType(VersionQualityPicker), findsOneWidget);
+
+    const preset = TranscodeQualityPreset.p480_1_5mbps;
+    final choice = find.text(qualityPresetLabel(preset));
+    await tester.ensureVisible(choice);
+    await tester.tap(choice);
+    await tester.pumpAndSettle();
+    expect(applied, preset);
+    expect(host.isOpen, isFalse);
   });
 
   group('TrackSheet subtitle controls', () {

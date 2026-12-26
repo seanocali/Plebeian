@@ -4,6 +4,7 @@ import '../media/media_item.dart';
 import '../media/media_item_types.dart';
 import '../media/media_kind.dart';
 import '../services/settings_service.dart';
+import '../theme/media_colors.dart';
 import '../theme/mono_tokens.dart';
 import 'app_icon.dart';
 import 'media_progress_bar.dart';
@@ -14,13 +15,13 @@ import 'unwatched_count_badge.dart';
 /// Add a preset here instead of hand-rolling a new overlay variant.
 enum WatchedIndicatorSize {
   standard(
-    checkInset: 4,
-    checkPadding: 4,
-    checkIconSize: 16,
-    badgeSize: 24,
-    badgeFontSize: 12,
+    checkInset: 6,
+    checkPadding: 3,
+    checkIconSize: 14,
+    badgeSize: 20,
+    badgeFontSize: 11,
     barRadius: 8,
-    barMinHeight: 4,
+    barMinHeight: 3,
   ),
   compact(
     checkInset: 3,
@@ -93,12 +94,8 @@ class WatchedIndicator extends StatelessWidget {
             right: size.checkInset,
             child: Container(
               padding: EdgeInsets.all(size.checkPadding),
-              decoration: BoxDecoration(
-                color: tokens(context).text,
-                shape: BoxShape.circle,
-                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 4)],
-              ),
-              child: AppIcon(Icons.check, fill: 1, color: tokens(context).bg, size: size.checkIconSize),
+              decoration: const BoxDecoration(color: MediaColors.track, shape: BoxShape.circle),
+              child: AppIcon(Icons.check, fill: 1, color: MediaColors.gold, size: size.checkIconSize),
             ),
           ),
         // Unwatched count for shows/seasons
@@ -123,6 +120,8 @@ class WatchedIndicator extends StatelessWidget {
               child: MediaProgressBar(
                 viewOffset: item.viewOffsetMs!,
                 duration: item.durationMs!,
+                backgroundColor: MediaColors.track,
+                valueColor: MediaColors.gold,
                 minHeight: size.barMinHeight,
               ),
             ),
@@ -137,8 +136,8 @@ class WatchedIndicator extends StatelessWidget {
               borderRadius: barRadius,
               child: LinearProgressIndicator(
                 value: item.leafWatchFraction,
-                backgroundColor: tokens(context).outline,
-                valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).colorScheme.primary),
+                backgroundColor: MediaColors.track,
+                valueColor: const AlwaysStoppedAnimation(MediaColors.gold),
                 minHeight: size.barMinHeight,
               ),
             ),

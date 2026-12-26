@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../connection/connection.dart';
@@ -21,7 +22,11 @@ import '../i18n/strings.g.dart';
 import '../utils/app_logger.dart';
 import '../utils/dialogs.dart';
 import '../utils/platform_detector.dart';
+import '../theme/media_colors.dart';
+import '../widgets/app_icon.dart';
+import '../focus/card_focus_scope.dart';
 import '../focus/focusable_button.dart';
+import '../focus/focusable_wrapper.dart';
 import '../focus/focusable_text_field.dart';
 import '../focus/key_event_utils.dart';
 import '../media/media_backend.dart';
@@ -261,67 +266,61 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // Use two-column layout on desktop, single column on mobile
-    final isDesktop = MediaQuery.sizeOf(context).width > 700;
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final size = MediaQuery.sizeOf(context);
+    final wide = size.width >= 760 || (size.width >= 640 && size.height < 480);
+    final logo = SvgPicture.asset(
+      wide
+          ? (dark ? 'assets/brand/plebeian-stacked.svg' : 'assets/brand/plebeian-stacked-dark.svg')
+          : (dark ? 'assets/brand/plebeian-logo.svg' : 'assets/brand/plebeian-logo-dark.svg'),
+      semanticsLabel: t.app.title,
+      width: wide ? 296 : 248,
+      height: wide ? 201 : 74,
+    );
 
     return Focus(
       canRequestFocus: false,
       onKeyEvent: (_, event) => handleBackKeyNavigation(context, event),
       child: Scaffold(
-        body: Center(
-          child: Container(
-            constraints: BoxConstraints(maxWidth: isDesktop ? 800 : 400),
-            padding: .fromLTRB(24, 24, 24, 24 + MediaQuery.paddingOf(context).bottom),
-            child: isDesktop
-                ? Row(
-                    crossAxisAlignment: .center,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: .center,
-                          crossAxisAlignment: .center,
+        body: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.bottomLeft,
+              end: Alignment.topRight,
+              colors: [
+                Color.alphaBlend(MediaColors.red.withValues(alpha: 0.15), theme.scaffoldBackgroundColor),
+                theme.scaffoldBackgroundColor,
+                Color.alphaBlend(MediaColors.gold.withValues(alpha: 0.11), theme.scaffoldBackgroundColor),
+              ],
+            ),
+          ),
+          child: SafeArea(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: wide ? 860 : 420),
+                  child: wide
+                      ? Row(
                           children: [
-                            Image.asset('assets/plebeian.png', width: 120, height: 120),
-                            const SizedBox(height: 24),
-                            Text(
-                              t.app.title,
-                              style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: .bold),
-                              textAlign: TextAlign.center,
-                            ),
+                            Expanded(child: Center(child: logo)),
+                            const SizedBox(width: 64),
+                            Expanded(child: _buildAuthBody()),
+                          ],
+                        )
+                      : Column(
+                          mainAxisSize: .min,
+                          crossAxisAlignment: .stretch,
+                          children: [
+                            Center(child: logo),
+                            const SizedBox(height: 36),
+                            _buildAuthBody(),
                           ],
                         ),
-                      ),
-                      const SizedBox(width: 48),
-                      Expanded(
-                        child: Center(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              mainAxisSize: .min,
-                              crossAxisAlignment: .stretch,
-                              children: [_buildAuthBody()],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                : SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: .min,
-                      crossAxisAlignment: .stretch,
-                      children: [
-                        Image.asset('assets/plebeian.png', width: 120, height: 120),
-                        const SizedBox(height: 24),
-                        Text(
-                          t.app.title,
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: .bold),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 48),
-                        _buildAuthBody(),
-                      ],
-                    ),
-                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -358,101 +357,49 @@ class _AuthScreenState extends State<AuthScreen> {
     final isAppleTV = PlatformDetector.isAppleTV();
     void startBrowserAfterRecovery() => unawaited(_startPlexAfterRecovery(startBrowser));
     void startQrAfterRecovery() => unawaited(_startPlexAfterRecovery(startQr));
-    const jellyfinDialect = MediaBrowserDialect.jellyfin;
-    const embyDialect = MediaBrowserDialect.emby;
-    void connectToJellyfin() => unawaited(_connectToMediaBrowser(jellyfinDialect));
-    void connectToEmby() => unawaited(_connectToMediaBrowser(embyDialect));
+    final automotive = PlatformDetector.isAutomotive();
+    final qrFirst = isTV || automotive;
+    final showAlternate = !isAppleTV && !automotive;
+    final showPlex = qrFirst ? startQrAfterRecovery : startBrowserAfterRecovery;
+    final alternate = qrFirst ? startBrowserAfterRecovery : startQrAfterRecovery;
+
     return Column(
       mainAxisSize: .min,
       crossAxisAlignment: .stretch,
       children: [
-        if (isTV) ...[
+        _ProviderTile(
+          backend: MediaBackend.plex,
+          label: t.auth.signInWithPlex,
+          autofocus: isTV,
+          onTap: busy ? null : showPlex,
+        ),
+        for (final dialect in [MediaBrowserDialect.jellyfin, MediaBrowserDialect.emby]) ...[
+          const SizedBox(height: 12),
+          _ProviderTile(
+            backend: dialect.backend,
+            label: t.auth.connectToMediaBrowser(product: dialect.productName),
+            onTap: () => unawaited(_connectToMediaBrowser(dialect)),
+          ),
+        ],
+        if (showAlternate) ...[
+          const SizedBox(height: 16),
           FocusableButton(
-            autofocus: true,
-            onPressed: busy ? null : startQrAfterRecovery,
-            useBackgroundFocus: true,
-            child: ElevatedButton(
-              onPressed: busy ? null : startQrAfterRecovery,
-              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-              child: Row(
-                mainAxisAlignment: .center,
-                mainAxisSize: .min,
+            onPressed: busy ? null : alternate,
+            child: TextButton(
+              onPressed: busy ? null : alternate,
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
                 children: [
-                  const BackendBadge(backend: MediaBackend.plex, size: 18),
-                  const SizedBox(width: 8),
-                  Text(t.auth.signInWithPlex),
+                  const BackendBadge(backend: MediaBackend.plex, size: 14),
+                  const Text('Plex'),
+                  Text(qrFirst ? t.auth.useBrowser : t.auth.showQRCode),
                 ],
               ),
             ),
           ),
-          if (!isAppleTV) ...[
-            const SizedBox(height: 12),
-            FocusableButton(
-              onPressed: busy ? null : startBrowserAfterRecovery,
-              child: OutlinedButton(
-                onPressed: busy ? null : startBrowserAfterRecovery,
-                style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-                child: Text(t.auth.useBrowser),
-              ),
-            ),
-          ],
-        ] else ...[
-          FocusableButton(
-            onPressed: busy ? null : startBrowserAfterRecovery,
-            useBackgroundFocus: true,
-            child: ElevatedButton.icon(
-              onPressed: busy ? null : startBrowserAfterRecovery,
-              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-              icon: const BackendBadge(backend: MediaBackend.plex, size: 18),
-              label: Text(t.auth.signInWithPlex),
-            ),
-          ),
-          const SizedBox(height: 12),
-          FocusableButton(
-            onPressed: busy ? null : startQrAfterRecovery,
-            child: OutlinedButton(
-              onPressed: busy ? null : startQrAfterRecovery,
-              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-              child: Text(t.auth.showQRCode),
-            ),
-          ),
         ],
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            Expanded(child: Divider(color: Theme.of(context).colorScheme.outlineVariant)),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(
-                t.auth.or,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6)),
-              ),
-            ),
-            Expanded(child: Divider(color: Theme.of(context).colorScheme.outlineVariant)),
-          ],
-        ),
-        const SizedBox(height: 12),
-        FocusableButton(
-          onPressed: connectToJellyfin,
-          child: OutlinedButton.icon(
-            onPressed: connectToJellyfin,
-            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-            icon: const BackendBadge(backend: MediaBackend.jellyfin, size: 18),
-            label: Text(t.auth.connectToMediaBrowser(product: jellyfinDialect.productName)),
-          ),
-        ),
-        const SizedBox(height: 12),
-        FocusableButton(
-          onPressed: connectToEmby,
-          child: OutlinedButton.icon(
-            onPressed: connectToEmby,
-            style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
-            icon: const BackendBadge(backend: MediaBackend.emby, size: 18),
-            label: Text(t.auth.connectToMediaBrowser(product: embyDialect.productName)),
-          ),
-        ),
         if (kDebugMode) ...[
           const SizedBox(height: 12),
           FocusableButton(
@@ -476,6 +423,57 @@ class _AuthScreenState extends State<AuthScreen> {
           ),
         ],
       ],
+    );
+  }
+}
+
+class _ProviderTile extends StatelessWidget {
+  const _ProviderTile({required this.backend, required this.label, required this.onTap, this.autofocus = false});
+
+  final MediaBackend backend;
+  final String label;
+  final VoidCallback? onTap;
+  final bool autofocus;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final radius = BorderRadius.circular(16);
+    return FocusableWrapper(
+      autofocus: autofocus,
+      disableScale: true,
+      delegateFocusBorder: true,
+      descendantsAreFocusable: false,
+      onSelect: onTap,
+      child: CardFocusBorder(
+        color: MediaColors.focus(context),
+        borderRadii: radius,
+        strokeAlign: BorderSide.strokeAlignInside,
+        child: Material(
+          color: colors.surfaceContainerHigh,
+          borderRadius: radius,
+          child: InkWell(
+            onTap: onTap,
+            canRequestFocus: false,
+            borderRadius: radius,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              child: Row(
+                children: [
+                  BackendBadge(backend: backend, size: 28, color: colors.onSurface),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Text(label, style: theme.textTheme.titleMedium?.copyWith(fontWeight: .w600)),
+                  ),
+                  const SizedBox(width: 8),
+                  AppIcon(Icons.chevron_right, fill: 1, color: colors.onSurfaceVariant, size: 20),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

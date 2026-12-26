@@ -514,6 +514,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Movie 1'), findsOneWidget);
+    expect(find.text('${t.libraries.groupings.movies} · ${t.playlists.oneItem}'), findsOneWidget);
     expect(find.text('Server • Movies'), findsNothing);
     expect(find.byType(BackendBadge), findsNothing);
   });
@@ -637,6 +638,11 @@ void main() {
     // pre-rank pool, so it must still be offered and show its rows.
     final tracksChip = find.widgetWithText(FocusableFilterChip, t.libraries.groupings.tracks);
     expect(tracksChip, findsOneWidget);
+    // Counts include the candidates behind the top-100 cutoff.
+    final all = find.widgetWithText(FocusableFilterChip, t.libraries.groupings.all);
+    expect(tester.widget<FocusableFilterChip>(all).count, 101);
+    expect(tester.widget<FocusableFilterChip>(tracksChip).count, 1);
+    expect(find.descendant(of: tracksChip, matching: find.text('1')), findsOneWidget);
 
     await tester.tap(tracksChip);
     await tester.pumpAndSettle();
@@ -659,6 +665,9 @@ void main() {
     await tester.pumpAndSettle();
 
     // Episodes are gone: the chip disappears and every remaining row shows.
+    final all = find.widgetWithText(FocusableFilterChip, t.libraries.groupings.all);
+    expect(tester.widget<FocusableFilterChip>(all).count, 2);
+    expect(tester.widget<FocusableFilterChip>(all).selected, isTrue);
     expect(find.widgetWithText(FocusableFilterChip, t.libraries.groupings.episodes), findsNothing);
     expect(find.byType(FocusableMediaCard), findsNWidgets(2));
   });

@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../i18n/strings.g.dart';
+import '../../../theme/media_colors.dart';
 import '../../../models/livetv_capture_buffer.dart';
 import '../../../mpv/mpv.dart';
 import '../../../focus/card_focus_scope.dart';
@@ -145,7 +146,7 @@ class _LiveTimelineBarState extends State<LiveTimelineBar> {
         ExcludeSemantics(
           child: Text(
             _formatEpochTime(context, displayPos),
-            style: const TextStyle(color: Colors.white70, fontSize: 13, fontFeatures: [FontFeature.tabularFigures()]),
+            style: const TextStyle(color: MediaColors.gold, fontSize: 13, fontFeatures: [FontFeature.tabularFigures()]),
           ),
         ),
         const SizedBox(width: 8),
@@ -167,7 +168,7 @@ class _LiveTimelineBarState extends State<LiveTimelineBar> {
               child: Text(
                 _formatEpochTime(context, displayPos),
                 style: const TextStyle(
-                  color: Colors.white70,
+                  color: MediaColors.gold,
                   fontSize: 12,
                   fontFeatures: [FontFeature.tabularFigures()],
                 ),
@@ -292,7 +293,7 @@ class _LiveTimelinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final trackY = size.height / 2;
-    const trackHeight = 8.0;
+    final trackHeight = showFocusKnob ? 7.0 : 5.0;
     final trackRadius = Radius.circular(trackHeight / 2);
     final posX = positionFraction * w;
 
@@ -301,7 +302,7 @@ class _LiveTimelinePainter extends CustomPainter {
         Rect.fromCenter(center: Offset(w / 2, trackY), width: w, height: trackHeight),
         trackRadius,
       ),
-      Paint()..color = Colors.white.withValues(alpha: 0.15),
+      Paint()..color = Colors.white24,
     );
 
     if (posX > 0) {
@@ -310,7 +311,7 @@ class _LiveTimelinePainter extends CustomPainter {
           Rect.fromLTRB(0, trackY - trackHeight / 2, posX, trackY + trackHeight / 2),
           trackRadius,
         ),
-        Paint()..color = Colors.red,
+        Paint()..color = MediaColors.gold,
       );
     }
 
@@ -321,13 +322,13 @@ class _LiveTimelinePainter extends CustomPainter {
 
     // Handle thumb (pill shape matching HandleThumbShape)
     const thumbWidth = 4.0;
-    const thumbHeight = 20.0;
+    const thumbHeight = 16.0;
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         Rect.fromCenter(center: Offset(posX, trackY), width: thumbWidth, height: thumbHeight),
         Radius.circular(thumbWidth / 2),
       ),
-      Paint()..color = Colors.red,
+      Paint()..color = MediaColors.gold,
     );
   }
 

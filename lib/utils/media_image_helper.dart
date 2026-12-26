@@ -394,8 +394,17 @@ class MediaImageHelper {
   /// Selects the decode/transcode shape used by media cards and their
   /// prefetchers. Keeping this derived from [MediaItem.cardShape] prevents the
   /// renderer and prefetch pipeline from assigning different cache budgets.
-  static ImageType cardImageType(MediaItem item, EpisodePosterMode episodePosterMode, {bool mixedHubContext = false}) {
-    return switch (item.cardShape(episodePosterMode, mixedHubContext: mixedHubContext)) {
+  static ImageType cardImageType(
+    MediaItem item,
+    EpisodePosterMode episodePosterMode, {
+    bool mixedHubContext = false,
+    bool movieThumbnails = false,
+  }) {
+    return switch (item.cardShape(
+      episodePosterMode,
+      mixedHubContext: mixedHubContext,
+      movieThumbnails: movieThumbnails,
+    )) {
       CardShape.square => ImageType.square,
       CardShape.wide => ImageType.thumb,
       CardShape.poster => ImageType.poster,

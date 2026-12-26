@@ -44,7 +44,7 @@ bool _sameSubtitleSource({
 /// The screen's in-place media transition engine: source/quality/audio/
 /// subtitle switches and full item reloads that reuse the live player
 /// instead of pushing a new route. Shared by episode navigation, lifecycle
-/// restore, spurious-EOF recovery, Watch Together, and the companion remote.
+/// restore, spurious-EOF recovery, and the companion remote.
 extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
   Future<PlaybackSourceChangeOutcome> _switchPlaybackSource({
     int? newMediaIndex,
@@ -345,7 +345,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
 
   /// Reload a VOD item/source while keeping the route, player instance, and
   /// native renderer alive. This is the common path for episode navigation,
-  /// queue item jumps, Watch Together media switches, and source changes.
+  /// queue item jumps, and source changes.
   ///
   /// [preservedAudioTrack]/[preservedSubtitleTrack]/
   /// [preservedSecondarySubtitleTrack] override the live player state when
@@ -355,8 +355,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
   ///
   /// [startPaused] keeps the reloaded item paused: open() starts held, and
   /// every post-open resume point (subtitle-load resume, frame-rate gate
-  /// release) arms track selection without playing, the same way a Watch
-  /// Together-owned start does. The caller owns starting playback.
+  /// release) arms track selection. The caller starts playback.
   ///
   /// The returned [MediaReloadOutcome] tells the caller what actually
   /// happened: only [MediaReloadOutcome.failed] means the previous session
@@ -871,8 +870,7 @@ extension _VideoPlayerReloadMethods on VideoPlayerScreenState {
   /// resolved offset and a session-only tweak stays with the item it was made
   /// on (#2449). Shader, box-fit, and zoom are picture preferences: only
   /// changed resolutions are pushed, so a session-local tweak keeps carrying
-  /// over, and a Watch Together swap or a next-episode hop across a
-  /// library/title boundary still switches them.
+  /// over. Moving to a different library or title still switches presets.
   /// Playback speed needs no handling here: TrackManager re-resolves it on
   /// every open.
   Future<void> _reapplyScopedPlayerPrefsForItemChange({

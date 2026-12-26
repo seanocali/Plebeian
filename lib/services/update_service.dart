@@ -17,6 +17,7 @@ import 'base_shared_preferences_service.dart';
 /// via auto_updater for native update dialogs and in-app installs.
 /// On all other platforms: falls back to GitHub API check + browser link dialog.
 class UpdateService {
+  static const _sparkleEnabled = bool.fromEnvironment('ENABLE_SPARKLE');
   static const String _githubRepo = 'seanocali/Plebeian';
   static const String _feedUrl = 'https://cdn.jsdelivr.net/gh/seanocali/Plebeian@appcast/appcast.xml';
 
@@ -41,9 +42,9 @@ class UpdateService {
   static bool get isUpdateCheckAvailable => isUpdateCheckEnabled && !PlatformDetector.isPackagedInstall();
 
   /// Whether the native auto_updater (Sparkle/WinSparkle) should be used.
-  /// True on macOS (non-Homebrew) and installed Windows (has uninstaller).
+  /// Signed desktop builds use it outside package managers. Other builds use the GitHub dialog.
   static bool get useNativeUpdater {
-    if (!isUpdateCheckAvailable) return false;
+    if (!isUpdateCheckAvailable || !_sparkleEnabled) return false;
     if (Platform.isMacOS) return !_isHomebrewInstall();
     if (Platform.isWindows) return _isInstalledApp() && !_isWingetInstall();
     return false;
@@ -52,7 +53,7 @@ class UpdateService {
   /// Initialize the native auto_updater (Sparkle/WinSparkle).
   /// Call once at startup if [useNativeUpdater] is true.
   static Future<void> initNativeUpdater() async {
-    if (_nativeUpdaterInitialized) return;
+    if (!useNativeUpdater || _nativeUpdaterInitialized) return;
 
     try {
       if (Platform.isWindows) await _setWinSparkleBuildVersion();

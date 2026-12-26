@@ -69,6 +69,11 @@ class PrepareMediaTests(unittest.TestCase):
                 self.assertTrue(staged.samefile(source / spec.filename))
                 self.assertEqual(ET.parse(staged.with_suffix(".nfo")).findtext("title"), spec.title)
 
+    def test_missing_fixture_requires_an_explicit_download_source(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with self.assertRaisesRegex(ValueError, "PLEBEIAN_DEMO_MEDIA_BASE_URL"):
+                download_codec_media(Path(temp_dir))
+
     def test_codec_download_verifies_size_and_sha256_then_reuses_file(self) -> None:
         payload = b"deterministic codec payload"
         spec = MediaFixtureSpec(
@@ -103,7 +108,7 @@ class PrepareMediaTests(unittest.TestCase):
                     side_effect=AssertionError("valid cached fixture must not be downloaded"),
                 ),
             ):
-                self.assertEqual(download_codec_media(output, "https://media.example/"), [spec.filename])
+                self.assertEqual(download_codec_media(output), [spec.filename])
 
     def test_codec_download_rejects_corrupt_payload_without_leaving_partial_file(self) -> None:
         payload = b"corrupt"

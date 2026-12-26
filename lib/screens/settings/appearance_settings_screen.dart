@@ -32,7 +32,6 @@ class AppearanceSettingsScreen extends StatelessWidget {
         SettingsGroup(
           title: t.settings.display,
           children: [
-            _themeSelector(),
             _designLanguageSelector(context),
             if (PlatformDetector.isAutomotive()) _displayScaleSelector(),
             if (Platform.isAndroid) _visualEffectsSelector(context),
@@ -45,6 +44,15 @@ class AppearanceSettingsScreen extends StatelessWidget {
             _viewModeSelector(),
             _densitySelector(),
             _gridSpacingSelector(),
+            SettingSegmentedTile<bool>(
+              pref: SettingsService.movieThumbnails,
+              icon: Icons.movie,
+              title: t.settings.moviePosterMode,
+              segments: [
+                ButtonSegment(value: false, label: Text(t.settings.moviePoster)),
+                ButtonSegment(value: true, label: Text(t.settings.episodeThumbnail)),
+              ],
+            ),
             _episodePosterModeSelector(),
             SettingSwitchTile(
               pref: SettingsService.trendyRoundCorners,
@@ -183,14 +191,6 @@ class AppearanceSettingsScreen extends StatelessWidget {
       ],
     );
   }
-
-  Widget _themeSelector() => SettingSelectionTile<AppTheme>(
-    pref: SettingsService.appTheme,
-    icon: Icons.palette,
-    title: t.settings.theme,
-    subtitleBuilder: appThemeLabel,
-    options: [for (final theme in AppTheme.values) DialogOption(value: theme, title: appThemeLabel(theme))],
-  );
 
   Widget _designLanguageSelector(BuildContext context) {
     final platform = Theme.of(context).platform;

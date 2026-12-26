@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:plebeian/mpv/mpv.dart';
 
-/// Rich fake [Player] for player and Watch Together tests.
+/// Rich fake [Player] for playback and controls tests.
 ///
 /// Commands mutate state and emit the corresponding property events on a
 /// microtask (mirroring the real command-ack-then-property-event ordering);

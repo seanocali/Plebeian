@@ -10,7 +10,7 @@ import 'package:plebeian/services/settings_service.dart';
 
 import '../../test_helpers/media_items.dart';
 import '../../test_helpers/prefs.dart';
-import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/video_player_fakes.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -60,7 +60,7 @@ void main() {
     expect(argumentsOf('disableControls'), isNot(contains('previous')));
   });
 
-  test('a Watch Together guest gets no previous on a movie', () async {
+  test('a movie has no previous action when queue navigation is disabled', () async {
     final manager = MediaControlsManager();
     addTearDown(manager.dispose);
     final controller = _vodController(

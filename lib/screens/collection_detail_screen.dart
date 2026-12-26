@@ -7,6 +7,7 @@ import '../media/ids.dart';
 import '../focus/focusable_action_bar.dart';
 import '../media/library_query.dart';
 import '../media/media_item.dart';
+import '../media/media_kind.dart';
 import '../mixins/deletion_aware.dart';
 import '../mixins/paginated_item_loader.dart';
 import '../mixins/standard_paginated_view.dart';
@@ -528,6 +529,7 @@ class _CollectionDetailScreenState extends BaseMediaListDetailScreen<CollectionD
             sliver: buildSparseFocusableGrid(
               totalItems: totalSize,
               itemAt: (index) => loadedItems[index],
+              movieGrid: loadedItems.isNotEmpty && loadedItems.values.every((item) => item.kind == MediaKind.movie),
               onRefresh: updateItem,
               onSkeletonVisible: (index) => ensureIndexLoaded(index, pageSize: _pageSize),
               collectionId: widget.isOffline ? null : widget.collection.id,

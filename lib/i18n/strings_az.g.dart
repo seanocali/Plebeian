@@ -216,13 +216,13 @@ class _Translations$settings$az extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Tənzimləmələr';
-	@override String get supportDeveloper => 'Plebeian-yə dəstək ol';
-	@override String get supportDeveloperDescription => 'İnkişafı maliyyələşdirmək üçün Liberapay vasitəsilə iyanə edin';
 	@override String get language => 'Dil';
 	@override String get appearance => 'Görünüş';
 	@override String get videoPlayback => 'Video oynatma';
 	@override String get videoPlaybackDescription => 'Oynatma davranışını tənzimləyin';
 	@override String get advanced => 'Təkmilləşdirilmiş';
+	@override String get moviePosterMode => 'Film poster stili';
+	@override String get moviePoster => 'Poster';
 	@override String get episodePosterMode => 'Seriya poster stili';
 	@override String get seriesPoster => 'Serial posteri';
 	@override String get seasonPoster => 'Mövsüm posteri';
@@ -263,8 +263,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Yan menyu genişlənmiş qalır və məzmun sahəsi buna uyğunlaşır';
 	@override String get showUnwatchedCount => 'Baxılmamış sayını göstər';
 	@override String get showUnwatchedCountDescription => 'Seriallarda və mövsümlərdə baxılmamış seriya sayını göstər';
-	@override String get theme => 'Mövzu';
-	@override String get themeDefault => 'Defolt';
 	@override String get trendyRoundCorners => 'Dəbli yuvarlaq künclər';
 	@override String get trendyRoundCornersDescription => 'Posterlərin, miniatürlərin və yan menyunun künclərini yuvarlaqlaşdır';
 	@override String get showWatchedIndicators => 'Baxılmış göstəriciləri göstər';
@@ -338,7 +336,6 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get debugLogging => 'Xəta saxlama jurnalı';
 	@override String get debugLoggingDescription => 'Problemləri həll etmək üçün ətraflı jurnal qeydiyyatını aktivləşdirin';
 	@override String get viewLogs => 'Jurnallara bax';
-	@override String get viewLogsDescription => 'Tətbiq jurnallarına baxın';
 	@override String get clearImageCache => 'Şəkil keşini təmizlə';
 	@override String get clearImageCacheDescription => 'Keşlənmiş şəkilləri təmizləyir. Yenidən yüklənənədək şəkillər daha yavaş yüklənə bilər.';
 	@override String get clearImageCacheSuccess => 'Şəkil keşi uğurla təmizləndi';
@@ -498,7 +495,7 @@ class _Translations$settings$az extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Naviqasiya paneli ikonlarının altında mətni göstər';
 	@override String get startupSection => 'Başlanğıc bölməsi';
 	@override String get showExploreTab => 'Kəşf et nişanını göstər';
-	@override String get showExploreTabDescription => 'Plex Discover və qoşulmuş izləmə xidmətlərindəki məzmunla Kəşf et nişanını göstər';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Canlı TV-də sevimli kanalları defolt et';
 	@override String get liveTvDefaultFavoritesDescription => 'Canlı TV açıldıqda yalnız sevimli kanalları göstər';
 	@override String get general => 'Ümumi';
@@ -980,9 +977,6 @@ class _Translations$messages$az extends Translations$messages$en {
 	@override String get serverBusyBody => 'Server bu faylı yayımlamaqdan dəfələrlə imtina etdi (HTTP 503). Server yenidən başladılır və ya məşğul ola bilər, yaxud faylın yerləşdiyi yaddaş oflayn ola bilər. Bir az sonra təzədən cəhd edin — problem davam edərsə, server sahibindən serveri və faylın yerləşdiyi yaddaşı yoxlamasını istəyin.';
 	@override String get playbackNotAllowedTitle => 'Oynatmaya icazə verilmir';
 	@override String get playbackNotAllowedBody => 'Server bu elementi yayımlamaqdan imtina etdi (HTTP 403). Hesabınızın onu oynatmaq icazəsi olmaya bilər, yaxud server oynatmaya yalnız öz yerli şəbəkəsində icazə verə bilər.';
-	@override String get logsUploaded => 'Jurnallar yükləndi';
-	@override String get logsUploadFailed => 'Jurnallar yüklənə bilmədi';
-	@override String get logId => 'Jurnal ID-si';
 	@override String get burnedSubtitlesUseMenu => 'Altyazılar bu yayıma həkk edilib. Onları altyazı menyusundan dəyişin.';
 	@override String get noVideoUrl => 'Video URL-i mövcud deyil';
 	@override String get playbackNoMediaSources => 'Server oynadıla bilən media mənbəyi qaytarmadı';
@@ -1343,7 +1337,11 @@ class _Translations$logs$az extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Jurnalları təmizlə';
 	@override String get copyLogs => 'Jurnalları kopyala';
-	@override String get uploadLogs => 'Jurnalları yüklə';
+	@override String get reportProblem => 'Problem bildir';
+	@override String get saveLogs => 'Jurnalları saxla';
+	@override String get openIssue => 'GitHub-u aç';
+	@override String get saved => 'Jurnallar saxlanıldı';
+	@override String get reviewReport => 'GitHub hesabatları açıqdır. Fayl əlavə etməzdən və ya mətn yapışdırmazdan əvvəl şəxsi məlumatları yoxlayın. Yalnız tətbiqin versiyası avtomatik doldurulur.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$az extends Translations$startup$en {
 	@override String get hideDetails => 'Təfərrüatları gizlət';
 	@override String get copyDetails => 'Təfərrüatları kopyala';
 	@override String get detailsCopied => 'Təfərrüatlar buferə kopyalandı';
-	@override String get uploadDetails => 'Təfərrüatları yüklə';
 	@override String get repairStorage => 'Yaddaşı təmir et';
 	@override String get repairTitle => 'Saxlanmış məlumatlar təmir edilsin?';
 	@override String get repairBodyCommon => 'Plebeian-nin tənzimləmə faylı zədələnib və oxuna bilmir. Təmir bütün tənzimləmələri defolt vəziyyətinə sıfırlayır.';
@@ -2918,13 +2915,13 @@ extension on TranslationsAz {
 			'update.latestVersion' => 'Siz ən son versiyadasınız',
 			'update.checkFailed' => 'Yenilənmələr yoxlanıla bilmədi',
 			'settings.title' => 'Tənzimləmələr',
-			'settings.supportDeveloper' => 'Plebeian-yə dəstək ol',
-			'settings.supportDeveloperDescription' => 'İnkişafı maliyyələşdirmək üçün Liberapay vasitəsilə iyanə edin',
 			'settings.language' => 'Dil',
 			'settings.appearance' => 'Görünüş',
 			'settings.videoPlayback' => 'Video oynatma',
 			'settings.videoPlaybackDescription' => 'Oynatma davranışını tənzimləyin',
 			'settings.advanced' => 'Təkmilləşdirilmiş',
+			'settings.moviePosterMode' => 'Film poster stili',
+			'settings.moviePoster' => 'Poster',
 			'settings.episodePosterMode' => 'Seriya poster stili',
 			'settings.seriesPoster' => 'Serial posteri',
 			'settings.seasonPoster' => 'Mövsüm posteri',
@@ -2965,8 +2962,6 @@ extension on TranslationsAz {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Yan menyu genişlənmiş qalır və məzmun sahəsi buna uyğunlaşır',
 			'settings.showUnwatchedCount' => 'Baxılmamış sayını göstər',
 			'settings.showUnwatchedCountDescription' => 'Seriallarda və mövsümlərdə baxılmamış seriya sayını göstər',
-			'settings.theme' => 'Mövzu',
-			'settings.themeDefault' => 'Defolt',
 			'settings.trendyRoundCorners' => 'Dəbli yuvarlaq künclər',
 			'settings.trendyRoundCornersDescription' => 'Posterlərin, miniatürlərin və yan menyunun künclərini yuvarlaqlaşdır',
 			'settings.showWatchedIndicators' => 'Baxılmış göstəriciləri göstər',
@@ -3040,7 +3035,6 @@ extension on TranslationsAz {
 			'settings.debugLogging' => 'Xəta saxlama jurnalı',
 			'settings.debugLoggingDescription' => 'Problemləri həll etmək üçün ətraflı jurnal qeydiyyatını aktivləşdirin',
 			'settings.viewLogs' => 'Jurnallara bax',
-			'settings.viewLogsDescription' => 'Tətbiq jurnallarına baxın',
 			'settings.clearImageCache' => 'Şəkil keşini təmizlə',
 			'settings.clearImageCacheDescription' => 'Keşlənmiş şəkilləri təmizləyir. Yenidən yüklənənədək şəkillər daha yavaş yüklənə bilər.',
 			'settings.clearImageCacheSuccess' => 'Şəkil keşi uğurla təmizləndi',
@@ -3200,7 +3194,7 @@ extension on TranslationsAz {
 			'settings.showNavBarLabelsDescription' => 'Naviqasiya paneli ikonlarının altında mətni göstər',
 			'settings.startupSection' => 'Başlanğıc bölməsi',
 			'settings.showExploreTab' => 'Kəşf et nişanını göstər',
-			'settings.showExploreTabDescription' => 'Plex Discover və qoşulmuş izləmə xidmətlərindəki məzmunla Kəşf et nişanını göstər',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Canlı TV-də sevimli kanalları defolt et',
 			'settings.liveTvDefaultFavoritesDescription' => 'Canlı TV açıldıqda yalnız sevimli kanalları göstər',
 			'settings.general' => 'Ümumi',
@@ -3331,11 +3325,11 @@ extension on TranslationsAz {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision versiyası',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision təbəqələri',
 			'fileInfo.baseLayerCompatibility' => 'Baza təbəqə uyğunluğu',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC bit axını',
 			'fileInfo.nalLengthSize' => 'NAL uzunluq ölçüsü',
 			'fileInfo.scalingMatrix' => 'Xüsusi miqyaslama matrisi',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Axın identifikatoru',
 			'fileInfo.streamIndex' => 'Axın indeksi',
 			'fileInfo.streamId' => 'Axın ID-si',
@@ -3613,9 +3607,6 @@ extension on TranslationsAz {
 			'messages.serverBusyBody' => 'Server bu faylı yayımlamaqdan dəfələrlə imtina etdi (HTTP 503). Server yenidən başladılır və ya məşğul ola bilər, yaxud faylın yerləşdiyi yaddaş oflayn ola bilər. Bir az sonra təzədən cəhd edin — problem davam edərsə, server sahibindən serveri və faylın yerləşdiyi yaddaşı yoxlamasını istəyin.',
 			'messages.playbackNotAllowedTitle' => 'Oynatmaya icazə verilmir',
 			'messages.playbackNotAllowedBody' => 'Server bu elementi yayımlamaqdan imtina etdi (HTTP 403). Hesabınızın onu oynatmaq icazəsi olmaya bilər, yaxud server oynatmaya yalnız öz yerli şəbəkəsində icazə verə bilər.',
-			'messages.logsUploaded' => 'Jurnallar yükləndi',
-			'messages.logsUploadFailed' => 'Jurnallar yüklənə bilmədi',
-			'messages.logId' => 'Jurnal ID-si',
 			'messages.burnedSubtitlesUseMenu' => 'Altyazılar bu yayıma həkk edilib. Onları altyazı menyusundan dəyişin.',
 			'messages.noVideoUrl' => 'Video URL-i mövcud deyil',
 			'messages.playbackNoMediaSources' => 'Server oynadıla bilən media mənbəyi qaytarmadı',
@@ -3845,14 +3836,14 @@ extension on TranslationsAz {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Zibil qutusu təmizlənə bilmədi: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" analiz edilir...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" üçün analiz başladı',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kitabxana analiz edilə bilmədi: ${error}',
 			'libraries.noLibrariesFound' => 'Kitabxana tapılmadı',
 			'libraries.allLibrariesHidden' => 'Bütün kitabxanalar gizlədilib',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Gizli kitabxanalar (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Bu kitabxana boşdur',
 			'libraries.noItemsMatchFilters' => 'Filtrlərə uyğun element tapılmadı',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Filtrləri sıfırla',
 			'libraries.all' => 'Hamısı',
 			'libraries.clearAll' => 'Hamısını təmizlə',
@@ -3960,7 +3951,11 @@ extension on TranslationsAz {
 			'hubDetail.noItemsFound' => 'Element tapılmadı',
 			'logs.clearLogs' => 'Jurnalları təmizlə',
 			'logs.copyLogs' => 'Jurnalları kopyala',
-			'logs.uploadLogs' => 'Jurnalları yüklə',
+			'logs.reportProblem' => 'Problem bildir',
+			'logs.saveLogs' => 'Jurnalları saxla',
+			'logs.openIssue' => 'GitHub-u aç',
+			'logs.saved' => 'Jurnallar saxlanıldı',
+			'logs.reviewReport' => 'GitHub hesabatları açıqdır. Fayl əlavə etməzdən və ya mətn yapışdırmazdan əvvəl şəxsi məlumatları yoxlayın. Yalnız tətbiqin versiyası avtomatik doldurulur.',
 			'startup.failedTitle' => 'Plebeian başlaya bilmədi',
 			'startup.failedBody' => 'Başlatma zamanı nəsə səhv getdi. Aşağıdakı təfərrüatlar nəyin uğursuz olduğunu göstərir.',
 			'startup.failedBodyRepairable' => 'Plebeian-nin saxlanmış tənzimləmə faylı zədələnib və Plebeian başlamazdan əvvəl yenidən qurulmalıdır. Təzədən cəhd etmək kömək etməyəcək — Yaddaşı təmir et seçin.',
@@ -3969,7 +3964,6 @@ extension on TranslationsAz {
 			'startup.hideDetails' => 'Təfərrüatları gizlət',
 			'startup.copyDetails' => 'Təfərrüatları kopyala',
 			'startup.detailsCopied' => 'Təfərrüatlar buferə kopyalandı',
-			'startup.uploadDetails' => 'Təfərrüatları yüklə',
 			'startup.repairStorage' => 'Yaddaşı təmir et',
 			'startup.repairTitle' => 'Saxlanmış məlumatlar təmir edilsin?',
 			'startup.repairBodyCommon' => 'Plebeian-nin tənzimləmə faylı zədələnib və oxuna bilmir. Təmir bütün tənzimləmələri defolt vəziyyətinə sıfırlayır.',
@@ -4359,11 +4353,11 @@ extension on TranslationsAz {
 			'downloads.includeSpecials' => 'Xüsusi seriyaları daxil et',
 			'downloads.howManyEpisodes' => 'Neçə seriya?',
 			'downloads.invalidEpisodeCount' => 'Düzgün seriya sayı daxil edin.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Eyniləşdirilmiş saxla',
 			'downloads.downloadOnce' => 'Bir dəfə yüklə',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} baxılmayan seriyanı saxla',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Eyniləşdirmə qaydasını dəyişdir',
 			'downloads.removeSyncRule' => 'Eyniləşdirmə qaydasını sil',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => '"${title}" eyniləşdirməsi dayandırılsın? Yüklənmiş seriyalar saxlanılacaq.',

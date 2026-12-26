@@ -22,7 +22,7 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
       // An Off marker kind plays through as if the server had sent no marker.
       if (_skipModeFor(marker) == SkipMarkerMode.off) continue;
       // Credits that run to the end skip to the next item or end this one;
-      // with neither left (a room already at its end) nothing is skippable.
+      // with neither left nothing is skippable.
       if (_runsToEnd(marker) && widget.onNext == null && widget.onReachedEnd == null) continue;
       if (marker.containsPosition(position)) {
         foundMarker = marker;
@@ -134,8 +134,7 @@ extension _PlexVideoControlsMarkerMethods on _PlexVideoControlsState {
       _currentMarker = null;
     });
     // The play-next flow requests its own focus; claiming the surface here
-    // would race it. A Watch Together guest gets no prompt: the host decides
-    // what plays next.
+    // would race it. Reclaim focus when navigation is unavailable.
     if (!handsOffToCompletion || !widget.canNavigateMediaItems) _releaseSkipMarkerFocusToSurface();
     _cancelAutoSkipTimer();
     _cancelSkipButtonDismissTimer();

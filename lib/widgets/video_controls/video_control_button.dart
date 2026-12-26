@@ -3,11 +3,13 @@ import 'package:plebeian/widgets/app_icon.dart';
 
 import '../../focus/focus_theme.dart';
 import '../../focus/focusable_wrapper.dart';
+import '../../theme/media_colors.dart';
+import '../../utils/platform_detector.dart';
 import 'widgets/player_focus_disc.dart';
 
 /// A standardized icon button for the video player's control rows.
 ///
-/// Guarantees a 40px tap target without changing the idle appearance. With a
+/// Uses larger TV targets with the same semantics and activation logic. With a
 /// [focusNode] it is D-pad/keyboard focusable and shows the player's focus
 /// treatment: a solid disc with the icon inverted ([PlayerFocusDisc]), scaled
 /// by [FocusTheme.playerControlFocusScale]. With a [label] it becomes a pill
@@ -45,6 +47,9 @@ class VideoControlButton extends StatelessWidget {
   /// When true, the icon color defaults to the accent color instead of white.
   final bool isActive;
 
+  /// Highlights the central play/pause action while the dock is visible.
+  final bool primary;
+
   /// Optional FocusNode for D-pad/keyboard navigation.
   /// When provided, the button becomes focusable with visual focus indicator.
   final FocusNode? focusNode;
@@ -68,6 +73,7 @@ class VideoControlButton extends StatelessWidget {
     this.semanticValue,
     this.checked,
     this.isActive = false,
+    this.primary = false,
     this.focusNode,
     this.onKeyEvent,
     this.onFocusChange,
@@ -76,6 +82,8 @@ class VideoControlButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tv = PlatformDetector.isTV();
+    final targetSize = tv ? 52.0 : 40.0;
     final idleColor = color ?? (isActive ? Theme.of(context).colorScheme.primary : Colors.white);
     final label = this.label;
     final effectiveSemanticLabel = semanticLabel ?? label ?? tooltip;
@@ -86,7 +94,7 @@ class VideoControlButton extends StatelessWidget {
             iconSize: iconSize,
             onPressed: onPressed,
             tooltip: tooltip,
-            constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+            constraints: BoxConstraints(minWidth: targetSize, minHeight: targetSize),
           )
         : Material(
             type: MaterialType.transparency,
@@ -94,7 +102,7 @@ class VideoControlButton extends StatelessWidget {
               onTap: onPressed,
               customBorder: const StadiumBorder(),
               child: SizedBox(
-                height: 40,
+                height: targetSize,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Row(
@@ -133,6 +141,7 @@ class VideoControlButton extends StatelessWidget {
         focusScale: FocusTheme.playerControlFocusScale,
         child: PlayerFocusDisc(
           iconColor: idleColor,
+          idleFill: primary ? MediaColors.red : Colors.transparent,
           isActive: isActive,
           borderRadius: label == null ? null : const BorderRadius.all(Radius.circular(20)),
           builder: (context, iconColor) => button(iconColor),

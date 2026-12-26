@@ -88,8 +88,7 @@ void main() {
     final offlineWatch = OfflineWatchSyncService(database: db, serverManager: multi.manager);
     final accountPreferences = AccountPreferencesController();
     // The chrome the cleared spinner reveals is the production one: desktop
-    // controls query the real window plugin, and the header renders the clock
-    // and the Watch Together indicator.
+    // controls query the window plugin and the header renders the clock.
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     const windowChannel = MethodChannel('window_manager');
     messenger.setMockMethodCallHandler(windowChannel, (call) async => call.method.startsWith('is') ? false : null);

@@ -9,6 +9,7 @@ import '../../mixins/context_menu_tap_mixin.dart';
 import '../../models/download_models.dart';
 import '../../providers/download_provider.dart';
 import '../../services/music/music_playback_service.dart';
+import '../../theme/media_colors.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/formatters.dart';
 import '../app_icon.dart';
@@ -173,7 +174,7 @@ class _TrackRowState extends State<TrackRow> with ContextMenuTapMixin<TrackRow>,
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    final colorScheme = Theme.of(context).colorScheme;
+    final accent = MediaColors.focus(context);
 
     // Both selects run unconditionally every build (provider contract).
     // globalKey, not id: a bare ratingKey is server-scoped, so a track on
@@ -200,7 +201,7 @@ class _TrackRowState extends State<TrackRow> with ContextMenuTapMixin<TrackRow>,
       onKeyEvent: _handleKeyEvent,
       onFocusChange: _handleFocusChange,
       child: Material(
-        color: tk.surface,
+        color: isCurrent ? Color.alphaBlend(accent.withValues(alpha: 0.07), tk.surface) : tk.surface,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(borderRadius: radii),
         child: InkWell(
@@ -226,7 +227,7 @@ class _TrackRowState extends State<TrackRow> with ContextMenuTapMixin<TrackRow>,
                   width: 32,
                   child: Center(
                     child: isCurrent
-                        ? EqualizerIcon(animate: serviceIsPlaying, color: colorScheme.primary)
+                        ? EqualizerIcon(animate: serviceIsPlaying, color: accent)
                         : widget.showTrackNumber
                         ? Text('${widget.item.trackNumber ?? ''}', style: TextStyle(fontSize: 13, color: tk.textMuted))
                         : null,
@@ -245,7 +246,7 @@ class _TrackRowState extends State<TrackRow> with ContextMenuTapMixin<TrackRow>,
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: isCurrent ? FontWeight.w600 : FontWeight.w400,
-                          color: isCurrent ? tk.text : (widget.dimmed ? tk.textMuted : null),
+                          color: isCurrent ? accent : (widget.dimmed ? tk.textMuted : null),
                         ),
                       ),
                       if (subtitle != null)
@@ -272,12 +273,7 @@ class _TrackRowState extends State<TrackRow> with ContextMenuTapMixin<TrackRow>,
                   ),
                   child: Builder(
                     builder: (buttonContext) => IconButton(
-                      icon: AppIcon(
-                        widget.trailingIcon ?? Icons.more_vert,
-                        fill: 1,
-                        size: 20,
-                        color: tk.textMuted,
-                      ),
+                      icon: AppIcon(widget.trailingIcon ?? Icons.more_vert, fill: 1, size: 20, color: tk.textMuted),
                       onPressed: widget.onTrailingTap ?? () => _showMenuAt(buttonContext),
                     ),
                   ),

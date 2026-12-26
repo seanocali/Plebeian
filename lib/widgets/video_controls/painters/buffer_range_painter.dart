@@ -3,86 +3,70 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../media/media_source_info.dart';
 import '../../../mpv/models.dart';
+import '../../../theme/media_colors.dart';
 
-/// Custom painter that draws a segmented background track (split at chapter
-/// boundaries) and buffered range bars on the video timeline slider.
+/// Paint all three layers together so played and buffered ranges respect
+/// the same chapter gaps, including while dragging over an earlier chapter.
 class BufferRangePainter extends CustomPainter {
   final List<BufferRange> ranges;
   final Duration duration;
   final List<MediaChapter> chapters;
 
-  BufferRangePainter({required this.ranges, required this.duration, this.chapters = const []});
+  final double playedFraction;
+  final double trackHeight;
+
+  BufferRangePainter({
+    required this.ranges,
+    required this.duration,
+    this.chapters = const [],
+    this.playedFraction = 0,
+    this.trackHeight = 5,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
-    const trackHeight = 8.0;
-    const gapWidth = 4.0;
-    final radius = trackHeight / 2;
-    final y = (size.height - trackHeight) / 2;
+    if (size.isEmpty) return;
+    final ms = duration.inMilliseconds;
+    final top = (size.height - trackHeight) / 2;
+    final radius = Radius.circular(trackHeight / 2);
+    final paint = Paint();
 
-    final bgPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.3)
-      ..style = PaintingStyle.fill;
+    void bar(double left, double right, Color color) {
+      if (right <= left) return;
+      final rect = Rect.fromLTRB(left, top, right, top + trackHeight);
+      canvas.drawRRect(RRect.fromRectAndRadius(rect, radius), paint..color = color);
+    }
 
-    final durationMs = duration.inMilliseconds.toDouble();
-
-    // Collect chapter split fractions excluding 0 and 1
-    final splits = <double>[];
-    if (durationMs > 0) {
-      for (final chapter in chapters) {
-        final ms = chapter.startTimeOffset ?? 0;
-        if (ms <= 0) continue;
-        final f = (ms / durationMs).clamp(0.0, 1.0);
-        if (f > 0 && f < 1) splits.add(f);
+    final boundaries = <int>[0];
+    for (final chapter in chapters) {
+      final start = chapter.startTimeOffset ?? 0;
+      if (start > boundaries.last && start < ms) boundaries.add(start);
+    }
+    boundaries.add(ms);
+    final playhead = playedFraction.clamp(0.0, 1.0) * size.width;
+    for (var i = 1; i < boundaries.length; i++) {
+      // Cap each inset to retain a visible sliver for very short chapters.
+      final start = ms > 0 ? boundaries[i - 1] / ms * size.width : 0.0;
+      final end = ms > 0 ? boundaries[i] / ms * size.width : size.width;
+      final inset = ((end - start) / 4).clamp(0.0, 2.5);
+      final left = i == 1 ? start : start + inset;
+      final right = i == boundaries.length - 1 ? end : end - inset;
+      bar(left, right, Colors.white24);
+      if (ms <= 0) continue;
+      for (final range in ranges) {
+        final from = (range.start.inMilliseconds / ms * size.width).clamp(left, right);
+        final to = (range.end.inMilliseconds / ms * size.width).clamp(left, right);
+        bar(from, to, Colors.white38);
       }
-    }
-
-    // Build segment pixel ranges [left, right] with gaps at chapter boundaries
-    final segmentEdges = <double>[0, ...splits, 1];
-    final segments = <(double, double)>[];
-    for (int i = 0; i < segmentEdges.length - 1; i++) {
-      final left = segmentEdges[i] * size.width + (i > 0 ? gapWidth / 2 : 0);
-      final right = segmentEdges[i + 1] * size.width - (i < segmentEdges.length - 2 ? gapWidth / 2 : 0);
-      if (right > left) segments.add((left, right));
-    }
-
-    for (final (left, right) in segments) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(left, y, right - left, trackHeight), Radius.circular(radius)),
-        bgPaint,
-      );
-    }
-
-    if (durationMs <= 0) return;
-
-    final bufPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.5)
-      ..style = PaintingStyle.fill;
-
-    for (final range in ranges) {
-      final bufLeft = (range.start.inMilliseconds / durationMs).clamp(0.0, 1.0) * size.width;
-      final bufRight = (range.end.inMilliseconds / durationMs).clamp(0.0, 1.0) * size.width;
-      if (bufRight <= bufLeft) continue;
-
-      // Clip buffer to each segment it overlaps
-      for (final (segLeft, segRight) in segments) {
-        final clippedLeft = bufLeft.clamp(segLeft, segRight);
-        final clippedRight = bufRight.clamp(segLeft, segRight);
-        if (clippedRight <= clippedLeft) continue;
-        canvas.drawRRect(
-          RRect.fromRectAndRadius(
-            Rect.fromLTWH(clippedLeft, y, clippedRight - clippedLeft, trackHeight),
-            Radius.circular(radius),
-          ),
-          bufPaint,
-        );
-      }
+      bar(left, playhead.clamp(left, right), MediaColors.gold);
     }
   }
 
   @override
   bool shouldRepaint(BufferRangePainter oldDelegate) {
-    return oldDelegate.duration != duration ||
+    return oldDelegate.playedFraction != playedFraction ||
+        oldDelegate.trackHeight != trackHeight ||
+        oldDelegate.duration != duration ||
         !listEquals(oldDelegate.ranges, ranges) ||
         !_chapterSplitsEqual(oldDelegate.chapters, chapters);
   }

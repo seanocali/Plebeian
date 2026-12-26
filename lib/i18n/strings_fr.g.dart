@@ -216,13 +216,13 @@ class _Translations$settings$fr extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Paramètres';
-	@override String get supportDeveloper => 'Soutenir Plebeian';
-	@override String get supportDeveloperDescription => 'Faites un don via Liberapay pour financer le développement';
 	@override String get language => 'Langue';
 	@override String get appearance => 'Apparence';
 	@override String get videoPlayback => 'Lecture vidéo';
 	@override String get videoPlaybackDescription => 'Configurer le comportement de lecture';
 	@override String get advanced => 'Avancé';
+	@override String get moviePosterMode => 'Style de l’affiche du film';
+	@override String get moviePoster => 'Affiche';
 	@override String get episodePosterMode => 'Style de l’affiche de l’épisode';
 	@override String get seriesPoster => 'Affiche de la série';
 	@override String get seasonPoster => 'Affiche de la saison';
@@ -263,8 +263,6 @@ class _Translations$settings$fr extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'La barre latérale reste étendue et la zone de contenu s\'adapte';
 	@override String get showUnwatchedCount => 'Afficher le nombre d’éléments non vus';
 	@override String get showUnwatchedCountDescription => 'Afficher le nombre d’épisodes non vus pour les séries et les saisons';
-	@override String get theme => 'Thème';
-	@override String get themeDefault => 'Par défaut';
 	@override String get trendyRoundCorners => 'Coins arrondis tendance';
 	@override String get trendyRoundCornersDescription => 'Arrondir les coins des affiches, des miniatures et de la barre latérale';
 	@override String get showWatchedIndicators => 'Afficher les indicateurs de visionnage';
@@ -338,7 +336,6 @@ class _Translations$settings$fr extends Translations$settings$en {
 	@override String get debugLogging => 'Journalisation de débogage';
 	@override String get debugLoggingDescription => 'Activer la journalisation détaillée pour le dépannage';
 	@override String get viewLogs => 'Voir les journaux';
-	@override String get viewLogsDescription => 'Voir les journaux de l’application';
 	@override String get clearImageCache => 'Vider le cache d\'images';
 	@override String get clearImageCacheDescription => 'Vide les affiches et vignettes en cache. Les images peuvent se charger plus lentement jusqu\'à leur prochain téléchargement.';
 	@override String get clearImageCacheSuccess => 'Cache d\'images vidé avec succès';
@@ -498,7 +495,7 @@ class _Translations$settings$fr extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Afficher les libellés sous les icônes de la barre de navigation';
 	@override String get startupSection => 'Section de démarrage';
 	@override String get showExploreTab => 'Afficher l’onglet Explorer';
-	@override String get showExploreTabDescription => 'Afficher l’onglet Explorer avec le contenu de Plex Discover et des services de suivi connectés';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Chaînes favorites par défaut';
 	@override String get liveTvDefaultFavoritesDescription => 'Afficher uniquement les chaînes favorites à l\'ouverture de la TV en direct';
 	@override String get general => 'Général';
@@ -980,9 +977,6 @@ class _Translations$messages$fr extends Translations$messages$en {
 	@override String get serverBusyBody => 'Le serveur a refusé à plusieurs reprises de diffuser ce fichier (HTTP 503). Il est peut-être en cours de redémarrage ou occupé, ou le stockage du fichier est peut-être hors ligne. Réessayez dans un instant. Si le problème persiste, demandez au propriétaire du serveur de vérifier le serveur et le stockage du fichier.';
 	@override String get playbackNotAllowedTitle => 'Lecture non autorisée';
 	@override String get playbackNotAllowedBody => 'Le serveur a refusé de diffuser cet élément (HTTP 403). Votre compte n\'a peut-être pas l\'autorisation de le lire, ou le serveur n\'autorise peut-être la lecture que sur son réseau local.';
-	@override String get logsUploaded => 'Journaux envoyés';
-	@override String get logsUploadFailed => 'Échec de l’envoi des journaux';
-	@override String get logId => 'Identifiant du journal';
 	@override String get burnedSubtitlesUseMenu => 'Les sous-titres sont incrustés à l’image de ce flux. Modifiez-les depuis le menu des sous-titres.';
 	@override String get noVideoUrl => 'Aucune URL vidéo disponible';
 	@override String get playbackNoMediaSources => 'Le serveur n’a renvoyé aucune source multimédia lisible';
@@ -1343,7 +1337,11 @@ class _Translations$logs$fr extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Effacer les journaux';
 	@override String get copyLogs => 'Copier les journaux';
-	@override String get uploadLogs => 'Envoyer les journaux';
+	@override String get reportProblem => 'Signaler un problème';
+	@override String get saveLogs => 'Enregistrer les journaux';
+	@override String get openIssue => 'Ouvrir GitHub';
+	@override String get saved => 'Journaux enregistrés';
+	@override String get reviewReport => 'Les signalements sur GitHub sont publics. Vérifiez les données personnelles avant de joindre un fichier ou de coller du texte. Seule la version de l’application est préremplie.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$fr extends Translations$startup$en {
 	@override String get hideDetails => 'Masquer les détails';
 	@override String get copyDetails => 'Copier les détails';
 	@override String get detailsCopied => 'Détails copiés dans le presse-papiers';
-	@override String get uploadDetails => 'Téléverser les détails';
 	@override String get repairStorage => 'Réparer le stockage';
 	@override String get repairTitle => 'Réparer les données stockées ?';
 	@override String get repairBodyCommon => 'Le fichier de paramètres de Plebeian est endommagé et illisible. La réparation rétablit tous les paramètres par défaut.';
@@ -2918,13 +2915,13 @@ extension on TranslationsFr {
 			'update.latestVersion' => 'Vous utilisez la dernière version',
 			'update.checkFailed' => 'Échec de la vérification des mises à jour',
 			'settings.title' => 'Paramètres',
-			'settings.supportDeveloper' => 'Soutenir Plebeian',
-			'settings.supportDeveloperDescription' => 'Faites un don via Liberapay pour financer le développement',
 			'settings.language' => 'Langue',
 			'settings.appearance' => 'Apparence',
 			'settings.videoPlayback' => 'Lecture vidéo',
 			'settings.videoPlaybackDescription' => 'Configurer le comportement de lecture',
 			'settings.advanced' => 'Avancé',
+			'settings.moviePosterMode' => 'Style de l’affiche du film',
+			'settings.moviePoster' => 'Affiche',
 			'settings.episodePosterMode' => 'Style de l’affiche de l’épisode',
 			'settings.seriesPoster' => 'Affiche de la série',
 			'settings.seasonPoster' => 'Affiche de la saison',
@@ -2965,8 +2962,6 @@ extension on TranslationsFr {
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barre latérale reste étendue et la zone de contenu s\'adapte',
 			'settings.showUnwatchedCount' => 'Afficher le nombre d’éléments non vus',
 			'settings.showUnwatchedCountDescription' => 'Afficher le nombre d’épisodes non vus pour les séries et les saisons',
-			'settings.theme' => 'Thème',
-			'settings.themeDefault' => 'Par défaut',
 			'settings.trendyRoundCorners' => 'Coins arrondis tendance',
 			'settings.trendyRoundCornersDescription' => 'Arrondir les coins des affiches, des miniatures et de la barre latérale',
 			'settings.showWatchedIndicators' => 'Afficher les indicateurs de visionnage',
@@ -3040,7 +3035,6 @@ extension on TranslationsFr {
 			'settings.debugLogging' => 'Journalisation de débogage',
 			'settings.debugLoggingDescription' => 'Activer la journalisation détaillée pour le dépannage',
 			'settings.viewLogs' => 'Voir les journaux',
-			'settings.viewLogsDescription' => 'Voir les journaux de l’application',
 			'settings.clearImageCache' => 'Vider le cache d\'images',
 			'settings.clearImageCacheDescription' => 'Vide les affiches et vignettes en cache. Les images peuvent se charger plus lentement jusqu\'à leur prochain téléchargement.',
 			'settings.clearImageCacheSuccess' => 'Cache d\'images vidé avec succès',
@@ -3200,7 +3194,7 @@ extension on TranslationsFr {
 			'settings.showNavBarLabelsDescription' => 'Afficher les libellés sous les icônes de la barre de navigation',
 			'settings.startupSection' => 'Section de démarrage',
 			'settings.showExploreTab' => 'Afficher l’onglet Explorer',
-			'settings.showExploreTabDescription' => 'Afficher l’onglet Explorer avec le contenu de Plex Discover et des services de suivi connectés',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Chaînes favorites par défaut',
 			'settings.liveTvDefaultFavoritesDescription' => 'Afficher uniquement les chaînes favorites à l\'ouverture de la TV en direct',
 			'settings.general' => 'Général',
@@ -3331,11 +3325,11 @@ extension on TranslationsFr {
 			'fileInfo.dolbyVisionVersion' => 'Version Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Couches Dolby Vision',
 			'fileInfo.baseLayerCompatibility' => 'Compatibilité de la couche de base',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'Flux binaire AVC',
 			'fileInfo.nalLengthSize' => 'Taille de longueur NAL',
 			'fileInfo.scalingMatrix' => 'Matrice de mise à l\'échelle personnalisée',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Identifiant de flux',
 			'fileInfo.streamIndex' => 'Index de flux',
 			'fileInfo.streamId' => 'ID de flux',
@@ -3613,9 +3607,6 @@ extension on TranslationsFr {
 			'messages.serverBusyBody' => 'Le serveur a refusé à plusieurs reprises de diffuser ce fichier (HTTP 503). Il est peut-être en cours de redémarrage ou occupé, ou le stockage du fichier est peut-être hors ligne. Réessayez dans un instant. Si le problème persiste, demandez au propriétaire du serveur de vérifier le serveur et le stockage du fichier.',
 			'messages.playbackNotAllowedTitle' => 'Lecture non autorisée',
 			'messages.playbackNotAllowedBody' => 'Le serveur a refusé de diffuser cet élément (HTTP 403). Votre compte n\'a peut-être pas l\'autorisation de le lire, ou le serveur n\'autorise peut-être la lecture que sur son réseau local.',
-			'messages.logsUploaded' => 'Journaux envoyés',
-			'messages.logsUploadFailed' => 'Échec de l’envoi des journaux',
-			'messages.logId' => 'Identifiant du journal',
 			'messages.burnedSubtitlesUseMenu' => 'Les sous-titres sont incrustés à l’image de ce flux. Modifiez-les depuis le menu des sous-titres.',
 			'messages.noVideoUrl' => 'Aucune URL vidéo disponible',
 			'messages.playbackNoMediaSources' => 'Le serveur n’a renvoyé aucune source multimédia lisible',
@@ -3845,14 +3836,14 @@ extension on TranslationsFr {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Échec du vidage de la corbeille : ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyse de « ${title} »…',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse lancée pour « ${title} »',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Échec de l’analyse de la bibliothèque : ${error}',
 			'libraries.noLibrariesFound' => 'Aucune bibliothèque trouvée',
 			'libraries.allLibrariesHidden' => 'Toutes les bibliothèques sont masquées',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Bibliothèques masquées (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Cette bibliothèque est vide',
 			'libraries.noItemsMatchFilters' => 'Aucun élément ne correspond aux filtres actifs',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Réinitialiser les filtres',
 			'libraries.all' => 'Tout',
 			'libraries.clearAll' => 'Tout effacer',
@@ -3960,7 +3951,11 @@ extension on TranslationsFr {
 			'hubDetail.noItemsFound' => 'Aucun élément trouvé',
 			'logs.clearLogs' => 'Effacer les journaux',
 			'logs.copyLogs' => 'Copier les journaux',
-			'logs.uploadLogs' => 'Envoyer les journaux',
+			'logs.reportProblem' => 'Signaler un problème',
+			'logs.saveLogs' => 'Enregistrer les journaux',
+			'logs.openIssue' => 'Ouvrir GitHub',
+			'logs.saved' => 'Journaux enregistrés',
+			'logs.reviewReport' => 'Les signalements sur GitHub sont publics. Vérifiez les données personnelles avant de joindre un fichier ou de coller du texte. Seule la version de l’application est préremplie.',
 			'startup.failedTitle' => 'Plebeian n\'a pas pu démarrer',
 			'startup.failedBody' => 'Une erreur s\'est produite au démarrage. Les détails ci-dessous identifient la cause.',
 			'startup.failedBodyRepairable' => 'Le fichier de paramètres enregistré de Plebeian est endommagé et doit être reconstruit avant que Plebeian ne puisse démarrer. Réessayer ne servira à rien — choisissez Réparer le stockage.',
@@ -3969,7 +3964,6 @@ extension on TranslationsFr {
 			'startup.hideDetails' => 'Masquer les détails',
 			'startup.copyDetails' => 'Copier les détails',
 			'startup.detailsCopied' => 'Détails copiés dans le presse-papiers',
-			'startup.uploadDetails' => 'Téléverser les détails',
 			'startup.repairStorage' => 'Réparer le stockage',
 			'startup.repairTitle' => 'Réparer les données stockées ?',
 			'startup.repairBodyCommon' => 'Le fichier de paramètres de Plebeian est endommagé et illisible. La réparation rétablit tous les paramètres par défaut.',
@@ -4359,11 +4353,11 @@ extension on TranslationsFr {
 			'downloads.includeSpecials' => 'Inclure les spéciaux',
 			'downloads.howManyEpisodes' => 'Combien d\'épisodes ?',
 			'downloads.invalidEpisodeCount' => 'Saisissez un nombre d\'épisodes valide.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Garder synchronisé',
 			'downloads.downloadOnce' => 'Télécharger une fois',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Garder ${count} non vus',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Modifier la règle de synchronisation',
 			'downloads.removeSyncRule' => 'Supprimer la règle de synchronisation',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Arrêter la synchronisation de « ${title} » ? Les épisodes téléchargés seront conservés.',

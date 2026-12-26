@@ -162,9 +162,7 @@ void main() {
     test('MPV restores the outgoing file when loadfile is rejected', () async {
       // mpv keeps the outgoing file loaded when `loadfile` fails, so every
       // per-file fact open() tore down before dispatching still describes the
-      // file on screen and has to come back — the rendered frame is what a
-      // Watch Together rebind reads for readiness, and a paused file emits no
-      // further playback-restart to re-establish it.
+      // file on screen. A paused file emits no further playback restart.
       await withMockPlayerChannels(
         methodChannelName: 'com.plebeian/mpv_player',
         eventChannelName: 'com.plebeian/mpv_player/events',

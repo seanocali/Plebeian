@@ -1097,7 +1097,7 @@ class MusicPlaybackServiceImpl extends MusicPlaybackService with WidgetsBindingO
 
     if (metadataClient != null) {
       final rpc = DiscordRPCService.instance;
-      unawaited(rpc.startPlayback(track, metadataClient));
+      unawaited(rpc.startPlayback(track));
       // Callers set [_status] before binding; a restored session or a
       // car-restricted open binds paused, and presence must not run a
       // timer for a track that is not audible.

@@ -369,20 +369,8 @@ class Translations$settings$en {
 	/// en: 'Settings'
 	String get title => 'Settings';
 
-	/// en: 'Support Plebeian'
-	String get supportDeveloper => 'Support Plebeian';
-
-	/// en: 'Donate via Liberapay to fund development'
-	String get supportDeveloperDescription => 'Donate via Liberapay to fund development';
-
 	/// en: 'Language'
 	String get language => 'Language';
-
-	/// en: 'Theme'
-	String get theme => 'Theme';
-
-	/// en: 'Default'
-	String get themeDefault => 'Default';
 
 	/// en: 'Design Language'
 	String get designLanguage => 'Design Language';
@@ -413,6 +401,12 @@ class Translations$settings$en {
 
 	/// en: 'Advanced'
 	String get advanced => 'Advanced';
+
+	/// en: 'Movie Poster Style'
+	String get moviePosterMode => 'Movie Poster Style';
+
+	/// en: 'Poster'
+	String get moviePoster => 'Poster';
 
 	/// en: 'Episode Poster Style'
 	String get episodePosterMode => 'Episode Poster Style';
@@ -755,9 +749,6 @@ class Translations$settings$en {
 
 	/// en: 'View Logs'
 	String get viewLogs => 'View Logs';
-
-	/// en: 'View application logs'
-	String get viewLogsDescription => 'View application logs';
 
 	/// en: 'Clear Image Cache'
 	String get clearImageCache => 'Clear Image Cache';
@@ -1236,8 +1227,8 @@ class Translations$settings$en {
 	/// en: 'Show Explore Tab'
 	String get showExploreTab => 'Show Explore Tab';
 
-	/// en: 'Display the Explore tab with content from Plex Discover and connected trackers'
-	String get showExploreTabDescription => 'Display the Explore tab with content from Plex Discover and connected trackers';
+	/// en: 'Plex Discover'
+	String get showExploreTabDescription => 'Plex Discover';
 
 	/// en: 'Default to Favorite Channels'
 	String get liveTvDefaultFavorites => 'Default to Favorite Channels';
@@ -2488,15 +2479,6 @@ class Translations$messages$en {
 	/// en: 'The server refused to stream this item (HTTP 403). Your account may not have permission to play it, or the server may only allow playback on its local network.'
 	String get playbackNotAllowedBody => 'The server refused to stream this item (HTTP 403). Your account may not have permission to play it, or the server may only allow playback on its local network.';
 
-	/// en: 'Logs uploaded'
-	String get logsUploaded => 'Logs uploaded';
-
-	/// en: 'Failed to upload logs'
-	String get logsUploadFailed => 'Failed to upload logs';
-
-	/// en: 'Log ID'
-	String get logId => 'Log ID';
-
 	/// en: 'Subtitles are burned into this stream. Change them from the subtitle menu.'
 	String get burnedSubtitlesUseMenu => 'Subtitles are burned into this stream. Change them from the subtitle menu.';
 
@@ -3357,8 +3339,20 @@ class Translations$logs$en {
 	/// en: 'Copy Logs'
 	String get copyLogs => 'Copy Logs';
 
-	/// en: 'Upload Logs'
-	String get uploadLogs => 'Upload Logs';
+	/// en: 'Report a problem'
+	String get reportProblem => 'Report a problem';
+
+	/// en: 'Save logs'
+	String get saveLogs => 'Save logs';
+
+	/// en: 'Open GitHub'
+	String get openIssue => 'Open GitHub';
+
+	/// en: 'Logs saved'
+	String get saved => 'Logs saved';
+
+	/// en: 'GitHub issues are public. Check the logs for personal details before attaching a file or pasting text. Only the app version is filled in automatically.'
+	String get reviewReport => 'GitHub issues are public. Check the logs for personal details before attaching a file or pasting text. Only the app version is filled in automatically.';
 }
 
 // Path: startup
@@ -3392,9 +3386,6 @@ class Translations$startup$en {
 
 	/// en: 'Details copied to clipboard'
 	String get detailsCopied => 'Details copied to clipboard';
-
-	/// en: 'Upload details'
-	String get uploadDetails => 'Upload details';
 
 	/// en: 'Repair storage'
 	String get repairStorage => 'Repair storage';
@@ -6914,11 +6905,7 @@ extension on Translations {
 			'update.latestVersion' => 'You are on the latest version',
 			'update.checkFailed' => 'Failed to check for updates',
 			'settings.title' => 'Settings',
-			'settings.supportDeveloper' => 'Support Plebeian',
-			'settings.supportDeveloperDescription' => 'Donate via Liberapay to fund development',
 			'settings.language' => 'Language',
-			'settings.theme' => 'Theme',
-			'settings.themeDefault' => 'Default',
 			'settings.designLanguage' => 'Design Language',
 			'settings.designLanguageAuto' => 'Auto',
 			'settings.designLanguageAutoDescription' => 'Follow the device\'s platform',
@@ -6929,6 +6916,8 @@ extension on Translations {
 			'settings.videoPlayback' => 'Video Playback',
 			'settings.videoPlaybackDescription' => 'Configure playback behavior',
 			'settings.advanced' => 'Advanced',
+			'settings.moviePosterMode' => 'Movie Poster Style',
+			'settings.moviePoster' => 'Poster',
 			'settings.episodePosterMode' => 'Episode Poster Style',
 			'settings.seriesPoster' => 'Series Poster',
 			'settings.seasonPoster' => 'Season Poster',
@@ -7043,7 +7032,6 @@ extension on Translations {
 			'settings.debugLogging' => 'Debug Logging',
 			'settings.debugLoggingDescription' => 'Enable detailed logging for troubleshooting',
 			'settings.viewLogs' => 'View Logs',
-			'settings.viewLogsDescription' => 'View application logs',
 			'settings.clearImageCache' => 'Clear Image Cache',
 			'settings.clearImageCacheDescription' => 'Clear cached artwork and thumbnails. Images may load slower until downloaded again.',
 			'settings.clearImageCacheSuccess' => 'Image cache cleared successfully',
@@ -7203,7 +7191,7 @@ extension on Translations {
 			'settings.showNavBarLabelsDescription' => 'Display text labels under navigation bar icons',
 			'settings.startupSection' => 'Startup Section',
 			'settings.showExploreTab' => 'Show Explore Tab',
-			'settings.showExploreTabDescription' => 'Display the Explore tab with content from Plex Discover and connected trackers',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Default to Favorite Channels',
 			'settings.liveTvDefaultFavoritesDescription' => 'Show only favorite channels when opening Live TV',
 			'settings.general' => 'General',
@@ -7327,11 +7315,11 @@ extension on Translations {
 			'fileInfo.scanType' => 'Scan Type',
 			'fileInfo.interlaced' => 'Interlaced',
 			'fileInfo.anamorphic' => 'Anamorphic',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.referenceFrames' => 'Reference Frames',
 			'fileInfo.dynamicRange' => 'Dynamic Range',
 			'fileInfo.dolbyVision' => 'Dolby Vision',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.dolbyVisionLevel' => 'Dolby Vision Level',
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision Version',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision Layers',
@@ -7620,9 +7608,6 @@ extension on Translations {
 			'messages.serverBusyBody' => 'The server kept refusing to stream this file (HTTP 503). It may be restarting, busy, or the file\'s storage may be offline. Try again in a moment — if it keeps happening, ask the server owner to check the server and the file\'s storage.',
 			'messages.playbackNotAllowedTitle' => 'Playback not allowed',
 			'messages.playbackNotAllowedBody' => 'The server refused to stream this item (HTTP 403). Your account may not have permission to play it, or the server may only allow playback on its local network.',
-			'messages.logsUploaded' => 'Logs uploaded',
-			'messages.logsUploadFailed' => 'Failed to upload logs',
-			'messages.logId' => 'Log ID',
 			'messages.burnedSubtitlesUseMenu' => 'Subtitles are burned into this stream. Change them from the subtitle menu.',
 			'messages.noVideoUrl' => 'No video URL available',
 			'messages.playbackNoMediaSources' => 'The server returned no playable media sources',
@@ -7841,14 +7826,14 @@ extension on Translations {
 			'errors.reasonRefused' => 'the server refused the request',
 			'errors.reasonNotFound' => 'the item is no longer on the server',
 			'errors.reasonServerError' => 'the server reported an error',
-			_ => null,
-		} ?? switch (path) {
 			'errors.reasonCancelled' => 'the request was cancelled',
 			'errors.reasonUnexpected' => 'an unexpected error occurred',
 			'libraries.title' => 'Libraries',
 			'libraries.fallbackTitle' => 'Library',
 			'libraries.scanLibraryFiles' => 'Scan Library Files',
 			'libraries.scanLibrary' => 'Scan Library',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.analyze' => 'Analyze',
 			'libraries.analyzeLibrary' => 'Analyze Library',
 			'libraries.refreshMetadata' => 'Refresh Metadata',
@@ -7974,7 +7959,11 @@ extension on Translations {
 			'hubDetail.noItemsFound' => 'No items found',
 			'logs.clearLogs' => 'Clear Logs',
 			'logs.copyLogs' => 'Copy Logs',
-			'logs.uploadLogs' => 'Upload Logs',
+			'logs.reportProblem' => 'Report a problem',
+			'logs.saveLogs' => 'Save logs',
+			'logs.openIssue' => 'Open GitHub',
+			'logs.saved' => 'Logs saved',
+			'logs.reviewReport' => 'GitHub issues are public. Check the logs for personal details before attaching a file or pasting text. Only the app version is filled in automatically.',
 			'startup.failedTitle' => 'Plebeian could not start',
 			'startup.failedBody' => 'Something went wrong during startup. The details below identify what failed.',
 			'startup.failedBodyRepairable' => 'Plebeian\'s saved settings file is damaged and has to be rebuilt before Plebeian can start. Retrying will not help — choose Repair storage.',
@@ -7983,7 +7972,6 @@ extension on Translations {
 			'startup.hideDetails' => 'Hide details',
 			'startup.copyDetails' => 'Copy details',
 			'startup.detailsCopied' => 'Details copied to clipboard',
-			'startup.uploadDetails' => 'Upload details',
 			'startup.repairStorage' => 'Repair storage',
 			'startup.repairTitle' => 'Repair stored data?',
 			'startup.repairBodyCommon' => 'Plebeian\'s settings file is damaged and cannot be read. Repairing resets every setting to its default.',
@@ -8355,11 +8343,11 @@ extension on Translations {
 			'downloads.downloadedFileClickToComplete' => ({required Object file}) => 'Downloaded ${file} - Click to complete',
 			'downloads.partialDownloadClickToComplete' => 'Partially downloaded - Click to complete',
 			'downloads.deleting' => 'Deleting...',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.deletingWithProgress' => ({required Object title, required Object current, required Object total}) => 'Deleting ${title}... (${current} of ${total})',
 			'downloads.queuedTooltip' => 'Queued',
 			'downloads.queuedFilesTooltip' => ({required Object files}) => 'Queued ${files}',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.downloadingTooltip' => 'Downloading...',
 			'downloads.downloadingFilesTooltip' => ({required Object files}) => 'Downloading ${files}',
 			'downloads.noDownloadsTree' => 'No downloads',

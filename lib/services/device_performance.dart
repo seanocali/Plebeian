@@ -212,7 +212,7 @@ class DevicePerformance {
   /// `reduced (auto: 32-bit, lowRam, 1.9GiB)` or `full (forced; hw: 64-bit, 2.8GiB)`.
   ///
   /// Raw signals are always included (even when the tier is forced) so an
-  /// uploaded log answers "did the reduced tier engage, and why / why not".
+  /// exported log answers "did the reduced tier engage, and why / why not".
   static String describeSync() {
     final instance = _singleton.instance;
     if (instance == null) return 'unknown';

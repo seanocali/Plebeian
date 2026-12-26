@@ -523,27 +523,22 @@ class _HubDetailScreenState extends State<HubDetailScreen>
                     prefs: const [
                       SettingsService.viewMode,
                       SettingsService.episodePosterMode,
+                      SettingsService.movieThumbnails,
                       SettingsService.libraryDensity,
                       SettingsService.tvFullCardLayout,
                     ],
                     builder: (context) {
                       final svc = SettingsService.instance;
                       final viewMode = svc.read(SettingsService.viewMode);
-                      final episodePosterMode = widget.hub.episodePosterMode(
-                        svc.read(SettingsService.episodePosterMode),
-                      );
+                      final episodePosterMode = widget.hub.episodePosterMode(svc.read(SettingsService.episodePosterMode));
                       final libraryDensity = svc.read(SettingsService.libraryDensity);
                       final fullCardLayout = PlatformDetector.isTV() && svc.read(SettingsService.tvFullCardLayout);
 
-                      final hasEpisodes = _filteredItems.any((item) => item.usesWideAspectRatio(episodePosterMode));
-                      final hasNonEpisodes = _filteredItems.any((item) => !item.usesWideAspectRatio(episodePosterMode));
-
-                      final isMixedHub = hasEpisodes && hasNonEpisodes;
-
-                      final isEpisodeOnlyHub = hasEpisodes && !hasNonEpisodes;
-
-                      final useWideLayout =
-                          episodePosterMode == EpisodePosterMode.episodeThumbnail && (isEpisodeOnlyHub || isMixedHub);
+                      final (:isMixedHub, :useWideLayout) = widget.hub.cardLayout(
+                        episodePosterMode,
+                        visibleItems: _filteredItems,
+                        movieThumbnails: svc.read(SettingsService.movieThumbnails),
+                      );
 
                       final isSquareHub =
                           _filteredItems.isNotEmpty &&

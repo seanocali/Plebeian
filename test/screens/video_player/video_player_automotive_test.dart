@@ -30,8 +30,7 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
 
     final calls = <String>[];
-    // Mirrors the production wiring in playback_services.dart: playback
-    // authority is Watch Together's alone, and only the navigation gate carries
+    // Only the navigation gate carries
     // the automotive requirement. Starting playback is refused downstream by
     // the playback-intent wrappers, not here — `route` consumes a denied event,
     // so gating `canControlPlayback` would silently drop `PauseEvent`.

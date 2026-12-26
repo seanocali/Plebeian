@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plebeian/focus/input_mode_tracker.dart';
 import 'package:plebeian/widgets/options_chips_bar.dart';
 
 import '../test_helpers/theme.dart';
@@ -72,6 +73,46 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
     await tester.pump();
     expect(up, 1);
+  });
+
+  testWidgets('D-pad reveals the sort action past a long filter on a narrow screen', (tester) async {
+    final nodes = [FocusNode(), FocusNode(), FocusNode()];
+    addTearDown(() {
+      for (final node in nodes) {
+        node.dispose();
+      }
+    });
+    tester.view.physicalSize = const Size(320, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      InputModeTracker(
+        child: MaterialApp(
+          theme: ThemeData(extensions: const [testMonoTokens]),
+          home: Scaffold(
+            body: SizedBox(
+              height: optionsChipsBarHeight,
+              child: OptionsChipsBar(
+                chips: [
+                  chip('Episodes', nodes[0]),
+                  chip('Genre · Science fiction, family and animation', nodes[1]),
+                  chip('Year', nodes[2]),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    nodes.first.requestFocus();
+    await tester.pump();
+    for (var step = 0; step < 2; step++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+    }
+    expect(nodes.last.hasFocus, isTrue);
+    expect(find.text('Year').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   test('delegate reports fixed extents', () {

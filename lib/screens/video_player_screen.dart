@@ -1475,9 +1475,8 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
   /// The vehicle started requiring distraction optimization (`DD-3`).
   ///
   /// Pauses only. The backgrounding path is deliberately not reused: it hides the
-  /// render surface, suspends the live timeline and marks Watch Together
-  /// backgrounded, all of which `_handleAppResumed` undoes — and no resume event
-  /// is coming, because the activity never left the foreground. The playback gate
+  /// render surface and suspends the live timeline. Both need a resume event
+  /// that the foreground activity will never receive. The playback gate
   /// keeps this paused until the vehicle releases it.
   void _handleCarRestrictionsChanged() {
     if (!mounted) return;
@@ -2225,10 +2224,6 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
     return completer.future;
   }
 
-  /// Handle back button press. In a Watch Together room this leaves the
-  /// player, not the room: the room stops waiting for this user, and a host's
-  /// media stops for everyone.
-  ///
   /// Still Watching interrupts an item mid-play, so Back only answers it. The
   /// Play Next prompt stands for a finished item, so Back leaves (#2686);
   /// the exit's shutdown cancels its countdown before any await.
@@ -2939,10 +2934,7 @@ class VideoPlayerScreenState extends State<VideoPlayerScreen>
         // `_seekToChapterWithFeedback` for the chaptered path.
         final seekDirection = classifyPlayerSkipKey(event.logicalKey);
         if (seekDirection != null) {
-          // Denied authority (a Watch Together room the viewer does not
-          // drive) still consumes the key: leaking it moves the playhead
-          // through the platform instead, which is exactly what authority is
-          // supposed to prevent.
+          // Consume denied seeks too, so the platform cannot move the playhead.
           if (_canControlPlayback()) {
             if (event is KeyDownEvent) {
               _skipByConfiguredStep(forward: seekDirection == MediaSeekDirection.forward);

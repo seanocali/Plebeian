@@ -1,5 +1,4 @@
-/// The theme picked in Settings > Appearance. Value names are the persisted ids.
+/// Persisted theme identifier retained for existing settings exports.
 enum AppTheme {
-  /// The app's own look, labelled "Default".
   standard,
 }

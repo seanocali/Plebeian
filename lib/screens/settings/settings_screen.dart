@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:plebeian/widgets/app_icon.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../focus/focus_memory_tracker.dart';
 import '../../focus/input_mode_tracker.dart';
@@ -19,7 +18,6 @@ import '../../providers/companion_remote_provider.dart';
 import '../../providers/hidden_libraries_provider.dart';
 import '../../providers/download_provider.dart';
 import '../../providers/libraries_provider.dart';
-import '../../services/donation_service.dart';
 import '../../services/download_storage_service.dart';
 import '../../services/file_picker_service.dart';
 import '../../services/saf_storage_service.dart';
@@ -91,7 +89,6 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   late final FocusMemoryTracker _focusTracker;
 
   // Focus tracking keys
-  static const _kDonate = 'donate';
   static const _kGeneral = 'general';
   static const _kAppearance = 'appearance';
   static const _kPlayback = 'playback';
@@ -143,11 +140,9 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   @override
   void focusActiveTabIfReady() {
     if (InputModeTracker.isKeyboardMode(context, listen: false)) {
-      _focusTracker.restoreFocus(fallbackKey: _topTileKey);
+      _focusTracker.restoreFocus(fallbackKey: _kGeneral);
     }
   }
-
-  static String get _topTileKey => DonationService.isEnabled ? _kDonate : _kGeneral;
 
   void _navigateToSidebar() {
     MainScreenFocusScope.focusSidebarOf(context);
@@ -202,7 +197,6 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
                   const SizedBox(height: 8),
                   SettingsGroup(
                     children: [
-                      if (DonationService.isEnabled) _buildDonateTile(),
                       _buildGeneralTile(),
                       _buildAppearanceTile(),
                       _buildPlaybackTile(),
@@ -254,22 +248,6 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
       title: t.settings.general,
       subtitle: t.settings.generalDescription,
       destinationBuilder: (context) => const GeneralSettingsScreen(),
-    );
-  }
-
-  Widget _buildDonateTile() {
-    return SettingNavigationTile(
-      focusNode: _focusTracker.get(_kDonate),
-      icon: Icons.favorite,
-      title: t.settings.supportDeveloper,
-      subtitle: t.settings.supportDeveloperDescription,
-      trailingIcon: Icons.open_in_new,
-      onTap: () async {
-        final url = Uri.parse(DonationService.donationUrl);
-        if (await canLaunchUrl(url)) {
-          await launchUrl(url, mode: LaunchMode.externalApplication);
-        }
-      },
     );
   }
 
@@ -403,7 +381,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
   }
 
   /// Standing answer to "why do my downloads stop when I leave the app" — also
-  /// what support can ask a user to read out without needing a log upload.
+  /// what support can ask a user to read out without exporting their logs.
   Widget _buildBackgroundDownloadsTile() {
     final diagnostics = _backgroundWorkDiagnostics;
     return ListenableBuilder(
@@ -491,13 +469,14 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
     return SettingsGroup(
       title: t.settings.advanced,
       children: [
-        SettingSwitchTile(
-          focusNode: _focusTracker.get(_kCrashReporting),
-          pref: settings.SettingsService.crashReporting,
-          icon: Icons.monitor,
-          title: t.settings.crashReporting,
-          subtitle: t.settings.crashReportingDescription,
-        ),
+        if (settings.SettingsService.crashReportingAvailable)
+          SettingSwitchTile(
+            focusNode: _focusTracker.get(_kCrashReporting),
+            pref: settings.SettingsService.crashReporting,
+            icon: Icons.monitor,
+            title: t.settings.crashReporting,
+            subtitle: t.settings.crashReportingDescription,
+          ),
         SettingSwitchTile(
           focusNode: _focusTracker.get(_kDebugLogging),
           pref: settings.SettingsService.enableDebugLogging,
@@ -516,7 +495,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
           focusNode: _focusTracker.get(_kViewLogs),
           icon: Icons.article,
           title: t.settings.viewLogs,
-          subtitle: t.settings.viewLogsDescription,
+          subtitle: t.logs.reportProblem,
           destinationBuilder: (context) => const LogsScreen(),
         ),
         SettingNavigationTile(
@@ -533,7 +512,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
           subtitle: t.settings.resetSettingsDescription,
           onTap: () => _showResetSettingsDialog(),
         ),
-        if (kDebugMode)
+        if (kDebugMode && settings.SettingsService.crashReportingAvailable)
           SettingNavigationTile(
             icon: Icons.error,
             title: 'Test Sentry',
@@ -542,7 +521,7 @@ class _SettingsScreenState extends State<SettingsScreen> with FocusableTab, Moun
               throw Exception("Example exception");
             },
           ),
-        if (kDebugMode)
+        if (kDebugMode && settings.SettingsService.crashReportingAvailable)
           SettingNavigationTile(
             icon: Icons.timer,
             title: 'Test ANR',

@@ -217,13 +217,13 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 
 	// Translations
 	@override String get title => '設定';
-	@override String get supportDeveloper => '贊助 Plebeian';
-	@override String get supportDeveloperDescription => '透過 Liberapay 捐款支持開發者';
 	@override String get language => '語言';
 	@override String get appearance => '外觀';
 	@override String get videoPlayback => '影片播放';
 	@override String get videoPlaybackDescription => '設定播放行為';
 	@override String get advanced => '進階';
+	@override String get moviePosterMode => '電影海報樣式';
+	@override String get moviePoster => '海報';
 	@override String get episodePosterMode => '單集海報樣式';
 	@override String get seriesPoster => '影集海報';
 	@override String get seasonPoster => '單季海報';
@@ -264,8 +264,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get alwaysKeepSidebarOpenDescription => '側邊欄保持展開狀態，內容區域自動調整';
 	@override String get showUnwatchedCount => '顯示未觀看數量';
 	@override String get showUnwatchedCountDescription => '在影集和單季上顯示未觀看的集數';
-	@override String get theme => '主題';
-	@override String get themeDefault => '預設';
 	@override String get trendyRoundCorners => '時髦圓角';
 	@override String get trendyRoundCornersDescription => '將海報、縮圖和側邊欄的邊角變為圓角';
 	@override String get showWatchedIndicators => '顯示已觀看指示';
@@ -339,7 +337,6 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get debugLogging => '偵錯日誌';
 	@override String get debugLoggingDescription => '啟用詳細日誌記錄以便進行疑難排解';
 	@override String get viewLogs => '查看日誌';
-	@override String get viewLogsDescription => '查看應用程式日誌記錄';
 	@override String get clearImageCache => '清除圖片快取';
 	@override String get clearImageCacheDescription => '清除已快取的封面圖片與縮圖。圖片在重新下載前載入速度可能較慢。';
 	@override String get clearImageCacheSuccess => '圖片快取已成功清除';
@@ -499,7 +496,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get showNavBarLabelsDescription => '在導覽列圖示下方顯示文字標籤';
 	@override String get startupSection => '啟動頁面';
 	@override String get showExploreTab => '顯示探索分頁';
-	@override String get showExploreTabDescription => '顯示探索分頁，其中包含來自 Plex Discover 和已連結追蹤服務的內容';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => '預設顯示最愛頻道';
 	@override String get liveTvDefaultFavoritesDescription => '開啟直播電視時僅顯示最愛頻道';
 	@override String get general => '一般';
@@ -977,9 +974,6 @@ class _Translations$messages$zh_Hant extends Translations$messages$zh {
 	@override String get serverBusyBody => '伺服器持續拒絕串流此檔案（HTTP 503）。伺服器可能正在重新啟動、忙碌中，或檔案所在的儲存裝置可能已離線。請稍後再試；若問題持續發生，請要求伺服器擁有者檢查伺服器及檔案所在的儲存裝置。';
 	@override String get playbackNotAllowedTitle => '不允許播放';
 	@override String get playbackNotAllowedBody => '伺服器拒絕串流此項目（HTTP 403）。此帳戶可能沒有播放權限，或伺服器可能只允許在其區域網路內播放。';
-	@override String get logsUploaded => '日誌已上傳';
-	@override String get logsUploadFailed => '上傳日誌失敗';
-	@override String get logId => '日誌 ID';
 	@override String get burnedSubtitlesUseMenu => '字幕已燒錄至此串流中。請從字幕選單變更字幕。';
 	@override String get noVideoUrl => '沒有可用的視訊 URL';
 	@override String get playbackNoMediaSources => '伺服器未傳回可播放的媒體來源';
@@ -1339,7 +1333,11 @@ class _Translations$logs$zh_Hant extends Translations$logs$zh {
 	// Translations
 	@override String get clearLogs => '清除日誌';
 	@override String get copyLogs => '複製日誌';
-	@override String get uploadLogs => '上傳日誌';
+	@override String get reportProblem => '回報問題';
+	@override String get saveLogs => '儲存記錄';
+	@override String get openIssue => '開啟 GitHub';
+	@override String get saved => '已儲存記錄';
+	@override String get reviewReport => 'GitHub 上的問題是公開的。附加檔案或貼上文字前，請檢查是否有個人資料。只有應用程式版本會自動填入。';
 }
 
 // Path: startup
@@ -1357,7 +1355,6 @@ class _Translations$startup$zh_Hant extends Translations$startup$zh {
 	@override String get hideDetails => '隱藏詳細資料';
 	@override String get copyDetails => '複製詳細資料';
 	@override String get detailsCopied => '詳細資料已複製到剪貼簿';
-	@override String get uploadDetails => '上傳詳細資料';
 	@override String get repairStorage => '修復儲存空間';
 	@override String get repairTitle => '修復已儲存的資料？';
 	@override String get repairBodyCommon => 'Plebeian 的設定檔已損壞且無法讀取。修復會將所有設定重設為預設值。';
@@ -2908,13 +2905,13 @@ extension on TranslationsZhHant {
 			'update.latestVersion' => '已安裝的版本為最新版本',
 			'update.checkFailed' => '無法檢查更新',
 			'settings.title' => '設定',
-			'settings.supportDeveloper' => '贊助 Plebeian',
-			'settings.supportDeveloperDescription' => '透過 Liberapay 捐款支持開發者',
 			'settings.language' => '語言',
 			'settings.appearance' => '外觀',
 			'settings.videoPlayback' => '影片播放',
 			'settings.videoPlaybackDescription' => '設定播放行為',
 			'settings.advanced' => '進階',
+			'settings.moviePosterMode' => '電影海報樣式',
+			'settings.moviePoster' => '海報',
 			'settings.episodePosterMode' => '單集海報樣式',
 			'settings.seriesPoster' => '影集海報',
 			'settings.seasonPoster' => '單季海報',
@@ -2955,8 +2952,6 @@ extension on TranslationsZhHant {
 			'settings.alwaysKeepSidebarOpenDescription' => '側邊欄保持展開狀態，內容區域自動調整',
 			'settings.showUnwatchedCount' => '顯示未觀看數量',
 			'settings.showUnwatchedCountDescription' => '在影集和單季上顯示未觀看的集數',
-			'settings.theme' => '主題',
-			'settings.themeDefault' => '預設',
 			'settings.trendyRoundCorners' => '時髦圓角',
 			'settings.trendyRoundCornersDescription' => '將海報、縮圖和側邊欄的邊角變為圓角',
 			'settings.showWatchedIndicators' => '顯示已觀看指示',
@@ -3030,7 +3025,6 @@ extension on TranslationsZhHant {
 			'settings.debugLogging' => '偵錯日誌',
 			'settings.debugLoggingDescription' => '啟用詳細日誌記錄以便進行疑難排解',
 			'settings.viewLogs' => '查看日誌',
-			'settings.viewLogsDescription' => '查看應用程式日誌記錄',
 			'settings.clearImageCache' => '清除圖片快取',
 			'settings.clearImageCacheDescription' => '清除已快取的封面圖片與縮圖。圖片在重新下載前載入速度可能較慢。',
 			'settings.clearImageCacheSuccess' => '圖片快取已成功清除',
@@ -3190,7 +3184,7 @@ extension on TranslationsZhHant {
 			'settings.showNavBarLabelsDescription' => '在導覽列圖示下方顯示文字標籤',
 			'settings.startupSection' => '啟動頁面',
 			'settings.showExploreTab' => '顯示探索分頁',
-			'settings.showExploreTabDescription' => '顯示探索分頁，其中包含來自 Plex Discover 和已連結追蹤服務的內容',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => '預設顯示最愛頻道',
 			'settings.liveTvDefaultFavoritesDescription' => '開啟直播電視時僅顯示最愛頻道',
 			'settings.general' => '一般',
@@ -3321,11 +3315,11 @@ extension on TranslationsZhHant {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision 版本',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision 圖層',
 			'fileInfo.baseLayerCompatibility' => '基礎圖層相容性',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC 位元串流',
 			'fileInfo.nalLengthSize' => 'NAL 長度大小',
 			'fileInfo.scalingMatrix' => '自訂縮放矩陣',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => '串流識別碼',
 			'fileInfo.streamIndex' => '串流索引',
 			'fileInfo.streamId' => '串流 ID',
@@ -3603,9 +3597,6 @@ extension on TranslationsZhHant {
 			'messages.serverBusyBody' => '伺服器持續拒絕串流此檔案（HTTP 503）。伺服器可能正在重新啟動、忙碌中，或檔案所在的儲存裝置可能已離線。請稍後再試；若問題持續發生，請要求伺服器擁有者檢查伺服器及檔案所在的儲存裝置。',
 			'messages.playbackNotAllowedTitle' => '不允許播放',
 			'messages.playbackNotAllowedBody' => '伺服器拒絕串流此項目（HTTP 403）。此帳戶可能沒有播放權限，或伺服器可能只允許在其區域網路內播放。',
-			'messages.logsUploaded' => '日誌已上傳',
-			'messages.logsUploadFailed' => '上傳日誌失敗',
-			'messages.logId' => '日誌 ID',
 			'messages.burnedSubtitlesUseMenu' => '字幕已燒錄至此串流中。請從字幕選單變更字幕。',
 			'messages.noVideoUrl' => '沒有可用的視訊 URL',
 			'messages.playbackNoMediaSources' => '伺服器未傳回可播放的媒體來源',
@@ -3835,14 +3826,14 @@ extension on TranslationsZhHant {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => '無法清空垃圾桶：${error}',
 			'libraries.analyzing' => ({required Object title}) => '正在分析「${title}」…',
 			'libraries.analysisStarted' => ({required Object title}) => '已開始分析「${title}」',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => '無法分析媒體庫：${error}',
 			'libraries.noLibrariesFound' => '找不到媒體庫',
 			'libraries.allLibrariesHidden' => '所有媒體庫都已隱藏',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => '已隱藏的媒體庫（${count}）',
 			'libraries.thisLibraryIsEmpty' => '此媒體庫為空',
 			'libraries.noItemsMatchFilters' => '沒有符合目前篩選條件的項目',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => '重設篩選條件',
 			'libraries.all' => '全部',
 			'libraries.clearAll' => '全部清除',
@@ -3950,7 +3941,11 @@ extension on TranslationsZhHant {
 			'hubDetail.noItemsFound' => '找不到項目',
 			'logs.clearLogs' => '清除日誌',
 			'logs.copyLogs' => '複製日誌',
-			'logs.uploadLogs' => '上傳日誌',
+			'logs.reportProblem' => '回報問題',
+			'logs.saveLogs' => '儲存記錄',
+			'logs.openIssue' => '開啟 GitHub',
+			'logs.saved' => '已儲存記錄',
+			'logs.reviewReport' => 'GitHub 上的問題是公開的。附加檔案或貼上文字前，請檢查是否有個人資料。只有應用程式版本會自動填入。',
 			'startup.failedTitle' => 'Plebeian 無法啟動',
 			'startup.failedBody' => '啟動期間發生問題。下方詳細資料可識別失敗的原因。',
 			'startup.failedBodyRepairable' => 'Plebeian 儲存的設定檔已損壞，必須先重建才能啟動。重試無法解決問題 — 請選擇「修復儲存空間」。',
@@ -3959,7 +3954,6 @@ extension on TranslationsZhHant {
 			'startup.hideDetails' => '隱藏詳細資料',
 			'startup.copyDetails' => '複製詳細資料',
 			'startup.detailsCopied' => '詳細資料已複製到剪貼簿',
-			'startup.uploadDetails' => '上傳詳細資料',
 			'startup.repairStorage' => '修復儲存空間',
 			'startup.repairTitle' => '修復已儲存的資料？',
 			'startup.repairBodyCommon' => 'Plebeian 的設定檔已損壞且無法讀取。修復會將所有設定重設為預設值。',
@@ -4349,11 +4343,11 @@ extension on TranslationsZhHant {
 			'downloads.includeSpecials' => '包含特別篇',
 			'downloads.howManyEpisodes' => '要下載多少集？',
 			'downloads.invalidEpisodeCount' => '請輸入有效的集數。',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => '保持同步',
 			'downloads.downloadOnce' => '下載一次',
 			'downloads.keepNUnwatched' => ({required Object count}) => '保留 ${count} 個未觀看項目',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => '編輯同步規則',
 			'downloads.removeSyncRule' => '刪除同步規則',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => '停止同步「${title}」？已下載的單集將會保留。',

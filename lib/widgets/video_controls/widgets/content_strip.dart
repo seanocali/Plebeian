@@ -37,7 +37,6 @@ class ContentStrip extends StatefulWidget {
   final bool showQueueTab;
   final Function(MediaItem)? onQueueItemSelected;
   final Future<void> Function(Duration position)? onSeekRequested;
-  final Function(Duration position)? onSeekCompleted;
 
   /// Whether to use dpad/focus-based navigation (TV mode).
   /// When true, no tab bar is shown — pages are navigated via UP/DOWN.
@@ -58,7 +57,6 @@ class ContentStrip extends StatefulWidget {
     this.showQueueTab = false,
     this.onQueueItemSelected,
     this.onSeekRequested,
-    this.onSeekCompleted,
     this.useFocusNavigation = false,
     this.onNavigateUp,
     this.onFocusActivity,
@@ -156,9 +154,6 @@ class ContentStripState extends State<ContentStrip> {
     if (!widget.canControl) return;
     final clamped = clampSeekPosition(widget.player, position);
     await (widget.onSeekRequested ?? widget.player.seek)(clamped);
-    if (mounted) {
-      widget.onSeekCompleted?.call(clamped);
-    }
   }
 
   int? _getCurrentQueueIndex() {

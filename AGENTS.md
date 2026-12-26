@@ -12,56 +12,30 @@ open, stop, list the open ones to the user, and do not publish. The user may
 waive a blocker only explicitly, in chat, by naming it. When a blocker is
 resolved, delete it from this list.
 
-1. **Bug reporting.** A working way to learn about crashes and bugs must exist.
-   That is either Sentry (a real `SENTRY_DSN` passed to release builds, with
-   reports verified to arrive) or a replacement such as an in-app "Report a
-   problem" that opens a pre-filled GitHub issue with logs attached. Until then:
-   - Release builds pass `ENABLE_SENTRY=true`
-     (`.github/workflows/build.yml`) but no DSN, so Sentry silently stays off.
-   - The "Crash reporting" switch in Settings → Advanced does nothing.
-   - The "Upload symbols to bugs.example.com" steps in `build.yml`, and
-     `scripts/upload-symbols.*`, point at a placeholder host.
+1. **Bug reporting.** Verify that Report a problem opens the Plebeian GitHub
+   bug form on the release channel, pre-fills the version, and lets a tester
+   attach reviewed diagnostics. Confirm a maintainer receives a test report.
+   Keep this open until the full reporting path is verified.
 
-2. **No placeholder servers.** The Plebeian server URL defaults to
-   `https://ice.example.com` (`lib/services/plebeian_server.dart`), so the
-   features that use it fail: log upload (`logs_screen.dart`), Discord posters
-   and the tracker OAuth proxy. Either host `server/` and set
-   `PLEBEIAN_SERVER_URL` in release builds, or remove those features from the
-   UI. Also remove the `example.com` entries in
-   `android/app/src/main/res/xml/network_security_config.xml` and
-   `lib/utils/certificate_trust.dart`. Check with:
-   `git grep -n "example\.com" -- lib android ios macos windows linux .github scripts server`
-   Hits in tests and doc comments are fine.
+3. **No dependence on upstream-owned accounts or hosts for distribution.**
+   Verify owner control of signing credentials and publisher identities for
+   each channel in use. Sweep for other references with `git grep -n "edde746"`.
+   Build-time dependencies on upstream libraries (mpv-build, mpv-android,
+   libdovi-builds) are fine. Anything that identifies the publisher, receives
+   user data, or serves update and release metadata must not use upstream accounts.
+   Keep the attribution in rule 5.
 
-3. **Money goes to the right person.** Donations still point to the upstream
-   author: `DonationService.donationUrl` (`liberapay.com/edde746`) and
-   `.github/FUNDING.yml`, while release builds pass `ENABLE_DONATIONS=true`.
-   Point them at the Plebeian owner's own account, or turn donations off.
-   Supporter in-app purchases (`SUPPORTER_MODE=iap`) must use products in the
-   owner's own App Store and Play accounts.
+4. **Privacy policy matches the shipping app.** Check the final build against
+   `PRIVACY.md`, including the optional GitHub report flow. Re-check it whenever
+   a feature that sends data is added or removed, including custom builds with
+   a crash-reporting destination.
 
-4. **No dependence on upstream-owned accounts or hosts for distribution.**
-   - The Sparkle appcast `releaseNotesLink` uses `gh-html.edde746.dev`
-     (`build.yml`).
-   - The winget identifier is `edde746.Plebeian` (`update-packages.yml`,
-     `README.md`). It must be a publisher ID the owner controls.
-   - Sweep for others with `git grep -n "edde746"`. Build-time dependencies on
-     upstream libraries (mpv-build, mpv-android, libdovi-builds) are fine.
-     Anything that identifies the publisher, receives user data, or serves
-     update and release metadata is not.
-
-5. **Privacy policy matches the shipping app.** `PRIVACY.md` must describe only
-   what the release actually does. It says Plebeian has no servers and sends the
-   developer no crash reports or logs, so rewrite it before releasing a build
-   with a `SENTRY_DSN` or `PLEBEIAN_SERVER_URL`. Re-check it whenever a feature
-   that sends data is added or removed.
-
-6. **GPL-3.0 compliance.** Keep the attribution to Plezy by edde746 (README and
+5. **GPL-3.0 compliance.** Keep the attribution to Plezy by edde746 (README and
    in-app About/licenses), keep `LICENSE`, and make sure the source for every
    published build is publicly available at its release tag. Never remove the
    upstream attribution.
 
-7. **No upstream branding.** Store listings, icons, screenshots, bundle and
+6. **No upstream branding.** Store listings, icons, screenshots, bundle and
    package IDs, and user-facing strings must say Plebeian, not Plezy, and must
    not use upstream accounts. Check with `git grep -n -i "plezy"`. The
-   attribution in rule 6 is the exception.
+   attribution in rule 5 is the exception.

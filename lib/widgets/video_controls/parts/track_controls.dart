@@ -248,7 +248,6 @@ extension _PlexVideoControlsTrackMethods on _PlexVideoControlsState {
       chaptersLoaded: _chaptersLoaded,
       trackControlsState: trackControlsState,
       onSeekRequested: widget.onSeekRequested,
-      onSeekCompleted: widget.onSeekCompleted,
       hideChaptersAndQueue: hideChaptersAndQueue,
     );
   }

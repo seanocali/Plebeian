@@ -216,13 +216,13 @@ class _Translations$settings$kk extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Баптаулар';
-	@override String get supportDeveloper => 'Plebeian жобасын қолдау';
-	@override String get supportDeveloperDescription => 'Дамытуды қаржыландыру үшін Liberapay арқылы демеушілік жасаңыз';
 	@override String get language => 'Тіл';
 	@override String get appearance => 'Сыртқы келбеті';
 	@override String get videoPlayback => 'Видеоны ойнату';
 	@override String get videoPlaybackDescription => 'Ойнату параметрлерін реттеңіз';
 	@override String get advanced => 'Кеңейтілген';
+	@override String get moviePosterMode => 'Фильм постерінің стилі';
+	@override String get moviePoster => 'Постер';
 	@override String get episodePosterMode => 'Бөлім постерінің стилі';
 	@override String get seriesPoster => 'Сериал постері';
 	@override String get seasonPoster => 'Маусым постері';
@@ -263,8 +263,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Бүйірлік мәзір ашық күйінде қалады, мазмұн аймағы соған бейімделеді';
 	@override String get showUnwatchedCount => 'Көрілмегендер санын көрсету';
 	@override String get showUnwatchedCountDescription => 'Сериалдар мен маусымдарда көрілмеген бөлімдер санын көрсету';
-	@override String get theme => 'Тақырып';
-	@override String get themeDefault => 'Әдепкі';
 	@override String get trendyRoundCorners => 'Сәнді дөңгелек бұрыштар';
 	@override String get trendyRoundCornersDescription => 'Постерлердің, нобайлардың және бүйірлік мәзірдің бұрыштарын дөңгелектеу';
 	@override String get showWatchedIndicators => 'Көрілген белгілерді көрсету';
@@ -338,7 +336,6 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get debugLogging => 'Жөндеу журналы';
 	@override String get debugLoggingDescription => 'Мәселелерді шешу үшін толық журнал жүргізуді қосу';
 	@override String get viewLogs => 'Журналдарды көру';
-	@override String get viewLogsDescription => 'Қолданба журналдарын көру';
 	@override String get clearImageCache => 'Сурет кэшін тазалау';
 	@override String get clearImageCacheDescription => 'Кэштелген мұқабалар мен нобайларды тазалау. Қайта жүктелгенше суреттер баяу ашылуы мүмкін.';
 	@override String get clearImageCacheSuccess => 'Сурет кэші сәтті тазаланды';
@@ -498,7 +495,7 @@ class _Translations$settings$kk extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Навигация белгішелерінің астында мәтінді көрсету';
 	@override String get startupSection => 'Бастапқы бөлім';
 	@override String get showExploreTab => '«Шолу» қойындысын көрсету';
-	@override String get showExploreTabDescription => 'Plex шолуынан және қосылған трекерлерден алынған контенті бар «Шолу» қойындысын көрсету';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Тікелей TV-де таңдаулы арналарды әдепкі ету';
 	@override String get liveTvDefaultFavoritesDescription => 'Тікелей TV ашылғанда тек таңдаулы арналарды көрсету';
 	@override String get general => 'Жалпы';
@@ -980,9 +977,6 @@ class _Translations$messages$kk extends Translations$messages$en {
 	@override String get serverBusyBody => 'Сервер бұл файлды ағынмен жіберуден қайта-қайта бас тартты (HTTP 503). Ол қайта іске қосылып, бос емес болуы немесе файл сақталған қойма офлайн болуы мүмкін. Сәлден соң қайталап көріңіз — бұл жалғаса берсе, сервер иесінен серверді және файл қоймасын тексеруін сұраңыз.';
 	@override String get playbackNotAllowedTitle => 'Ойнатуға рұқсат жоқ';
 	@override String get playbackNotAllowedBody => 'Сервер бұл элементті ағынмен жіберуден бас тартты (HTTP 403). Тіркелгіңізде оны ойнатуға рұқсат болмауы мүмкін немесе сервер ойнатуға тек өзінің жергілікті желісінде рұқсат беруі мүмкін.';
-	@override String get logsUploaded => 'Журналдар жүктелді';
-	@override String get logsUploadFailed => 'Журналдарды жүктеу мүмкін болмады';
-	@override String get logId => 'Журнал ID-сі';
 	@override String get burnedSubtitlesUseMenu => 'Субтитрлер бұл ағынға кіріктірілген. Оларды субтитр мәзірінен өзгертіңіз.';
 	@override String get noVideoUrl => 'Бейне URL-і қолжетімді емес';
 	@override String get playbackNoMediaSources => 'Сервер ойнатуға болатын медиа көздерін қайтармады';
@@ -1343,7 +1337,11 @@ class _Translations$logs$kk extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Журналдарды тазалау';
 	@override String get copyLogs => 'Журналдарды көшіру';
-	@override String get uploadLogs => 'Журналдарды жүктеу';
+	@override String get reportProblem => 'Мәселе туралы хабарлау';
+	@override String get saveLogs => 'Журналдарды сақтау';
+	@override String get openIssue => 'GitHub ашу';
+	@override String get saved => 'Журналдар сақталды';
+	@override String get reviewReport => 'GitHub есептері жалпыға ашық. Файлды тіркемес бұрын немесе мәтінді қоймас бұрын жеке деректерді тексеріңіз. Тек қолданба нұсқасы автоматты түрде толтырылады.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$kk extends Translations$startup$en {
 	@override String get hideDetails => 'Мәліметтерді жасыру';
 	@override String get copyDetails => 'Мәліметтерді көшіру';
 	@override String get detailsCopied => 'Мәліметтер алмасу буферіне көшірілді';
-	@override String get uploadDetails => 'Мәліметтерді жүктеп жіберу';
 	@override String get repairStorage => 'Сақтауды қалпына келтіру';
 	@override String get repairTitle => 'Сақталған деректер қалпына келтірілсін бе?';
 	@override String get repairBodyCommon => 'Plebeian баптаулар файлы зақымдалған және оқылмайды. Қалпына келтіру барлық баптауды әдепкі мәнге қайтарады.';
@@ -2918,13 +2915,13 @@ extension on TranslationsKk {
 			'update.latestVersion' => 'Сізде ең соңғы нұсқа орнатылған',
 			'update.checkFailed' => 'Жаңартуларды тексеру мүмкін болмады',
 			'settings.title' => 'Баптаулар',
-			'settings.supportDeveloper' => 'Plebeian жобасын қолдау',
-			'settings.supportDeveloperDescription' => 'Дамытуды қаржыландыру үшін Liberapay арқылы демеушілік жасаңыз',
 			'settings.language' => 'Тіл',
 			'settings.appearance' => 'Сыртқы келбеті',
 			'settings.videoPlayback' => 'Видеоны ойнату',
 			'settings.videoPlaybackDescription' => 'Ойнату параметрлерін реттеңіз',
 			'settings.advanced' => 'Кеңейтілген',
+			'settings.moviePosterMode' => 'Фильм постерінің стилі',
+			'settings.moviePoster' => 'Постер',
 			'settings.episodePosterMode' => 'Бөлім постерінің стилі',
 			'settings.seriesPoster' => 'Сериал постері',
 			'settings.seasonPoster' => 'Маусым постері',
@@ -2965,8 +2962,6 @@ extension on TranslationsKk {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Бүйірлік мәзір ашық күйінде қалады, мазмұн аймағы соған бейімделеді',
 			'settings.showUnwatchedCount' => 'Көрілмегендер санын көрсету',
 			'settings.showUnwatchedCountDescription' => 'Сериалдар мен маусымдарда көрілмеген бөлімдер санын көрсету',
-			'settings.theme' => 'Тақырып',
-			'settings.themeDefault' => 'Әдепкі',
 			'settings.trendyRoundCorners' => 'Сәнді дөңгелек бұрыштар',
 			'settings.trendyRoundCornersDescription' => 'Постерлердің, нобайлардың және бүйірлік мәзірдің бұрыштарын дөңгелектеу',
 			'settings.showWatchedIndicators' => 'Көрілген белгілерді көрсету',
@@ -3040,7 +3035,6 @@ extension on TranslationsKk {
 			'settings.debugLogging' => 'Жөндеу журналы',
 			'settings.debugLoggingDescription' => 'Мәселелерді шешу үшін толық журнал жүргізуді қосу',
 			'settings.viewLogs' => 'Журналдарды көру',
-			'settings.viewLogsDescription' => 'Қолданба журналдарын көру',
 			'settings.clearImageCache' => 'Сурет кэшін тазалау',
 			'settings.clearImageCacheDescription' => 'Кэштелген мұқабалар мен нобайларды тазалау. Қайта жүктелгенше суреттер баяу ашылуы мүмкін.',
 			'settings.clearImageCacheSuccess' => 'Сурет кэші сәтті тазаланды',
@@ -3200,7 +3194,7 @@ extension on TranslationsKk {
 			'settings.showNavBarLabelsDescription' => 'Навигация белгішелерінің астында мәтінді көрсету',
 			'settings.startupSection' => 'Бастапқы бөлім',
 			'settings.showExploreTab' => '«Шолу» қойындысын көрсету',
-			'settings.showExploreTabDescription' => 'Plex шолуынан және қосылған трекерлерден алынған контенті бар «Шолу» қойындысын көрсету',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Тікелей TV-де таңдаулы арналарды әдепкі ету',
 			'settings.liveTvDefaultFavoritesDescription' => 'Тікелей TV ашылғанда тек таңдаулы арналарды көрсету',
 			'settings.general' => 'Жалпы',
@@ -3331,11 +3325,11 @@ extension on TranslationsKk {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision нұсқасы',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision қабаттары',
 			'fileInfo.baseLayerCompatibility' => 'Базалық қабат үйлесімділігі',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC бит ағыны',
 			'fileInfo.nalLengthSize' => 'NAL ұзындық өлшемі',
 			'fileInfo.scalingMatrix' => 'Теңшелетін масштабтау матрицасы',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Ағын идентификаторы',
 			'fileInfo.streamIndex' => 'Ағын индексі',
 			'fileInfo.streamId' => 'Ағын ID',
@@ -3613,9 +3607,6 @@ extension on TranslationsKk {
 			'messages.serverBusyBody' => 'Сервер бұл файлды ағынмен жіберуден қайта-қайта бас тартты (HTTP 503). Ол қайта іске қосылып, бос емес болуы немесе файл сақталған қойма офлайн болуы мүмкін. Сәлден соң қайталап көріңіз — бұл жалғаса берсе, сервер иесінен серверді және файл қоймасын тексеруін сұраңыз.',
 			'messages.playbackNotAllowedTitle' => 'Ойнатуға рұқсат жоқ',
 			'messages.playbackNotAllowedBody' => 'Сервер бұл элементті ағынмен жіберуден бас тартты (HTTP 403). Тіркелгіңізде оны ойнатуға рұқсат болмауы мүмкін немесе сервер ойнатуға тек өзінің жергілікті желісінде рұқсат беруі мүмкін.',
-			'messages.logsUploaded' => 'Журналдар жүктелді',
-			'messages.logsUploadFailed' => 'Журналдарды жүктеу мүмкін болмады',
-			'messages.logId' => 'Журнал ID-сі',
 			'messages.burnedSubtitlesUseMenu' => 'Субтитрлер бұл ағынға кіріктірілген. Оларды субтитр мәзірінен өзгертіңіз.',
 			'messages.noVideoUrl' => 'Бейне URL-і қолжетімді емес',
 			'messages.playbackNoMediaSources' => 'Сервер ойнатуға болатын медиа көздерін қайтармады',
@@ -3845,14 +3836,14 @@ extension on TranslationsKk {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Себетті тазалау мүмкін болмады: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" талдануда...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" үшін талдау басталды',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Талдау жасау мүмкін болмады: ${error}',
 			'libraries.noLibrariesFound' => 'Кітапханалар табылмады',
 			'libraries.allLibrariesHidden' => 'Барлық кітапханалар жасырылған',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Жасырын кітапханалар (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Бұл кітапхана бос',
 			'libraries.noItemsMatchFilters' => 'Фильтрлерге сәйкес элементтер табылмады',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Фильтрлерді қалпына келтіру',
 			'libraries.all' => 'Барлығы',
 			'libraries.clearAll' => 'Барлығын тазалау',
@@ -3960,7 +3951,11 @@ extension on TranslationsKk {
 			'hubDetail.noItemsFound' => 'Элементтер табылмады',
 			'logs.clearLogs' => 'Журналдарды тазалау',
 			'logs.copyLogs' => 'Журналдарды көшіру',
-			'logs.uploadLogs' => 'Журналдарды жүктеу',
+			'logs.reportProblem' => 'Мәселе туралы хабарлау',
+			'logs.saveLogs' => 'Журналдарды сақтау',
+			'logs.openIssue' => 'GitHub ашу',
+			'logs.saved' => 'Журналдар сақталды',
+			'logs.reviewReport' => 'GitHub есептері жалпыға ашық. Файлды тіркемес бұрын немесе мәтінді қоймас бұрын жеке деректерді тексеріңіз. Тек қолданба нұсқасы автоматты түрде толтырылады.',
 			'startup.failedTitle' => 'Plebeian іске қосылмады',
 			'startup.failedBody' => 'Іске қосу кезінде қате орын алды. Төмендегі мәліметтер ненің сәтсіз аяқталғанын көрсетеді.',
 			'startup.failedBodyRepairable' => 'Plebeian сақталған баптаулар файлы зақымдалған және Plebeian іске қосылмас бұрын оны қайта құру қажет. Қайталау көмектеспейді — «Сақтауды қалпына келтіру» тармағын таңдаңыз.',
@@ -3969,7 +3964,6 @@ extension on TranslationsKk {
 			'startup.hideDetails' => 'Мәліметтерді жасыру',
 			'startup.copyDetails' => 'Мәліметтерді көшіру',
 			'startup.detailsCopied' => 'Мәліметтер алмасу буферіне көшірілді',
-			'startup.uploadDetails' => 'Мәліметтерді жүктеп жіберу',
 			'startup.repairStorage' => 'Сақтауды қалпына келтіру',
 			'startup.repairTitle' => 'Сақталған деректер қалпына келтірілсін бе?',
 			'startup.repairBodyCommon' => 'Plebeian баптаулар файлы зақымдалған және оқылмайды. Қалпына келтіру барлық баптауды әдепкі мәнге қайтарады.',
@@ -4359,11 +4353,11 @@ extension on TranslationsKk {
 			'downloads.includeSpecials' => 'Арнайы бөлімдерді қосу',
 			'downloads.howManyEpisodes' => 'Қанша бөлім?',
 			'downloads.invalidEpisodeCount' => 'Дұрыс бөлім санын енгізіңіз.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Синхрондалған күйде ұстау',
 			'downloads.downloadOnce' => 'Бір рет жүктеу',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} көрілмеген бөлімді сақтау',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Синхрондау ережесін өңдеу',
 			'downloads.removeSyncRule' => 'Синхрондау ережесін өшіру',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => '"${title}" синхрондауы тоқтатылсын ба? Жүктелген бөлімдер сақталады.',

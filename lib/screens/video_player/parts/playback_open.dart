@@ -78,7 +78,7 @@ class _MediaOpenResult {
 }
 
 /// Start position for a fresh open, in precedence order: an explicit
-/// caller request (version switch, stream recovery, Watch Together), the
+/// caller request (version switch or stream recovery), the
 /// shuffle-starts-from-beginning override (#2303), locally tracked offline
 /// progress, then the server-side view offset.
 Duration? resolveOpenResumePosition({
@@ -955,10 +955,9 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
   ///
   /// The initial start flow ([_startPlayback]) and the in-place reload flow
   /// ([_reloadMediaInPlace]) both run this sequence; caller-specific
-  /// choreography (session commit boundary, Watch Together attach/detach,
-  /// progress-tracker teardown, per-screen service setup) stays in the
-  /// callers and runs through the hooks below at its original position in
-  /// the sequence. Deliberate per-flow differences are explicit parameters —
+  /// session commits, tracker teardown and service setup stay in the
+  /// callers. Each runs through a hook at its original point in the sequence.
+  /// Deliberate per-flow differences are explicit parameters —
   /// nothing here may silently unify them.
   ///
   /// Returns false when a staleness guard or hook aborted the flow (the start
@@ -982,8 +981,7 @@ extension _VideoPlayerOpenMethods on VideoPlayerScreenState {
     // the previous item at open time.
     required bool isLocalMedia,
     // Staleness check used at the shared guard points and as
-    // [_openMediaOnPlayer]'s shouldContinue. start: attempt.isCurrent +
-    // Watch Together lease; reload: attempt.isCurrent + room lease.
+    // [_openMediaOnPlayer]'s shouldContinue during startup and reload.
     required bool Function() isCurrent,
     // The attempt's armed open outcome: every startup waiter below (frame-rate
     // startup gate, sidecar guard) derives from it, so a failed or aborted

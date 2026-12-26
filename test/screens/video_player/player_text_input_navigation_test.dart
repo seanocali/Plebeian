@@ -251,6 +251,7 @@ void main() {
   // sheet stage and runs the exit pipeline instead.
   testWidgets('the player screen resolves its own sheet host before exiting', (tester) async {
     resetSharedPreferencesForTest();
+    useMockMpvPlayer();
     SettingsService.resetForTesting();
     await SettingsService.getInstance();
 

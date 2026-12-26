@@ -3,7 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plebeian/database/tvos_database_recovery_store.dart';
 import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/main.dart';
+import 'package:plebeian/screens/auth/plex_pin_auth_flow.dart';
 import 'package:plebeian/screens/auth_screen.dart';
+import 'package:plebeian/utils/platform_detector.dart';
 import 'package:plebeian/services/base_shared_preferences_service.dart';
 
 import '../test_helpers/prefs.dart';
@@ -69,6 +71,66 @@ void main() {
     expect(find.text(t.auth.signInWithPlex), findsOneWidget);
     expect(find.text(t.auth.connectToMediaBrowser(product: 'Jellyfin')), findsOneWidget);
     expect(find.text(t.auth.connectToMediaBrowser(product: 'Emby')), findsOneWidget);
+  });
+
+  testWidgets('Apple TV starts at the provider choices with Plex pairing as the first action', (tester) async {
+    TvDetectionService.debugSetAppleTVOverride(true);
+    addTearDown(() => TvDetectionService.debugSetAppleTVOverride(null));
+    await tester.pumpWidget(TranslationProvider(child: const MaterialApp(home: AuthScreen(initializeServices: false))));
+    await tester.pump();
+    expect(find.text(t.auth.signInWithPlex), findsOneWidget);
+    expect(find.text(t.auth.connectToMediaBrowser(product: 'Jellyfin')), findsOneWidget);
+    expect(find.text(t.auth.connectToMediaBrowser(product: 'Emby')), findsOneWidget);
+    expect(find.text(t.auth.useBrowser), findsNothing);
+    expect(find.text(t.auth.showQRCode), findsNothing);
+
+    final flow = tester.widget<PlexPinAuthFlow>(find.byType(PlexPinAuthFlow));
+    var pairingStarted = false;
+    final actions = OverlayEntry(
+      builder: (context) => Material(
+        child: flow.initialButtonsBuilder!(
+          context,
+          () => fail('TV pairing launched a browser'),
+          () => pairingStarted = true,
+          false,
+        ),
+      ),
+    );
+    Overlay.of(tester.element(find.byType(PlexPinAuthFlow))).insert(actions);
+    await tester.pump();
+    await tester.tap(find.text(t.auth.signInWithPlex).hitTestable().last);
+    await tester.pump();
+    actions.remove();
+    actions.dispose();
+    expect(pairingStarted, isTrue);
+  });
+
+  testWidgets('all three providers fit narrow screens with large text', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          home: MediaQuery(
+            data: const MediaQueryData(size: Size(320, 568), textScaler: TextScaler.linear(1.6)),
+            child: const AuthScreen(initializeServices: false),
+          ),
+        ),
+      ),
+    );
+    final choices = [
+      find.text(t.auth.signInWithPlex),
+      find.text(t.auth.connectToMediaBrowser(product: 'Jellyfin')),
+      find.text(t.auth.connectToMediaBrowser(product: 'Emby')),
+    ];
+    for (final label in choices) {
+      await tester.ensureVisible(label);
+      await tester.pump();
+      expect(label.hitTestable(), findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('fresh AuthScreen has normal actions without recovery notice', (tester) async {

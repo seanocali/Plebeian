@@ -3,39 +3,18 @@ import 'dart:async';
 import 'package:dart_discord_presence/dart_discord_presence.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:plebeian/media/ids.dart';
-import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/media/media_kind.dart';
-import 'package:plebeian/media/media_server_client.dart';
-import 'package:plebeian/media/server_capabilities.dart';
 import 'package:plebeian/services/discord_rpc_service.dart';
 
 import '../test_helpers/discord_rpc_fakes.dart';
 import '../test_helpers/media_items.dart';
 
 void main() {
-  group('posterCacheExpiryFromResponse', () {
-    final receivedAt = DateTime.utc(2026, 7, 12, 12);
-
-    test('honors the relay-provided expiry', () {
-      expect(
-        posterCacheExpiryFromResponse({'expiresIn': 90}, receivedAt: receivedAt),
-        receivedAt.add(const Duration(seconds: 90)),
-      );
-    });
-
-    test('treats a non-positive relay expiry as immediately expired', () {
-      expect(posterCacheExpiryFromResponse({'expiresIn': 0}, receivedAt: receivedAt), receivedAt);
-    });
-
-    test('retains the legacy fallback for older or invalid relays', () {
-      final fallback = receivedAt.add(const Duration(hours: 3));
-
-      expect(posterCacheExpiryFromResponse({'url': '/posters/a.png'}, receivedAt: receivedAt), fallback);
-      expect(posterCacheExpiryFromResponse({'expiresIn': '90'}, receivedAt: receivedAt), fallback);
-      expect(posterCacheExpiryFromResponse({'expiresIn': 1 << 62}, receivedAt: receivedAt), fallback);
-    });
-  });
+  test('builds without a Discord application ID cannot start presence', () async {
+    expect(DiscordRPCService.isAvailable, isFalse);
+    await DiscordRPCService.instance.setEnabled(true);
+    expect(DiscordRPCService.instance.isEnabled, isFalse);
+  }, skip: const String.fromEnvironment('DISCORD_APPLICATION_ID').isNotEmpty);
 
   group('DiscordRPCService reconnect lifecycle', () {
     List<FakeDiscordRPC> clients = [];
@@ -210,7 +189,7 @@ void main() {
           durationMs: 211000,
         );
 
-        unawaited(rpcService.startPlayback(track, _NoopClient()));
+        unawaited(rpcService.startPlayback(track));
         async.flushMicrotasks();
 
         final presence = clients.single.presences.single;
@@ -229,7 +208,7 @@ void main() {
         final rpcService = connectedService(async);
         final movie = testMediaItem(kind: MediaKind.movie, title: 'Heat', year: 1995, studio: 'Warner Bros.');
 
-        unawaited(rpcService.startPlayback(movie, _NoopClient()));
+        unawaited(rpcService.startPlayback(movie));
         async.flushMicrotasks();
 
         final presence = clients.single.presences.single;
@@ -252,7 +231,7 @@ void main() {
         final client = clients.single;
         final track = testMediaItem(kind: MediaKind.track, title: 'Beautiful Again', durationMs: 211000);
 
-        unawaited(rpcService.startPlayback(track, _NoopClient()));
+        unawaited(rpcService.startPlayback(track));
         unawaited(rpcService.pausePlayback());
         async.flushMicrotasks();
         expect(client.presences, isEmpty);
@@ -274,7 +253,7 @@ void main() {
         final client = clients.single;
         final movie = testMediaItem(kind: MediaKind.movie, title: 'Heat', durationMs: 10200000);
 
-        unawaited(rpcService.startPlayback(movie, _NoopClient()));
+        unawaited(rpcService.startPlayback(movie));
         async.flushMicrotasks();
         expect(client.presences.single.details, 'Heat');
 
@@ -296,21 +275,4 @@ void main() {
       });
     });
   });
-}
-
-class _NoopClient implements MediaServerClient {
-  @override
-  MediaBackend get backend => MediaBackend.plex;
-
-  @override
-  ServerCapabilities get capabilities => ServerCapabilities.plex;
-
-  @override
-  ServerId get serverId => ServerId('server-1');
-
-  @override
-  String? get serverName => 'Server';
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

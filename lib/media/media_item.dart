@@ -520,11 +520,15 @@ sealed class MediaItem with _$MediaItem {
   }
 
   /// Returns the appropriate poster path based on episode poster mode.
-  String? posterThumb({EpisodePosterMode mode = EpisodePosterMode.seriesPoster, bool mixedHubContext = false}) {
+  String? posterThumb({
+    EpisodePosterMode mode = EpisodePosterMode.seriesPoster,
+    bool mixedHubContext = false,
+    bool movieThumbnails = false,
+  }) {
     if (kind == MediaKind.episode) {
       switch (mode) {
         case EpisodePosterMode.episodeThumbnail:
-          return thumbPath;
+          return mixedHubContext ? thumbPath ?? grandparentArtPath ?? grandparentThumbPath : thumbPath;
         case EpisodePosterMode.seasonPoster:
           return parentThumbPath ?? grandparentThumbPath ?? thumbPath;
         case EpisodePosterMode.seriesPoster:
@@ -543,9 +547,8 @@ sealed class MediaItem with _$MediaItem {
     // thumb; the movie branches below would prefer art that rarely exists.
     if (kind == MediaKind.clip || _isPlexHomeVideo) return thumbPath ?? artPath;
 
-    if (mixedHubContext &&
-        mode == EpisodePosterMode.episodeThumbnail &&
-        (kind == MediaKind.movie || kind == MediaKind.show)) {
+    if (kind == MediaKind.movie && movieThumbnails) return resolvedBackdropPaths.firstOrNull ?? thumbPath;
+    if (kind == MediaKind.show && mixedHubContext && mode == EpisodePosterMode.episodeThumbnail) {
       return artPath ?? thumbPath;
     }
 
@@ -554,27 +557,38 @@ sealed class MediaItem with _$MediaItem {
 
   /// Secondary poster path to try when [posterThumb] returns an image URL that
   /// exists syntactically but the server cannot serve it.
-  String? posterThumbFallback({EpisodePosterMode mode = EpisodePosterMode.seriesPoster, bool mixedHubContext = false}) {
+  String? posterThumbFallback({
+    EpisodePosterMode mode = EpisodePosterMode.seriesPoster,
+    bool mixedHubContext = false,
+    bool movieThumbnails = false,
+  }) {
     final String? fallback;
-    if (kind == MediaKind.track) {
+    if (mixedHubContext && mode == EpisodePosterMode.episodeThumbnail && kind == MediaKind.episode) {
+      fallback = grandparentArtPath ?? grandparentThumbPath;
+    } else if (movieThumbnails && kind == MediaKind.movie && !_isPlexHomeVideo) {
+      fallback = thumbPath;
+    } else if (kind == MediaKind.track) {
       fallback = parentThumbPath;
     } else if (kind == MediaKind.episode && mode == EpisodePosterMode.seasonPoster) {
       fallback = grandparentThumbPath ?? thumbPath;
     } else {
       return null;
     }
-    return fallback != null && fallback != posterThumb(mode: mode, mixedHubContext: mixedHubContext) ? fallback : null;
+    if (fallback == null) return null;
+    final primary = posterThumb(mode: mode, mixedHubContext: mixedHubContext, movieThumbnails: movieThumbnails);
+    return fallback != primary ? fallback : null;
   }
 
   /// True when the item should render in 16:9.
-  bool usesWideAspectRatio(EpisodePosterMode mode, {bool mixedHubContext = false}) {
+  bool usesWideAspectRatio(EpisodePosterMode mode, {bool mixedHubContext = false, bool movieThumbnails = false}) {
     if (kind == MediaKind.clip || _isPlexHomeVideo) return true;
+    if (kind == MediaKind.movie) return movieThumbnails;
     if (kind == MediaKind.episode && mode == EpisodePosterMode.episodeThumbnail) {
       return true;
     }
     if (mixedHubContext &&
         mode == EpisodePosterMode.episodeThumbnail &&
-        (kind == MediaKind.movie || kind == MediaKind.show || kind == MediaKind.season)) {
+        (kind == MediaKind.show || kind == MediaKind.season)) {
       return true;
     }
     return false;
@@ -583,9 +597,10 @@ sealed class MediaItem with _$MediaItem {
   /// The card silhouette this item renders with. Music items (artist/album/
   /// track) are square; everything else folds in the [usesWideAspectRatio]
   /// wide-vs-poster decision, so the two can never disagree.
-  CardShape cardShape(EpisodePosterMode mode, {bool mixedHubContext = false}) {
+  CardShape cardShape(EpisodePosterMode mode, {bool mixedHubContext = false, bool movieThumbnails = false}) {
     if (kind.isMusic) return CardShape.square;
-    return usesWideAspectRatio(mode, mixedHubContext: mixedHubContext) ? CardShape.wide : CardShape.poster;
+    final wide = usesWideAspectRatio(mode, mixedHubContext: mixedHubContext, movieThumbnails: movieThumbnails);
+    return wide ? CardShape.wide : CardShape.poster;
   }
 
   /// Every own-item backdrop in Jellyfin display order. Older persisted

@@ -573,5 +573,5 @@ class _RequestScope {
 }
 
 /// Shared [MediaServerHttpClient] instance for ad-hoc requests (update checks,
-/// log uploads, image fetches, etc). No base URL or default Plex headers.
+/// image fetches, etc). No base URL or default Plex headers.
 final httpClient = MediaServerHttpClient();

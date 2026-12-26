@@ -10,6 +10,7 @@ import '../../i18n/strings.g.dart';
 import '../../media/lyrics.dart';
 import '../../screens/libraries/state_messages.dart';
 import '../../services/music/music_playback_service.dart';
+import '../../theme/media_colors.dart';
 import '../../theme/mono_tokens.dart';
 
 /// Lyrics pane for the now-playing screen (swapped in over the artwork).
@@ -283,6 +284,7 @@ class _LyricsViewState extends State<LyricsView> {
     final line = lyrics.lines[index];
     final isActive = lyrics.synced && index == _activeIndex;
     final isFocusedLine = showFocus && lyrics.synced && index == _focusedLine;
+    final normalColor = lyrics.synced ? tk.textMuted : tk.text;
 
     final text = Text(
       line.text.isEmpty ? '…' : line.text,
@@ -290,8 +292,8 @@ class _LyricsViewState extends State<LyricsView> {
       style: TextStyle(
         fontSize: 18,
         height: 1.4,
-        fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
-        color: isActive || !lyrics.synced ? tk.text : tk.textMuted,
+        fontWeight: isActive ? FontWeight.w700 : FontWeight.w400,
+        color: isActive ? MediaColors.focus(context) : normalColor,
       ),
     );
 

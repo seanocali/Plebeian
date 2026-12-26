@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 # Usage: upload-symbols.ps1 <platform> [source-root]
 # Env: SENTRY_AUTH_TOKEN or BUGS_ADMIN_TOKEN (required unless BUGS_UPLOAD_DRY_RUN is set)
-#      SENTRY_URL or BUGS_URL (default https://bugs.example.com)
+#      SENTRY_URL or BUGS_URL (required for uploads)
 # Platforms: windows-x64 | windows-arm64
 param(
     [Parameter(Mandatory = $true)]

@@ -5,8 +5,8 @@
   <project_license>GPL-3.0-only</project_license>
   <name>Plebeian</name>
   <summary>Watch and listen to your Plex, Jellyfin, and Emby libraries</summary>
-  <developer id="com.edde746">
-    <name>edde746</name>
+  <developer id="io.github.seanocali">
+    <name>seanocali</name>
   </developer>
   <description>
     <p>Plebeian is a media client for Plex, Jellyfin, and Emby servers. Browse your

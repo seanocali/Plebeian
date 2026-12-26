@@ -39,14 +39,16 @@ function New-AppxManifest {
         [Parameter(Mandatory)][string]$Architecture
     )
 
-    # Copied verbatim from the reserved product's identity page in Partner
-    # Center; Store validation rejects the upload if any of the three differs by
-    # a single character. Together they yield package family name
-    # edde746.Plebeian_13q3sv6jzathm. Identity/@Name is also constrained to
-    # '[-.A-Za-z0-9]+' by the schema, so it can never carry an underscore.
-    $IdentityName = "edde746.Plebeian"
-    $Publisher = "CN=AA9C53CB-AD3C-48DA-B3E3-D1E8986D4E25"
-    $PublisherDisplayName = "edde746"
+    # Use the Plebeian product identity from Partner Center for both architectures.
+    $IdentityName = $env:MSIX_IDENTITY_NAME
+    $Publisher = $env:MSIX_PUBLISHER
+    $PublisherDisplayName = $env:MSIX_PUBLISHER_DISPLAY_NAME
+    if ($IdentityName -notmatch '^[-.A-Za-z0-9]{3,50}$' -or $Publisher -notmatch '^CN=.+' -or
+        [string]::IsNullOrWhiteSpace($PublisherDisplayName)) {
+        throw "Set MSIX_IDENTITY_NAME, MSIX_PUBLISHER (CN=...), and MSIX_PUBLISHER_DISPLAY_NAME from Partner Center."
+    }
+    $Publisher = [Security.SecurityElement]::Escape($Publisher)
+    $PublisherDisplayName = [Security.SecurityElement]::Escape($PublisherDisplayName)
 
     # One template for both architectures, which can therefore not drift apart;
     # ProcessorArchitecture is the only difference between them.

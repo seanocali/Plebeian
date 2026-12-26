@@ -1,3 +1,4 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plebeian/widgets/app_icon.dart';
 import '../../widgets/focused_scroll_scaffold.dart';
@@ -6,6 +7,7 @@ import '../../widgets/settings_section.dart';
 import '../../i18n/strings.g.dart';
 import '../../theme/mono_tokens.dart';
 import '../../theme/stock_material_theme.dart';
+import '../../utils/app_licenses.dart';
 import '../../utils/app_version.dart';
 import 'licenses_screen.dart';
 
@@ -34,9 +36,14 @@ class AboutScreen extends StatelessWidget {
                       child: Column(
                         children: [
                           const SizedBox(height: 24),
-                          Image.asset('assets/plebeian.png', width: 80, height: 80),
-                          const SizedBox(height: 16),
-                          Text(appName, style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: .bold)),
+                          SvgPicture.asset(
+                            Theme.of(context).brightness == Brightness.dark
+                                ? 'assets/brand/plebeian-logo.svg'
+                                : 'assets/brand/plebeian-logo-dark.svg',
+                            semanticsLabel: appName,
+                            width: 260,
+                            height: 78,
+                          ),
                           const SizedBox(height: 8),
                           Text(
                             // Blank while loading or when the platform can't report it; the line keeps its height.
@@ -47,7 +54,9 @@ class AboutScreen extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 40),
+                    const SizedBox(height: 16),
+                    Text(plebeianCredit, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+                    const SizedBox(height: 32),
 
                     SettingsGroup(
                       margin: EdgeInsets.zero,

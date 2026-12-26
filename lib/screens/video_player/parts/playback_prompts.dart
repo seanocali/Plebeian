@@ -214,8 +214,7 @@ extension _VideoPlayerPlaybackPromptMethods on VideoPlayerScreenState {
   /// advances that failed with [PlaybackFailureReason.serverUnavailable]
   /// qualify, the auto-play countdown re-fires [_playNext] up to
   /// [maxPlayNextTransientRetries] times, and after that (with auto-play
-  /// off, or in a Watch Together session) the prompt waits for a manual
-  /// retry.
+  /// off) the prompt waits for a manual retry.
   void _presentPlayNextRetryPrompt({required bool wasAtCompletion}) async {
     if (!mounted || !_canNavigateMediaItems()) return;
     if (_episode.isLoadingNext || _episode.showPlayNextDialog || _showStillWatchingPrompt) return;

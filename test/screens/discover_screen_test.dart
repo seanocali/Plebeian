@@ -548,10 +548,14 @@ void main() {
     expect(rail.hubs.first.items.first.id, continueItem.id);
     expect(tester.widget<HomeFeature>(find.byType(HomeFeature)).item?.id, continueItem.id);
 
-    // Its episodes show series posters even though the setting is thumbnails.
-    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
     final card = tester.widget<MediaCard>(find.byWidgetPredicate((w) => w is MediaCard && w.item == continueItem));
     expect(card.episodePosterModeOverride, EpisodePosterMode.seriesPoster);
+
+    await SettingsService.instance.write(SettingsService.episodePosterMode, EpisodePosterMode.episodeThumbnail);
+    await tester.pumpAndSettle();
+    final wideCard = tester.widget<MediaCard>(find.byWidgetPredicate((w) => w is MediaCard && w.item == continueItem));
+    expect(wideCard.episodePosterModeOverride, EpisodePosterMode.episodeThumbnail);
+    expect(wideCard.width, greaterThan(card.width!));
   });
 
   testWidgets('desktop Home shows Continue Watching posters and title logo artwork', (tester) async {
@@ -572,6 +576,7 @@ void main() {
         title: 'Episode',
         grandparentTitle: 'Series',
         grandparentThumbPath: '/series-poster',
+        thumbPath: '/episode-still',
         clearLogoPath: '/series-logo',
         parentIndex: 2,
         index: 3,
@@ -684,7 +689,7 @@ void main() {
     );
     expect(poster, findsOneWidget);
     final size = tester.getSize(poster);
-    expect(size.height, greaterThan(size.width));
+    expect(size.aspectRatio, closeTo(2 / 3, 0.01));
     final banner = find.byType(HomeFeature);
     final logo = find.descendant(
       of: banner,
@@ -818,7 +823,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
-  testWidgets('phone Home shows Continue Watching as series posters', (tester) async {
+  testWidgets('phone Home follows the saved episode style in Continue Watching', (tester) async {
+    final settings = await SettingsService.getInstance();
+    await settings.write(SettingsService.episodePosterMode, EpisodePosterMode.episodeThumbnail);
     await _pumpDiscoverShell(
       tester,
       isTv: false,
@@ -836,8 +843,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(SettingsService.instance.read(SettingsService.episodePosterMode), EpisodePosterMode.episodeThumbnail);
-    expect(tester.widget<MediaCard>(find.byType(MediaCard)).episodePosterModeOverride, EpisodePosterMode.seriesPoster);
+    expect(tester.widget<MediaCard>(find.byType(MediaCard)).episodePosterModeOverride, EpisodePosterMode.episodeThumbnail);
     await tester.pumpWidget(const SizedBox());
   });
 

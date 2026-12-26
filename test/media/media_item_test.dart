@@ -689,6 +689,13 @@ void main() {
     });
   });
 
+  test('movie thumbnails fall back to the poster when there is no backdrop', () {
+    const movie = PlexMediaItem(id: 'm', kind: MediaKind.movie, thumbPath: '/poster');
+    expect(movie.posterThumb(movieThumbnails: true), '/poster');
+    expect(movie.posterThumbFallback(movieThumbnails: true), isNull);
+    expect(movie.cardShape(EpisodePosterMode.seriesPoster, movieThumbnails: true), CardShape.wide);
+  });
+
   group('MediaItem card shape for Plex home videos (#2036)', () {
     const homeVideo = PlexMediaItem(
       id: 'hv1',

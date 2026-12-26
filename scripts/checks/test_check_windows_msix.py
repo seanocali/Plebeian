@@ -88,24 +88,22 @@ class WindowsMsixGuardTest(unittest.TestCase):
     def test_underscored_identity_name_is_rejected(self) -> None:
         # makeappx enforces the schema pattern on Identity/@Name before it reads
         # any payload, so an underscore makes the package unbuildable.
-        script = self._mutate('$IdentityName = "edde746.Plebeian"', '$IdentityName = "edde746_Plebeian"')
+        script = self._mutate('$IdentityName = $env:MSIX_IDENTITY_NAME', '$IdentityName = "seanocali_Plebeian"')
 
         result = self._run(script)
 
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("[-.A-Za-z0-9]+ pattern", result.stderr)
 
-    def test_identity_drift_from_partner_center_is_rejected(self) -> None:
-        # The reserved identity is what Store validation matches the upload
-        # against, and what installed copies are keyed by.
+    def test_overriding_configured_publisher_name_is_rejected(self) -> None:
         script = self._mutate(
-            '$PublisherDisplayName = "edde746"', '$PublisherDisplayName = "someone else"'
+            '$PublisherDisplayName = $env:MSIX_PUBLISHER_DISPLAY_NAME', '$PublisherDisplayName = "someone else"'
         )
 
         result = self._run(script)
 
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("reserved in Partner Center", result.stderr)
+        self.assertIn("configured Partner Center identity", result.stderr)
 
     def test_three_part_version_is_rejected(self) -> None:
         script = self._mutate('    return "$Semver.0"', '    return "$Semver"')

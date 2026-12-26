@@ -216,13 +216,13 @@ class _Translations$settings$ko extends Translations$settings$en {
 
 	// Translations
 	@override String get title => '설정';
-	@override String get supportDeveloper => 'Plebeian 후원하기';
-	@override String get supportDeveloperDescription => 'Liberapay로 후원하여 개발 지원';
 	@override String get language => '언어';
 	@override String get appearance => '디자인';
 	@override String get videoPlayback => '비디오 재생';
 	@override String get videoPlaybackDescription => '재생 동작 설정';
 	@override String get advanced => '고급';
+	@override String get moviePosterMode => '영화 포스터 스타일';
+	@override String get moviePoster => '포스터';
 	@override String get episodePosterMode => '에피소드 포스터 스타일';
 	@override String get seriesPoster => '시리즈 포스터';
 	@override String get seasonPoster => '시즌 포스터';
@@ -263,8 +263,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => '사이드바가 확장된 상태로 유지되고 콘텐츠 영역이 맞춰집니다';
 	@override String get showUnwatchedCount => '미시청 수 표시';
 	@override String get showUnwatchedCountDescription => '시리즈 및 시즌에 미시청 에피소드 수 표시';
-	@override String get theme => '테마';
-	@override String get themeDefault => '기본';
 	@override String get trendyRoundCorners => '트렌디한 둥근 모서리';
 	@override String get trendyRoundCornersDescription => '포스터, 썸네일, 사이드바의 모서리를 둥글게 표시합니다';
 	@override String get showWatchedIndicators => '시청 표시 보이기';
@@ -338,7 +336,6 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get debugLogging => '디버그 로깅';
 	@override String get debugLoggingDescription => '문제 해결을 위해 상세 로깅 활성화';
 	@override String get viewLogs => '로그 보기';
-	@override String get viewLogsDescription => '애플리케이션 로그 확인';
 	@override String get clearImageCache => '이미지 캐시 지우기';
 	@override String get clearImageCacheDescription => '캐시된 아트워크와 썸네일을 지웁니다. 다시 다운로드할 때까지 이미지가 느리게 로드될 수 있습니다.';
 	@override String get clearImageCacheSuccess => '이미지 캐시를 성공적으로 지웠습니다';
@@ -498,7 +495,7 @@ class _Translations$settings$ko extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => '내비게이션 바 아이콘 아래에 텍스트 라벨을 표시합니다';
 	@override String get startupSection => '시작 섹션';
 	@override String get showExploreTab => '둘러보기 탭 표시';
-	@override String get showExploreTabDescription => 'Plex Discover와 연결된 트래커의 콘텐츠가 포함된 둘러보기 탭을 표시합니다';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => '즐겨찾기 채널 기본 설정';
 	@override String get liveTvDefaultFavoritesDescription => '라이브 TV를 열 때 즐겨찾기 채널만 표시';
 	@override String get general => '일반';
@@ -976,9 +973,6 @@ class _Translations$messages$ko extends Translations$messages$en {
 	@override String get serverBusyBody => '서버에서 이 파일의 스트리밍을 계속 거부했습니다(HTTP 503). 서버가 다시 시작 중이거나 사용량이 많을 수 있으며, 파일이 저장된 저장소가 오프라인일 수도 있습니다. 잠시 후 다시 시도하세요. 문제가 계속되면 서버 소유자에게 서버와 파일 저장소를 확인해 달라고 요청하세요.';
 	@override String get playbackNotAllowedTitle => '재생이 허용되지 않음';
 	@override String get playbackNotAllowedBody => '서버에서 이 항목의 스트리밍을 거부했습니다(HTTP 403). 계정에 재생 권한이 없거나 서버가 로컬 네트워크에서만 재생을 허용할 수 있습니다.';
-	@override String get logsUploaded => '로그 업로드 완료';
-	@override String get logsUploadFailed => '로그 업로드 실패';
-	@override String get logId => '로그 ID';
 	@override String get burnedSubtitlesUseMenu => '자막이 이 스트림에 입혀져 있습니다. 자막 메뉴에서 변경하세요.';
 	@override String get noVideoUrl => '사용 가능한 비디오 URL이 없습니다';
 	@override String get playbackNoMediaSources => '서버에서 재생 가능한 미디어 소스를 반환하지 않았습니다';
@@ -1338,7 +1332,11 @@ class _Translations$logs$ko extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => '로그 지우기';
 	@override String get copyLogs => '로그 복사';
-	@override String get uploadLogs => '로그 업로드';
+	@override String get reportProblem => '문제 신고';
+	@override String get saveLogs => '로그 저장';
+	@override String get openIssue => 'GitHub 열기';
+	@override String get saved => '로그 저장됨';
+	@override String get reviewReport => 'GitHub 이슈는 공개됩니다. 파일을 첨부하거나 텍스트를 붙여넣기 전에 개인 정보가 있는지 확인하세요. 앱 버전만 자동으로 입력됩니다.';
 }
 
 // Path: startup
@@ -1356,7 +1354,6 @@ class _Translations$startup$ko extends Translations$startup$en {
 	@override String get hideDetails => '세부 정보 숨기기';
 	@override String get copyDetails => '세부 정보 복사';
 	@override String get detailsCopied => '세부 정보가 클립보드에 복사되었습니다';
-	@override String get uploadDetails => '세부 정보 업로드';
 	@override String get repairStorage => '저장소 복구';
 	@override String get repairTitle => '저장된 데이터를 복구할까요?';
 	@override String get repairBodyCommon => 'Plebeian의 설정 파일이 손상되어 읽을 수 없습니다. 복구하면 모든 설정이 기본값으로 재설정됩니다.';
@@ -2907,13 +2904,13 @@ extension on TranslationsKo {
 			'update.latestVersion' => '최신 버전을 사용 중입니다',
 			'update.checkFailed' => '업데이트 확인 실패',
 			'settings.title' => '설정',
-			'settings.supportDeveloper' => 'Plebeian 후원하기',
-			'settings.supportDeveloperDescription' => 'Liberapay로 후원하여 개발 지원',
 			'settings.language' => '언어',
 			'settings.appearance' => '디자인',
 			'settings.videoPlayback' => '비디오 재생',
 			'settings.videoPlaybackDescription' => '재생 동작 설정',
 			'settings.advanced' => '고급',
+			'settings.moviePosterMode' => '영화 포스터 스타일',
+			'settings.moviePoster' => '포스터',
 			'settings.episodePosterMode' => '에피소드 포스터 스타일',
 			'settings.seriesPoster' => '시리즈 포스터',
 			'settings.seasonPoster' => '시즌 포스터',
@@ -2954,8 +2951,6 @@ extension on TranslationsKo {
 			'settings.alwaysKeepSidebarOpenDescription' => '사이드바가 확장된 상태로 유지되고 콘텐츠 영역이 맞춰집니다',
 			'settings.showUnwatchedCount' => '미시청 수 표시',
 			'settings.showUnwatchedCountDescription' => '시리즈 및 시즌에 미시청 에피소드 수 표시',
-			'settings.theme' => '테마',
-			'settings.themeDefault' => '기본',
 			'settings.trendyRoundCorners' => '트렌디한 둥근 모서리',
 			'settings.trendyRoundCornersDescription' => '포스터, 썸네일, 사이드바의 모서리를 둥글게 표시합니다',
 			'settings.showWatchedIndicators' => '시청 표시 보이기',
@@ -3029,7 +3024,6 @@ extension on TranslationsKo {
 			'settings.debugLogging' => '디버그 로깅',
 			'settings.debugLoggingDescription' => '문제 해결을 위해 상세 로깅 활성화',
 			'settings.viewLogs' => '로그 보기',
-			'settings.viewLogsDescription' => '애플리케이션 로그 확인',
 			'settings.clearImageCache' => '이미지 캐시 지우기',
 			'settings.clearImageCacheDescription' => '캐시된 아트워크와 썸네일을 지웁니다. 다시 다운로드할 때까지 이미지가 느리게 로드될 수 있습니다.',
 			'settings.clearImageCacheSuccess' => '이미지 캐시를 성공적으로 지웠습니다',
@@ -3189,7 +3183,7 @@ extension on TranslationsKo {
 			'settings.showNavBarLabelsDescription' => '내비게이션 바 아이콘 아래에 텍스트 라벨을 표시합니다',
 			'settings.startupSection' => '시작 섹션',
 			'settings.showExploreTab' => '둘러보기 탭 표시',
-			'settings.showExploreTabDescription' => 'Plex Discover와 연결된 트래커의 콘텐츠가 포함된 둘러보기 탭을 표시합니다',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => '즐겨찾기 채널 기본 설정',
 			'settings.liveTvDefaultFavoritesDescription' => '라이브 TV를 열 때 즐겨찾기 채널만 표시',
 			'settings.general' => '일반',
@@ -3320,11 +3314,11 @@ extension on TranslationsKo {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision 버전',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision 레이어',
 			'fileInfo.baseLayerCompatibility' => '베이스 레이어 호환성',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC 비트스트림',
 			'fileInfo.nalLengthSize' => 'NAL 길이 크기',
 			'fileInfo.scalingMatrix' => '사용자 지정 스케일링 매트릭스',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => '스트림 식별자',
 			'fileInfo.streamIndex' => '스트림 인덱스',
 			'fileInfo.streamId' => '스트림 ID',
@@ -3602,9 +3596,6 @@ extension on TranslationsKo {
 			'messages.serverBusyBody' => '서버에서 이 파일의 스트리밍을 계속 거부했습니다(HTTP 503). 서버가 다시 시작 중이거나 사용량이 많을 수 있으며, 파일이 저장된 저장소가 오프라인일 수도 있습니다. 잠시 후 다시 시도하세요. 문제가 계속되면 서버 소유자에게 서버와 파일 저장소를 확인해 달라고 요청하세요.',
 			'messages.playbackNotAllowedTitle' => '재생이 허용되지 않음',
 			'messages.playbackNotAllowedBody' => '서버에서 이 항목의 스트리밍을 거부했습니다(HTTP 403). 계정에 재생 권한이 없거나 서버가 로컬 네트워크에서만 재생을 허용할 수 있습니다.',
-			'messages.logsUploaded' => '로그 업로드 완료',
-			'messages.logsUploadFailed' => '로그 업로드 실패',
-			'messages.logId' => '로그 ID',
 			'messages.burnedSubtitlesUseMenu' => '자막이 이 스트림에 입혀져 있습니다. 자막 메뉴에서 변경하세요.',
 			'messages.noVideoUrl' => '사용 가능한 비디오 URL이 없습니다',
 			'messages.playbackNoMediaSources' => '서버에서 재생 가능한 미디어 소스를 반환하지 않았습니다',
@@ -3834,14 +3825,14 @@ extension on TranslationsKo {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => '휴지통 비우기 실패: ${error}',
 			'libraries.analyzing' => ({required Object title}) => '"${title}" 분석 중...',
 			'libraries.analysisStarted' => ({required Object title}) => '"${title}" 분석 시작됨',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => '미디어 라이브러리 분석 실패: ${error}',
 			'libraries.noLibrariesFound' => '미디어 라이브러리 없음',
 			'libraries.allLibrariesHidden' => '모든 라이브러리가 숨겨졌습니다',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => '숨겨진 라이브러리 (${count})',
 			'libraries.thisLibraryIsEmpty' => '이 미디어 라이브러리는 비어 있습니다',
 			'libraries.noItemsMatchFilters' => '활성화된 필터와 일치하는 항목이 없습니다',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => '필터 초기화',
 			'libraries.all' => '전체',
 			'libraries.clearAll' => '모두 삭제',
@@ -3949,7 +3940,11 @@ extension on TranslationsKo {
 			'hubDetail.noItemsFound' => '항목이 없습니다',
 			'logs.clearLogs' => '로그 지우기',
 			'logs.copyLogs' => '로그 복사',
-			'logs.uploadLogs' => '로그 업로드',
+			'logs.reportProblem' => '문제 신고',
+			'logs.saveLogs' => '로그 저장',
+			'logs.openIssue' => 'GitHub 열기',
+			'logs.saved' => '로그 저장됨',
+			'logs.reviewReport' => 'GitHub 이슈는 공개됩니다. 파일을 첨부하거나 텍스트를 붙여넣기 전에 개인 정보가 있는지 확인하세요. 앱 버전만 자동으로 입력됩니다.',
 			'startup.failedTitle' => 'Plebeian를 시작하지 못했습니다',
 			'startup.failedBody' => '시작 중 문제가 발생했습니다. 아래 세부 정보에서 실패 원인을 확인할 수 있습니다.',
 			'startup.failedBodyRepairable' => 'Plebeian의 저장된 설정 파일이 손상되어 Plebeian를 시작하려면 먼저 파일을 다시 만들어야 합니다. 재시도해도 해결되지 않습니다 — 저장소 복구를 선택하세요.',
@@ -3958,7 +3953,6 @@ extension on TranslationsKo {
 			'startup.hideDetails' => '세부 정보 숨기기',
 			'startup.copyDetails' => '세부 정보 복사',
 			'startup.detailsCopied' => '세부 정보가 클립보드에 복사되었습니다',
-			'startup.uploadDetails' => '세부 정보 업로드',
 			'startup.repairStorage' => '저장소 복구',
 			'startup.repairTitle' => '저장된 데이터를 복구할까요?',
 			'startup.repairBodyCommon' => 'Plebeian의 설정 파일이 손상되어 읽을 수 없습니다. 복구하면 모든 설정이 기본값으로 재설정됩니다.',
@@ -4348,11 +4342,11 @@ extension on TranslationsKo {
 			'downloads.includeSpecials' => '스페셜 포함',
 			'downloads.howManyEpisodes' => '몇 개의 에피소드?',
 			'downloads.invalidEpisodeCount' => '올바른 에피소드 수를 입력하세요.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => '동기화 유지',
 			'downloads.downloadOnce' => '한 번만 다운로드',
 			'downloads.keepNUnwatched' => ({required Object count}) => '미시청 ${count}개 유지',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => '동기화 규칙 편집',
 			'downloads.removeSyncRule' => '동기화 규칙 제거',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => '"${title}" 동기화를 중단하시겠습니까? 다운로드된 에피소드는 유지됩니다.',

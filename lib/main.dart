@@ -93,6 +93,7 @@ import 'focus/key_event_utils.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'utils/navigation_transitions.dart';
 import 'utils/log_redaction_manager.dart';
+import 'utils/app_licenses.dart';
 import 'utils/app_version.dart';
 import 'utils/android_exit_diagnostics.dart';
 import 'utils/storage_failure.dart';
@@ -107,8 +108,8 @@ import 'widgets/startup_failure_view.dart';
 
 // Crash reporting needs a DSN for Plebeian's own Sentry instance; none is
 // compiled in by default.
-const String _sentryDsn = String.fromEnvironment('SENTRY_DSN');
-const bool _enableSentry = bool.fromEnvironment('ENABLE_SENTRY', defaultValue: false) && _sentryDsn != '';
+const String _sentryDsn = SettingsService.sentryDsn;
+const bool _enableSentry = SettingsService.crashReportingAvailable;
 const String gitCommit = String.fromEnvironment('GIT_COMMIT');
 const String _sentryEnvironment = String.fromEnvironment('SENTRY_ENVIRONMENT');
 const String _sentryDist = String.fromEnvironment('SENTRY_DIST');
@@ -190,10 +191,7 @@ void _bootstrapApp() {
       onCommitted: (dependencies) => _startNonessentialInitialization(dependencies.settings),
       theme: designTheme(Brightness.dark, designLanguage: DesignLanguage.auto),
       resolveTheme: _resolveStartupTheme,
-      // Android runs the Flutter surface in transparent mode over a window
-      // whose background PlebeianActivity already restored, so the loading frame
-      // can leave the launch screen on display. Every other platform composites
-      // opaquely and has nothing behind Flutter worth showing.
+      // Android keeps the native background visible while the artwork decodes.
       transparentWhileLoading: Platform.isAndroid,
     ),
   );
@@ -642,11 +640,7 @@ class StartupBootstrap<T> extends StatefulWidget {
   /// Reads the persisted design language for the startup frames.
   final Future<ThemeData> Function()? resolveTheme;
 
-  /// Whether the platform window behind Flutter already paints the launch
-  /// background, so the loading frame must not cover it.
-  ///
-  /// True only on Android, where `TransparencyMode.transparent` lets the
-  /// window decor show through during initialization.
+  /// Android exposes the native window behind Flutter while the splash image loads.
   final bool transparentWhileLoading;
 
   @override
@@ -825,13 +819,10 @@ class _StartupBootstrapState<T> extends State<StartupBootstrap<T>> {
       );
     }
 
-    // Nothing here is worth covering the launch screen for. The platform
-    // window already holds the user's launch colour, and this frame outlives
-    // the whole gate, so painting a theme guessed from platform brightness is
-    // what turned a black Android TV splash into a flashbang (#1833).
+    // Keep the Android window visible while Flutter decodes the launch artwork.
     return Scaffold(
       backgroundColor: widget.transparentWhileLoading ? Colors.transparent : null,
-      body: const Center(child: CircularProgressIndicator(key: startupBootstrapProgressKey)),
+      body: const _LaunchProgress(key: startupBootstrapProgressKey),
     );
   }
 }
@@ -1155,6 +1146,7 @@ FutureOr<SentryEvent?> _beforeSend(SentryEvent event, Hint _) {
 /// the event never finishes enriching. The collectors are lazy, so registering
 /// them here loads nothing until a reader runs.
 void _registerAppLicenses() {
+  LicenseRegistry.addLicense(plebeianLicenses);
   _registerShaderLicenses();
   // iOS covers iPhone, iPad, and Apple TV; mpv-build links SpatialAudioBridge
   // into libmpv there and not on macOS.
@@ -2304,13 +2296,34 @@ class _SetupScreenState extends State<SetupScreen> {
 
   MultiServerManager _serverManagerFromContext() => context.read<MultiServerProvider>().serverManager;
 
-  /// Only a progress ring, the same one [StartupBootstrap] shows before this
-  /// screen, so the whole launch reads as a single wait.
+  @override
+  Widget build(BuildContext context) => const ColoredBox(color: Color(0xFF0C0B11), child: _LaunchProgress());
+}
+
+/// Reuse the same artwork through initialization and the first server bind.
+class _LaunchProgress extends StatelessWidget {
+  const _LaunchProgress({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: Theme.of(context).scaffoldBackgroundColor,
-      child: const Center(child: CircularProgressIndicator()),
+    final orientation = MediaQuery.orientationOf(context);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Image.asset(
+          'assets/splash/plebeian-${orientation.name}.png',
+          fit: BoxFit.cover,
+          excludeFromSemantics: true,
+          gaplessPlayback: true,
+        ),
+        const Align(
+          alignment: Alignment(0, 0.68),
+          child: SizedBox.square(
+            dimension: 24,
+            child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFEDBB63)),
+          ),
+        ),
+      ],
     );
   }
 }

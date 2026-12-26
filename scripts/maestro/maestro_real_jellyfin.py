@@ -61,7 +61,6 @@ ALPHABET_TITLES = (
     "Zulu Zone",
 )
 _MANAGED_MARKER = ".plebeian-jellyfin-e2e-media"
-DEFAULT_CODEC_BASE_URL = "https://demo-files.example.com/media-samples/"
 _DOWNLOAD_CHUNK_SIZE = 1024 * 1024
 
 
@@ -178,10 +177,10 @@ def _valid_codec_file(path: Path, expected_size: int, expected_sha256: str) -> b
     return path.is_file() and path.stat().st_size == expected_size and _codec_digest(path) == expected_sha256
 
 
-def download_codec_media(output_dir: Path, base_url: str = DEFAULT_CODEC_BASE_URL) -> list[str]:
+def download_codec_media(output_dir: Path, base_url: str | None = None) -> list[str]:
     output = output_dir.expanduser().resolve()
     output.mkdir(parents=True, exist_ok=True)
-    normalized_base_url = base_url.rstrip("/") + "/"
+    normalized_base_url = (base_url or "").rstrip("/") + "/"
     filenames: list[str] = []
 
     for spec in MEDIA_FIXTURE_SPECS:
@@ -190,6 +189,8 @@ def download_codec_media(output_dir: Path, base_url: str = DEFAULT_CODEC_BASE_UR
         if _valid_codec_file(destination, spec.size_bytes, spec.sha256):
             continue
 
+        if not base_url:
+            raise ValueError("Set PLEBEIAN_DEMO_MEDIA_BASE_URL or pass --base-url to download missing media.")
         partial = destination.with_suffix(f"{destination.suffix}.part")
         partial.unlink(missing_ok=True)
         request = urllib.request.Request(
@@ -644,7 +645,7 @@ def _build_parser() -> argparse.ArgumentParser:
     download.add_argument("--output-dir", type=Path, required=True)
     download.add_argument(
         "--base-url",
-        default=os.environ.get("PLEBEIAN_DEMO_MEDIA_BASE_URL", DEFAULT_CODEC_BASE_URL),
+        default=os.environ.get("PLEBEIAN_DEMO_MEDIA_BASE_URL"),
     )
 
     bootstrap = subparsers.add_parser("bootstrap", help="Configure and verify a fresh Jellyfin server")

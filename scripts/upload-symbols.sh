@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: upload-symbols.sh <platform> [source-root]
 # Env: SENTRY_AUTH_TOKEN or BUGS_ADMIN_TOKEN (required unless BUGS_UPLOAD_DRY_RUN is set)
-#      SENTRY_URL or BUGS_URL (default https://bugs.example.com)
+#      SENTRY_URL or BUGS_URL (required for uploads)
 # Platforms: macos | ios | android-apk | android-aab | linux-x64 | linux-arm64
 set -euo pipefail
 

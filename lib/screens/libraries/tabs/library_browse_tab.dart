@@ -46,6 +46,7 @@ import '../folder_tree_view.dart';
 import '../filters_bottom_sheet.dart';
 import '../filters/filter_summary.dart';
 import '../sort_bottom_sheet.dart';
+import '../../../utils/formatters.dart';
 import '../../../widgets/app_icon.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import '../content_state_builder.dart';
@@ -1045,24 +1046,26 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
           FocusableListTile(
             leading: const AppIcon(Icons.category, fill: 1),
             title: Text(t.libraries.groupings.title),
-            subtitle: Text(_getGroupingLabel(_selectedGrouping)),
+            subtitle: Text(
+              toBulletedString([
+                _getGroupingLabel(_selectedGrouping),
+                if (_browseCount case final count?)
+                  count == 1 ? t.playlists.oneItem : t.playlists.itemCount(count: count),
+              ]),
+            ),
             trailing: const AppIcon(Icons.chevron_right, fill: 1),
             onTap: () => _showGroupingOptionsPage(controller),
           ),
           if (_isFiltersChipVisible)
             FocusableListTile(
               leading: const AppIcon(Icons.filter_alt, fill: 1),
-              title: Text(
-                _selectedFilters.isEmpty
-                    ? t.libraries.filters
-                    : t.libraries.filtersWithCount(count: _activeFilterFieldCount),
-              ),
+              title: Text(_filterLabel, maxLines: 2, overflow: .ellipsis),
               trailing: const AppIcon(Icons.chevron_right, fill: 1),
               onTap: () => _showFiltersOptionsPage(controller),
             ),
           if (_isSortChipVisible)
             FocusableListTile(
-              leading: const AppIcon(Icons.sort, fill: 1),
+              leading: AppIcon(_sortIcon, fill: 1),
               title: Text(t.libraries.sort),
               subtitle: _selectedSort == null ? null : Text(_selectedSort!.title),
               trailing: const AppIcon(Icons.chevron_right, fill: 1),
@@ -1123,10 +1126,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
       return FocusableListTile(
         key: ValueKey(grouping),
         dense: true,
-        leading: AppIcon(
-          isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-          fill: 1,
-        ),
+        leading: AppIcon(isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked, fill: 1),
         title: Text(_getGroupingLabel(grouping)),
         onTap: () => onSelected(grouping),
       );
@@ -1899,15 +1899,16 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     final client = context.tryGetMediaClientForServer(serverIdOrNull(widget.library.serverId));
     if (client == null) return;
     final episodePosterMode = context.settingsRead(SettingsService.episodePosterMode);
+    final movieThumbnails = context.settingsRead(SettingsService.movieThumbnails);
 
     for (var i = 0; i < items.length; i++) {
       final index = startIndex + i;
       if (index < firstVisible || index > prefetchEnd) continue;
 
       final item = items[i];
-      final thumb = item.posterThumb(mode: episodePosterMode);
+      final thumb = item.posterThumb(mode: episodePosterMode, movieThumbnails: movieThumbnails);
       if (thumb == null || thumb.isEmpty) continue;
-      final imageType = MediaImageHelper.cardImageType(item, episodePosterMode);
+      final imageType = MediaImageHelper.cardImageType(item, episodePosterMode, movieThumbnails: movieThumbnails);
 
       // Density is type-dependent, so it can't be hoisted out of the loop.
       final pixelRatio = MediaImageHelper.artworkPixelRatio(context, imageType: imageType);
@@ -1941,6 +1942,32 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
 
   bool get _isSortChipVisible => _sortOptions.isNotEmpty && _selectedGrouping != 'folders';
 
+  // The total covers every page of matches. The folder tree owns its own counts.
+  int? get _browseCount => isLoading || errorMessage != null || _selectedGrouping == 'folders' ? null : totalSize;
+
+  IconData get _sortIcon {
+    if (_selectedSort == null) return Icons.sort;
+    return _isSortDescending ? Icons.arrow_downward : Icons.arrow_upward;
+  }
+
+  String get _filterLabel {
+    if (_selectedFilters.isEmpty) return t.libraries.filters;
+    final fieldCount = _activeFilterFieldCount;
+    final fallback = t.libraries.filtersWithCount(count: fieldCount);
+    if (fieldCount != 1) return fallback;
+    final field = _selectedFilters.first.field;
+    final filter = _filters.where((option) => option.filter == field).firstOrNull;
+    final serverId = widget.library.serverId;
+    if (filter == null || serverId == null) return fallback;
+    final value = filterFieldSummary(
+      filter: filter,
+      clauses: _selectedFilters,
+      serverId: serverId,
+      libraryKey: widget.library.globalKey,
+    );
+    return value == null || value.isEmpty ? fallback : toBulletedString([filter.title, value]);
+  }
+
   /// Builds the chips bar widget
   Widget _buildChipsBar() {
     return OptionsChipsBar(
@@ -1950,6 +1977,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
           focusNode: _groupingChipFocusNode,
           icon: Icons.category,
           label: _getGroupingLabel(_selectedGrouping),
+          count: _browseCount,
           onPressed: _showGroupingBottomSheet,
         ),
         if (_isFiltersChipVisible)
@@ -1957,16 +1985,16 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
             anchorKey: _filtersChipKey,
             focusNode: _filtersChipFocusNode,
             icon: Icons.filter_alt,
-            label: _selectedFilters.isEmpty
-                ? t.libraries.filters
-                : t.libraries.filtersWithCount(count: _activeFilterFieldCount),
+            label: _filterLabel,
+            active: _selectedFilters.isNotEmpty,
             onPressed: _showFiltersBottomSheet,
           ),
         if (_isSortChipVisible)
           OptionsChipDescriptor(
             anchorKey: _sortChipKey,
             focusNode: _sortChipFocusNode,
-            icon: Icons.sort,
+            icon: _sortIcon,
+            active: _selectedSort != null,
             label: _selectedSort?.title ?? t.libraries.sort,
             onPressed: _showSortBottomSheet,
           ),
@@ -2040,6 +2068,7 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
           SettingsService.viewMode,
           SettingsService.libraryDensity,
           SettingsService.episodePosterMode,
+          SettingsService.movieThumbnails,
           SettingsService.tvFullCardLayout,
         ],
         builder: (context) => _buildItemsSliver(context),
@@ -2127,7 +2156,11 @@ class _LibraryBrowseTabState extends BaseLibraryTabState<MediaItem, LibraryBrows
     _effectiveTopPadding = topPadding;
     final rightPadding = _shouldShowAlphaJumpBar && !isPhone ? _alphaJumpBarLaneWidth + _alphaJumpBarFocusGap : 8.0;
 
-    final useWideRatio = _selectedGrouping == 'episodes' && episodePosterMode == EpisodePosterMode.episodeThumbnail;
+    final useWideRatio = switch (_selectedGrouping) {
+      browseGroupingEpisodes => episodePosterMode == EpisodePosterMode.episodeThumbnail,
+      browseGroupingMovies => svc.read(SettingsService.movieThumbnails),
+      _ => false,
+    };
     // Music groupings are homogeneous, so the whole grid shares the square
     // cell shape (artists render circular inside the square cell).
     final isMusicGrouping =

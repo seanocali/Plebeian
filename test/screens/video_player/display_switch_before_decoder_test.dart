@@ -36,7 +36,7 @@ import '../../test_helpers/multi_server_fixtures.dart';
 import '../../test_helpers/playback_report_fakes.dart';
 import '../../test_helpers/prefs.dart';
 import '../../test_helpers/stub_music_playback_service.dart';
-import '../../test_helpers/watch_together_fakes.dart';
+import '../../test_helpers/video_player_fakes.dart';
 
 /// An Android mpv VOD open switches the display while the file's video
 /// decoder is held, before the decoder exists, as Kodi does (#2998): a Dolby

@@ -285,13 +285,8 @@ extension _VideoPlayerDisplayMatchingMethods on VideoPlayerScreenState {
   /// finishes re-syncing before playback runs on (as the Android switch
   /// does), rather than just waiting while the video keeps playing.
   ///
-  /// The pause and resume are the screen's own, not the viewer's: a Watch
-  /// Together room is held off meanwhile, so it neither takes them for the
-  /// viewer's nor commands the player. The resume answers to the playback
-  /// generation the hold started in: an in-place reload or source switch that
-  /// ran meanwhile owns the play state it left (its own resume, or the room
-  /// starting the replacement), so the resume waits for it to settle and
-  /// stands down if it opened anything.
+  /// Resume only the generation paused for this display change. Wait for any
+  /// concurrent reload to settle so a replacement can choose its own state.
   Future<void> _holdPlaybackForDisplaySwitch(Player currentPlayer, Duration delay) async {
     if (!currentPlayer.state.playing) {
       await Future<void>.delayed(delay);

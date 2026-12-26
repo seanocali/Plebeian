@@ -5,7 +5,7 @@ import 'package:plebeian/utils/certificate_trust.dart';
 import 'package:xml/xml.dart';
 
 const _configPath = 'android/app/src/main/res/xml/network_security_config.xml';
-const _expectedDomains = <String>{'plex.tv', 'example.com', 'jsdelivr.net', 'github.com', 'githubusercontent.com'};
+const _expectedDomains = <String>{'plex.tv', 'jsdelivr.net', 'github.com', 'githubusercontent.com'};
 // Reached only through a redirect from a listed domain, so no source literal
 // names them: github.com's release asset downloads land on
 // release-assets.githubusercontent.com.
@@ -14,9 +14,7 @@ const _fixedEndpointSourcePaths = <String>[
   'lib/services/plex_auth_service.dart',
   'lib/services/plex_discover_client.dart',
   'lib/services/plex_client/parts/live_tv.dart',
-  'lib/services/discord_rpc_service.dart',
   'lib/services/update_service.dart',
-  'lib/services/plebeian_server.dart',
   'lib/main.dart',
 ];
 

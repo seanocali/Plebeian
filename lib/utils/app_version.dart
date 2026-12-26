@@ -29,9 +29,7 @@ final class AppVersion {
   String? get displayVersion => version?.replaceFirstMapped(RegExp(r'^(\d+\.\d+)\.0$'), (match) => match[1]!);
 
   /// [version] for an identity that requires one (`X-Plex-Version`, the
-  /// MediaBrowser `Version`, Simkl's `app-version`, the Open Watch Party
-  /// `client`), or [unknown]. Open Watch Party refuses a `client` with
-  /// nothing after its `/`.
+  /// MediaBrowser version), falling back to [unknown].
   String get versionOrUnknown => version ?? unknown;
 
   /// `version+buildNumber` for diagnostics; a part the platform can't report

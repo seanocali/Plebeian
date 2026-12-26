@@ -1,5 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plebeian/mpv/player/player.dart';
+
+/// Pair the player factory with the generic mpv handlers used by screen tests.
+void useMockMpvPlayer() {
+  Player.debugUseMockMpvChannels = true;
+  addTearDown(() => Player.debugUseMockMpvChannels = false);
+}
 
 /// Installs mock method/event channel handlers for a native player for the
 /// duration of [testBody], then removes them.

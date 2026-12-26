@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show KeyDownEvent, LogicalKeyboardKey;
 
-import '../../../focus/focus_theme.dart';
+import '../../../focus/card_focus_scope.dart';
 import '../../../focus/focusable_wrapper.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../media/media_source_info.dart';
-import '../../../theme/mono_tokens.dart';
+import '../../../theme/media_colors.dart';
 import '../../app_icon.dart';
 
 class SkipMarkerButton extends StatelessWidget {
@@ -59,12 +59,12 @@ class SkipMarkerButton extends StatelessWidget {
         : baseButtonText;
     final buttonIcon = showNextEpisode ? Icons.skip_next : Icons.fast_forward;
 
+    const radius = BorderRadius.all(Radius.circular(12));
     return FocusableWrapper(
       focusNode: focusNode,
       onSelect: _activate,
-      borderRadius: tokens(context).radiusSm,
-      useBackgroundFocus: true,
-      focusColor: FocusTheme.onMediaFocusFill,
+      borderRadius: 12,
+      delegateFocusBorder: true,
       autoScroll: false,
       onKeyEvent: (node, event) {
         if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.arrowDown) {
@@ -73,60 +73,60 @@ class SkipMarkerButton extends StatelessWidget {
         }
         return KeyEventResult.ignored;
       },
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: _activate,
-          borderRadius: BorderRadius.circular(tokens(context).radiusSm),
-          child: Stack(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(tokens(context).radiusSm),
-                  boxShadow: [
-                    BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 8, offset: const Offset(0, 2)),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: .min,
-                  children: [
-                    Text(
-                      buttonText,
-                      style: const TextStyle(color: Colors.black, fontSize: 16, fontWeight: .w600),
-                    ),
-                    const SizedBox(width: 8),
-                    AppIcon(buttonIcon, fill: 1, color: Colors.black, size: 20),
-                  ],
-                ),
-              ),
-              if (isAutoSkipActive && shouldShowAutoSkip)
-                Positioned.fill(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+      child: Builder(
+        builder: (context) {
+          final focused = CardFocusScope.maybeOf(context) ?? false;
+          final ink = focused ? Colors.black : Colors.white;
+          return Material(
+            color: focused ? MediaColors.gold : MediaColors.red,
+            borderRadius: radius,
+            clipBehavior: Clip.antiAlias,
+            elevation: 4,
+            child: InkWell(
+              onTap: _activate,
+              borderRadius: radius,
+              child: Stack(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
                     child: Row(
+                      mainAxisSize: .min,
                       children: [
-                        Expanded(
-                          flex: (autoSkipProgress * 100).round(),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
-                              borderRadius: BorderRadius.circular(tokens(context).radiusSm),
+                        Flexible(
+                          child: Text(
+                            buttonText,
+                            style: TextStyle(
+                              color: ink,
+                              fontSize: 16,
+                              fontWeight: .w600,
+                              fontFeatures: const [FontFeature.tabularFigures()],
                             ),
                           ),
                         ),
-                        Expanded(
-                          flex: ((1.0 - autoSkipProgress) * 100).round(),
-                          child: Container(decoration: const BoxDecoration(color: Colors.transparent)),
-                        ),
+                        const SizedBox(width: 8),
+                        AppIcon(buttonIcon, fill: 1, color: ink, size: 20),
                       ],
                     ),
                   ),
-                ),
-            ],
-          ),
-        ),
+                  if (showAutoSkipCountdown)
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: ExcludeSemantics(
+                        child: LinearProgressIndicator(
+                          value: autoSkipProgress.clamp(0, 1),
+                          color: focused ? Colors.black : MediaColors.gold,
+                          backgroundColor: Colors.black26,
+                          minHeight: 3,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

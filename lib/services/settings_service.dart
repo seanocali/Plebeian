@@ -298,7 +298,7 @@ class _AutomotiveUiScalePref extends Pref<double> {
 /// Migrates from the legacy `use_season_poster` boolean key.
 class _EpisodePosterModePref extends EnumPref<EpisodePosterMode> {
   const _EpisodePosterModePref()
-    : super('episode_poster_mode', values: EpisodePosterMode.values, defaultValue: EpisodePosterMode.episodeThumbnail);
+    : super('episode_poster_mode', values: EpisodePosterMode.values, defaultValue: EpisodePosterMode.seriesPoster);
 
   @override
   Future<void> removeFrom(BaseSharedPreferencesService svc, {void Function()? checkCurrent}) async {
@@ -571,6 +571,8 @@ class SettingsService extends BaseSharedPreferencesService {
   static const String defaultCreditsPattern = PlaybackExtras.defaultCreditsPattern;
 
   static const enableDebugLogging = BoolPref('enable_debug_logging', onWrite: setLoggerLevel);
+  static const sentryDsn = String.fromEnvironment('SENTRY_DSN');
+  static const crashReportingAvailable = bool.fromEnvironment('ENABLE_SENTRY') && sentryDsn != '';
   static const crashReporting = BoolPref('crash_reporting', defaultValue: true);
   static const enableHardwareDecoding = BoolPref('enable_hardware_decoding', defaultValue: true);
   static const enableHDR = BoolPref('enable_hdr', defaultValue: true);
@@ -938,6 +940,7 @@ class SettingsService extends BaseSharedPreferencesService {
   static const automotiveUiScale = _AutomotiveUiScalePref();
   static const tvCornerSpotlightBackdrop = BoolPref('tv_corner_spotlight_backdrop');
   static const episodePosterMode = _EpisodePosterModePref();
+  static const movieThumbnails = BoolPref('movie_thumbnails');
   static const continueWatchingAction = EnumPref<ContinueWatchingAction>(
     'continue_watching_action',
     values: ContinueWatchingAction.values,
@@ -1063,7 +1066,7 @@ class SettingsService extends BaseSharedPreferencesService {
     await _mergeExoPlayerIntoPlayerEngine();
     await _resetGlobalsOfKeyedPlayerScopes();
 
-    // Watch Together was removed; drop its relay settings.
+    // Remove stale relay preferences from older installations.
     await prefs.remove(_legacyCustomRelayUrlKey);
     await prefs.remove(_legacyWatchPartyRelayUrlKey);
 
@@ -1415,6 +1418,7 @@ class SettingsService extends BaseSharedPreferencesService {
     automotiveUiScale,
     tvCornerSpotlightBackdrop,
     episodePosterMode,
+    movieThumbnails,
     continueWatchingAction,
     episodeAction,
     keyboardHotkeys,
@@ -1488,7 +1492,7 @@ class SettingsService extends BaseSharedPreferencesService {
           pref != keyboardHotkeys &&
           pref != globalShaderPreset)
         pref,
-    crashReporting,
+    if (crashReportingAvailable) crashReporting,
     rememberedBrightnessLevel,
   ]);
 

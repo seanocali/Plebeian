@@ -41,7 +41,6 @@ class MobileVideoControls extends StatefulWidget {
   final VoidCallback? onScrubStart;
   final VoidCallback? onScrubEnd;
   final Future<void> Function(Duration position)? onSeekRequested;
-  final Function(Duration)? onSeekCompleted;
   final VoidCallback onPlayPause;
   final VoidCallback? onCancelAutoHide;
   final VoidCallback? onStartAutoHide;
@@ -101,7 +100,6 @@ class MobileVideoControls extends StatefulWidget {
     this.onScrubEnd,
     required this.onPlayPause,
     this.onSeekRequested,
-    this.onSeekCompleted,
     this.onCancelAutoHide,
     this.onStartAutoHide,
     this.onBack,
@@ -294,7 +292,6 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
                                 showQueueTab: widget.showQueueTab,
                                 onQueueItemSelected: widget.onQueueItemSelected,
                                 onSeekRequested: widget.onSeekRequested,
-                                onSeekCompleted: widget.onSeekCompleted,
                               ),
                             ),
                           ),
@@ -349,25 +346,27 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
   }
 
   Widget _buildPlaybackControlsContent(BuildContext _) {
+    final hasQueueNavigation = !widget.isLive && (widget.onPrevious != null || widget.onNext != null);
     return PlayPauseStreamBuilder(
       player: widget.player,
       builder: (context, isPlaying) {
         return Row(
           mainAxisAlignment: .center,
           children: [
-            if (!widget.isLive) ...[
+            if (hasQueueNavigation) ...[
               CircularControlButton(
                 semanticLabel: t.videoControls.previousButton,
                 icon: Icons.skip_previous,
-                iconSize: 48,
+                iconSize: 36,
                 onPressed: widget.onPrevious,
               ),
-              const SizedBox(width: 24),
+              const SizedBox(width: 20),
             ],
             CircularControlButton(
               semanticLabel: isPlaying ? t.videoControls.pauseButton : t.videoControls.playButton,
               icon: isPlaying ? Icons.pause : Icons.play_arrow,
-              iconSize: 72,
+              primary: true,
+              iconSize: 54,
               onPressed: () {
                 widget.onPlayPause();
                 if (isPlaying) {
@@ -377,12 +376,12 @@ class _MobileVideoControlsState extends State<MobileVideoControls> with SingleTi
                 }
               },
             ),
-            if (!widget.isLive) ...[
-              const SizedBox(width: 24),
+            if (hasQueueNavigation) ...[
+              const SizedBox(width: 20),
               CircularControlButton(
                 semanticLabel: t.videoControls.nextButton,
                 icon: Icons.skip_next,
-                iconSize: 48,
+                iconSize: 36,
                 onPressed: widget.onNext,
               ),
             ],

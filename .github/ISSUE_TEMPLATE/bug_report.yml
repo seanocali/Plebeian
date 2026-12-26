@@ -99,7 +99,7 @@ body:
     id: logs
     attributes:
       label: Logs and Stack Traces
-      description: Please paste any relevant logs or stack traces
+      description: In Settings → Advanced → View Logs, choose Report a problem. Review the logs for private information before pasting an excerpt or attaching a saved file.
       value: |
         <details>
         <summary>Logs</summary>

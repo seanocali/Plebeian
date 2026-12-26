@@ -2,26 +2,24 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../focus/card_focus_scope.dart';
 import '../../../focus/focus_theme.dart';
+import '../../../theme/media_colors.dart';
 
 /// Focus chrome for a round player control sitting on video.
 ///
-/// The app-wide translucent fill (`useBackgroundFocus`) is tuned for opaque
-/// surfaces; over a scrim on top of a bright frame it disappears (#2383). Over
-/// video the focused control instead becomes a solid disc with the icon
-/// inverted — the treatment the tvOS system player, Netflix and Plex use — so
-/// it reads at ten feet on any frame. An active control fills with the
-/// accent color so that state survives the inversion.
+/// Over video, the focused icon inverts onto an opaque gold disc, so the
+/// selection remains visible against bright frames. Engaged toggles retain
+/// their own accent, and unavailable icons retain their reduced opacity.
 ///
 /// Reads the [CardFocusScope] installed by
 /// `FocusableWrapper(delegateFocusBorder: true)`: a decoration-only wrapper
 /// cannot recolour the icon, so the control builds its icon through [builder]
-/// with the colour to use. Renders nothing extra in pointer/touch mode, where
-/// no scope is present.
+/// with the colour to use. Pointer and touch show only the idle fill.
 class PlayerFocusDisc extends StatelessWidget {
   const PlayerFocusDisc({
     super.key,
     required this.iconColor,
     this.isActive = false,
+    this.idleFill = Colors.transparent,
     this.borderRadius,
     required this.builder,
   });
@@ -29,6 +27,9 @@ class PlayerFocusDisc extends StatelessWidget {
   /// Idle icon colour. Its alpha is preserved when focused so a dimmed
   /// (unavailable) control stays visibly dimmed on the disc.
   final Color iconColor;
+
+  /// Background of the primary transport action before focus reaches it.
+  final Color idleFill;
 
   /// Whether the control represents an engaged state (accent-colored icon when idle).
   final bool isActive;
@@ -39,7 +40,7 @@ class PlayerFocusDisc extends StatelessWidget {
 
   final Widget Function(BuildContext context, Color iconColor) builder;
 
-  static const Color _fill = Colors.white;
+  static const Color _fill = MediaColors.gold;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +51,7 @@ class PlayerFocusDisc extends StatelessWidget {
       decoration: BoxDecoration(
         shape: borderRadius == null ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: borderRadius,
-        color: showFocus ? (isActive ? Theme.of(context).colorScheme.primary : _fill) : Colors.transparent,
+        color: showFocus ? (isActive ? Theme.of(context).colorScheme.primary : _fill) : idleFill,
         boxShadow: showFocus ? const [playerFocusShadow] : const [],
       ),
       child: builder(context, showFocus ? Colors.black.withValues(alpha: iconColor.a) : iconColor),
@@ -64,7 +65,7 @@ const BoxShadow playerFocusShadow = BoxShadow(color: Color(0x59000000), blurRadi
 /// Radius of the knob a focused timeline shows in place of its handle.
 const double playerFocusKnobRadius = 9;
 
-/// Paints the focused-timeline knob: a white disc with the same shadow as
+/// Paints the focused-timeline knob: a gold disc with the same shadow as
 /// [PlayerFocusDisc], shared by the VOD slider thumb and the live-TV painter.
 void paintPlayerFocusKnob(Canvas canvas, Offset center) {
   canvas.drawCircle(
@@ -74,5 +75,6 @@ void paintPlayerFocusKnob(Canvas canvas, Offset center) {
       ..color = playerFocusShadow.color
       ..maskFilter = MaskFilter.blur(BlurStyle.normal, playerFocusShadow.blurSigma),
   );
-  canvas.drawCircle(center, playerFocusKnobRadius, Paint()..color = Colors.white);
+  canvas.drawCircle(center, playerFocusKnobRadius, Paint()..color = MediaColors.gold);
+  canvas.drawCircle(center, 3.5, Paint()..color = MediaColors.track);
 }

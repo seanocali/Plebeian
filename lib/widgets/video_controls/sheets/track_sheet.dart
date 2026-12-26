@@ -10,6 +10,7 @@ import '../../../widgets/app_icon.dart';
 import '../../../widgets/focusable_list_tile.dart';
 import '../../../widgets/overlay_sheet.dart';
 import 'base_video_control_sheet.dart';
+import 'version_quality_sheet.dart';
 import 'sheet_selection_column.dart';
 import 'sheet_split_columns.dart';
 import 'subtitle_search_sheet.dart';
@@ -17,7 +18,7 @@ import '../models/track_controls_state.dart';
 import '../helpers/track_filter_helper.dart';
 import '../helpers/track_selection_helper.dart';
 
-/// Combined bottom sheet for selecting audio and subtitle tracks side-by-side.
+/// Playback choices with the current rendition above the audio and subtitle lists.
 class TrackSheet extends StatelessWidget {
   final Player player;
   final TrackControlsState trackControlsState;
@@ -62,7 +63,7 @@ class TrackSheet extends StatelessWidget {
 
         return BaseVideoControlSheet(
           title: title,
-          icon: icon,
+          icon: state.hasVersionQuality ? Icons.tune : icon,
           child: StreamBuilder<TrackSelection>(
             stream: player.streams.track,
             initialData: player.state.track,
@@ -112,18 +113,37 @@ class TrackSheet extends StatelessWidget {
                 );
               }
 
-              if (showAudio && showSubtitles) {
-                return SheetSplitColumns(
+              final trackList = switch ((showAudio, showSubtitles)) {
+                (true, true) => SheetSplitColumns(
                   start: FocusTraversalGroup(child: audioColumnFor(selection, true)),
                   end: FocusTraversalGroup(child: subtitleColumnFor(selection, true)),
-                );
-              }
+                ),
+                (true, false) => audioColumnFor(selection, state.hasVersionQuality),
+                _ => subtitleColumnFor(selection, state.hasVersionQuality),
+              };
+              if (!state.hasVersionQuality) return trackList;
 
-              if (showAudio) {
-                return audioColumnFor(selection, false);
-              }
-
-              return subtitleColumnFor(selection, false);
+              return Column(
+                mainAxisSize: .min,
+                children: [
+                  FocusableListTile(
+                    leading: const AppIcon(Icons.art_track, fill: 1),
+                    title: Text(state.versionQualityTitle()),
+                    subtitle: Text(state.versionQualityValueText(), maxLines: 1, overflow: .ellipsis),
+                    trailing: const AppIcon(Icons.chevron_right, fill: 1),
+                    onTap: () => OverlaySheetController.of(context).push<void>(
+                      builder: (context) => BaseVideoControlSheet(
+                        title: state.versionQualityTitle(),
+                        icon: Icons.art_track,
+                        onBack: () => OverlaySheetController.of(context).pop(),
+                        child: state.buildVersionQualityPicker(),
+                      ),
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  Flexible(child: trackList),
+                ],
+              );
             },
           ),
         );

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../focus/focusable_button.dart';
 import '../focus/focusable_text_field.dart';
+import '../theme/media_colors.dart';
 import 'app_icon.dart';
 import 'pill_input_decoration.dart';
 
@@ -74,12 +75,18 @@ class _SearchInputFieldState extends State<SearchInputField> {
             onNavigateDown: widget.onNavigateDown,
             onEditingComplete: widget.onEditingComplete,
             onBack: widget.onBack,
-            decoration: pillInputDecoration(
-              context,
-              hintText: widget.hintText,
-              prefixIcon: const AppIcon(Icons.search, fill: 1),
-              suffixIcon: hasText ? const SizedBox(width: 48) : null,
-            ),
+            decoration:
+                pillInputDecoration(
+                  context,
+                  hintText: widget.hintText,
+                  prefixIcon: AppIcon(Icons.search, fill: 1, color: MediaColors.focus(context)),
+                  suffixIcon: hasText ? const SizedBox(width: 48) : null,
+                ).copyWith(
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: pillInputRadius,
+                    borderSide: BorderSide(color: MediaColors.focus(context), width: 2),
+                  ),
+                ),
           ),
           if (hasText)
             FocusableButton(

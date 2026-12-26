@@ -427,9 +427,7 @@ class PlayerNative extends PlayerBase {
     } catch (_) {
       // Nothing loaded: no `start-file` will release the track-list gate, and
       // the file still playing keeps its frame, tracks, timeline and playhead.
-      // Consumers that bound in this window — a Watch Together rebind reads
-      // `hasRenderedFrame` for readiness — must see that file, not the
-      // replacement that never arrived.
+      // Listeners need the restored frame state when a replacement fails.
       if (!_nativeCoreUnavailable) {
         configureTimeline(duration: previousTimelineDuration, offset: previousTimelineOffset);
         restorePlaybackProgress(previousState, position: previousPosition);
@@ -541,7 +539,7 @@ class PlayerNative extends PlayerBase {
       // edge with one segment of headroom and stall on every segment that
       // lands late (#2711). Start and resume with three 2 s segments buffered
       // instead, the hold-back HLS asks of clients (RFC 8216 §6.3.3). A
-      // runtime write (Watch Together's host value) still overrides it.
+      // runtime write still overrides it.
       if (isLive) ...const ['cache-pause-initial=yes', 'cache-pause-wait=6'],
     ];
     // Always the 4-argument form (`loadfile <url> replace <index> <options>`),

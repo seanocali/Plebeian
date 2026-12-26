@@ -216,13 +216,13 @@ class _Translations$settings$nl extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Instellingen';
-	@override String get supportDeveloper => 'Steun Plebeian';
-	@override String get supportDeveloperDescription => 'Doneer via Liberapay om de ontwikkeling te steunen';
 	@override String get language => 'Taal';
 	@override String get appearance => 'Uiterlijk';
 	@override String get videoPlayback => 'Video afspelen';
 	@override String get videoPlaybackDescription => 'Afspeelgedrag configureren';
 	@override String get advanced => 'Geavanceerd';
+	@override String get moviePosterMode => 'Stijl van filmposter';
+	@override String get moviePoster => 'Poster';
 	@override String get episodePosterMode => 'Stijl van afleveringsposter';
 	@override String get seriesPoster => 'Serieposter';
 	@override String get seasonPoster => 'Seizoensposter';
@@ -263,8 +263,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Zijbalk blijft uitgevouwen en inhoudsgebied past zich aan';
 	@override String get showUnwatchedCount => 'Aantal ongekeken tonen';
 	@override String get showUnwatchedCountDescription => 'Toon aantal ongekeken afleveringen bij series en seizoenen';
-	@override String get theme => 'Thema';
-	@override String get themeDefault => 'Standaard';
 	@override String get trendyRoundCorners => 'Trendy ronde hoeken';
 	@override String get trendyRoundCornersDescription => 'Rond de hoeken van posters, miniaturen en de zijbalk af';
 	@override String get showWatchedIndicators => 'Bekeken-markeringen tonen';
@@ -338,7 +336,6 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get debugLogging => 'Debuglogboek';
 	@override String get debugLoggingDescription => 'Schakel gedetailleerde logboekregistratie in om problemen op te lossen';
 	@override String get viewLogs => 'Logbestanden bekijken';
-	@override String get viewLogsDescription => 'Logbestanden van de app bekijken';
 	@override String get clearImageCache => 'Afbeeldingscache wissen';
 	@override String get clearImageCacheDescription => 'Gecachte artwork en miniaturen wissen. Afbeeldingen kunnen langzamer laden tot ze opnieuw zijn gedownload.';
 	@override String get clearImageCacheSuccess => 'Afbeeldingscache succesvol gewist';
@@ -498,7 +495,7 @@ class _Translations$settings$nl extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Tekstlabels onder de pictogrammen op de navigatiebalk weergeven';
 	@override String get startupSection => 'Opstartsectie';
 	@override String get showExploreTab => 'Tabblad Ontdekken tonen';
-	@override String get showExploreTabDescription => 'Toon het tabblad Ontdekken met content uit Plex Discover en gekoppelde trackers';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Standaard favoriete zenders';
 	@override String get liveTvDefaultFavoritesDescription => 'Toon alleen favoriete zenders bij het openen van Live TV';
 	@override String get general => 'Algemeen';
@@ -980,9 +977,6 @@ class _Translations$messages$nl extends Translations$messages$en {
 	@override String get serverBusyBody => 'De server bleef weigeren dit bestand te streamen (HTTP 503). Mogelijk wordt de server opnieuw opgestart, is deze bezet of is de opslag van het bestand offline. Probeer het over een moment opnieuw — als dit blijft gebeuren, vraag dan de servereigenaar om de server en de opslag van het bestand te controleren.';
 	@override String get playbackNotAllowedTitle => 'Afspelen niet toegestaan';
 	@override String get playbackNotAllowedBody => 'De server weigerde dit item te streamen (HTTP 403). Je account heeft mogelijk geen toestemming om het af te spelen, of de server staat afspelen alleen toe op het eigen lokale netwerk.';
-	@override String get logsUploaded => 'Logbestanden geüpload';
-	@override String get logsUploadFailed => 'Uploaden van logbestanden mislukt';
-	@override String get logId => 'Logboek-ID';
 	@override String get burnedSubtitlesUseMenu => 'De ondertitels zijn in deze stream ingebrand. Wijzig ze via het ondertitelmenu.';
 	@override String get noVideoUrl => 'Geen video-URL beschikbaar';
 	@override String get playbackNoMediaSources => 'De server heeft geen afspeelbare mediabronnen geretourneerd';
@@ -1343,7 +1337,11 @@ class _Translations$logs$nl extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Logbestanden wissen';
 	@override String get copyLogs => 'Logbestanden kopiëren';
-	@override String get uploadLogs => 'Logbestanden uploaden';
+	@override String get reportProblem => 'Probleem melden';
+	@override String get saveLogs => 'Logboeken opslaan';
+	@override String get openIssue => 'GitHub openen';
+	@override String get saved => 'Logboeken opgeslagen';
+	@override String get reviewReport => 'Meldingen op GitHub zijn openbaar. Controleer op persoonsgegevens voordat je een bestand bijvoegt of tekst plakt. Alleen de appversie wordt automatisch ingevuld.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$nl extends Translations$startup$en {
 	@override String get hideDetails => 'Details verbergen';
 	@override String get copyDetails => 'Details kopiëren';
 	@override String get detailsCopied => 'Details naar het klembord gekopieerd';
-	@override String get uploadDetails => 'Details uploaden';
 	@override String get repairStorage => 'Opslag repareren';
 	@override String get repairTitle => 'Opgeslagen gegevens repareren?';
 	@override String get repairBodyCommon => 'Het instellingenbestand van Plebeian is beschadigd en kan niet worden gelezen. Door te repareren worden alle instellingen teruggezet naar hun standaardwaarde.';
@@ -2918,13 +2915,13 @@ extension on TranslationsNl {
 			'update.latestVersion' => 'Je hebt de nieuwste versie',
 			'update.checkFailed' => 'Kon niet controleren op updates',
 			'settings.title' => 'Instellingen',
-			'settings.supportDeveloper' => 'Steun Plebeian',
-			'settings.supportDeveloperDescription' => 'Doneer via Liberapay om de ontwikkeling te steunen',
 			'settings.language' => 'Taal',
 			'settings.appearance' => 'Uiterlijk',
 			'settings.videoPlayback' => 'Video afspelen',
 			'settings.videoPlaybackDescription' => 'Afspeelgedrag configureren',
 			'settings.advanced' => 'Geavanceerd',
+			'settings.moviePosterMode' => 'Stijl van filmposter',
+			'settings.moviePoster' => 'Poster',
 			'settings.episodePosterMode' => 'Stijl van afleveringsposter',
 			'settings.seriesPoster' => 'Serieposter',
 			'settings.seasonPoster' => 'Seizoensposter',
@@ -2965,8 +2962,6 @@ extension on TranslationsNl {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Zijbalk blijft uitgevouwen en inhoudsgebied past zich aan',
 			'settings.showUnwatchedCount' => 'Aantal ongekeken tonen',
 			'settings.showUnwatchedCountDescription' => 'Toon aantal ongekeken afleveringen bij series en seizoenen',
-			'settings.theme' => 'Thema',
-			'settings.themeDefault' => 'Standaard',
 			'settings.trendyRoundCorners' => 'Trendy ronde hoeken',
 			'settings.trendyRoundCornersDescription' => 'Rond de hoeken van posters, miniaturen en de zijbalk af',
 			'settings.showWatchedIndicators' => 'Bekeken-markeringen tonen',
@@ -3040,7 +3035,6 @@ extension on TranslationsNl {
 			'settings.debugLogging' => 'Debuglogboek',
 			'settings.debugLoggingDescription' => 'Schakel gedetailleerde logboekregistratie in om problemen op te lossen',
 			'settings.viewLogs' => 'Logbestanden bekijken',
-			'settings.viewLogsDescription' => 'Logbestanden van de app bekijken',
 			'settings.clearImageCache' => 'Afbeeldingscache wissen',
 			'settings.clearImageCacheDescription' => 'Gecachte artwork en miniaturen wissen. Afbeeldingen kunnen langzamer laden tot ze opnieuw zijn gedownload.',
 			'settings.clearImageCacheSuccess' => 'Afbeeldingscache succesvol gewist',
@@ -3200,7 +3194,7 @@ extension on TranslationsNl {
 			'settings.showNavBarLabelsDescription' => 'Tekstlabels onder de pictogrammen op de navigatiebalk weergeven',
 			'settings.startupSection' => 'Opstartsectie',
 			'settings.showExploreTab' => 'Tabblad Ontdekken tonen',
-			'settings.showExploreTabDescription' => 'Toon het tabblad Ontdekken met content uit Plex Discover en gekoppelde trackers',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Standaard favoriete zenders',
 			'settings.liveTvDefaultFavoritesDescription' => 'Toon alleen favoriete zenders bij het openen van Live TV',
 			'settings.general' => 'Algemeen',
@@ -3331,11 +3325,11 @@ extension on TranslationsNl {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-versie',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lagen',
 			'fileInfo.baseLayerCompatibility' => 'Compatibiliteit basislaag',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC-bitstroom',
 			'fileInfo.nalLengthSize' => 'NAL-lengte',
 			'fileInfo.scalingMatrix' => 'Aangepaste schalingsmatrix',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Stream-id',
 			'fileInfo.streamIndex' => 'Streamindex',
 			'fileInfo.streamId' => 'Stream-ID',
@@ -3613,9 +3607,6 @@ extension on TranslationsNl {
 			'messages.serverBusyBody' => 'De server bleef weigeren dit bestand te streamen (HTTP 503). Mogelijk wordt de server opnieuw opgestart, is deze bezet of is de opslag van het bestand offline. Probeer het over een moment opnieuw — als dit blijft gebeuren, vraag dan de servereigenaar om de server en de opslag van het bestand te controleren.',
 			'messages.playbackNotAllowedTitle' => 'Afspelen niet toegestaan',
 			'messages.playbackNotAllowedBody' => 'De server weigerde dit item te streamen (HTTP 403). Je account heeft mogelijk geen toestemming om het af te spelen, of de server staat afspelen alleen toe op het eigen lokale netwerk.',
-			'messages.logsUploaded' => 'Logbestanden geüpload',
-			'messages.logsUploadFailed' => 'Uploaden van logbestanden mislukt',
-			'messages.logId' => 'Logboek-ID',
 			'messages.burnedSubtitlesUseMenu' => 'De ondertitels zijn in deze stream ingebrand. Wijzig ze via het ondertitelmenu.',
 			'messages.noVideoUrl' => 'Geen video-URL beschikbaar',
 			'messages.playbackNoMediaSources' => 'De server heeft geen afspeelbare mediabronnen geretourneerd',
@@ -3845,14 +3836,14 @@ extension on TranslationsNl {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Kon prullenbak niet legen: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyseren "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse gestart voor "${title}"',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kon bibliotheek niet analyseren: ${error}',
 			'libraries.noLibrariesFound' => 'Geen bibliotheken gevonden',
 			'libraries.allLibrariesHidden' => 'Alle bibliotheken zijn verborgen',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Verborgen bibliotheken (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Deze bibliotheek is leeg',
 			'libraries.noItemsMatchFilters' => 'Geen items komen overeen met de actieve filters',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Filters opnieuw instellen',
 			'libraries.all' => 'Alles',
 			'libraries.clearAll' => 'Alles wissen',
@@ -3960,7 +3951,11 @@ extension on TranslationsNl {
 			'hubDetail.noItemsFound' => 'Geen items gevonden',
 			'logs.clearLogs' => 'Logbestanden wissen',
 			'logs.copyLogs' => 'Logbestanden kopiëren',
-			'logs.uploadLogs' => 'Logbestanden uploaden',
+			'logs.reportProblem' => 'Probleem melden',
+			'logs.saveLogs' => 'Logboeken opslaan',
+			'logs.openIssue' => 'GitHub openen',
+			'logs.saved' => 'Logboeken opgeslagen',
+			'logs.reviewReport' => 'Meldingen op GitHub zijn openbaar. Controleer op persoonsgegevens voordat je een bestand bijvoegt of tekst plakt. Alleen de appversie wordt automatisch ingevuld.',
 			'startup.failedTitle' => 'Plebeian kon niet starten',
 			'startup.failedBody' => 'Er is iets misgegaan tijdens het opstarten. De onderstaande details laten zien wat er misging.',
 			'startup.failedBodyRepairable' => 'Het opgeslagen instellingenbestand van Plebeian is beschadigd en moet opnieuw worden opgebouwd voordat Plebeian kan starten. Opnieuw proberen helpt niet — kies \'Opslag repareren\'.',
@@ -3969,7 +3964,6 @@ extension on TranslationsNl {
 			'startup.hideDetails' => 'Details verbergen',
 			'startup.copyDetails' => 'Details kopiëren',
 			'startup.detailsCopied' => 'Details naar het klembord gekopieerd',
-			'startup.uploadDetails' => 'Details uploaden',
 			'startup.repairStorage' => 'Opslag repareren',
 			'startup.repairTitle' => 'Opgeslagen gegevens repareren?',
 			'startup.repairBodyCommon' => 'Het instellingenbestand van Plebeian is beschadigd en kan niet worden gelezen. Door te repareren worden alle instellingen teruggezet naar hun standaardwaarde.',
@@ -4359,11 +4353,11 @@ extension on TranslationsNl {
 			'downloads.includeSpecials' => 'Specials meenemen',
 			'downloads.howManyEpisodes' => 'Hoeveel afleveringen?',
 			'downloads.invalidEpisodeCount' => 'Voer een geldig aantal afleveringen in.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Gesynchroniseerd houden',
 			'downloads.downloadOnce' => 'Eenmalig downloaden',
 			'downloads.keepNUnwatched' => ({required Object count}) => '${count} ongekeken afleveringen behouden',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Synchronisatieregel bewerken',
 			'downloads.removeSyncRule' => 'Synchronisatieregel verwijderen',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Synchronisatie van "${title}" stoppen? Gedownloade afleveringen worden behouden.',

@@ -145,7 +145,7 @@ class _FocusableMediaCardState extends State<FocusableMediaCard> {
       onFocusChange: widget.onFocusChange,
       enableLongPress: true,
       disableScale: widget.disableScale,
-      focusScale: widget.fullBleedImage ? FocusTheme.fullCardFocusScale : FocusTheme.focusScale,
+      focusScale: widget.fullBleedImage ? FocusTheme.fullCardFocusScale : FocusTheme.mediaCardFocusScale,
       borderRadius: trendyRadius(context, FocusTheme.defaultBorderRadius),
       useFocusGlow: widget.fullBleedImage,
       // MediaCard draws the focus border itself, on the rect its layout

@@ -69,6 +69,7 @@ jobs:
           echo "tag=$RESOLVED_TAG" >> "$GITHUB_OUTPUT"
 
   update-winget:
+    if: vars.WINGET_IDENTIFIER != ''
     needs: resolve-release
     runs-on: windows-latest
     # The releaser authenticates with WINGET_TOKEN; GITHUB_TOKEN needs no scopes.
@@ -76,7 +77,7 @@ jobs:
     steps:
       - uses: vedantmgoyal9/winget-releaser@4ffc7888bffd451b357355dc214d43bb9f23917e # v2
         with:
-          identifier: edde746.Plebeian
+          identifier: ${{ vars.WINGET_IDENTIFIER }}
           installers-regex: 'plebeian-windows-installer\.exe$'
           release-tag: ${{ needs.resolve-release.outputs.tag }}
           token: ${{ secrets.WINGET_TOKEN }}

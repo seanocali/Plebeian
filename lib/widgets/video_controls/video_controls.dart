@@ -407,7 +407,7 @@ class PlayerNavigationCoordinator {
 /// playback. With the chrome up the button is an ordinary focusable control
 /// and `skipButtonDismissed` would not hide it anyway, so Back stays the
 /// chrome's own key there; without [canControl] the button is inert, and
-/// eating a guest's exit press for a control they cannot operate is worse than
+/// consuming the exit press for a control they cannot operate is worse than
 /// leaving the prompt up.
 ///
 /// Both Back flavours count. A local layer takes the dismiss key ahead of the
@@ -596,8 +596,7 @@ class PlexVideoControls extends StatefulWidget {
   final Future<void> Function(Duration position)? onSeekRequested;
 
   /// Called for app-level playback-rate requests (speed sheet, keyboard
-  /// shortcuts, long-press 2x) so the owning screen can apply the rate and
-  /// declare it to a Watch Together room. Falls back to [Player.setRate].
+  /// shortcuts, long-press 2x). Falls back to [Player.setRate].
   final Future<void> Function(double rate)? onRateRequested;
 
   /// Called for app-level transport requests so the owning screen can track
@@ -605,23 +604,18 @@ class PlexVideoControls extends StatefulWidget {
   /// announce the accepted command.
   final Future<void> Function(TransportCommand command)? onPlayPauseRequested;
 
-  /// Called when a seek operation completes (for Watch Together sync)
-  final Function(Duration position)? onSeekCompleted;
-
-  /// Called when back button is pressed (for Watch Together session leave confirmation)
+  /// Called when the back button is pressed.
   final VoidCallback? onBack;
 
   /// Ends the item ahead of its file (credits extend to EOF and can't be
   /// seeked past). The parent routes this into its normal completion flow so
-  /// the auto-play-next setting is honored. Null when the item has nothing
-  /// left to end (a Watch Together room already at its end).
+  /// the auto-play-next setting is honored.
   final void Function({required bool skipAutoPlayCountdown})? onReachedEnd;
 
   /// Whether the user can control playback (false in host-only mode for non-host).
   final bool canControl;
 
-  /// Whether the user may choose another queue item or episode. Watch
-  /// Together guests never own this capability, even in anyone-control mode.
+  /// Whether the user may choose another queue item or episode.
   final bool canNavigateMediaItems;
 
   /// Notifier for whether first video frame has rendered (shows loading state when false).
@@ -736,7 +730,6 @@ class PlexVideoControls extends StatefulWidget {
     this.onSeekRequested,
     this.onRateRequested,
     this.onPlayPauseRequested,
-    this.onSeekCompleted,
     this.onBack,
     this.onReachedEnd,
     this.canControl = true,
@@ -858,7 +851,6 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
   // Seek throttle
   late final Throttle _seekThrottle;
   Duration? _lastDispatchedTimelineSeek;
-  Future<void>? _lastDispatchedTimelineSeekFuture;
   // Directional key seeking while the chrome is hidden (#1676). Owns the whole
   // key burst — repeats accelerate in place rather than escalating to the
   // timeline — and coalesces it into one absolute seek, like the timeline does.
@@ -1334,7 +1326,8 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                       Colors.black.withValues(alpha: 0.7),
                                                       Colors.transparent,
                                                       Colors.transparent,
-                                                      Colors.black.withValues(alpha: 0.7),
+                                                      // The desktop/TV dock already has an opaque surface.
+                                                      Colors.black.withValues(alpha: isMobile ? 0.7 : 0.34),
                                                     ],
                                                     stops: const [0.0, 0.2, 0.8, 1.0],
                                                   )
@@ -1365,7 +1358,6 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                                                       onScrubStart: _holdTimelineScrub,
                                                       onScrubEnd: _releaseTimelineScrub,
                                                       onSeekRequested: widget.onSeekRequested,
-                                                      onSeekCompleted: widget.onSeekCompleted,
                                                       onPlayPause: () => unawaited(_playOrPause()),
                                                       onCancelAutoHide: widget.chromeController.cancelAutoHide,
                                                       onStartAutoHide: _startHideTimer,
@@ -1491,7 +1483,7 @@ class _PlexVideoControlsState extends State<PlexVideoControls>
                         if (widget.chromeController.contentStripVisible) {
                           return 180.0;
                         }
-                        return isMobile ? 80.0 : 115.0;
+                        return isMobile ? 80.0 : (PlatformDetector.isTV() ? 148.0 : 120.0);
                       }(),
                       child: AnimatedOpacity(
                         opacity: 1.0,

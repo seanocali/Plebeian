@@ -24,6 +24,7 @@ import '../../mpv/mpv.dart';
 import '../../services/device_performance.dart';
 import '../../services/music/music_playback_service.dart';
 import '../../theme/mono_motion.dart';
+import '../../theme/media_colors.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/formatters.dart';
 import '../../utils/desktop_window_padding.dart';
@@ -33,6 +34,7 @@ import '../../utils/platform_detector.dart';
 import '../../utils/provider_extensions.dart';
 import '../../utils/snackbar_helper.dart';
 import '../../widgets/app_icon.dart';
+import '../../widgets/media_position_label.dart';
 import '../../widgets/app_menu.dart';
 import '../../widgets/media_context_menu.dart';
 import '../../widgets/music/lyrics_view.dart';
@@ -322,7 +324,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   Widget _buildPortraitLayout(MusicPlaybackService service, MediaItem track, MediaServerClient? client) {
     Widget upper = Column(
       children: [
-        _buildTopBar(track, service.playContext),
+        _buildTopBar(track, service),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
@@ -360,7 +362,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
     final tk = tokens(context);
     return Column(
       children: [
-        _buildTopBar(track, service.playContext),
+        _buildTopBar(track, service),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
@@ -429,6 +431,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                               style: TextStyle(fontSize: 14, color: tk.textMuted),
                             ),
                     ),
+                    MediaPositionLabel(index: service.currentIndex, count: service.queue.length),
                     _buildOverflowButton(track, focusable: true),
                   ],
                 ),
@@ -465,12 +468,12 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   // Pieces
   // -------------------------------------------------------------------
 
-  /// [playContext] is passed in (not selected) because this builds
+  /// [service] is passed in because this builds
   /// inside the layout-phase LayoutBuilder, where `context.select` on the
   /// screen's element asserts; the screen already watches the service.
-  Widget _buildTopBar(MediaItem track, MusicPlayContext? playContext) {
+  Widget _buildTopBar(MediaItem track, MusicPlaybackService service) {
     final tk = tokens(context);
-    final sourceTitle = _playingFromTitle(track, playContext);
+    final sourceTitle = _playingFromTitle(track, service.playContext);
     // macOS pins the traffic lights at y=21 (16pt buttons → center 29, see
     // WindowUtilsPlugin.customButtonPositions); a fixed 58px row centers the
     // close button on that line regardless of the platform visual density
@@ -506,6 +509,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
                       style: TextStyle(fontSize: 13, color: tk.textMuted),
                     ),
             ),
+            MediaPositionLabel(index: service.currentIndex, count: service.queue.length),
             _buildOverflowButton(track),
           ],
         ),
@@ -532,15 +536,18 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
   /// pane is narrow.
   Widget _buildWideControlBand(MusicPlaybackService service) {
     final tk = tokens(context);
-    final colorScheme = Theme.of(context).colorScheme;
-
     final cluster = Row(
       mainAxisSize: .min,
       children: [
         FocusableButton(
           onPressed: _toggleLyrics,
           child: IconButton(
-            icon: AppIcon(Icons.lyrics, fill: 1, size: 22, color: _showLyrics ? colorScheme.primary : tk.textMuted),
+            icon: AppIcon(
+              Icons.lyrics,
+              fill: 1,
+              size: 22,
+              color: _showLyrics ? MediaColors.focus(context) : tk.textMuted,
+            ),
             tooltip: t.music.lyrics,
             onPressed: _toggleLyrics,
           ),
@@ -585,9 +592,9 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
               child: SliderTheme(
                 data: SliderTheme.of(context).copyWith(
                   trackHeight: 3,
-                  activeTrackColor: tk.text,
+                  activeTrackColor: MediaColors.focus(context),
                   inactiveTrackColor: tk.outline,
-                  thumbColor: tk.text,
+                  thumbColor: MediaColors.focus(context),
                   thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                   overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
                 ),
@@ -710,7 +717,7 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
     FocusableActionBuildState state, {
     required IconData icon,
     required VoidCallback onPressed,
-    bool active = true,
+    bool? active,
     String? tooltip,
     double size = 26,
   }) {
@@ -723,7 +730,16 @@ class _NowPlayingScreenState extends State<NowPlayingScreen>
         borderRadius: MonoTokens.radiusFull,
       ),
       child: IconButton(
-        icon: AppIcon(icon, fill: 1, size: size, color: active ? tk.text : tk.textMuted),
+        icon: AppIcon(
+          icon,
+          fill: 1,
+          size: size,
+          color: switch (active) {
+            true => MediaColors.focus(context),
+            false => tk.textMuted,
+            null => tk.text,
+          },
+        ),
         tooltip: tooltip,
         onPressed: onPressed,
       ),
@@ -880,6 +896,7 @@ class _Artwork extends StatelessWidget {
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(trendyRadius(context, isPlaying ? tk.radiusLg : 28)),
+              boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 24, offset: Offset(0, 10))],
             ),
             child: OptimizedMediaImage(
               client: client,
@@ -900,8 +917,8 @@ class _Artwork extends StatelessWidget {
 // Background
 // ---------------------------------------------------------------------
 
-/// Blurred album art at low opacity under a bg scrim. Skipped entirely on
-/// the reduced performance tier (plain background).
+/// A low-contrast wash behind the cover. The gradient also works without
+/// artwork and avoids image decoding and blur on reduced-performance devices.
 class _Background extends StatelessWidget {
   final MediaItem track;
   final MediaServerClient? client;
@@ -912,15 +929,26 @@ class _Background extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    if (DevicePerformance.isReduced || track.thumbPath == null) {
-      return ColoredBox(color: tk.bg);
-    }
+    final backdrop = DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.alphaBlend(MediaColors.red.withValues(alpha: 0.16), tk.bg),
+            tk.bg,
+            Color.alphaBlend(MediaColors.gold.withValues(alpha: 0.07), tk.bg),
+          ],
+        ),
+      ),
+    );
+    if (DevicePerformance.isReduced || track.thumbPath == null) return backdrop;
     return Stack(
       fit: StackFit.expand,
       children: [
-        ColoredBox(color: tk.bg),
+        backdrop,
         Opacity(
-          opacity: heavyScrim ? 0.22 : 0.3,
+          opacity: heavyScrim ? 0.14 : 0.20,
           child: ImageFiltered(
             imageFilter: ImageFilter.blur(sigmaX: 60, sigmaY: 60, tileMode: TileMode.mirror),
             child: OptimizedMediaImage(
@@ -940,7 +968,7 @@ class _Background extends StatelessWidget {
 // Play / pause morph button
 // ---------------------------------------------------------------------
 
-/// 72px inverse-surface button: circle while paused, rounded square while
+/// Primary transport action: circle while paused, rounded square while
 /// playing (M3E shape morph). Focus reads through the action bar's dimming
 /// plus a small scale.
 class _PlayPauseButton extends StatelessWidget {
@@ -952,7 +980,6 @@ class _PlayPauseButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tk = tokens(context);
-    final colorScheme = Theme.of(context).colorScheme;
     final isPlaying = context.select<MusicPlaybackService, bool>((s) => s.isPlaying);
     final isLoading = context.select<MusicPlaybackService, bool>((s) => s.status == MusicPlaybackStatus.loading);
 
@@ -966,7 +993,7 @@ class _PlayPauseButton extends StatelessWidget {
         height: 72,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: colorScheme.inverseSurface,
+          color: state.showFocus ? MediaColors.gold : MediaColors.red,
           borderRadius: BorderRadius.circular(isPlaying ? tk.radiusLg + 4 : 36),
         ),
         child: Material(
@@ -979,13 +1006,16 @@ class _PlayPauseButton extends StatelessWidget {
                   ? SizedBox(
                       width: 26,
                       height: 26,
-                      child: CircularProgressIndicator(strokeWidth: 2.5, color: colorScheme.onInverseSurface),
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: state.showFocus ? Colors.black : Colors.white,
+                      ),
                     )
                   : AppIcon(
                       isPlaying ? Icons.pause : Icons.play_arrow,
                       fill: 1,
                       size: 36,
-                      color: colorScheme.onInverseSurface,
+                      color: state.showFocus ? Colors.black : Colors.white,
                     ),
             ),
           ),
@@ -1125,6 +1155,7 @@ class _NowPlayingSeekBarState extends State<_NowPlayingSeekBar> {
     final tk = tokens(context);
     final service = context.read<MusicPlaybackService>();
     final showFocus = _focused && InputModeTracker.isKeyboardMode(context);
+    final accent = MediaColors.focus(context);
 
     final bar = StreamBuilder<Duration>(
       key: ValueKey(widget.trackKey),
@@ -1145,13 +1176,13 @@ class _NowPlayingSeekBarState extends State<_NowPlayingSeekBar> {
           children: [
             SliderTheme(
               data: SliderTheme.of(context).copyWith(
-                trackHeight: 4,
-                activeTrackColor: tk.text,
+                trackHeight: dragging || showFocus ? 7 : 5,
+                activeTrackColor: accent,
                 inactiveTrackColor: tk.outline,
-                thumbColor: tk.text,
+                thumbColor: accent,
                 trackGap: dragging ? 4 : 0,
                 thumbSize: const WidgetStatePropertyAll(Size(4, 18)),
-                thumbShape: dragging ? null : SliderComponentShape.noThumb,
+                thumbShape: dragging || showFocus ? null : SliderComponentShape.noThumb,
                 overlayShape: SliderComponentShape.noOverlay,
               ),
               child: Slider(
@@ -1180,7 +1211,12 @@ class _NowPlayingSeekBarState extends State<_NowPlayingSeekBar> {
                 children: [
                   Text(
                     formatDurationTimestamp(Duration(milliseconds: positionMs.round())),
-                    style: TextStyle(fontSize: 12, color: tk.textMuted),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: .w700,
+                      color: accent,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
                   ),
                   const Spacer(),
                   Text(formatDurationTimestamp(duration), style: TextStyle(fontSize: 12, color: tk.textMuted)),

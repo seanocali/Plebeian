@@ -216,13 +216,13 @@ class _Translations$settings$nb extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Innstillinger';
-	@override String get supportDeveloper => 'Støtt Plebeian';
-	@override String get supportDeveloperDescription => 'Doner via Liberapay for å finansiere utviklingen';
 	@override String get language => 'Språk';
 	@override String get appearance => 'Utseende';
 	@override String get videoPlayback => 'Videoavspilling';
 	@override String get videoPlaybackDescription => 'Tilpass avspillingen';
 	@override String get advanced => 'Avansert';
+	@override String get moviePosterMode => 'Type filmplakat';
+	@override String get moviePoster => 'Plakat';
 	@override String get episodePosterMode => 'Type episodeplakat';
 	@override String get seriesPoster => 'Serieplakat';
 	@override String get seasonPoster => 'Sesongplakat';
@@ -263,8 +263,6 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'Sidefeltet forblir utvidet og innholdsområdet tilpasser seg';
 	@override String get showUnwatchedCount => 'Vis antall usette';
 	@override String get showUnwatchedCountDescription => 'Vis antall usette episoder på serier og sesonger';
-	@override String get theme => 'Tema';
-	@override String get themeDefault => 'Standard';
 	@override String get trendyRoundCorners => 'Trendy runde hjørner';
 	@override String get trendyRoundCornersDescription => 'Avrund hjørnene på plakater, miniatyrbilder og sidefeltet';
 	@override String get showWatchedIndicators => 'Vis sett-indikatorer';
@@ -338,7 +336,6 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get debugLogging => 'Feilsøkingslogging';
 	@override String get debugLoggingDescription => 'Aktiver detaljert logging for feilsøking';
 	@override String get viewLogs => 'Vis logger';
-	@override String get viewLogsDescription => 'Vis applikasjonslogger';
 	@override String get clearImageCache => 'Tøm bildebufferen';
 	@override String get clearImageCacheDescription => 'Tømmer bufret kunstverk og miniatyrbilder. Bilder kan lastes langsommere til de er lastet ned på nytt.';
 	@override String get clearImageCacheSuccess => 'Bildebufferen ble tømt';
@@ -498,7 +495,7 @@ class _Translations$settings$nb extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Vis tekstetiketter under ikonene i navigasjonsfeltet';
 	@override String get startupSection => 'Startseksjon';
 	@override String get showExploreTab => 'Vis Oppdag-fanen';
-	@override String get showExploreTabDescription => 'Vis Oppdag-fanen med innhold fra Plex Discover og tilkoblede sporingstjenester';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Vis favorittkanaler som standard';
 	@override String get liveTvDefaultFavoritesDescription => 'Vis bare favorittkanaler når du åpner Direkte-TV';
 	@override String get general => 'Generelt';
@@ -980,9 +977,6 @@ class _Translations$messages$nb extends Translations$messages$en {
 	@override String get serverBusyBody => 'Serveren fortsatte å nekte å strømme denne filen (HTTP 503). Den kan være i ferd med å starte på nytt eller være opptatt, eller lagringsstedet til filen kan være frakoblet. Prøv igjen om litt – hvis det fortsetter å skje, kan du be eieren av serveren om å kontrollere serveren og lagringsstedet til filen.';
 	@override String get playbackNotAllowedTitle => 'Avspilling er ikke tillatt';
 	@override String get playbackNotAllowedBody => 'Serveren nektet å strømme dette elementet (HTTP 403). Kontoen din har kanskje ikke tillatelse til å spille det av, eller serveren tillater kanskje bare avspilling på sitt lokale nettverk.';
-	@override String get logsUploaded => 'Logger lastet opp';
-	@override String get logsUploadFailed => 'Kunne ikke laste opp logger';
-	@override String get logId => 'Logg-ID';
 	@override String get burnedSubtitlesUseMenu => 'Undertekstene er brent inn i denne strømmen. Endre dem fra undertekstmenyen.';
 	@override String get noVideoUrl => 'Ingen video-URL er tilgjengelig';
 	@override String get playbackNoMediaSources => 'Serveren returnerte ingen avspillbare mediekilder';
@@ -1343,7 +1337,11 @@ class _Translations$logs$nb extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Tøm logger';
 	@override String get copyLogs => 'Kopier logger';
-	@override String get uploadLogs => 'Last opp logger';
+	@override String get reportProblem => 'Rapporter et problem';
+	@override String get saveLogs => 'Lagre logger';
+	@override String get openIssue => 'Åpne GitHub';
+	@override String get saved => 'Logger lagret';
+	@override String get reviewReport => 'Feilrapporter på GitHub er offentlige. Se etter personopplysninger før du legger ved en fil eller limer inn tekst. Bare appversjonen fylles ut automatisk.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$nb extends Translations$startup$en {
 	@override String get hideDetails => 'Skjul detaljer';
 	@override String get copyDetails => 'Kopier detaljer';
 	@override String get detailsCopied => 'Detaljer kopiert til utklippstavlen';
-	@override String get uploadDetails => 'Last opp detaljer';
 	@override String get repairStorage => 'Reparer lagring';
 	@override String get repairTitle => 'Reparere lagrede data?';
 	@override String get repairBodyCommon => 'Plebeian\'s innstillingsfil er skadet og kan ikke leses. Reparasjon tilbakestiller alle innstillinger til standard.';
@@ -2918,13 +2915,13 @@ extension on TranslationsNb {
 			'update.latestVersion' => 'Du har den nyeste versjonen',
 			'update.checkFailed' => 'Kunne ikke se etter oppdateringer',
 			'settings.title' => 'Innstillinger',
-			'settings.supportDeveloper' => 'Støtt Plebeian',
-			'settings.supportDeveloperDescription' => 'Doner via Liberapay for å finansiere utviklingen',
 			'settings.language' => 'Språk',
 			'settings.appearance' => 'Utseende',
 			'settings.videoPlayback' => 'Videoavspilling',
 			'settings.videoPlaybackDescription' => 'Tilpass avspillingen',
 			'settings.advanced' => 'Avansert',
+			'settings.moviePosterMode' => 'Type filmplakat',
+			'settings.moviePoster' => 'Plakat',
 			'settings.episodePosterMode' => 'Type episodeplakat',
 			'settings.seriesPoster' => 'Serieplakat',
 			'settings.seasonPoster' => 'Sesongplakat',
@@ -2965,8 +2962,6 @@ extension on TranslationsNb {
 			'settings.alwaysKeepSidebarOpenDescription' => 'Sidefeltet forblir utvidet og innholdsområdet tilpasser seg',
 			'settings.showUnwatchedCount' => 'Vis antall usette',
 			'settings.showUnwatchedCountDescription' => 'Vis antall usette episoder på serier og sesonger',
-			'settings.theme' => 'Tema',
-			'settings.themeDefault' => 'Standard',
 			'settings.trendyRoundCorners' => 'Trendy runde hjørner',
 			'settings.trendyRoundCornersDescription' => 'Avrund hjørnene på plakater, miniatyrbilder og sidefeltet',
 			'settings.showWatchedIndicators' => 'Vis sett-indikatorer',
@@ -3040,7 +3035,6 @@ extension on TranslationsNb {
 			'settings.debugLogging' => 'Feilsøkingslogging',
 			'settings.debugLoggingDescription' => 'Aktiver detaljert logging for feilsøking',
 			'settings.viewLogs' => 'Vis logger',
-			'settings.viewLogsDescription' => 'Vis applikasjonslogger',
 			'settings.clearImageCache' => 'Tøm bildebufferen',
 			'settings.clearImageCacheDescription' => 'Tømmer bufret kunstverk og miniatyrbilder. Bilder kan lastes langsommere til de er lastet ned på nytt.',
 			'settings.clearImageCacheSuccess' => 'Bildebufferen ble tømt',
@@ -3200,7 +3194,7 @@ extension on TranslationsNb {
 			'settings.showNavBarLabelsDescription' => 'Vis tekstetiketter under ikonene i navigasjonsfeltet',
 			'settings.startupSection' => 'Startseksjon',
 			'settings.showExploreTab' => 'Vis Oppdag-fanen',
-			'settings.showExploreTabDescription' => 'Vis Oppdag-fanen med innhold fra Plex Discover og tilkoblede sporingstjenester',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Vis favorittkanaler som standard',
 			'settings.liveTvDefaultFavoritesDescription' => 'Vis bare favorittkanaler når du åpner Direkte-TV',
 			'settings.general' => 'Generelt',
@@ -3331,11 +3325,11 @@ extension on TranslationsNb {
 			'fileInfo.dolbyVisionVersion' => 'Dolby Vision-versjon',
 			'fileInfo.dolbyVisionLayers' => 'Dolby Vision-lag',
 			'fileInfo.baseLayerCompatibility' => 'Kompatibilitet for basislag',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'AVC-bitstrøm',
 			'fileInfo.nalLengthSize' => 'NAL-lengdestørrelse',
 			'fileInfo.scalingMatrix' => 'Egendefinert skaleringsmatrise',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Strømidentifikator',
 			'fileInfo.streamIndex' => 'Strømindeks',
 			'fileInfo.streamId' => 'Strøm-ID',
@@ -3613,9 +3607,6 @@ extension on TranslationsNb {
 			'messages.serverBusyBody' => 'Serveren fortsatte å nekte å strømme denne filen (HTTP 503). Den kan være i ferd med å starte på nytt eller være opptatt, eller lagringsstedet til filen kan være frakoblet. Prøv igjen om litt – hvis det fortsetter å skje, kan du be eieren av serveren om å kontrollere serveren og lagringsstedet til filen.',
 			'messages.playbackNotAllowedTitle' => 'Avspilling er ikke tillatt',
 			'messages.playbackNotAllowedBody' => 'Serveren nektet å strømme dette elementet (HTTP 403). Kontoen din har kanskje ikke tillatelse til å spille det av, eller serveren tillater kanskje bare avspilling på sitt lokale nettverk.',
-			'messages.logsUploaded' => 'Logger lastet opp',
-			'messages.logsUploadFailed' => 'Kunne ikke laste opp logger',
-			'messages.logId' => 'Logg-ID',
 			'messages.burnedSubtitlesUseMenu' => 'Undertekstene er brent inn i denne strømmen. Endre dem fra undertekstmenyen.',
 			'messages.noVideoUrl' => 'Ingen video-URL er tilgjengelig',
 			'messages.playbackNoMediaSources' => 'Serveren returnerte ingen avspillbare mediekilder',
@@ -3845,14 +3836,14 @@ extension on TranslationsNb {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Kunne ikke tømme papirkurv: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analyserer "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analyse startet for "${title}"',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Kunne ikke analysere bibliotek: ${error}',
 			'libraries.noLibrariesFound' => 'Ingen biblioteker funnet',
 			'libraries.allLibrariesHidden' => 'Alle biblioteker er skjult',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Skjulte biblioteker (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Dette biblioteket er tomt',
 			'libraries.noItemsMatchFilters' => 'Ingen elementer samsvarer med de aktive filtrene',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Tilbakestill filtre',
 			'libraries.all' => 'Alle',
 			'libraries.clearAll' => 'Tøm alle',
@@ -3960,7 +3951,11 @@ extension on TranslationsNb {
 			'hubDetail.noItemsFound' => 'Ingen elementer funnet',
 			'logs.clearLogs' => 'Tøm logger',
 			'logs.copyLogs' => 'Kopier logger',
-			'logs.uploadLogs' => 'Last opp logger',
+			'logs.reportProblem' => 'Rapporter et problem',
+			'logs.saveLogs' => 'Lagre logger',
+			'logs.openIssue' => 'Åpne GitHub',
+			'logs.saved' => 'Logger lagret',
+			'logs.reviewReport' => 'Feilrapporter på GitHub er offentlige. Se etter personopplysninger før du legger ved en fil eller limer inn tekst. Bare appversjonen fylles ut automatisk.',
 			'startup.failedTitle' => 'Plebeian kunne ikke starte',
 			'startup.failedBody' => 'Noe gikk galt under oppstart. Detaljene nedenfor viser hva som feilet.',
 			'startup.failedBodyRepairable' => 'Plebeian\'s lagrede innstillingsfil er skadet og må bygges på nytt før Plebeian kan starte. Å prøve igjen hjelper ikke – velg Reparer lagring.',
@@ -3969,7 +3964,6 @@ extension on TranslationsNb {
 			'startup.hideDetails' => 'Skjul detaljer',
 			'startup.copyDetails' => 'Kopier detaljer',
 			'startup.detailsCopied' => 'Detaljer kopiert til utklippstavlen',
-			'startup.uploadDetails' => 'Last opp detaljer',
 			'startup.repairStorage' => 'Reparer lagring',
 			'startup.repairTitle' => 'Reparere lagrede data?',
 			'startup.repairBodyCommon' => 'Plebeian\'s innstillingsfil er skadet og kan ikke leses. Reparasjon tilbakestiller alle innstillinger til standard.',
@@ -4359,11 +4353,11 @@ extension on TranslationsNb {
 			'downloads.includeSpecials' => 'Inkluder spesialepisoder',
 			'downloads.howManyEpisodes' => 'Hvor mange episoder?',
 			'downloads.invalidEpisodeCount' => 'Angi et gyldig antall episoder.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Hold synkronisert',
 			'downloads.downloadOnce' => 'Last ned én gang',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Behold ${count} usette',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Rediger synkroniseringsregel',
 			'downloads.removeSyncRule' => 'Fjern synkroniseringsregel',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Slutte å synkronisere "${title}"? Nedlastede episoder beholdes.',

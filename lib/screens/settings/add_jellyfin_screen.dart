@@ -22,6 +22,7 @@ import '../../services/jellyfin_auth_service.dart';
 import '../../services/jellyfin_endpoint_discovery.dart';
 import '../../services/jellyfin_lan_discovery_service.dart';
 import '../../services/storage_service.dart';
+import '../../theme/media_colors.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/app_logger.dart';
 import '../../utils/app_version.dart';
@@ -379,11 +380,16 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
             sliver: SliverToBoxAdapter(
-              child: Form(
-                key: _formKey,
-                child: Column(crossAxisAlignment: .stretch, children: _buildBodyChildren(theme)),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 620),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(crossAxisAlignment: .stretch, children: _buildBodyChildren(theme)),
+                  ),
+                ),
               ),
             ),
           ),
@@ -392,7 +398,12 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
   }
 
   List<Widget> _buildBodyChildren(ThemeData theme) {
+    // Keep the URL first on TV: autofocus and remote navigation follow the
+    // URL → local servers → Find Server path, even when discovery finishes late.
+    final discoveryFirst =
+        !PlatformDetector.isTV() && _serverInfo == null && (_isDiscoveringLocalServers || _localServers.isNotEmpty);
     return [
+      if (discoveryFirst) ..._buildLocalDiscoverySection(theme, aboveUrl: true),
       FocusableTextFormField(
         controller: _urlController,
         focusNode: _urlFocus,
@@ -414,8 +425,9 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
             _clearResolvedServer();
           });
         },
+        onNavigateUp: discoveryFirst && _localServers.isNotEmpty ? _focusLastDiscoveredServerOrUrl : null,
         onNavigateDown: _serverInfo == null
-            ? _focusFirstDiscoveredServerOrFind
+            ? (discoveryFirst ? _findServerFocus.requestFocus : _focusFirstDiscoveredServerOrFind)
             : () => _changeServerFocus.requestFocus(),
         textInputAction: TextInputAction.go,
         onFieldSubmitted: busy ? null : (_) => _probe(),
@@ -429,12 +441,12 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
         validator: (_) => _enteredUrls().isEmpty ? t.addServer.required : null,
       ),
       if (_serverInfo == null) ...[
-        ..._buildLocalDiscoverySection(theme),
+        if (!discoveryFirst) ..._buildLocalDiscoverySection(theme),
         const SizedBox(height: 16),
         FocusableButton(
           focusNode: _findServerFocus,
           useBackgroundFocus: true,
-          onNavigateUp: _focusLastDiscoveredServerOrUrl,
+          onNavigateUp: discoveryFirst ? _urlFocus.requestFocus : _focusLastDiscoveredServerOrUrl,
           onPressed: busy ? null : _probe,
           child: FilledButton.icon(
             onPressed: busy ? null : _probe,
@@ -549,10 +561,10 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
     );
   }
 
-  List<Widget> _buildLocalDiscoverySection(ThemeData theme) {
+  List<Widget> _buildLocalDiscoverySection(ThemeData theme, {bool aboveUrl = false}) {
     if (_isDiscoveringLocalServers) {
       return [
-        const SizedBox(height: 16),
+        if (!aboveUrl) const SizedBox(height: 16),
         Row(
           children: [
             const LoadingIndicatorBox(size: 16),
@@ -565,13 +577,14 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
             ),
           ],
         ),
+        if (aboveUrl) const SizedBox(height: 20),
       ];
     }
 
     if (_localServers.isEmpty) return const [];
     final tokensRef = tokens(context);
     return [
-      const SizedBox(height: 16),
+      if (!aboveUrl) const SizedBox(height: 16),
       Text(
         t.addServer.localMediaBrowserServers(product: widget.dialect.productName),
         style: theme.textTheme.titleSmall,
@@ -586,7 +599,11 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
           onNavigateUp: () {
             final index = _localServers.indexOf(server);
             if (index <= 0) {
-              _urlFocus.requestFocus();
+              if (aboveUrl) {
+                FocusScope.of(context).focusInDirection(TraversalDirection.up);
+              } else {
+                _urlFocus.requestFocus();
+              }
               return;
             }
             _discoveredServerFocusNodes[_localServers[index - 1].id]?.requestFocus();
@@ -594,7 +611,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
           onNavigateDown: () {
             final index = _localServers.indexOf(server);
             if (index < 0 || index == _localServers.length - 1) {
-              _findServerFocus.requestFocus();
+              (aboveUrl ? _urlFocus : _findServerFocus).requestFocus();
               return;
             }
             _discoveredServerFocusNodes[_localServers[index + 1].id]?.requestFocus();
@@ -602,7 +619,7 @@ class _AddJellyfinScreenState extends State<AddJellyfinScreen>
           onTap: busy ? null : () => unawaited(_useDiscoveredServer(server)),
         ),
       ],
-      const SizedBox(height: 8),
+      const SizedBox(height: 20),
     ];
   }
 }
@@ -637,10 +654,11 @@ class _DiscoveredJellyfinServerTile extends StatelessWidget {
       onNavigateUp: onNavigateUp,
       onNavigateDown: onNavigateDown,
       child: CardFocusBorder(
+        color: MediaColors.focus(context),
         borderRadii: borderRadius,
         strokeAlign: BorderSide.strokeAlignInside,
         child: Material(
-          color: theme.colorScheme.surfaceContainerHighest,
+          color: MediaColors.focus(context).withValues(alpha: 0.08),
           borderRadius: borderRadius,
           child: InkWell(
             onTap: onTap,
@@ -649,7 +667,7 @@ class _DiscoveredJellyfinServerTile extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  const AppIcon(Icons.dns, fill: 1),
+                  AppIcon(Icons.dns, fill: 1, color: MediaColors.focus(context)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

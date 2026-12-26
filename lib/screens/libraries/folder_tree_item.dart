@@ -244,7 +244,9 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
     final showUnwatchedCount = svc.read(SettingsService.showUnwatchedCount);
     final expandIcon = widget.isExpanded ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_right;
 
-    final isWide = widget.item.usesWideAspectRatio(episodePosterMode);
+    final movieThumbnails = svc.read(SettingsService.movieThumbnails);
+    final isWide = widget.item.usesWideAspectRatio(episodePosterMode, movieThumbnails: movieThumbnails);
+    final posterUrl = widget.item.posterThumb(mode: episodePosterMode, movieThumbnails: movieThumbnails);
     final thumbWidth = isWide ? 130.0 : 53.0;
     final thumbHeight = isWide ? 73.0 : 80.0;
 
@@ -271,7 +273,15 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(trendyRadius(context, 6)),
-                  child: _buildThumbnail(context, episodePosterMode, hideSpoilers, thumbWidth, thumbHeight),
+                  child: _buildThumbnail(
+                    context,
+                    episodePosterMode,
+                    posterUrl,
+                    isWide,
+                    hideSpoilers,
+                    thumbWidth,
+                    thumbHeight,
+                  ),
                 ),
                 // Watch progress overlay
                 _buildWatchOverlay(context, showUnwatchedCount),
@@ -330,19 +340,20 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
   Widget _buildThumbnail(
     BuildContext context,
     EpisodePosterMode episodePosterMode,
+    String? posterUrl,
+    bool isWide,
     bool hideSpoilers,
     double width,
     double height,
   ) {
     final item = widget.item;
-    final posterUrl = item.posterThumb(mode: episodePosterMode);
     // Backend-neutral so Jellyfin items render via Jellyfin's transcoder.
     final client = context.tryGetMediaClientWithFallback(serverIdOrNull(widget.serverId));
     final shouldBlur =
         hideSpoilers && item.shouldHideSpoiler && episodePosterMode == EpisodePosterMode.episodeThumbnail;
 
     Widget image;
-    if (item.usesWideAspectRatio(episodePosterMode)) {
+    if (isWide) {
       image = OptimizedMediaImage.thumb(
         client: client,
         imagePath: posterUrl,
@@ -387,6 +398,7 @@ class _FolderTreeItemState extends State<FolderTreeItem> with ContextMenuTapMixi
         : SettingsBuilder(
             prefs: const [
               SettingsService.episodePosterMode,
+              SettingsService.movieThumbnails,
               SettingsService.hideSpoilers,
               SettingsService.showUnwatchedCount,
               SettingsService.showWatchedIndicators,

@@ -2,6 +2,7 @@ import 'dart:ui' show PointerDeviceKind;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:plebeian/i18n/strings.g.dart';
 import 'package:plebeian/media/ids.dart';
 import 'package:plebeian/media/media_backend.dart';
 import 'package:plebeian/media/media_item.dart';
@@ -235,6 +236,7 @@ void main() {
     );
 
     expect(find.text('5'), findsOneWidget);
+    expect(find.text(t.videoControls.playNext), findsOneWidget);
     final buildsAfterMount = parentBuilds;
 
     countdown.value = 4;

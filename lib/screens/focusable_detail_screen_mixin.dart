@@ -4,6 +4,7 @@ import '../focus/input_mode_tracker.dart';
 import '../focus/key_event_utils.dart';
 import '../i18n/strings.g.dart';
 import '../media/media_item.dart';
+import '../media/media_kind.dart';
 import '../mixins/grid_focus_node_mixin.dart';
 import '../services/settings_service.dart';
 import '../utils/platform_detector.dart';
@@ -194,6 +195,7 @@ mixin FocusableDetailScreenMixin<T extends StatefulWidget> on State<T>, GridFocu
     return buildSparseFocusableGrid(
       totalItems: items.length,
       itemAt: (index) => items[index],
+      movieGrid: items.isNotEmpty && items.every((item) => item.kind == MediaKind.movie),
       onRefresh: onRefresh,
       onItemTap: onItemTap,
       collectionId: collectionId,
@@ -225,6 +227,7 @@ mixin FocusableDetailScreenMixin<T extends StatefulWidget> on State<T>, GridFocu
   Widget buildSparseFocusableGrid({
     required int totalItems,
     required MediaItem? Function(int index) itemAt,
+    bool movieGrid = false,
     required void Function(MediaItem source) onRefresh,
     void Function(int index)? onItemTap,
     void Function(int index)? onSkeletonVisible,
@@ -236,9 +239,15 @@ mixin FocusableDetailScreenMixin<T extends StatefulWidget> on State<T>, GridFocu
     VoidCallback? onFirstRowNavigateUp,
   }) {
     return SettingsBuilder(
-      prefs: const [SettingsService.viewMode, SettingsService.libraryDensity, SettingsService.tvFullCardLayout],
+      prefs: const [
+        SettingsService.viewMode,
+        SettingsService.libraryDensity,
+        SettingsService.tvFullCardLayout,
+        SettingsService.movieThumbnails,
+      ],
       builder: (context) {
         final svc = SettingsService.instance;
+        final gridShape = movieGrid && !isOffline && svc.read(SettingsService.movieThumbnails) ? CardShape.wide : shape;
         final viewMode = svc.read(SettingsService.viewMode);
         final libraryDensity = svc.read(SettingsService.libraryDensity);
         final fullCardLayout = PlatformDetector.isTV() && svc.read(SettingsService.tvFullCardLayout);
@@ -265,7 +274,7 @@ mixin FocusableDetailScreenMixin<T extends StatefulWidget> on State<T>, GridFocu
             onListRefresh: onListRefresh,
             isOffline: isOffline,
             fullBleedImage: useFullCardLayout && position.isGrid,
-            cardShapeOverride: shape,
+            cardShapeOverride: gridShape,
             // The first section's first row reaches the app bar; later
             // sections fall through to traversal, which enters the previous
             // section's grid.
@@ -281,7 +290,7 @@ mixin FocusableDetailScreenMixin<T extends StatefulWidget> on State<T>, GridFocu
           density: libraryDensity,
           padding: const EdgeInsets.all(8),
           fullBleedImage: useFullCardLayout,
-          shape: shape,
+          shape: gridShape,
           itemBuilder: (context, position) => buildTile(position),
         );
       },

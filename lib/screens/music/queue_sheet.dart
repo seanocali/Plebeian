@@ -7,6 +7,7 @@ import '../../focus/focusable_action_bar.dart';
 import '../../focus/input_mode_tracker.dart';
 import '../../i18n/strings.g.dart';
 import '../../services/music/music_playback_service.dart';
+import '../../theme/media_colors.dart';
 import '../../theme/mono_tokens.dart';
 import '../../utils/platform_detector.dart';
 import '../../widgets/app_icon.dart';
@@ -31,7 +32,7 @@ class QueueSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final tk = tokens(context);
     final service = context.watch<MusicPlaybackService>();
-    final colorScheme = Theme.of(context).colorScheme;
+    final accent = MediaColors.focus(context);
 
     return BottomSheetPageScaffold(
       title: t.music.queue,
@@ -49,14 +50,14 @@ class QueueSheet extends StatelessWidget {
             actions: [
               FocusableAction(
                 icon: Icons.shuffle,
-                iconColor: service.shuffled ? colorScheme.primary : tk.textMuted,
+                iconColor: service.shuffled ? accent : tk.textMuted,
                 iconSize: 20,
                 tooltip: t.common.shuffle,
                 onPressed: service.toggleShuffle,
               ),
               FocusableAction(
                 icon: repeatModeIcon(service.repeatMode),
-                iconColor: service.repeatMode == MusicRepeatMode.off ? tk.textMuted : colorScheme.primary,
+                iconColor: service.repeatMode == MusicRepeatMode.off ? tk.textMuted : accent,
                 iconSize: 20,
                 tooltip: repeatModeLabel(service.repeatMode),
                 onPressed: () => service.setRepeatMode(nextRepeatMode(service.repeatMode)),

@@ -15,8 +15,8 @@ ARCH_SUFFIX = os.environ.get("ARCH_SUFFIX", "x64")
 METADATA = {
     "name": "plebeian",
     "license": "GPL-3.0",
-    "vendor": "edde746",
-    "maintainer": "edde746 <noreply@github.com>",
+    "vendor": "seanocali",
+    "maintainer": "seanocali <seanocali@users.noreply.github.com>",
     "url": "https://github.com/seanocali/Plebeian",
     "description": "Plex, Jellyfin, and Emby client",
 }

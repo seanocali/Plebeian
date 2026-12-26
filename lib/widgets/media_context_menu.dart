@@ -944,7 +944,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
         outcome.didNavigate = await promptAndPlayVersion(context, _mediaItem!);
         break;
       case 'fileinfo':
-        await _showFileInfo(context);
+        await showFileInfo(context);
         break;
       case 'play_external':
         await _handlePlayExternal(context);
@@ -1229,7 +1229,7 @@ class MediaContextMenuState extends State<MediaContextMenu> {
     }
   }
 
-  Future<void> _showFileInfo(BuildContext context) async {
+  Future<void> showFileInfo(BuildContext context) async {
     // The spinner is owned by a ScopedLoadingDialogController so the
     // `finally` can dismiss it even after the launching card unmounts —
     // the controller pops via the dialog's own context and only while the

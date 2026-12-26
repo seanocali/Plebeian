@@ -287,6 +287,7 @@ class _ActorMediaScreenState extends BaseMediaListDetailScreen<ActorMediaScreen>
           buildSparseFocusableGrid(
             totalItems: totalSize,
             itemAt: (index) => loadedItems[index],
+            movieGrid: loadedItems.isNotEmpty && loadedItems.values.every((item) => item.kind == MediaKind.movie),
             onRefresh: updateItem,
             onSkeletonVisible: (index) => ensureIndexLoaded(index, pageSize: _pageSize),
             onFirstRowNavigateUp: _biographyExpandable ? _focusBiography : null,

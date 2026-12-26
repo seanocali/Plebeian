@@ -38,6 +38,7 @@ import 'pump.dart';
 /// land (player_base.dart:1426-1434).
 Future<void> installHdrStartupHarness({bool linuxVideoPath = true, bool enableHdr = true}) async {
   resetSharedPreferencesForTest();
+  useMockMpvPlayer();
   SettingsService.resetForTesting();
   await SettingsService.getInstance();
   // Non-zero so the write that follows the HDR block actually happens.

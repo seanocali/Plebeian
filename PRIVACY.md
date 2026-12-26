@@ -1,6 +1,6 @@
 # Plebeian Privacy Policy
 
-Last updated: December 21, 2026
+Last updated: December 25, 2026
 
 Plebeian is an app for watching and listening to media from your own Plex,
 Jellyfin, or Emby servers. This policy covers the Plebeian app on every
@@ -8,9 +8,8 @@ platform.
 
 ## The short version
 
-- The developer of Plebeian does not collect, receive, or sell your data.
-- Plebeian has no servers of its own, no ads, and no analytics. It does not send
-  crash reports or logs to the developer.
+- Plebeian has no servers of its own, ads, or analytics.
+- Plebeian stores crash details and logs locally. You can review and share them.
 - The app talks directly to the media servers and accounts you connect.
 
 ## Data stored on your device
@@ -22,7 +21,7 @@ To work, the app keeps the following on your device:
 - your watch progress and playback history
 - downloads you choose to save
 - cached artwork and library information
-- diagnostic logs, which stay on the device unless you copy and share them
+- diagnostic logs, which stay on the device unless you save, copy or share them
 
 Access tokens are encrypted before they are saved, but the key is kept on the
 same device. Anyone with full access to your device's storage could recover
@@ -44,14 +43,21 @@ its own privacy policy.
 - **Plex.** If you use a Plex account, the app also contacts Plex's own online
   services for sign-in, your profiles and servers, your watchlist, and Plex's
   catalog. See the [Plex privacy policy](https://www.plex.tv/about/privacy-legal/).
-- **Discord.** Only if you turn on Discord Rich Presence, which is off by
-  default. The app then tells the Discord app on your computer what you are
-  playing, and Discord shows it on your profile.
+- **Discord.** In builds with Discord Rich Presence, you can turn it on in Settings.
+  It is off by default. The app then tells the Discord app on your computer what you are
+  playing, and Discord shows it on your profile. This can include the title,
+  artist or episode, and playback times. The app keeps posters and album art
+  out of Discord activity.
 - **GitHub and jsDelivr.** Versions of the app that check for updates contact
   these to look for a new release. You can turn off the automatic check in
   Settings.
-- **App stores.** If you buy something in the app, the store handles the payment.
-  The app only learns whether you own the purchase.
+
+- **Problem reports.** If you choose Open GitHub from Report a problem, the
+  issue form receives your app version and build number. You can review the
+  redacted diagnostics, save a text file, or copy the text. You choose what
+  to attach or paste. Check for personal details, server names, file paths
+  and media titles first. Anyone can read a submitted public issue, including
+  its attachments.
 
 The app can also open other apps and websites when you ask it to:
 
@@ -80,14 +86,15 @@ profile, delete downloads, and clear cached images in the app. Clearing the
 app's data or uninstalling it removes the rest, except downloads saved to a
 folder you chose and any copies in your device's backups.
 
-The developer holds no data about you, so there is nothing for the developer to
-delete. To delete data held by your media server, Plex, or Discord, use that
-service's own settings.
+If you save a diagnostics file, you can delete it from the folder you chose.
+You can edit your GitHub issue to remove private details you shared. Public
+reports may also be copied by others. To manage data held by GitHub, Plex,
+Discord, or your media server, use that service's settings.
 
 ## Contact
 
-For privacy questions, use the developer contact address shown on Plebeian's app
-store page.
+For privacy questions, contact the maintainer through the
+[Plebeian GitHub profile](https://github.com/seanocali).
 
 ## Changes
 

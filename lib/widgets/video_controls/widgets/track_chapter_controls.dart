@@ -6,7 +6,6 @@ import '../../../mpv/mpv.dart';
 import '../../../media/media_source_info.dart';
 import '../../../services/sleep_timer_service.dart';
 import '../../../utils/platform_detector.dart';
-import '../../../utils/quality_preset_labels.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../widgets/overlay_sheet.dart';
 import '../models/track_controls_state.dart';
@@ -14,6 +13,7 @@ import '../sheets/chapter_sheet.dart';
 import '../sheets/queue_sheet.dart';
 import '../sheets/track_sheet.dart';
 import '../sheets/video_settings_sheet.dart';
+import '../sheets/version_quality_sheet.dart';
 import '../../../utils/track_label_builder.dart';
 import '../video_control_button.dart';
 
@@ -24,7 +24,6 @@ class TrackChapterControls extends StatelessWidget {
   final bool chaptersLoaded;
   final TrackControlsState trackControlsState;
   final Future<void> Function(Duration position)? onSeekRequested;
-  final Function(Duration position)? onSeekCompleted;
 
   /// List of FocusNodes for the buttons (passed from parent for navigation)
   final List<FocusNode>? focusNodes;
@@ -50,7 +49,6 @@ class TrackChapterControls extends StatelessWidget {
     required this.chaptersLoaded,
     required this.trackControlsState,
     this.onSeekRequested,
-    this.onSeekCompleted,
     this.focusNodes,
     this.onFocusChange,
     this.onNavigateLeft,
@@ -163,7 +161,7 @@ class TrackChapterControls extends StatelessWidget {
                 isActive: isActive,
                 checked: isActive,
                 tooltip: t.videoControls.settingsButton,
-                semanticValue: _versionQualitySemanticValue(),
+                semanticValue: state.hasVersionQuality ? state.versionQualityValueText() : null,
                 semanticLabel: t.videoControls.settingsButton,
                 buttons: buttons,
                 onPressed: () {
@@ -189,6 +187,9 @@ class TrackChapterControls extends StatelessWidget {
               builder: (context, selectionSnapshot) {
                 final selection = selectionSnapshot.data ?? player.state.track;
                 final hasSubtitleControls = state.hasSubtitleControls(tracks);
+                final panelLabel = state.hasVersionQuality
+                    ? [t.videoControls.tracksButton, state.versionQualityTitle()].join(' · ')
+                    : t.videoControls.tracksButton;
                 final selectedSub = selection.subtitle;
                 final hasActiveSubtitle = selectedSub != null && selectedSub.id != SubtitleTrack.off.id;
                 final isHidden = hasSubtitleControls && hasActiveSubtitle && !state.subtitlesVisible;
@@ -198,8 +199,8 @@ class TrackChapterControls extends StatelessWidget {
                 return _buildTrackButton(
                   buttonIndex: currentIndex,
                   icon: icon,
-                  tooltip: t.videoControls.tracksButton,
-                  semanticLabel: t.videoControls.tracksButton,
+                  tooltip: panelLabel,
+                  semanticLabel: panelLabel,
                   semanticValue: _selectionSemanticValue(tracks, selection),
                   buttons: buttons,
                   onPressed: () {
@@ -237,7 +238,6 @@ class TrackChapterControls extends StatelessWidget {
                         canControl: state.canControl,
                         serverId: state.serverId,
                         onSeekRequested: onSeekRequested,
-                        onSeekCompleted: onSeekCompleted,
                       ),
                     )
                     .whenComplete(() => state.onStartAutoHide?.call());
@@ -375,21 +375,6 @@ class TrackChapterControls extends StatelessWidget {
     );
   }
 
-  String? _versionQualitySemanticValue() {
-    final state = trackControlsState;
-    final values = <String>[];
-    if (state.availableVersions.length > 1) {
-      final index = state.selectedMediaIndex;
-      if (index >= 0 && index < state.availableVersions.length) {
-        values.add(state.availableVersions[index].displayLabel);
-      }
-    }
-    if (state.serverSupportsTranscoding) {
-      values.add(qualityPresetLabel(state.selectedQualityPreset));
-    }
-    return values.isEmpty ? null : values.join(' / ');
-  }
-
   String? _selectionSemanticValue(Tracks? tracks, TrackSelection selection) {
     final values = <String>[];
     final audio = selection.audio;
@@ -421,6 +406,7 @@ class TrackChapterControls extends StatelessWidget {
       );
     }
 
+    if (trackControlsState.hasVersionQuality) values.add(trackControlsState.versionQualityValueText());
     return values.isEmpty ? null : values.join(', ');
   }
 

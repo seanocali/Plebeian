@@ -439,12 +439,9 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
 
     _publishMediaControlsMetadata(metadata, mediaClient);
 
-    // Discord RPC accepts the neutral [MediaServerClient].
-    if (mediaClient != null) {
-      // Discord renders a timeline the live placeholder does not have.
-      if (!widget.isLive) {
-        unawaited(DiscordRPCService.instance.startPlayback(metadata, mediaClient));
-      }
+    // A live stream has no fixed timeline to display on Discord.
+    if (mediaClient != null && !widget.isLive) {
+      unawaited(DiscordRPCService.instance.startPlayback(metadata));
     }
   }
 
@@ -677,9 +674,8 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
   /// The screen's authorization + command policy for OS media-session events.
   MediaControlRouter _buildMediaControlRouter() {
     return MediaControlRouter(
-      // Authority stays Watch Together's. The automotive gate lives in the
-      // playback-intent wrappers below, so `onPause` can never be denied: a
-      // gated `canControlPlayback` would make the router swallow `PauseEvent`.
+      // The intent wrappers enforce driving restrictions. Leave pause
+      // available here so the router always handles pause events.
       canControlPlayback: _canControlPlayback,
       canNavigateMediaItems: () =>
           _canNavigateMediaItems() && automotivePlaybackAllowedNow() && !_playbackHeldForProfileSelection,
@@ -912,7 +908,6 @@ extension _VideoPlayerPlaybackServiceMethods on VideoPlayerScreenState {
     // Clear any stale completion latch caused by a spurious EOF during the drop,
     // so the real end-of-file can trigger Play Next after we recover.
     _rearmCompletionLatch();
-    // Not the user's seek: it never goes to a Watch Together room.
     unawaited(_performSeekPlayback(pos));
   }
 

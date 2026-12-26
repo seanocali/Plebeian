@@ -435,7 +435,7 @@ protocol MpvPipDelegate: AnyObject {
       // Playing, PiP shows the running timebase minus the range start.
       // Paused, it holds the elapsed time from when the range was last sent
       // (the pause itself re-sends it), so a seek from outside PiP, such as
-      // Control Center, Watch Together or the companion remote, only shows
+      // Control Center or the companion remote, only shows
       // once the range is sent again.
       let shown =
         delegate.isPipPlaying

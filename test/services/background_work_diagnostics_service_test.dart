@@ -193,7 +193,7 @@ void main() {
       expect(const BackgroundWorkStatus().describe(), 'unknown');
     });
 
-    test('describe carries verdict, reasons and raw signals for log uploads', () {
+    test('describe carries verdict, reasons and raw signals in local diagnostics', () {
       const status = BackgroundWorkStatus(
         verdict: BackgroundWorkVerdict.blocked,
         reasons: [BackgroundWorkReason.backgroundRestricted, BackgroundWorkReason.standbyRestricted],

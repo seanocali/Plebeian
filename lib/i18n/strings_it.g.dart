@@ -216,13 +216,13 @@ class _Translations$settings$it extends Translations$settings$en {
 
 	// Translations
 	@override String get title => 'Impostazioni';
-	@override String get supportDeveloper => 'Supporta Plebeian';
-	@override String get supportDeveloperDescription => 'Dona tramite Liberapay per finanziare lo sviluppo';
 	@override String get language => 'Lingua';
 	@override String get appearance => 'Aspetto';
 	@override String get videoPlayback => 'Riproduzione video';
 	@override String get videoPlaybackDescription => 'Configura il comportamento di riproduzione';
 	@override String get advanced => 'Avanzate';
+	@override String get moviePosterMode => 'Stile della locandina del film';
+	@override String get moviePoster => 'Locandina';
 	@override String get episodePosterMode => 'Stile poster episodio';
 	@override String get seriesPoster => 'Poster della serie';
 	@override String get seasonPoster => 'Poster della stagione';
@@ -263,8 +263,6 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get alwaysKeepSidebarOpenDescription => 'La barra laterale rimane espansa e l\'area del contenuto si adatta';
 	@override String get showUnwatchedCount => 'Mostra il numero di episodi non visti';
 	@override String get showUnwatchedCountDescription => 'Mostra il numero di episodi non visti per serie e stagioni';
-	@override String get theme => 'Tema';
-	@override String get themeDefault => 'Predefinito';
 	@override String get trendyRoundCorners => 'Angoli arrotondati alla moda';
 	@override String get trendyRoundCornersDescription => 'Arrotonda gli angoli di locandine, miniature e barra laterale';
 	@override String get showWatchedIndicators => 'Mostra indicatori di visione';
@@ -338,7 +336,6 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get debugLogging => 'Registrazione di debug';
 	@override String get debugLoggingDescription => 'Abilita una registrazione dettagliata per la risoluzione dei problemi';
 	@override String get viewLogs => 'Visualizza i log';
-	@override String get viewLogsDescription => 'Visualizza i log dell\'applicazione';
 	@override String get clearImageCache => 'Svuota cache immagini';
 	@override String get clearImageCacheDescription => 'Svuota le immagini e le miniature memorizzate nella cache. Le immagini potrebbero caricarsi più lentamente finché non vengono scaricate di nuovo.';
 	@override String get clearImageCacheSuccess => 'Cache immagini svuotata correttamente';
@@ -498,7 +495,7 @@ class _Translations$settings$it extends Translations$settings$en {
 	@override String get showNavBarLabelsDescription => 'Mostra le etichette di testo sotto le icone della barra di navigazione';
 	@override String get startupSection => 'Sezione di avvio';
 	@override String get showExploreTab => 'Mostra la scheda Esplora';
-	@override String get showExploreTabDescription => 'Visualizza la scheda Esplora con contenuti di Esplora di Plex e dei tracker collegati';
+	@override String get showExploreTabDescription => 'Plex Discover';
 	@override String get liveTvDefaultFavorites => 'Apri sui canali preferiti';
 	@override String get liveTvDefaultFavoritesDescription => 'Mostra solo i canali preferiti quando apri la TV in diretta';
 	@override String get general => 'Generali';
@@ -980,9 +977,6 @@ class _Translations$messages$it extends Translations$messages$en {
 	@override String get serverBusyBody => 'Il server ha continuato a rifiutare la riproduzione in streaming di questo file (HTTP 503). Potrebbe essere in fase di riavvio, occupato oppure l\'unità in cui si trova il file potrebbe essere offline. Riprova tra qualche istante. Se il problema persiste, chiedi al proprietario del server di controllare il server e l\'unità di archiviazione del file.';
 	@override String get playbackNotAllowedTitle => 'Riproduzione non consentita';
 	@override String get playbackNotAllowedBody => 'Il server ha rifiutato lo streaming di questo elemento (HTTP 403). Il tuo account potrebbe non avere l\'autorizzazione per riprodurlo, oppure il server potrebbe consentire la riproduzione solo sulla sua rete locale.';
-	@override String get logsUploaded => 'Log caricati';
-	@override String get logsUploadFailed => 'Impossibile caricare i log';
-	@override String get logId => 'ID log';
 	@override String get burnedSubtitlesUseMenu => 'I sottotitoli sono incorporati in questo stream. Cambiali dal menu dei sottotitoli.';
 	@override String get noVideoUrl => 'Nessun URL video disponibile';
 	@override String get playbackNoMediaSources => 'Il server non ha restituito sorgenti multimediali riproducibili';
@@ -1343,7 +1337,11 @@ class _Translations$logs$it extends Translations$logs$en {
 	// Translations
 	@override String get clearLogs => 'Cancella log';
 	@override String get copyLogs => 'Copia log';
-	@override String get uploadLogs => 'Carica log';
+	@override String get reportProblem => 'Segnala un problema';
+	@override String get saveLogs => 'Salva registri';
+	@override String get openIssue => 'Apri GitHub';
+	@override String get saved => 'Registri salvati';
+	@override String get reviewReport => 'Le segnalazioni su GitHub sono pubbliche. Controlla i dati personali prima di allegare un file o incollare del testo. Solo la versione dell’app viene compilata automaticamente.';
 }
 
 // Path: startup
@@ -1361,7 +1359,6 @@ class _Translations$startup$it extends Translations$startup$en {
 	@override String get hideDetails => 'Nascondi dettagli';
 	@override String get copyDetails => 'Copia dettagli';
 	@override String get detailsCopied => 'Dettagli copiati negli appunti';
-	@override String get uploadDetails => 'Carica dettagli';
 	@override String get repairStorage => 'Ripara storage';
 	@override String get repairTitle => 'Riparare i dati archiviati?';
 	@override String get repairBodyCommon => 'Il file delle impostazioni di Plebeian è danneggiato e non può essere letto. La riparazione ripristina ogni impostazione al suo valore predefinito.';
@@ -2918,13 +2915,13 @@ extension on TranslationsIt {
 			'update.latestVersion' => 'La versione installata è l\'ultima disponibile',
 			'update.checkFailed' => 'Impossibile controllare gli aggiornamenti',
 			'settings.title' => 'Impostazioni',
-			'settings.supportDeveloper' => 'Supporta Plebeian',
-			'settings.supportDeveloperDescription' => 'Dona tramite Liberapay per finanziare lo sviluppo',
 			'settings.language' => 'Lingua',
 			'settings.appearance' => 'Aspetto',
 			'settings.videoPlayback' => 'Riproduzione video',
 			'settings.videoPlaybackDescription' => 'Configura il comportamento di riproduzione',
 			'settings.advanced' => 'Avanzate',
+			'settings.moviePosterMode' => 'Stile della locandina del film',
+			'settings.moviePoster' => 'Locandina',
 			'settings.episodePosterMode' => 'Stile poster episodio',
 			'settings.seriesPoster' => 'Poster della serie',
 			'settings.seasonPoster' => 'Poster della stagione',
@@ -2965,8 +2962,6 @@ extension on TranslationsIt {
 			'settings.alwaysKeepSidebarOpenDescription' => 'La barra laterale rimane espansa e l\'area del contenuto si adatta',
 			'settings.showUnwatchedCount' => 'Mostra il numero di episodi non visti',
 			'settings.showUnwatchedCountDescription' => 'Mostra il numero di episodi non visti per serie e stagioni',
-			'settings.theme' => 'Tema',
-			'settings.themeDefault' => 'Predefinito',
 			'settings.trendyRoundCorners' => 'Angoli arrotondati alla moda',
 			'settings.trendyRoundCornersDescription' => 'Arrotonda gli angoli di locandine, miniature e barra laterale',
 			'settings.showWatchedIndicators' => 'Mostra indicatori di visione',
@@ -3040,7 +3035,6 @@ extension on TranslationsIt {
 			'settings.debugLogging' => 'Registrazione di debug',
 			'settings.debugLoggingDescription' => 'Abilita una registrazione dettagliata per la risoluzione dei problemi',
 			'settings.viewLogs' => 'Visualizza i log',
-			'settings.viewLogsDescription' => 'Visualizza i log dell\'applicazione',
 			'settings.clearImageCache' => 'Svuota cache immagini',
 			'settings.clearImageCacheDescription' => 'Svuota le immagini e le miniature memorizzate nella cache. Le immagini potrebbero caricarsi più lentamente finché non vengono scaricate di nuovo.',
 			'settings.clearImageCacheSuccess' => 'Cache immagini svuotata correttamente',
@@ -3200,7 +3194,7 @@ extension on TranslationsIt {
 			'settings.showNavBarLabelsDescription' => 'Mostra le etichette di testo sotto le icone della barra di navigazione',
 			'settings.startupSection' => 'Sezione di avvio',
 			'settings.showExploreTab' => 'Mostra la scheda Esplora',
-			'settings.showExploreTabDescription' => 'Visualizza la scheda Esplora con contenuti di Esplora di Plex e dei tracker collegati',
+			'settings.showExploreTabDescription' => 'Plex Discover',
 			'settings.liveTvDefaultFavorites' => 'Apri sui canali preferiti',
 			'settings.liveTvDefaultFavoritesDescription' => 'Mostra solo i canali preferiti quando apri la TV in diretta',
 			'settings.general' => 'Generali',
@@ -3331,11 +3325,11 @@ extension on TranslationsIt {
 			'fileInfo.dolbyVisionVersion' => 'Versione Dolby Vision',
 			'fileInfo.dolbyVisionLayers' => 'Layer Dolby Vision',
 			'fileInfo.baseLayerCompatibility' => 'Compatibilità layer di base',
-			_ => null,
-		} ?? switch (path) {
 			'fileInfo.avcBitstream' => 'Bitstream AVC',
 			'fileInfo.nalLengthSize' => 'Dimensione lunghezza NAL',
 			'fileInfo.scalingMatrix' => 'Matrice di scaling personalizzata',
+			_ => null,
+		} ?? switch (path) {
 			'fileInfo.streamIdentifier' => 'Identificatore flusso',
 			'fileInfo.streamIndex' => 'Indice flusso',
 			'fileInfo.streamId' => 'ID flusso',
@@ -3613,9 +3607,6 @@ extension on TranslationsIt {
 			'messages.serverBusyBody' => 'Il server ha continuato a rifiutare la riproduzione in streaming di questo file (HTTP 503). Potrebbe essere in fase di riavvio, occupato oppure l\'unità in cui si trova il file potrebbe essere offline. Riprova tra qualche istante. Se il problema persiste, chiedi al proprietario del server di controllare il server e l\'unità di archiviazione del file.',
 			'messages.playbackNotAllowedTitle' => 'Riproduzione non consentita',
 			'messages.playbackNotAllowedBody' => 'Il server ha rifiutato lo streaming di questo elemento (HTTP 403). Il tuo account potrebbe non avere l\'autorizzazione per riprodurlo, oppure il server potrebbe consentire la riproduzione solo sulla sua rete locale.',
-			'messages.logsUploaded' => 'Log caricati',
-			'messages.logsUploadFailed' => 'Impossibile caricare i log',
-			'messages.logId' => 'ID log',
 			'messages.burnedSubtitlesUseMenu' => 'I sottotitoli sono incorporati in questo stream. Cambiali dal menu dei sottotitoli.',
 			'messages.noVideoUrl' => 'Nessun URL video disponibile',
 			'messages.playbackNoMediaSources' => 'Il server non ha restituito sorgenti multimediali riproducibili',
@@ -3845,14 +3836,14 @@ extension on TranslationsIt {
 			'libraries.failedToEmptyTrash' => ({required Object error}) => 'Impossibile svuotare il cestino: ${error}',
 			'libraries.analyzing' => ({required Object title}) => 'Analisi di "${title}"...',
 			'libraries.analysisStarted' => ({required Object title}) => 'Analisi avviata per "${title}"',
-			_ => null,
-		} ?? switch (path) {
 			'libraries.failedToAnalyze' => ({required Object error}) => 'Impossibile analizzare la libreria: ${error}',
 			'libraries.noLibrariesFound' => 'Nessuna libreria trovata',
 			'libraries.allLibrariesHidden' => 'Tutte le librerie sono nascoste',
 			'libraries.hiddenLibrariesCount' => ({required Object count}) => 'Librerie nascoste (${count})',
 			'libraries.thisLibraryIsEmpty' => 'Questa libreria è vuota',
 			'libraries.noItemsMatchFilters' => 'Nessun elemento corrisponde ai filtri attivi',
+			_ => null,
+		} ?? switch (path) {
 			'libraries.resetFilters' => 'Reimposta filtri',
 			'libraries.all' => 'Tutto',
 			'libraries.clearAll' => 'Azzera tutto',
@@ -3960,7 +3951,11 @@ extension on TranslationsIt {
 			'hubDetail.noItemsFound' => 'Nessun elemento trovato',
 			'logs.clearLogs' => 'Cancella log',
 			'logs.copyLogs' => 'Copia log',
-			'logs.uploadLogs' => 'Carica log',
+			'logs.reportProblem' => 'Segnala un problema',
+			'logs.saveLogs' => 'Salva registri',
+			'logs.openIssue' => 'Apri GitHub',
+			'logs.saved' => 'Registri salvati',
+			'logs.reviewReport' => 'Le segnalazioni su GitHub sono pubbliche. Controlla i dati personali prima di allegare un file o incollare del testo. Solo la versione dell’app viene compilata automaticamente.',
 			'startup.failedTitle' => 'Plebeian non ha potuto avviarsi',
 			'startup.failedBody' => 'Si è verificato un errore durante l\'avvio. I dettagli seguenti indicano cosa non ha funzionato.',
 			'startup.failedBodyRepairable' => 'Il file delle impostazioni salvate di Plebeian è danneggiato e deve essere ricostruito prima che Plebeian possa avviarsi. Riprovare non servirà: scegli Ripara storage.',
@@ -3969,7 +3964,6 @@ extension on TranslationsIt {
 			'startup.hideDetails' => 'Nascondi dettagli',
 			'startup.copyDetails' => 'Copia dettagli',
 			'startup.detailsCopied' => 'Dettagli copiati negli appunti',
-			'startup.uploadDetails' => 'Carica dettagli',
 			'startup.repairStorage' => 'Ripara storage',
 			'startup.repairTitle' => 'Riparare i dati archiviati?',
 			'startup.repairBodyCommon' => 'Il file delle impostazioni di Plebeian è danneggiato e non può essere letto. La riparazione ripristina ogni impostazione al suo valore predefinito.',
@@ -4359,11 +4353,11 @@ extension on TranslationsIt {
 			'downloads.includeSpecials' => 'Includi gli speciali',
 			'downloads.howManyEpisodes' => 'Quanti episodi?',
 			'downloads.invalidEpisodeCount' => 'Inserisci un numero di episodi valido.',
-			_ => null,
-		} ?? switch (path) {
 			'downloads.keepSynced' => 'Mantieni sincronizzato',
 			'downloads.downloadOnce' => 'Scarica una volta',
 			'downloads.keepNUnwatched' => ({required Object count}) => 'Mantieni ${count} episodi non visti',
+			_ => null,
+		} ?? switch (path) {
 			'downloads.editSyncRule' => 'Modifica regola di sincronizzazione',
 			'downloads.removeSyncRule' => 'Rimuovi regola di sincronizzazione',
 			'downloads.removeSyncRuleConfirm' => ({required Object title}) => 'Interrompere la sincronizzazione di "${title}"? Gli episodi scaricati verranno mantenuti.',

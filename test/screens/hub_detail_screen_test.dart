@@ -531,6 +531,16 @@ void main() {
       expect(find.byTooltip(t.libraries.sort), findsOneWidget);
     });
 
+    testWidgets('expanded Continue Watching uses the shared episode style and ordinary movie layout', (tester) async {
+      await pumpHub(tester, id: 'continue_watching');
+      MediaCard firstCard() => tester.widget<MediaCard>(find.byType(MediaCard).first);
+      expect(firstCard().episodePosterModeOverride, EpisodePosterMode.seriesPoster);
+      await SettingsService.instance.write(SettingsService.episodePosterMode, EpisodePosterMode.episodeThumbnail);
+      await tester.pumpAndSettle();
+      expect(firstCard().episodePosterModeOverride, EpisodePosterMode.episodeThumbnail);
+      expect(firstCard().mixedHubContext, isFalse);
+    });
+
     testWidgets('a MediaBrowser hub key opens without a warning', (tester) async {
       await pumpHub(tester, id: 'home.recent', identifier: 'home.recent', serverId: 'server_1');
 
